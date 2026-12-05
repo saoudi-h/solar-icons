@@ -84,7 +84,7 @@
         "ajv": "^8.20.0",
         "axios": "^1.20.0",
         "dotenv": "^18.0.8",
-        "figma-api": "2.2.1-beta",
+        "figma-api": "2.4.0",
         "p-limit": "^7.3.3",
         "picocolors": "^1.1.1",
         "pino": "^10.4.0",
