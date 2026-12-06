@@ -52,6 +52,7 @@
         "@radix-ui/react-separator": "^1.2.0",
         "@radix-ui/react-slot": "^1.5.0",
         "@radix-ui/react-tooltip": "^1.4.1",
+        "@sentry/browser": "^11.23.0",
         "@solar-icons/react": "workspace:*",
         "@tanstack/react-router": "^1.170.45",
         "@tanstack/react-start": "^1.169.3",

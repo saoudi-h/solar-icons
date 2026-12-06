@@ -51,6 +51,7 @@ jobs:
               env:
                   VITE_UMAMI_ID: ${{ vars.VITE_UMAMI_ID || secrets.VITE_UMAMI_ID }}
                   VITE_UMAMI_URL: ${{ vars.VITE_UMAMI_URL || secrets.VITE_UMAMI_URL }}
+                  VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || secrets.VITE_SENTRY_DSN }}
 
             - name: Deploy
               uses: cloudflare/wrangler-action@v4

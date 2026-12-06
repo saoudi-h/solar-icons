@@ -122,6 +122,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                             data-website-id={umamiId}
                             data-host-url={umamiUrl}
                             data-performance="true"
+                            data-errors="true"
                         />
                         <script
                             defer
