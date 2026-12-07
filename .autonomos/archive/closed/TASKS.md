@@ -223,3 +223,7 @@
 ## Closed 2026-11-18
 
 - [x] **[SOLID-V2-VISIBILITY]** Align `@solar-icons/solid-v2` with stable Solid 2 (`^2.0.0`) and promote it across homepage multi-package cards, docs, and the `/icons` explorer with Solid 2 first. `Priority: 🟠` `Complexity: M` `Completed: 2026-11-18` *See worklogs/2026-11-18-SOLID-V2-VISIBILITY.md*
+
+## Closed 2026-12-07
+
+- [x] **[DOCS-DOM-RECOVERY]** Keep a page usable when something outside React replaces or moves its DOM nodes. `Priority: 🔴` `Complexity: M` `Completed: 2026-12-07` *Issue: #772, PR #774. See worklogs/2026-12-07-DOCS-DOM-RECOVERY.md*
