@@ -43,7 +43,7 @@ function compactDescription(value: string, max: number) {
 
 /** Reads the title and the description out of the frontmatter of a page. */
 async function readFrontmatter(url: string) {
-    const root = path.join(appRoot, 'content', 'docs')
+    const root = path.join(appRoot, 'content', 'docs', 'en')
     const candidates = [`${url}.mdx`, path.join(url, 'index.mdx')]
     for (const candidate of candidates) {
         let source: string

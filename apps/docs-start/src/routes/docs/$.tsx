@@ -9,6 +9,8 @@ import { DocsRate } from '~/components/docs/rate'
 import { TocActiveMarker } from '~/components/docs/toc-active-marker'
 import { useMDXComponents } from '~/components/mdx'
 import { VersionBanner } from '~/components/version-banner'
+import { i18n } from '~/lib/i18n'
+import { lastModifiedOf } from '~/lib/last-modified'
 import { docsOptions } from '~/lib/layout-options'
 import { source } from '~/lib/source'
 import { seo } from '~/utils/seo'
@@ -74,14 +76,17 @@ function DocsRoute() {
     const page = source.getPage(slugs)
     if (!page) throw notFound()
 
-    const { toc, lastModified } = use(page.data.load())
+    const { toc } = use(page.data.load())
+    const lastModified = lastModifiedOf(page)
     const MDX = page.data.body
     const markdownUrl = `/docs/${page.slugs.join('/')}.mdx`
+    // With i18n, the loader exposes one page tree per locale instead of a single root.
+    const tree = source.getPageTree(page.locale ?? i18n.defaultLanguage)
 
     return (
         <>
             <VersionBanner />
-            <DocsLayout tree={source.pageTree} {...docsOptions}>
+            <DocsLayout tree={tree} {...docsOptions}>
                 <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
                     <DocsTitle>{page.data.title}</DocsTitle>
                     <DocsDescription>{page.data.description}</DocsDescription>

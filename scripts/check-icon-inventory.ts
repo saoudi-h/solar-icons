@@ -30,15 +30,15 @@ const CURRENT_DOCUMENTATION_FILES: Array<{
     { relativePath: 'README.md', counts: ['logical', 'svg'] },
     { relativePath: 'AGENT.md', counts: ['logical', 'svg'] },
     { relativePath: 'docs/RELEASE-PROCEDURE.md', counts: ['logical', 'svg'] },
-    { relativePath: 'apps/docs-start/content/docs/v2/index.mdx', counts: ['logical', 'svg'] },
+    { relativePath: 'apps/docs-start/content/docs/en/v2/index.mdx', counts: ['logical', 'svg'] },
     {
-        relativePath: 'apps/docs-start/content/docs/v2/icon-reference/categories.mdx',
+        relativePath: 'apps/docs-start/content/docs/en/v2/icon-reference/categories.mdx',
         counts: ['logical'],
     },
-    { relativePath: 'apps/docs-start/content/docs/v2/figma-plugin.mdx', counts: ['logical'] },
-    { relativePath: 'apps/docs-start/content/docs/v2/packages/js.mdx', counts: ['svg'] },
+    { relativePath: 'apps/docs-start/content/docs/en/v2/figma-plugin.mdx', counts: ['logical'] },
+    { relativePath: 'apps/docs-start/content/docs/en/v2/packages/js.mdx', counts: ['svg'] },
     {
-        relativePath: 'apps/docs-start/content/docs/v2/packages/nuxt.mdx',
+        relativePath: 'apps/docs-start/content/docs/en/v2/packages/nuxt.mdx',
         counts: ['logical', 'svg'],
     },
     {
@@ -203,7 +203,7 @@ const main = () => {
         // categories with the same counts.
         const categoriesPage = path.join(
             REPOSITORY_ROOT,
-            'apps/docs-start/content/docs/v2/icon-reference/categories.mdx'
+            'apps/docs-start/content/docs/en/v2/icon-reference/categories.mdx'
         )
         if (fs.existsSync(categoriesPage)) {
             const page = fs.readFileSync(categoriesPage, 'utf8')

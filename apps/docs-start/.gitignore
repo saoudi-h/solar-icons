@@ -29,6 +29,7 @@ src/generated/icon-chunk-loaders.ts
 src/generated/site-stats.json
 src/generated/hero-initial.json
 src/generated/hero-categories.json
+src/generated/last-modified.json
 
 public/data/icon-svgs
 src/generated/icon-catalog.json
