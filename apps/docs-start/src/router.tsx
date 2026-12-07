@@ -1,5 +1,6 @@
 import { createRouter, Link, type ErrorComponentProps } from '@tanstack/react-router'
 
+import { installDomRecovery } from '~/lib/dom-recovery'
 import { installErrorTracking, reportError } from '~/utils/error-tracking'
 
 import { routeTree } from './routeTree.gen'
@@ -33,6 +34,9 @@ function RouteErrorFallback({ reset }: ErrorComponentProps) {
 }
 
 export function getRouter() {
+    // Installed before hydration: the guards have to cover the first commit React
+    // makes, not only the ones that follow.
+    installDomRecovery()
     installErrorTracking()
 
     return createRouter({
