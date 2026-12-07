@@ -146,11 +146,12 @@ const outPath = join(
     '..',
     'content',
     'docs',
+    'en',
     'v2',
     'community',
     'changelog.mdx'
 )
-mkdirSync(join(import.meta.dirname, '..', 'content', 'docs', 'v2', 'community'), {
+mkdirSync(join(import.meta.dirname, '..', 'content', 'docs', 'en', 'v2', 'community'), {
     recursive: true,
 })
 writeFileSync(outPath, output)

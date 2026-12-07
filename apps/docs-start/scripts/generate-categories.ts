@@ -13,7 +13,7 @@ const oxfmtFormat = (filepath: string, code: string): string =>
 
 const outputFilePath = './generated/categories.ts'
 const outputIconsFilePath = './generated/categoryIcons.ts'
-const pagePath = './content/docs/v2/icon-reference/categories.mdx'
+const pagePath = './content/docs/en/v2/icon-reference/categories.mdx'
 const OPEN_TAG = '<CategoryGrid>'
 const CLOSE_TAG = '</CategoryGrid>'
 
