@@ -1,4 +1,4 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { RootProvider } from 'fumadocs-ui/provider/tanstack'
 import { Provider as JotaiProvider } from 'jotai'
 import { ReactLenis } from 'lenis/react'
@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
+import { localeFromPath } from '~/lib/i18n'
 import { site } from '~/utils/site'
 import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
 
@@ -43,6 +44,10 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+    // Every locale-specific rule (`:lang()`, hyphenation, fonts) hangs off this.
+    const pathname = useRouterState({ select: state => state.location.pathname })
+    const lang = localeFromPath(pathname)
+
     const jsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -79,7 +84,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     }
 
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang={lang} suppressHydrationWarning>
             <head>
                 <HeadContent />
                 <script

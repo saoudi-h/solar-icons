@@ -6,7 +6,7 @@
     "sideEffects": false,
     "scripts": {
         "dev": "vite dev",
-        "build": "pnpm ensure:icon-package && pnpm sync:umami && pnpm generate:icons && pnpm check:icons && pnpm generate:catalog && pnpm generate:og-assets && pnpm generate:changelog && pnpm generate:og-images && pnpm fetch:avatar && pnpm optimize:images && pnpm generate:static-config && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats && vite build",
+        "build": "pnpm ensure:icon-package && pnpm sync:umami && pnpm generate:icons && pnpm check:icons && pnpm generate:catalog && pnpm generate:og-assets && pnpm generate:changelog && pnpm generate:og-images && pnpm fetch:avatar && pnpm optimize:images && pnpm generate:static-config && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats && pnpm generate:last-modified && vite build",
         "preview": "vite preview",
         "test": "vitest run && playwright test && pnpm test:e2e:dev",
         "test:ui": "playwright test --ui",
@@ -42,7 +42,9 @@
         "generate:changelog": "tsx ./scripts/generate-changelog.ts",
         "generate:banner": "node ./scripts/generate-readme-banner.mjs",
         "lint:links": "tsx ./scripts/check-links.ts",
-        "predev": "pnpm ensure:icon-package && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats",
+        "check:i18n": "tsx ./scripts/check-i18n.ts",
+        "generate:last-modified": "tsx ./scripts/generate-last-modified.ts",
+        "predev": "pnpm ensure:icon-package && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats && pnpm generate:last-modified",
         "test:e2e:dev": "PLAYWRIGHT_DEV=1 playwright test tests/icons.spec.ts tests/blazor.spec.ts --workers=2"
     },
     "dependencies": {
@@ -86,6 +88,7 @@
         "@tailwindcss/vite": "^4.3.3",
         "@tanstack/intent": "^0.5.6",
         "@types/file-saver": "^2.0.7",
+        "@types/hast": "^3.0.5",
         "@types/mdx": "2.0.14",
         "@types/node": "26.6.6",
         "@types/react": "^19.3.0",

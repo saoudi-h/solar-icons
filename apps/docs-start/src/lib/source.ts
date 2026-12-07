@@ -3,6 +3,7 @@ import { pageSchema } from 'fumadocs-core/source/schema'
 import { defineCollections, defineDocs } from 'fumadocs-mdx/macro'
 import { z } from 'zod'
 
+import { i18n } from './i18n'
 import {
     type IconifyFrameworkIcon,
     iconifyIcons,
@@ -11,15 +12,14 @@ import {
 } from './resolve-icon-utils'
 
 /**
- * The collections read the MDX files of the `content` folder.
- * `async: true` keeps the frontmatter in the client bundle and splits
- * every page body into its own chunk, loaded on demand.
+ * The collections read the MDX files of the `content` folder, one directory per
+ * locale (`content/docs/<locale>/…`). `async: true` keeps the frontmatter in the
+ * client bundle and splits every page body into its own chunk, loaded on demand.
  */
 const docs = defineDocs({
     dir: './content/docs',
     docs: {
         async: true,
-        lastModified: true,
         postprocess: {
             includeProcessedMarkdown: true,
             extractLinkReferences: true,
@@ -50,6 +50,7 @@ const blog = defineCollections({
 
 export const source = loader({
     baseUrl: '/docs',
+    i18n,
     source: docs.toFumadocsSource(),
     icon(icon) {
         if (icon) {

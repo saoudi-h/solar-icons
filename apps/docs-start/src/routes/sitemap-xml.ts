@@ -19,7 +19,7 @@ export const Route = createFileRoute('/sitemap-xml')({
                         .filter(page => page.slugs[0] !== 'v1')
                         .map(async page => ({
                             url: url(page.url),
-                            lastModified: lastModifiedOf(await page.data.load()),
+                            lastModified: lastModifiedOf(page),
                             changeFrequency: 'weekly',
                             priority: 0.5,
                         }))
