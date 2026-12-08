@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
-import { fumadocsFrench } from '~/lib/fumadocs-fr'
+import { fumadocsTranslations } from '~/lib/fumadocs-fr'
 import { localeFromPath, localizePath } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
@@ -102,14 +102,18 @@ function RootDocument({ children }: { children: ReactNode }) {
                         components={{ Link: FrameworkLink }}
                         i18n={{
                             locale: lang,
-                            translations: lang === 'fr' ? fumadocsFrench : undefined,
+                            translations: fumadocsTranslations[lang],
                         }}
                         search={{
                             options: {
-                                // The index is prerendered to `/api/search` and read
-                                // by the browser, so no server is involved.
+                                // The index is prerendered and read by the browser, so no
+                                // server is involved. In production it is split per
+                                // locale, so a reader downloads only the language they
+                                // read; the dev server keeps the aggregated export.
                                 type: 'static',
-                                api: '/api/search',
+                                api: import.meta.env.DEV
+                                    ? '/api/search'
+                                    : `/search-index/${lang}.json`,
                             },
                         }}>
                         <TooltipProvider>

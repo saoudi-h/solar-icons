@@ -8,18 +8,52 @@ import { fumadocsMdx } from 'fumadocs-mdx/vite'
 import { defineConfig } from 'vite'
 
 import { collectDocsPaths } from './scripts/docs-paths'
+import { i18n, languages, localizePath } from './src/lib/i18n'
 
 const appRoot = fileURLToPath(new URL('.', import.meta.url))
 const srcDir = path.join(appRoot, 'src')
 
 const docsPaths = collectDocsPaths()
+
+// Every page is prerendered for each locale the site publishes, so adding a
+// language adds files here, not lines: English is served without a prefix and is
+// discovered by the crawler.
+const localizedLocales = languages.filter(locale => locale !== i18n.defaultLanguage)
+
 // Only the pages a locale really has: an untranslated page is a 404 by design.
-const frenchDocsPaths = collectDocsPaths(path.join(appRoot, 'content', 'docs', 'fr'))
+const localizedPages = localizedLocales.flatMap(locale => {
+    const root = localizePath('/', locale)
+
+    return [
+        {
+            path: localizePath('/', locale),
+            prerender: { enabled: true, outputPath: `${root}/index.html` },
+        },
+        { path: localizePath('/icons', locale), prerender: { enabled: true } },
+        { path: localizePath('/blog', locale), prerender: { enabled: true } },
+        {
+            path: localizePath('/404', locale),
+            prerender: { enabled: true, outputPath: `${root}/404.html` },
+        },
+        {
+            path: localizePath('/blog-rss-xml', locale),
+            prerender: { enabled: true, outputPath: `${root}/blog/rss.xml` },
+        },
+    ]
+})
+
+const localizedDocsPages = localizedLocales.flatMap(locale =>
+    collectDocsPaths(path.join(appRoot, 'content', 'docs', locale)).flatMap(docsPath => [
+        { path: localizePath(`/docs/${docsPath}`, locale), prerender: { enabled: true } },
+        {
+            path: `/llms-page/docs/${locale}/${docsPath}`,
+            prerender: { enabled: true, outputPath: localizePath(`/docs/${docsPath}.mdx`, locale) },
+        },
+    ])
+)
 
 const staticPages = [
-    ...['/fr', '/fr/icons', '/fr/blog'].map(path => ({ path, prerender: { enabled: true } })),
-    { path: '/fr/404', prerender: { enabled: true, outputPath: '/fr/404.html' } },
-    { path: '/fr-blog-rss-xml', prerender: { enabled: true, outputPath: '/fr/blog/rss.xml' } },
+    ...localizedPages,
     { path: '/404', prerender: { enabled: true, outputPath: '/404.html' } },
     { path: '/docs/v2', prerender: { enabled: true } },
     { path: '/docs/v1', prerender: { enabled: true } },
@@ -32,14 +66,7 @@ const staticPages = [
         path: `/llms-page/docs/${docsPath}`,
         prerender: { enabled: true, outputPath: `/docs/${docsPath}.mdx` },
     })),
-    ...frenchDocsPaths.map(docsPath => ({
-        path: `/fr/docs/${docsPath}`,
-        prerender: { enabled: true },
-    })),
-    ...frenchDocsPaths.map(docsPath => ({
-        path: `/llms-page/docs/fr/${docsPath}`,
-        prerender: { enabled: true, outputPath: `/fr/docs/${docsPath}.mdx` },
-    })),
+    ...localizedDocsPages,
 ]
 
 export default defineConfig({

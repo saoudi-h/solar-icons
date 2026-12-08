@@ -1,5 +1,7 @@
 import type { Translations } from 'fumadocs-ui/i18n'
 
+import type { Locale } from './i18n'
+
 export const fumadocsFrench: Partial<Translations> = {
     'Ask AI(AI chat button)': 'Demander à une IA',
     'Close Banner(banner)(aria-label)': 'Fermer le bandeau',
@@ -52,4 +54,14 @@ export const fumadocsFrench: Partial<Translations> = {
     'Toggle Theme(theme switcher)(aria-label)': 'Changer de thème',
     'Type(type table)': 'Type',
     'View as Markdown(page actions)': 'Afficher en Markdown',
+}
+
+/**
+ * Translations of the Fumadocs chrome, per locale.
+ *
+ * A `Record`, so a language either brings its own or is reported as missing while
+ * the site is built, rather than quietly showing the English chrome.
+ */
+export const fumadocsTranslations: Partial<Record<Locale, Partial<Translations>>> = {
+    fr: fumadocsFrench,
 }

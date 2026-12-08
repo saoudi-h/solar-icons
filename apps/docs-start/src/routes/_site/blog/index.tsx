@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { PostCover } from '~/components/blog/post-cover'
 import { TagPill, blogTagLabel } from '~/components/blog/tag-pill'
 import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { blogIndexRoute } from '~/lib/locale-route'
 import { blogSourceFor } from '~/lib/source'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
@@ -59,7 +60,7 @@ export function BlogIndex() {
     const locale = useSiteLocale()
     const fr = locale === 'fr'
     const blogSource = blogSourceFor(locale)
-    const blogUrl = fr ? '/fr/blog' : '/blog'
+    const blogRoute = blogIndexRoute(locale)
     const tag = useSearch({
         strict: false,
         select: search => (typeof search.tag === 'string' ? search.tag : undefined),
@@ -136,7 +137,7 @@ export function BlogIndex() {
                     aria-label={fr ? 'Filtrer les articles' : 'Filter articles'}
                     className="mt-8 flex flex-wrap items-center gap-2 border-y border-border py-3">
                     <Link
-                        to={blogUrl}
+                        {...blogRoute}
                         search={{}}
                         className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                             !activeTag
@@ -148,7 +149,7 @@ export function BlogIndex() {
                     {tags.map(postTag => (
                         <Link
                             key={postTag}
-                            to={blogUrl}
+                            {...blogRoute}
                             search={{ tag: postTag }}
                             className={`
                               rounded-full px-3 py-1.5 text-sm font-medium transition-colors
@@ -172,7 +173,7 @@ export function BlogIndex() {
                         {fr ? 'Aucun article trouvé.' : 'No articles found.'}
                     </p>
                     <Link
-                        to={blogUrl}
+                        {...blogRoute}
                         search={{}}
                         className="mt-3 inline-block text-sm font-medium text-primary">
                         {fr ? 'Voir tous les articles' : 'View all articles'}

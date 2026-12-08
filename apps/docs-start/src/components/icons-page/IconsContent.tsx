@@ -2,14 +2,15 @@
 import { catalogStats } from '~generated/utils'
 
 import { NoiseSvg } from '~/components/ui/noise-svg'
+import { numberLocales } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { iconsCopy } from './copy'
+import { useIconsCopy } from './copy'
 import { IconShowcase } from './sections/icons'
 
 export function IconsContent() {
     const locale = useSiteLocale()
-    const copy = iconsCopy[locale]
+    const copy = useIconsCopy(locale)
 
     return (
         // `flex-1` (in a flex-col parent — the HomeLayout) plus
@@ -32,7 +33,7 @@ export function IconsContent() {
             ">
             <h1 className="sr-only">
                 {copy.heading(
-                    catalogStats.iconCount.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US'),
+                    catalogStats.iconCount.toLocaleString(numberLocales[locale]),
                     catalogStats.styleCount
                 )}
             </h1>

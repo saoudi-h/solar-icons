@@ -24,6 +24,18 @@ export const languageNames: Record<Locale, string> = {
     fr: 'Français',
 }
 
+/**
+ * BCP 47 tag of each locale, for `Intl` number, date and list formatting.
+ *
+ * Kept apart from the locale code: `fr` and `fr-FR` are not interchangeable when
+ * formatting a date, and a regional variant (`pt-BR`, `pt-PT`) picks its own tag
+ * while sharing the language.
+ */
+export const numberLocales: Record<Locale, string> = {
+    en: 'en-US',
+    fr: 'fr-FR',
+}
+
 /** Locale of a pathname, falling back to the default language. */
 export function localeFromPath(pathname: string): Locale {
     const [first] = pathname.split('/').filter(Boolean)

@@ -12,6 +12,7 @@ import { useMDXComponents } from '~/components/mdx'
 import { Button } from '~/components/ui/button'
 import { OptimizedImage } from '~/components/ui/image'
 import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { blogIndexRoute } from '~/lib/locale-route'
 import { blogSourceFor } from '~/lib/source'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
@@ -139,7 +140,7 @@ export function BlogPost() {
     const locale = useSiteLocale()
     const fr = locale === 'fr'
     const blogSource = blogSourceFor(locale)
-    const blogUrl = fr ? '/fr/blog' : '/blog'
+    const blogRoute = blogIndexRoute(locale)
     const page = blogSource.getPage([slug ?? ''])
     if (!page) throw notFound()
 
@@ -166,7 +167,7 @@ export function BlogPost() {
     return (
         <main className="mx-auto w-full max-w-3xl min-w-0 overflow-x-clip px-6 py-10">
             <Link
-                to={blogUrl}
+                {...blogRoute}
                 search={{}}
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <ArrowLeftIcon size={16} weight="Linear" />
@@ -237,7 +238,7 @@ export function BlogPost() {
                     variant="outline"
                     colors="secondary"
                     className="rounded-full">
-                    <Link to={blogUrl} search={{}}>
+                    <Link {...blogRoute} search={{}}>
                         <ArrowLeftIcon size={16} weight="Linear" />
                         {fr ? 'Plus d’articles' : 'More articles'}
                     </Link>

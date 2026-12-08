@@ -88,6 +88,17 @@ const frenchBlogSource = loader({
     source: frenchBlog.toFumadocsSource(),
 })
 
+/**
+ * Blog source of a locale.
+ *
+ * A `Record`, so adding a language to `i18n.ts` without a collection for it does
+ * not typecheck, rather than silently serving the English posts.
+ */
+const blogSources: Record<Locale, typeof blogSource> = {
+    en: blogSource,
+    fr: frenchBlogSource,
+}
+
 export function blogSourceFor(locale: Locale) {
-    return locale === 'fr' ? frenchBlogSource : blogSource
+    return blogSources[locale]
 }
