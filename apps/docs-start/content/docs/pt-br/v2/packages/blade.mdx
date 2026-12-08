@@ -1,0 +1,109 @@
+---
+title: Laravel Blade
+description: Solar Icons para views Laravel Blade, com suporte do Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Instalação
+
+O Solar Icons Blade usa o [Blade Icons](https://github.com/driesvints/blade-icons) por baixo dos panos. Consulte o readme do Blade Icons para funcionalidades adicionais, como cache e atributos padrão. Com mais de 8.000 SVGs entregues, recomendamos fortemente ativar o [cache de ícones](https://github.com/driesvints/blade-icons#icon-caching).
+
+## Ícones estáticos [#static-icons]
+
+Os ícones são entregues em seis estilos (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) como componentes Blade de fechamento automático, compilados para SVG inline:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Passe classes e estilos inline como em qualquer componente Blade:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Dimensione os ícones com `width`/`height` e ajuste o traço dos ícones Linear, Broken e LineDuotone com `stroke-width`:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Os estilos duotone (`bold-duotone`, `line-duotone`) expõem uma segunda cor por meio de variáveis CSS, resolvidas pelo navegador no momento da renderização:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Ícones dinâmicos [#dynamic-icons]
+
+Um único componente cobre todos os ícones e estilos. Alterne estilos no lado do servidor ou renderize nomes de ícones vindos do banco de dados:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` tem como padrão `linear`. Nomes ou pesos desconhecidos falham imediatamente com uma exceção, em vez de renderizar uma saída quebrada em silêncio.
+
+## Helper PHP [#php-helper]
+
+O Blade Icons também expõe um helper do lado PHP, útil fora dos templates (mailables, notificações, pacotes):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## Enum PHP [#php-enum]
+
+Cada ícone canônico está disponível como um caso de enum tipado, útil com o Filament e outras interfaces orientadas por PHP:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Arquivos SVG brutos [#raw-svg-assets]
+
+Publique os SVGs brutos para usá-los como arquivos estáticos:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Esses arquivos são normalizados para uso em framework: como os componentes, eles são entregues sem um `stroke-width` fixo, de modo que um `<img>` isolado é renderizado com a largura de traço padrão do SVG. Prefira os componentes, ou `@solar-icons/static` quando precisar da arte bruta com seus próprios padrões.
+
+## Configuração
+
+Publique o arquivo de configuração para definir classes ou atributos padrão aplicados a cada ícone:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Os SVGs entregues intencionalmente não carregam nenhum atributo `class`, para que uma classe passada nunca possa duplicá-lo. Para atingir todos os ícones Solar de uma só vez, defina uma classe global aqui (por exemplo, `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Encontrou um bug na camada PHP? Abra-o no [repositório
+    blade](https://github.com/solar-icons/blade). Para solicitações de novos ícones e todo o restante,
+    use o [repositório principal](https://github.com/saoudi-h/solar-icons) para que todos os comentários
+    fiquem em um só lugar.
+</Callout>

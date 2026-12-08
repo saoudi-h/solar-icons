@@ -1,0 +1,81 @@
+---
+title: Acessibilidade
+description: Atributos ARIA, texto alternativo e como o Solar Icons trata a acessibilidade por padrão.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+O Solar Icons renderiza elementos `<svg>` com padrões sensatos e oferece props para controle total.
+
+## Comportamento padrão
+
+Todo ícone é **decorativo por padrão**. Se você não passar um rótulo de acessibilidade, o SVG é renderizado com `aria-hidden="true"`. Leitores de tela o ignoram.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renderiza: <svg aria-hidden="true" ...>
+```
+
+Isso corresponde à [recomendação WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) para imagens decorativas.
+
+## Fornecer um rótulo
+
+Passe `alt` para transformar o ícone em um elemento com significado. O SVG recebe um filho `<title>` e remove `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Adicionar aos favoritos" color="#ef4444" />
+// Renderiza: <svg><title>Adicionar aos favoritos</title>...</svg>
+```
+
+Leitores de tela anunciam "Adicionar aos favoritos, imagem".
+
+### Atributos adicionais
+
+Use `aria-label` ou `title` para um controle mais fino. Ambos impedem `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favoritar este item" />
+<HeartIcon title="Favorito" />
+```
+
+## Contraste de cor
+
+Os ícones herdam sua cor da cascata CSS. Seu padrão é `currentColor`, o que significa que o ícone acompanha a cor do texto ao redor. Use as técnicas padrão de contraste de cor do CSS para texto, e os ícones seguem.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Adicionar aos favoritos
+</p>
+```
+
+Ao definir cores explícitas com a prop `color`, verifique a taxa de contraste contra o fundo:
+
+```jsx
+// Bom: blue-500 sobre branco = taxa de contraste 4,5:1
+<HeartIcon color="#3b82f6" />
+
+// Ruim: yellow-200 sobre branco = contraste insuficiente
+<HeartIcon color="#fef08a" />
+```
+
+## Foco e interação
+
+Os ícones não são focáveis por padrão. Eles repassam quaisquer manipuladores de eventos que você anexar:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorito" />
+```
+
+Para ícones que funcionam como elementos interativos, envolva-os em um botão semântico:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Adicionar aos favoritos">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## Atributos SVG
+
+Todo ícone aceita atributos SVG padrão (`className`, `style`, `onClick`, `onFocus`, etc.). Eles são repassados ao elemento `<svg>`. Use-os para qualquer necessidade adicional de ARIA ou estilo.

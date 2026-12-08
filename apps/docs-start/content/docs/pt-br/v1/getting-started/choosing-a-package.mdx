@@ -1,0 +1,40 @@
+---
+title: Escolhendo um pacote
+description: Compare os pacotes Solar Icons padrão e otimizados para desempenho.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Alguns pacotes de framework existem em duas variantes: **Standard** e **Performance** (`-perf`).
+
+---
+
+## Comparação [#comparison]
+
+| Recurso            | Pacote standard                     | Pacote de performance (`-perf`)       |
+| ------------------------- | ----------------------------------- | ---------------------------------- |
+| **Estilos dinâmicos**     | ✅ Sim                              | ❌ Não                             |
+| **Tamanho do bundle**      | Maior                         | ✅ Menor                     |
+| **Configuração global** | ✅ Sim                              | ❌ Não                             |
+| **Caso de uso principal** | Desenvolvimento, estilos dinâmicos | Produção, aplicações críticas em desempenho |
+
+---
+
+## Como funcionam [#how-they-work]
+
+- **Pacotes standard** incluem os seis estilos em cada componente. Você pode trocar o estilo em tempo de execução com a prop `weight` ou configurar valores padrão globais com um provider de contexto.
+- **Pacotes de performance** incluem apenas um estilo por componente (por exemplo, `HomeBold`). Os estilos não usados são removidos pelo tree-shaking e ficam fora do build.
+
+---
+
+## Exemplo no React [#react-example]
+
+- `@solar-icons/react`: pacote standard. Todos os estilos estão disponíveis em cada ícone. Suporta configuração global.
+- `@solar-icons/react-perf`: pacote de performance. Cada ícone inclui apenas um estilo, o que reduz o tamanho do bundle.
+
+[**Documentação de `@solar-icons/react` →**](/docs/v1/packages/react)  
+[**Documentação de `@solar-icons/react-perf` →**](/docs/v1/packages/react)

@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider, SolarContext, variáveis CSS, duotone e largura do traço para Blazor no .NET 8 e versões posteriores.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Adicione o namespace em `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## Padrões de importação [#import-patterns]
+
+Cada ícone é um componente no namespace `SolarIcons.Blazor`. Uma única importação cobre todo o catálogo.
+
+```razor
+@* Estático: o estilo faz parte do nome *@
+<HeartBoldIcon />
+
+@* Dinâmico: o estilo vem do parâmetro Weight *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Quando outra biblioteca de ícones definir o mesmo nome, qualifique o componente e o enum:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Uso básico [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Cada ícone tem as formas `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` e `Outline`. Componentes estáticos mantêm apenas os ícones que você usa, porque o trimming do .NET remove o restante.
+
+## Duotone
+
+Os estilos `BoldDuotone` e `LineDuotone` renderizam um caminho de destaque secundário. Controle-o com `SecondaryColor` e `SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` aceita valores de 0 a 1, incluindo 0.
+
+## Largura do traço [#stroke-width]
+
+Os ícones `Linear`, `Broken` e `LineDuotone` aceitam `StrokeWidth`. O padrão é `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Envolva parte do seu aplicativo em `SolarProvider` para definir padrões. Os ícones os herdam pela cascata do CSS.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+O provider define propriedades CSS personalizadas em um `<div>` com `display: contents`. O wrapper não adiciona nenhuma caixa ao seu layout. Atributos extras, como `class` e `style`, vão nesse `<div>`.
+
+### Parâmetros do provider [#provider-parameters]
+
+| Parâmetro          | Variável CSS                | Valor de reserva |
+| ------------------ | --------------------------- | --------------- |
+| `Color`            | `--solar-color`             | `currentColor`  |
+| `Size`             | `--solar-size`              | `24px`          |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+O provider define apenas os valores que você passa. Os ícones usam a coluna de valores de reserva quando nenhum provider ou parâmetro fornece um valor. Um `Size` numérico torna-se pixels.
+
+Cada parâmetro tem um callback `Changed` correspondente, então `@bind-Color`, `@bind-Size` e as outras vinculações funcionam.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Qualquer componente dentro de um provider pode ler e alterar os valores do provider. O Blazor não tem hooks, então o contexto chega como um parâmetro em cascata.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Alternar cor</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` expõe `Size`, `Color`, `StrokeWidth`, `SecondaryColor` e `SecondaryOpacity`, que são `null` quando o provider não define nada. Ele também tem `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` e `SetSecondaryOpacityAsync`. Passe `null` para limpar um valor. Um setter atualiza o wrapper, dispara o callback `Changed` correspondente e re-renderiza os componentes abaixo do provider.
+
+Um provider aninhado substitui os valores do seu pai. Ícones com `Isolated="true"` ignoram todos os providers.
+
+### Modos de renderização [#render-modes]
+
+As variáveis CSS funcionam em todos os modos de renderização. O contexto e seus setters exigem um componente interativo.
+
+| Modo de renderização    | Variáveis | Valores de contexto | Setters |
+| ----------------------- | --------- | ------------------- | ------- |
+| Static SSR              | Sim       | Sim                 | Não     |
+| Interactive Server      | Sim       | Sim                 | Sim     |
+| Interactive WebAssembly | Sim       | Sim                 | Sim     |
+| Interactive Auto        | Sim       | Sim                 | Sim     |
+
+Um valor em cascata não atravessa a fronteira entre um componente estático e um interativo. Coloque o provider dentro do componente interativo que usa o contexto, ou em um layout que seja interativo. Um provider em um layout estático ainda define as variáveis CSS para tudo abaixo dele.
+
+## Parâmetros do ícone [#icon-parameters]
+
+Cada ícone aceita esses parâmetros, além de qualquer atributo SVG, que o Blazor repassa ao elemento `<svg>`.
+
+| Parâmetro          | Tipo      | Descrição                                                                                            |
+| ------------------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | Cor do ícone. Tem prioridade sobre o provider.                                                     |
+| `Size`             | `string`  | Largura e altura. Números tornam-se pixels; comprimentos CSS como `2rem` funcionam. |
+| `StrokeWidth`      | `string`  | Largura do traço para Linear, Broken e LineDuotone.                                                 |
+| `SecondaryColor`   | `string`  | Cor de destaque do duotone.                                                                         |
+| `SecondaryOpacity` | `double?` | Opacidade do destaque do duotone (de 0 a 1).                                                              |
+| `Isolated`         | `bool`    | Ignora o provider. Usa `24px`, `currentColor` e `1.5`.                                         |
+| `Title`            | `string`  | Rótulo acessível. Renderiza um `<title>` no SVG.                                                   |
+| `Class`            | `string`  | Classes CSS, mescladas com as classes Solar.                                                      |
+| `Style`            | `string`  | CSS inline. É aplicada depois do CSS gerado pelos outros parâmetros.                           |
+
+## Ícones dinâmicos [#dynamic-icons]
+
+Um componente dinâmico suporta os seis estilos de um ícone por meio de `Weight`, cujo padrão é `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` tem os valores `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` e `Outline`. Um ícone dinâmico mantém os seis estilos daquele ícone no aplicativo compilado, então prefira componentes estáticos quando o estilo não mudar.
+
+## Variáveis CSS [#css-variables]
+
+Os ícones resolvem o estilo por meio de propriedades CSS personalizadas. Defina-as em qualquer elemento pai.
+
+| Variável                    | Função                                          |
+| --------------------------- | ----------------------------------------------- |
+| `--solar-color`             | Cor de preenchimento e de traço              |
+| `--solar-size`              | Largura e altura                              |
+| `--solar-stroke-width`      | Largura do traço para Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Cor secundária para estilos duotone           |
+| `--solar-secondary-opacity` | Opacidade secundária para estilos duotone           |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## Classes CSS [#css-classes]
+
+Cada ícone é renderizado com duas classes:
+
+| Classe                 | Descrição                                                        |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | Presente em todos os ícones. Use para estilo global. |
+| `solar-{name}-{style}` | Específica do ícone e do estilo (por exemplo, `solar-heart-bold`).   |
+
+Ícones dinâmicos usam `solar-{name}`, sem o sufixo de estilo.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Acessibilidade [#accessibility]
+
+Ícones sem rótulo são decorativos: são renderizados com `aria-hidden="true"`. Passe `Title`, `aria-label` ou `aria-labelledby` para expor um ícone à tecnologia assistiva.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+A biblioteca codifica o texto do título e mantém qualquer atributo `aria-hidden` ou `role` que você definir. Nomes de ícones obsoletos carregam o atributo C# `[Obsolete]` com o nome de substituição.
+
+## Hospedagem [#hosting]
+
+A biblioteca renderiza SVG inline sem interoperabilidade com JavaScript. Ela funciona em Static SSR, Interactive Server, Interactive WebAssembly e Interactive Auto, e o seu aplicativo escolhe o modo de renderização. Ela tem como alvo o .NET 8, e sua renderização e sua saída WebAssembly com trimming são verificadas em aplicativos .NET 8 e .NET 10.
+
+A aba **Blazor** no [explorador de ícones](/icons) mostra o código Razor do ícone e do estilo selecionados. O playground em `apps/blazor-app` executa os componentes reais em todos os modos de renderização:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Licença [#license]
+
+O código é MIT. Os ícones são CC BY 4.0 de [480 Design](https://www.figma.com/community/file/1166831539721848736); a atribuição é obrigatória. O pacote NuGet inclui a licença do código e o aviso de atribuição de terceiros.
