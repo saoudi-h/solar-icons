@@ -33,6 +33,17 @@ function copyOf(locale: Locale): Promise<SiteCopy> {
 }
 
 /**
+ * Fetches the text of the chrome for a locale, without rendering anything.
+ *
+ * A route calls this before it renders, so `useSiteCopy` reads a promise that is
+ * already settled: React then renders the text instead of suspending, which
+ * keeps it in the HTML rather than in a placeholder that only a script reveals.
+ */
+export function preloadSiteCopy(locale: Locale): Promise<SiteCopy> {
+    return copyOf(locale)
+}
+
+/**
  * Text of the site chrome, in the language of the reader.
  *
  * `use` suspends until the module is in memory: the server has it before it

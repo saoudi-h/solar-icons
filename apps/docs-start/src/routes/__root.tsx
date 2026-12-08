@@ -112,8 +112,10 @@ function RootDocument({ children }: { children: ReactNode }) {
                                 // locale, so a reader downloads only the language they
                                 // read; the dev server keeps the aggregated export.
                                 type: 'static',
+                                // The dev server serves the route at its own
+                                // path; the build prerenders it to the split files.
                                 api: import.meta.env.DEV
-                                    ? '/api/search'
+                                    ? '/api-search'
                                     : `/search-index/${lang}.json`,
                             },
                         }}>

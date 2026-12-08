@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { catalogStats, categories } from '~generated/utils'
 
+import { preloadIconsCopy } from '~/components/icons-page/copy'
 import { IconsContent } from '~/components/icons-page/IconsContent'
-import { localeAlternates } from '~/lib/i18n'
+import { localeAlternates, localeFromPath } from '~/lib/i18n'
 import { seo } from '~/utils/seo'
 
 const styles = ['bold', 'bold-duotone', 'broken', 'linear', 'line-duotone', 'outline'] as const
@@ -37,6 +38,10 @@ export function validateSearch(search: Record<string, unknown>): IconSearch {
 
 export const Route = createFileRoute('/_site/icons')({
     validateSearch,
+    /** Resolved before the render, so the explorer text lands in the HTML. */
+    loader: async ({ location }) => {
+        await preloadIconsCopy(localeFromPath(location.pathname))
+    },
     head: () =>
         seo({
             title: `Explore ${catalogStats.formattedIconCount} SVG Icons in ${catalogStats.styleCount} Styles`,

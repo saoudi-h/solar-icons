@@ -36,6 +36,14 @@ function copyOf(locale: Locale): Promise<IconsCopy> {
 }
 
 /**
+ * Fetches the text of the explorer for a locale, before anything renders.
+ * A settled promise keeps `useIconsCopy` from suspending the server render.
+ */
+export function preloadIconsCopy(locale: Locale): Promise<IconsCopy> {
+    return copyOf(locale)
+}
+
+/**
  * Text of the icon explorer, in the language of the reader.
  *
  * `use` suspends until the module is in memory: the server has it before it

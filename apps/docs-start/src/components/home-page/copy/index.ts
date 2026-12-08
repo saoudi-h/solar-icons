@@ -34,6 +34,14 @@ function copyOf(locale: Locale): Promise<HomeCopy> {
 }
 
 /**
+ * Fetches the text of the home page for a locale, before anything renders.
+ * A settled promise keeps `useHomeCopy` from suspending the server render.
+ */
+export function preloadHomeCopy(locale: Locale): Promise<HomeCopy> {
+    return copyOf(locale)
+}
+
+/**
  * Text of the home page, in the language of the reader.
  *
  * `use` suspends until the module is in memory: the server has it before it

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { catalogStats } from '~generated/utils'
 
-import { useHomeCopy } from '~/components/home-page/copy'
+import { preloadHomeCopy, useHomeCopy } from '~/components/home-page/copy'
 import { AiToolsSection } from '~/components/home-page/sections/ai-tools'
 import { CommunitySection } from '~/components/home-page/sections/community'
 import { FeaturesSection } from '~/components/home-page/sections/features'
@@ -9,11 +9,15 @@ import { HeroSection } from '~/components/home-page/sections/hero'
 import { PackagesSection } from '~/components/home-page/sections/packages'
 import type { SuperButtonProps } from '~/components/ui/SuperButton'
 import { config } from '~/config'
-import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { localeAlternates, localeFromPath, localizePath, type Locale } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
 
 export const Route = createFileRoute('/_site/')({
+    /** Resolved before the render, so the text lands in the HTML. */
+    loader: async ({ location }) => {
+        await preloadHomeCopy(localeFromPath(location.pathname))
+    },
     head: () =>
         seo({
             title: `Solar Icons: ${catalogStats.formattedIconCount} SVG Icons in ${catalogStats.styleCount} Styles for Code & Figma`,

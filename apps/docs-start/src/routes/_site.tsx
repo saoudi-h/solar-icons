@@ -3,13 +3,21 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home'
 
 import { Footer } from '~/components/ui-blocks/footer'
 import { config } from '~/config'
-import { i18n, localizePath } from '~/lib/i18n'
+import { i18n, localeFromPath, localizePath } from '~/lib/i18n'
 import { homeOptions } from '~/lib/layout-options'
-import { useSiteCopy } from '~/lib/site-copy'
+import { preloadSiteCopy, useSiteCopy } from '~/lib/site-copy'
 import { SiteStatsProvider } from '~/lib/site-stats-context'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
 export const Route = createFileRoute('/_site')({
+    /**
+     * The header and the footer are painted with the chrome text, so it is
+     * fetched before the render: a settled promise keeps React from suspending
+     * and from hiding the page in a placeholder that only a script reveals.
+     */
+    beforeLoad: async ({ location }) => {
+        await preloadSiteCopy(localeFromPath(location.pathname))
+    },
     component: SiteLayout,
 })
 
