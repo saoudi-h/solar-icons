@@ -11,6 +11,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { i18n } from '../src/lib/i18n'
 import { appRoot, collectDocsPaths } from './docs-paths'
 
 const publicDir = path.join(appRoot, 'public')
@@ -52,8 +53,18 @@ await writeFile(path.join(publicDir, '_headers'), `${headers.join('\n\n')}\n`)
 /**
  * Permanently redirect `/docs` to the current v2 docs root; the test
  * environment adds a probe to check the redirect support of the platform.
+ *
+ * The default locale is served without a prefix, so `/en/docs/…` is not a
+ * page. The router redirects it, but a prerendered site answers with a static
+ * 404 before any route runs, so the rule has to live here as well.
  */
-const redirects = ['/docs /docs/v2 308']
+const defaultLocaleDocs = `/${i18n.defaultLanguage}/docs`
+
+const redirects = [
+    '/docs /docs/v2 308',
+    `${defaultLocaleDocs} /docs 301`,
+    `${defaultLocaleDocs}/* /docs/:splat 301`,
+]
 
 if (noIndex) {
     redirects.push('/__m0-redirect-test / 308')
