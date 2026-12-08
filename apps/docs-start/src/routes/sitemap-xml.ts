@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { languages } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
 import { blogSource, source } from '~/lib/source'
 import { siteUrl } from '~/utils/site'
@@ -13,15 +14,19 @@ export const Route = createFileRoute('/sitemap-xml')({
             GET: async () => {
                 const url = (path: string) => new URL(path, siteUrl).toString()
 
-                const docsEntries = await Promise.all(
+                // One pass per locale, filtered on the folder each file really
+                // lives in: `getPages(locale)` also returns the English pages it
+                // falls back to, and those must not be advertised as translations.
+                const docsEntries = languages.flatMap(locale =>
                     source
-                        .getPages()
+                        .getPages(locale)
+                        .filter(page => page.path.split('/')[0] === locale)
                         .filter(page => page.slugs[0] !== 'v1')
-                        .map(async page => ({
+                        .map(page => ({
                             url: url(page.url),
                             lastModified: lastModifiedOf(page),
                             changeFrequency: 'weekly',
-                            priority: 0.5,
+                            priority: locale === 'en' ? 0.5 : 0.4,
                         }))
                 )
 

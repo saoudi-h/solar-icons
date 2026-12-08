@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -20,6 +20,8 @@ export function collectDocsPaths(
     dir: string = path.join(appRoot, 'content', 'docs', defaultLocale),
     prefix = ''
 ): string[] {
+    if (!existsSync(dir)) return []
+
     const paths: string[] = []
 
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
