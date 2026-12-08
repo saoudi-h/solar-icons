@@ -51,12 +51,25 @@ describe('compact explorer catalogue', () => {
 
         // The explorer shows "Dossiers", so the word has to find something.
         expect(french.length).toBeGreaterThan(0)
-        expect(french.every(icon => icon.category === 'folders')).toBe(true)
+        expect(
+            french.every(icon => icon.category === 'folders' || icon.tags?.includes('folder'))
+        ).toBe(true)
 
         // The slug is what the package exports, so it still answers in French.
         expect(searchIcons({ keyword: 'folders', locale: 'fr' }).length).toBeGreaterThan(0)
 
         // And English has no reason to answer to the French word.
         expect(searchIcons({ keyword: 'dossiers', locale: 'en' })).toEqual([])
+    })
+
+    it('finds an icon by a tag written in French', () => {
+        const french = searchIcons({ keyword: 'maison', locale: 'fr' })
+
+        expect(french.length).toBeGreaterThan(0)
+        expect(french.some(icon => icon.tags?.includes('home'))).toBe(true)
+
+        // Both vocabularies are searched together, never one instead of the other.
+        expect(searchIcons({ keyword: 'home', locale: 'fr' }).length).toBeGreaterThan(0)
+        expect(searchIcons({ keyword: 'maison', locale: 'en' })).toEqual([])
     })
 })

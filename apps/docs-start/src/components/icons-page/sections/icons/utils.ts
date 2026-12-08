@@ -3,6 +3,7 @@ import Fuse from 'fuse.js'
 import type { IconData } from '~generated/descriptions'
 
 import catalog from '~/generated/icon-catalog.json'
+import { tagGlossaryFr } from '~/lib/catalog-glossary'
 import type { Locale } from '~/lib/i18n'
 
 import { categoryLabel } from '../../copy'
@@ -31,7 +32,15 @@ type SearchDocument = IconData & { localized: string }
 
 /** Words an icon answers to in a language other than English. */
 function localizedTerms(icon: IconData, locale: Locale): string {
-    return categoryLabel(icon.category, locale)
+    const terms = [categoryLabel(icon.category, locale)]
+
+    const glossary = locale === 'fr' ? tagGlossaryFr : undefined
+    if (!glossary) return terms.join(' ')
+
+    for (const tag of icon.tags ?? []) terms.push(glossary[tag] ?? '')
+    for (const tag of icon.categoryTags ?? []) terms.push(glossary[tag] ?? '')
+
+    return terms.filter(Boolean).join(' ')
 }
 
 const fuseOptions = (localized: boolean) => ({
