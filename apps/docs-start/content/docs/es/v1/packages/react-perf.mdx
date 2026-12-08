@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons para React, optimizado para un tamaño de paquete mínimo.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/react-perf` para builds de producción donde el tamaño del paquete es crítico. Cada componente incluye un único estilo de icono.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Características [#features]
+
+- **Centrado en el rendimiento**: cada variante de estilo es un componente independiente (por ejemplo, `HomeBold`).
+- **Tamaño de paquete mínimo**: el tree-shaking elimina del build todos los estilos no utilizados.
+- **Listo para TypeScript**: incluye definiciones de tipos completas.
+
+## Uso [#usage]
+
+Importa los componentes con su nombre y peso combinados:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Importar por ruta de estilo [#import-by-style-path]
+
+Para obtener nombres de componente más limpios, importa desde el punto de entrada específico del estilo:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Icon components accept standard HTML SVG attributes alongside these props:
+
+| Prop       | Tipo               | Predeterminado | Descripción                            |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Define el color del icono.                   |
+| `size`     | `string \| number` | `1em`          | Define el ancho y el alto.                 |
+| `mirrored` | `boolean`          | `false`        | Invierte el icono horizontalmente si es `true`. |
+| `alt`      | `string`           | `undefined`    | Título de accesibilidad.                   |

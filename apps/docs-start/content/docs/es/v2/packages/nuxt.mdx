@@ -1,0 +1,147 @@
+---
+title: Nuxt
+description: Módulo Nuxt de Solar Icons. Autoimportación de todos los componentes de iconos con un prefijo de nombre configurable.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/nuxt
+```
+
+## Instalación
+
+El módulo envuelve `@solar-icons/vue` y proporciona:
+
+- **Iconos autoimportados:** los 10.152 iconos estáticos y los 1.692 iconos dinámicos
+- **`SolarProvider`** y **`useSolar`:** autoimportados
+- **Alias `#solar-icons`:** para importaciones explícitas con compatibilidad completa de TypeScript
+- **Valores predeterminados del proveedor:** configura el color, el tamaño y el grosor de trazo predeterminados desde `nuxt.config.ts`
+
+## Opciones del módulo [#module-options]
+
+| Opción             | Tipo               | Valor predeterminado | Descripción                                                |
+| ------------------ | ------------------ | -------------------- | ---------------------------------------------------------- |
+| `namePrefix`       | `string`           | `'Solar'`            | Prefijo para los nombres de componentes autoimportados     |
+| `autoImport`       | `boolean`          | `true`               | Registra todos los iconos como componentes autoimportados  |
+| `provider`         | `boolean`          | `true`               | Inyecta el estado global del proveedor que envuelve la app |
+| `color`            | `string`           | `'currentColor'`     | Color predeterminado del icono (requiere `provider: true`) |
+| `size`             | `string \| number` | `24`                 | Tamaño predeterminado del icono (requiere `provider: true`) |
+| `strokeWidth`      | `number`           | `1.5`                | Grosor de trazo predeterminado (requiere `provider: true`) |
+| `secondaryColor`   | `string`           | `'currentColor'`     | Color de acento duotone predeterminado (requiere `provider: true`) |
+| `secondaryOpacity` | `number`           | `0.5`                | Opacidad del acento duotone predeterminada (requiere `provider: true`) |
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar',
+        autoImport: true,
+        provider: true,
+        color: 'currentColor',
+        size: 24,
+        strokeWidth: 1.5,
+        secondaryColor: '#3b82f6',
+        secondaryOpacity: 0.5,
+    },
+})
+```
+
+Cuando `provider: true` (por defecto), el módulo inyecta un `SolarState` global en la aplicación Vue de Nuxt y escribe los valores predeterminados configurados como variables CSS `--solar-*` en `document.body` (en el cliente). `useSolar()` funciona en cualquier componente sin un `<SolarProvider>` envolvente. Las opciones que no establezcas recurren a los valores predeterminados del módulo indicados arriba.
+
+Cuando `provider: false`, las opciones de estilo se ignoran y el módulo lo advierte. Configura el estado manualmente: llama a `createSolarIcons` desde un plugin de Nuxt, o envuelve `app.vue` en `<SolarProvider>`:
+
+```vue
+<!-- app.vue -->
+<template>
+    <SolarProvider color="#ef4444" :size="24">
+        <NuxtPage />
+    </SolarProvider>
+</template>
+```
+
+## Autoimportación
+
+Con `autoImport: true` (por defecto), cada icono está disponible en las plantillas sin importaciones explícitas. El módulo registra dos conjuntos de componentes:
+
+### Barrel principal (nombres desambiguados) [#main-barrel-disambiguated-names]
+
+Patrón: `{prefix}{IconName}{Style}Icon`. El estilo siempre es explícito en el nombre.
+
+```vue
+<template>
+    <SolarHeartBoldIcon color="#ef4444" :size="32" />
+    <SolarSettingsOutlineIcon :stroke-width="2" />
+    <SolarHomeBoldDuotoneIcon secondary-color="#3b82f6" :secondary-opacity="0.4" />
+</template>
+```
+
+### Iconos dinámicos (cambio de estilo en tiempo de ejecución) [#dynamic-icons-runtime-style-switching]
+
+Patrón: `{prefix}{IconName}Icon` (sin sufijo de estilo). Envuelven los 6 estilos y aceptan una prop `weight`.
+
+```vue
+<template>
+    <SolarArrowUpIcon weight="Bold" />
+    <SolarHeartIcon :weight="selectedWeight" />
+</template>
+```
+
+`SolarProvider` y `useSolar` se autoimportan independientemente del ajuste `autoImport`.
+
+## Importaciones explícitas con alias #solar-icons [#explicit-imports-with-solar-icons-aliases]
+
+El módulo registra alias de Nuxt que resuelven a subrutas de `@solar-icons/vue`. Funcionan tanto en `<script>` como en `<template>` y tienen compatibilidad completa de TypeScript.
+
+| Alias                       | Resuelve a                     | Contenido                   |
+| --------------------------- | ------------------------------ | --------------------------- |
+| `#solar-icons`              | `@solar-icons/vue`             | Barrel principal (10.152 iconos) |
+| `#solar-icons/lib`          | `@solar-icons/vue/lib`         | SolarProvider, useSolar     |
+| `#solar-icons/dynamic`      | `@solar-icons/vue/dynamic`     | Iconos dinámicos (1.692)    |
+| `#solar-icons/bold`         | `@solar-icons/vue/bold`        | Barrel del estilo Bold      |
+| `#solar-icons/bold-duotone` | `@solar-icons/vue/bold-duotone` | Barrel del estilo BoldDuotone |
+| `#solar-icons/broken`       | `@solar-icons/vue/broken`      | Barrel del estilo Broken    |
+| `#solar-icons/linear`       | `@solar-icons/vue/linear`      | Barrel del estilo Linear    |
+| `#solar-icons/line-duotone` | `@solar-icons/vue/line-duotone` | Barrel del estilo LineDuotone |
+| `#solar-icons/outline`      | `@solar-icons/vue/outline`     | Barrel del estilo Outline   |
+
+```vue
+<script setup>
+import { HeartIcon } from '#solar-icons/bold'
+import { HeartIcon as DynamicHeart } from '#solar-icons/dynamic'
+import { useSolar } from '#solar-icons/lib'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+    <DynamicHeart weight="Outline" />
+</template>
+```
+
+## Puntos de entrada [#entry-points]
+
+Para consumidores fuera de Nuxt (scripts, pruebas, otros frameworks), el paquete también exporta puntos de entrada estándar:
+
+| Ruta de importación               | Reexporta                        |
+| --------------------------------- | -------------------------------- |
+| `@solar-icons/nuxt/icons`         | `@solar-icons/vue` (barrel principal) |
+| `@solar-icons/nuxt/icons/{style}` | `@solar-icons/vue/{style}`       |
+| `@solar-icons/nuxt/dynamic`       | `@solar-icons/vue/dynamic`       |
+| `@solar-icons/nuxt/lib`           | `@solar-icons/vue/lib`           |
+
+En una app de Nuxt, prefiere los alias `#solar-icons`. Se resuelven en tiempo de compilación y tienen compatibilidad con TypeScript mediante el tsconfig generado.
+
+## SolarProvider y useSolar [#solarprovider-and-usesolar]
+
+El proveedor y el composable funcionan igual que en el paquete de Vue. Consulta la [documentación de Vue](/docs/v2/packages/vue#solarprovider) para ver props, variables CSS y ejemplos de uso.
+
+Con `provider: true` (por defecto), `useSolar()` funciona en cualquier lugar de la app: el módulo proporciona un contexto global mediante el plugin de tiempo de ejecución, y los valores predeterminados viven en `document.body` como variables CSS.
+
+Con `provider: false`, `useSolar()` debe llamarse dentro de un árbol `<SolarProvider>` que coloques tú mismo. El proveedor usa `provide`/`inject` con ámbito; no hay contexto global.
+
+## Solo ESM [#esm-only]
+
+`@solar-icons/nuxt` es solo ESM.

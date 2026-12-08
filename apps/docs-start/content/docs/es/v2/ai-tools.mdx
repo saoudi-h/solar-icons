@@ -1,0 +1,107 @@
+---
+title: Herramientas de IA
+description: Busca, inspecciona y usa Solar Icons desde la terminal, los clientes MCP y los agentes de codificación.
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons proporciona herramientas locales tanto para desarrolladores como para agentes de codificación. La CLI y el servidor MCP usan el mismo catálogo estático, por lo que los nombres de iconos, los estilos y los fragmentos para frameworks se mantienen alineados con los paquetes.
+
+## CLI
+
+Usa `@solar-icons/cli` para buscar en el catálogo, inspeccionar un icono, generar una importación o un SVG y listar las categorías y estilos disponibles.
+
+Instálalo como dependencia de desarrollo:
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+O ejecútalo sin añadirlo a tu proyecto:
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+Comandos útiles:
+
+| Comando          | Finalidad                                                            |
+| ---------------- | -------------------------------------------------------------------- |
+| `search <query>` | Encuentra iconos por nombre, etiquetas o categoría.                  |
+| `get <name>`     | Obtén un fragmento de importación de un icono y su salida SVG.       |
+| `list`           | Lista iconos, opcionalmente filtrados por categoría o estilo.        |
+| `info <name>`    | Muestra los metadatos y las rutas de importación de un icono.        |
+| `categories`     | Lista todas las categorías del catálogo.                             |
+| `styles`         | Lista los seis estilos disponibles y los tokens del proveedor.       |
+| `overview`       | Muestra información del catálogo, los paquetes, Figma y la documentación. |
+
+Pasa `--framework` para obtener un fragmento específico del framework y `--json` para obtener una salida legible por máquina:
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+El catálogo se lee localmente desde `@solar-icons/static`. Una vez instalado el paquete, las búsquedas no requieren una clave de API ni una petición de red.
+
+## MCP
+
+Usa `@solar-icons/mcp` cuando tu cliente de IA admita el Model Context Protocol. El servidor se comunica por la entrada y la salida estándar y expone el catálogo sin ejecutar un servicio web.
+
+Añade este servidor a la configuración de tu cliente MCP:
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+El servidor expone estas herramientas:
+
+| Herramienta             | Finalidad                                                            |
+| ----------------------- | -------------------------------------------------------------------- |
+| `solar_search_icons`    | Busca por nombre, etiquetas o categoría.                             |
+| `solar_get_icon`        | Devuelve un fragmento de importación, una URL CDN y el SVG de un icono. |
+| `solar_list_icons`      | Lista iconos, opcionalmente filtrados por categoría.                 |
+| `solar_info_icon`       | Muestra los metadatos y todas las rutas de importación por framework. |
+| `solar_overview`        | Devuelve información del catálogo, los paquetes, Figma y la documentación. |
+| `solar_list_categories` | Lista las 37 categorías del catálogo.                                |
+| `solar_list_styles`     | Lista los seis estilos y los tokens del proveedor.                   |
+
+Ejecuta el servidor directamente al probar una configuración MCP local:
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+El proceso permanece intencionadamente silencioso en la salida estándar, salvo los mensajes MCP. Usa un inspector MCP o tu cliente para llamar a las herramientas.
+
+## Skills
+
+Instala la habilidad de Solar Icons en un entorno de agente de codificación:
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+La habilidad enseña a un agente a:
+
+- detectar el framework y elegir el paquete de Solar Icons correspondiente;
+- buscar en el catálogo con `npx @solar-icons/cli` en lugar de adivinar nombres de iconos;
+- elegir una importación de estilo estática o dinámica;
+- usar correctamente las variables CSS, `SolarProvider`, las propiedades duotone y el grosor del trazo;
+- cargar referencias específicas del framework cuando una importación o una migración necesite más detalle.
+
+El código fuente y los detalles de instalación están disponibles en [skills.sh](https://skills.sh/saoudi-h/solar-icons).
+
+## Migrar a la v2
+
+Para un proyecto v1 existente, usa [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod) antes de la guía de migración del framework. Previsualiza cambios deterministas, admite modos interactivo y JSON, e informa de los casos que aún necesitan una decisión manual.

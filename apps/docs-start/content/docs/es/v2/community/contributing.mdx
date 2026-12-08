@@ -1,0 +1,67 @@
+---
+title: Contribuir
+description: Contribuir con código, solicitar un icono o proponer ilustraciones de iconos editables.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Damos la bienvenida a las contribuciones al código, la documentación y el catálogo de iconos.
+
+## Solicitar un icono [#request-an-icon]
+
+No necesitas dibujar nada para sugerir una adición útil. [Solicita un icono](/docs/v2/community/request-an-icon) y explica dónde lo usarías.
+
+## Contribuir con código o documentación [#contribute-code-or-documentation]
+
+1. Para cambios sustanciales o un paquete nuevo, abre una issue y acorda primero el alcance. Las correcciones de errores concretas y las correcciones de documentación no necesitan una conversación de alcance aparte.
+2. Haz un fork del repositorio y crea una rama desde `main`.
+3. Instala las dependencias con `pnpm install` y luego compila los paquetes necesarios para tu cambio. La [configuración de desarrollo](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) del repositorio explica toda la configuración.
+4. Edita los archivos fuente en lugar de los componentes de iconos generados. Añade pruebas significativas para cambios de comportamiento y ejecuta las comprobaciones del paquete afectado.
+5. Abre una pull request focalizada vinculada a la issue correspondiente, describiendo el problema, el comportamiento resultante y cómo lo verificaste. Incluye capturas de pantalla para cambios visuales y un Changeset cuando cambie el comportamiento de un paquete publicado.
+
+## Contribuir con un icono [#contribute-an-icon]
+
+1. Abre una [solicitud de icono o propuesta de diseño](/docs/v2/community/request-an-icon) antes de dibujar o enviar una pull request. Explica la necesidad, las alternativas existentes y cualquier icono relacionado que quieras aportar.
+2. Espera el acuerdo sobre el alcance.
+3. Dibuja primero una versión **Linear** editable, usando la [biblioteca de Figma mantenida](/docs/v2/figma-library) como referencia.
+4. Comparte tu dibujo Linear editable y una vista previa en la misma issue de GitHub, usando uno de los métodos siguientes.
+5. Después de aprobar Linear, prepara Broken, Line Duotone, Outline, Bold y Bold Duotone. Revisa los seis juntos.
+6. La ilustración aceptada se integra en la fuente de Figma mantenida y luego se exporta y valida para los paquetes. Una pull request solo con SVG no completa esta integración.
+
+### Compartir ilustraciones editables [#share-editable-artwork]
+
+GitHub es donde hablamos de la necesidad, revisamos el dibujo y seguimos las decisiones. Figma es la fuente de verdad de nuestro catálogo; no necesitas acceso de edición ni un plan de pago de Figma para contribuir.
+
+**Si usas Figma:**
+
+1. Trabaja en tu propio borrador. Puedes copiar componentes y keylines relevantes de la [biblioteca de Figma](/docs/v2/figma-library) como referencias.
+2. Mantén el icono propuesto en un marco o componente 24 × 24 con un nombre claro.
+3. Comparte un enlace a ese marco en la issue de GitHub, permitiendo ver y copiar. Necesitamos la geometría vectorial, no solo un prototipo o una captura.
+4. Incluye una vista previa en la issue para que el dibujo pueda debatirse sin abrir el archivo cada vez. Actualiza la misma propuesta a medida que la revisamos.
+
+**Si usas otro editor vectorial:**
+
+Comparte la fuente SVG en un bloque de código `svg` en la issue, junto con una vista previa visual. Mantén los trazos editables en vivo e identifica cualquier ilustración de referencia. Podemos importar los vectores a Figma para revisarlos; añadir SVG directamente al repositorio no completa la integración en el catálogo.
+
+Empieza con Linear en ambos casos. Después de que lo aprobemos, añade los cinco estilos restantes a la misma propuesta. Integramos los vectores aceptados en el archivo de Figma mantenido y luego exportamos y validamos los recursos de los paquetes.
+
+### Expectativas técnicas mínimas [#minimum-technical-expectations]
+
+- Un componente 24 × 24 con proporciones y equilibrio óptico coherentes con el conjunto.
+- Trazos editables para Linear, Broken y Line Duotone; 1,5 px es el grosor estándar, incluidos los puntos.
+- Extremos expuestos redondeados, con intersecciones correctas. Los trazados cerrados no tienen extremos expuestos.
+- Geometría rellena para Outline, Bold y Bold Duotone.
+- Los elementos duotone usan opacidades del 100 % y el 50 %. No añadas geometría oculta solo para superar una comprobación.
+- Nombres claros, una categoría adecuada y ningún duplicado de un icono existente.
+
+Las keylines son referencias útiles, no requisitos universales de ajuste. La revisión visual sigue siendo necesaria; superar las comprobaciones automáticas por sí solo no establece que un icono encaje en Solar.
+
+### Originalidad y atribución [#originality-and-attribution]
+
+Queremos obra original que encaje con el lenguaje visual de Solar. Declara cualquier dibujo existente que hayas adaptado e identifica las fuentes de referencia. Una copia no declarada descubierta después de la aceptación puede hacer que el icono se retire y se sustituya por un diseño original.
+
+Las ilustraciones originales de 480 Design, incluidas las correcciones, siguen bajo CC BY 4.0. Los nuevos iconos originales tienen licencia MIT y se reconoce la autoría de sus creadores. La obra aceptada puede mantenerse, modificarse, sustituirse o retirarse bajo su licencia; contribuir no otorga un rol de gobernanza.
+
+Consulta la [política de contribución](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md), el [código de conducta](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) y la [guía de licencias](/docs/v2/community/license) del repositorio.
