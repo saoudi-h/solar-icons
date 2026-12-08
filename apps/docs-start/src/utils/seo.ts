@@ -1,4 +1,4 @@
-import { localeFromPath } from '~/lib/i18n'
+import { localeFromPath, numberLocales } from '~/lib/i18n'
 
 import { absoluteUrl, site } from './site'
 
@@ -54,7 +54,7 @@ export function seo({
             { property: 'og:url', content: url },
             {
                 property: 'og:locale',
-                content: localeFromPath(path) === 'fr' ? 'fr_FR' : site.locale,
+                content: numberLocales[localeFromPath(path)].replace('-', '_'),
             },
             ...(imageUrl
                 ? [

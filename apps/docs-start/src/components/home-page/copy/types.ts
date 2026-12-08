@@ -66,6 +66,8 @@ export interface HomeCopy {
         versions: (title: string) => string
         /** Accessible name of the link group of one package card. */
         links: (title: string) => string
+        /** Tooltip of the registry link, from the label the package carries. */
+        registryTooltip: (label: string) => string
         status: Record<PackageStatus, string>
     }
     community: {

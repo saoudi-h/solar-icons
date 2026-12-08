@@ -4,7 +4,7 @@ import { categoryIcons } from '~generated/categoryIcons'
 
 import { categoryLabel } from '~/components/icons-page/copy'
 import { Link } from '~/components/ui/link'
-import { localizePath } from '~/lib/i18n'
+import { i18n, localizePath } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
 /**
@@ -49,9 +49,9 @@ export function CategoryGrid({ children: _children }: { children?: ReactNode }) 
                         />
                         <span className="flex min-w-0 flex-col">
                             <span className="truncate text-sm font-medium">
-                                {locale === 'fr'
-                                    ? categoryLabel(category.slug, locale)
-                                    : category.label}
+                                {locale === i18n.defaultLanguage
+                                    ? category.label
+                                    : categoryLabel(category.slug, locale)}
                             </span>
                             <span className="font-mono text-xs text-muted-foreground tabular-nums">
                                 {category.count}

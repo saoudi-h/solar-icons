@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { localizePath, type Locale } from '~/lib/i18n'
+import { siteSeo } from '~/lib/seo-copy'
 import { blogSourceFor } from '~/lib/source'
 import { siteUrl } from '~/utils/site'
 
@@ -49,9 +50,9 @@ export function blogFeed(locale: Locale) {
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${locale === 'fr' ? 'Blog de Solar Icons' : 'Solar Icons Blog'}</title>
+    <title>${escapeXml(siteSeo[locale].rss.title)}</title>
     <link>${escapeXml(site + localizePath('/blog', locale))}</link>
-    <description>${locale === 'fr' ? 'Articles, guides et nouveautés de Solar Icons.' : 'Stories, guides and product notes from Solar Icons.'}</description>
+    <description>${escapeXml(siteSeo[locale].rss.description)}</description>
     <language>${locale}</language>
 ${items}
   </channel>

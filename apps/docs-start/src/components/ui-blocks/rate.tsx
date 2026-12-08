@@ -8,6 +8,7 @@ import { buttonVariants } from 'fumadocs-ui/components/ui/button'
 import { Collapsible, CollapsibleContent } from 'fumadocs-ui/components/ui/collapsible'
 import { type SyntheticEvent, useEffect, useState, useTransition } from 'react'
 
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
@@ -46,7 +47,7 @@ export function Rate({
 }: {
     onRateAction: (url: string, feedback: Feedback) => Promise<ActionResponse>
 }) {
-    const fr = useSiteLocale() === 'fr'
+    const copy = useSiteCopy(useSiteLocale()).rate
     const url = useRouterState({ select: state => state.location.pathname })
     const [previous, setPrevious] = useState<Result | null>(null)
     const [opinion, setOpinion] = useState<'good' | 'bad' | null>(null)
@@ -100,9 +101,7 @@ export function Rate({
             }}
             className="border-y py-3">
             <div className="flex flex-row items-center gap-2">
-                <p className="pe-2 text-sm font-medium">
-                    {fr ? 'Ce guide vous a-t-il aidé ?' : 'How is this guide?'}
-                </p>
+                <p className="pe-2 text-sm font-medium">{copy.question}</p>
                 <button
                     disabled={previous !== null}
                     className={cn(
@@ -114,7 +113,7 @@ export function Rate({
                         setOpinion('good')
                     }}>
                     <LikeIcon />
-                    {fr ? 'Oui' : 'Good'}
+                    {copy.good}
                 </button>
                 <button
                     disabled={previous !== null}
@@ -127,7 +126,7 @@ export function Rate({
                         setOpinion('bad')
                     }}>
                     <DislikeIcon />
-                    {fr ? 'Non' : 'Bad'}
+                    {copy.bad}
                 </button>
             </div>
             <CollapsibleContent className="mt-3">
@@ -137,7 +136,7 @@ export function Rate({
                           flex flex-col items-center gap-3 rounded-xl bg-fd-card px-3 py-6
                           text-center text-sm text-fd-muted-foreground
                         `}>
-                        <p>{fr ? 'Merci pour votre retour !' : 'Thank you for your feedback!'}</p>
+                        <p>{copy.thanks}</p>
                         <div className="flex flex-row items-center gap-2">
                             <a
                                 href={previous.response?.githubUrl}
@@ -149,7 +148,7 @@ export function Rate({
                                     }),
                                     'text-xs'
                                 )}>
-                                {fr ? 'Voir sur GitHub' : 'View on GitHub'}
+                                {copy.viewOnGitHub}
                             </a>
 
                             <button
@@ -163,7 +162,7 @@ export function Rate({
                                     setOpinion(previous.opinion)
                                     setPrevious(null)
                                 }}>
-                                {fr ? 'Envoyer un autre avis' : 'Submit Again'}
+                                {copy.again}
                             </button>
                         </div>
                     </div>
@@ -180,7 +179,7 @@ export function Rate({
                               placeholder:text-fd-muted-foreground
                               focus-visible:outline-none
                             `}
-                            placeholder={fr ? 'Laissez votre avis…' : 'Leave your feedback...'}
+                            placeholder={copy.placeholder}
                             onKeyDown={e => {
                                 if (!e.shiftKey && e.key === 'Enter') {
                                     submit(e)
@@ -191,7 +190,7 @@ export function Rate({
                             type="submit"
                             className={cn(buttonVariants({ color: 'outline' }), `w-fit px-3`)}
                             disabled={isPending}>
-                            {fr ? 'Envoyer' : 'Submit'}
+                            {copy.submit}
                         </button>
                     </form>
                 )}

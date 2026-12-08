@@ -10,7 +10,7 @@ interface StaticPageSeo {
 interface SiteSeo {
     home: StaticPageSeo
     icons: StaticPageSeo
-    blog: StaticPageSeo
+    blog: StaticPageSeo & { titlePrefix: string }
     notFound: StaticPageSeo
     rss: StaticPageSeo
 }
@@ -38,6 +38,7 @@ export const siteSeo: Record<Locale, SiteSeo> = {
         },
         blog: {
             title: 'Blog',
+            titlePrefix: 'Solar Icons blog',
             description:
                 'Engineering notes, guides, and releases for Solar Icons across web, mobile, server frameworks, Figma, and AI coding tools.',
         },
@@ -61,6 +62,7 @@ export const siteSeo: Record<Locale, SiteSeo> = {
         },
         blog: {
             title: 'Blog',
+            titlePrefix: 'Blog de Solar Icons',
             description:
                 'Articles, guides et nouveautés de Solar Icons pour le web, les applications mobiles, les frameworks côté serveur, Figma et les outils de développement assisté par IA.',
         },

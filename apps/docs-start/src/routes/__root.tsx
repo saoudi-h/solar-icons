@@ -9,6 +9,7 @@ import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { fumadocsTranslations } from '~/lib/fumadocs-fr'
 import { localeFromPath, localizePath } from '~/lib/i18n'
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
 import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
@@ -158,14 +159,14 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 export function NotFound() {
     const locale = useSiteLocale()
-    const fr = locale === 'fr'
+    const copy = useSiteCopy(locale).notFound
     return (
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6">
             <h1 className="text-3xl font-semibold">404</h1>
             <p className="text-muted-foreground">
-                {fr ? 'Cette page est introuvable.' : 'This page does not exist.'}{' '}
+                {copy.body}{' '}
                 <Link to={localizePath('/', locale)} className="underline underline-offset-4">
-                    {fr ? 'Retour à l’accueil' : 'Back to the home page'}
+                    {copy.back}
                 </Link>
                 .
             </p>

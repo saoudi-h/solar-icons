@@ -41,7 +41,10 @@ export function baseOptions(): BaseLayoutProps {
     }
 }
 
-export function docsOptions(locale: Locale): Omit<DocsLayoutProps, 'tree'> {
+export function docsOptions(
+    locale: Locale,
+    nav: { exploreIcons: string }
+): Omit<DocsLayoutProps, 'tree'> {
     return {
         ...baseOptions(),
         // Without this the docs layout renders no language control at all; the
@@ -59,7 +62,7 @@ export function docsOptions(locale: Locale): Omit<DocsLayoutProps, 'tree'> {
         },
         links: [
             {
-                text: locale === 'fr' ? 'Explorer les icônes' : 'Explore Icons',
+                text: nav.exploreIcons,
                 url: localizePath('/icons', locale),
                 active: 'url',
                 icon: <Widget3Icon weight="BoldDuotone" />,

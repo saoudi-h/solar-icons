@@ -4,6 +4,7 @@ import { useRouterState } from '@tanstack/react-router'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover'
 import { languageNames, languages, localizePath, type Locale } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
@@ -31,7 +32,7 @@ export function LanguageMenu({
 }) {
     const locale = useSiteLocale()
     const href = useRouterState({ select: state => state.location.href })
-    const label = locale === 'fr' ? 'Changer de langue' : 'Change language'
+    const label = useSiteCopy(locale).languageMenu.label
 
     return (
         <Popover>

@@ -90,6 +90,7 @@ const copy: HomeCopy = {
         npm: 'Paquet npm',
         versions: title => `Versions du paquet ${title}`,
         links: title => `Liens de ${title}`,
+        registryTooltip: label => `Voir sur ${label.replace(/ Package$/, '')}`,
         status: {
             released: 'publié',
             'in-progress': 'en cours',

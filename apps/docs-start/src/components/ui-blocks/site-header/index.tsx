@@ -23,6 +23,8 @@ import { GitHubStarCountButton } from '~/components/ui/GitHubStarCountButton'
 import { Link } from '~/components/ui/link'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { localizePath } from '~/lib/i18n'
+import { linkLabel } from '~/lib/link-label'
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
@@ -125,7 +127,7 @@ function SiteNavLink({
 }
 
 function SiteThemeToggle() {
-    const label = useSiteLocale() === 'fr' ? 'Changer de thème' : 'Toggle theme'
+    const label = useSiteCopy(useSiteLocale()).header.toggleTheme
     const { resolvedTheme, setTheme } = useTheme()
 
     // The icon follows the `dark` class of the document, which the theme
@@ -159,7 +161,7 @@ function SiteThemeToggle() {
  * Search button of the header. It opens the Fumadocs search dialog.
  */
 function SiteSearchTrigger({ className }: { className?: string }) {
-    const label = useSiteLocale() === 'fr' ? 'Rechercher' : 'Search'
+    const label = useSiteCopy(useSiteLocale()).header.search
     const { setOpenSearch } = useSearchContext()
 
     return (
@@ -188,21 +190,13 @@ function SiteSearchTrigger({ className }: { className?: string }) {
 }
 
 function MobileNavigationTrigger({ open, reduceMotion }: { open: boolean; reduceMotion: boolean }) {
-    const fr = useSiteLocale() === 'fr'
+    const copy = useSiteCopy(useSiteLocale())
     return (
         <DialogTrigger asChild>
             <Button
                 variant="ghost"
                 size="icon"
-                aria-label={
-                    open
-                        ? fr
-                            ? 'Fermer le menu'
-                            : 'Close navigation'
-                        : fr
-                          ? 'Ouvrir le menu'
-                          : 'Open navigation'
-                }
+                aria-label={open ? copy.header.closeNavigation : copy.header.openNavigation}
                 aria-expanded={open}
                 aria-controls="mobile-navigation-panel"
                 className="
@@ -224,7 +218,8 @@ function MobileNavigationPanel({
     open: boolean
     onOpenChange: (open: boolean) => void
 }) {
-    const fr = useSiteLocale() === 'fr'
+    const locale = useSiteLocale()
+    const copy = useSiteCopy(locale)
     const lenis = useLenis()
     const shouldReduceMotion = useReducedMotion() ?? false
 
@@ -364,11 +359,9 @@ function MobileNavigationPanel({
                 <div
                     className="relative flex min-h-full flex-col"
                     style={{ paddingTop: `calc(${SITE_HEADER_HEIGHT}px + 1rem)` }}>
-                    <DialogTitle className="sr-only">
-                        {fr ? 'Menu de navigation' : 'Navigation menu'}
-                    </DialogTitle>
+                    <DialogTitle className="sr-only">{copy.header.navigationMenu}</DialogTitle>
                     <motion.nav
-                        aria-label={fr ? 'Navigation principale' : 'Primary navigation'}
+                        aria-label={copy.header.primaryNavigation}
                         variants={navigationVariants}
                         initial="closed"
                         animate={open ? 'open' : 'closed'}
@@ -378,7 +371,7 @@ function MobileNavigationPanel({
                                 <DialogClose asChild>
                                     <SiteNavLink
                                         {...link}
-                                        label={fr && 'fr' in link ? link.fr : link.label}
+                                        label={linkLabel(link, locale)}
                                         mobile
                                         pathname={pathname}
                                     />
@@ -405,7 +398,7 @@ function MobileNavigationPanel({
 
 export function SiteHeader({ className, ...props }: React.ComponentProps<'header'>) {
     const locale = useSiteLocale()
-    const fr = locale === 'fr'
+    const copy = useSiteCopy(locale)
     const pathname = useRouterState({ select: state => state.location.pathname })
     const shouldReduceMotion = useReducedMotion() ?? false
     const [isScrolled, setIsScrolled] = useState(false)
@@ -478,7 +471,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                 style={{ height: SITE_HEADER_HEIGHT }}>
                                 <Link
                                     href={localizePath('/', locale)}
-                                    aria-label={fr ? 'Accueil de Solar Icons' : 'Solar Icons home'}
+                                    aria-label={copy.header.home}
                                     className="
                                       shrink-0 rounded-xl
                                       max-[379px]:[&>div]:gap-2 max-[379px]:[&>div]:px-1
@@ -490,13 +483,13 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                     <Logo />
                                 </Link>
                                 <nav
-                                    aria-label={fr ? 'Navigation principale' : 'Primary navigation'}
+                                    aria-label={copy.header.primaryNavigation}
                                     className="ml-2 hidden items-center gap-1 lg:flex">
                                     {NAV_LINKS.map(link => (
                                         <SiteNavLink
                                             key={link.href}
                                             {...link}
-                                            label={fr && 'fr' in link ? link.fr : link.label}
+                                            label={linkLabel(link, locale)}
                                             pathname={pathname}
                                         />
                                     ))}

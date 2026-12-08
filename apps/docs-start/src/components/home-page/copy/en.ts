@@ -88,6 +88,7 @@ const copy: HomeCopy = {
         npm: 'NPM Package',
         versions: title => `${title} package versions`,
         links: title => `${title} links`,
+        registryTooltip: label => label,
         status: {
             released: 'released',
             'in-progress': 'in-progress',

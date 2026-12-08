@@ -11,8 +11,10 @@ import { TagPill } from '~/components/blog/tag-pill'
 import { useMDXComponents } from '~/components/mdx'
 import { Button } from '~/components/ui/button'
 import { OptimizedImage } from '~/components/ui/image'
-import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { localeAlternates, localizePath, numberLocales, type Locale } from '~/lib/i18n'
 import { blogIndexRoute } from '~/lib/locale-route'
+import { siteSeo } from '~/lib/seo-copy'
+import { useSiteCopy } from '~/lib/site-copy'
 import { blogSourceFor } from '~/lib/source'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
@@ -60,7 +62,7 @@ function resolveAuthorProfile(author: string): AuthorProfile {
 
 function formatDate(value: Date | string, locale: Locale) {
     const date = value instanceof Date ? value : new Date(value)
-    return date.toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', {
+    return date.toLocaleDateString(numberLocales[locale], {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -82,8 +84,7 @@ export function blogPostHead(slug: string | undefined, locale: Locale) {
     const headData = seo({
         title: page.data.title,
         description:
-            page.data.description ??
-            `${locale === 'fr' ? 'Blog de Solar Icons' : 'Solar Icons blog'}: ${page.data.title}`,
+            page.data.description ?? `${siteSeo[locale].blog.titlePrefix}: ${page.data.title}`,
         path: page.url,
         image,
         imageWidth: page.data.imageWidth,
@@ -101,8 +102,7 @@ export function blogPostHead(slug: string | undefined, locale: Locale) {
         inLanguage: locale,
         headline: page.data.title,
         description:
-            page.data.description ??
-            `${locale === 'fr' ? 'Blog de Solar Icons' : 'Solar Icons blog'}: ${page.data.title}`,
+            page.data.description ?? `${siteSeo[locale].blog.titlePrefix}: ${page.data.title}`,
         datePublished: publishedDate,
         image: absoluteUrl(image),
         url: absoluteUrl(page.url),
@@ -138,7 +138,7 @@ export const Route = createFileRoute('/_site/blog/$')({
 export function BlogPost() {
     const slug = useParams({ strict: false, select: params => params._splat })
     const locale = useSiteLocale()
-    const fr = locale === 'fr'
+    const copy = useSiteCopy(locale)
     const blogSource = blogSourceFor(locale)
     const blogRoute = blogIndexRoute(locale)
     const page = blogSource.getPage([slug ?? ''])
@@ -171,12 +171,12 @@ export function BlogPost() {
                 search={{}}
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <ArrowLeftIcon size={16} weight="Linear" />
-                {fr ? 'Retour au blog' : 'Back to blog'}
+                {copy.blog.backToBlog}
             </Link>
 
             {isDraft(page) && (
                 <div className="mt-6 rounded-2xl border border-warning/35 bg-warning/10 px-4 py-3 text-sm">
-                    {fr ? 'Brouillon visible en développement.' : 'Draft visible in development.'}
+                    {copy.blog.draft}
                 </div>
             )}
 
@@ -240,12 +240,12 @@ export function BlogPost() {
                     className="rounded-full">
                     <Link {...blogRoute} search={{}}>
                         <ArrowLeftIcon size={16} weight="Linear" />
-                        {fr ? 'Plus d’articles' : 'More articles'}
+                        {copy.blog.moreArticles}
                     </Link>
                 </Button>
                 <Button asChild size="lg" variant="default" className="rounded-full">
                     <Link to={localizePath('/docs/v2', locale)}>
-                        {fr ? 'Lire la documentation' : 'Read the docs'}
+                        {copy.blog.readDocs}
                         <ArrowRightIcon size={16} weight="Linear" />
                     </Link>
                 </Button>
@@ -253,9 +253,7 @@ export function BlogPost() {
 
             {related.length > 0 && (
                 <section className="mt-12">
-                    <h2 className="text-sm font-semibold">
-                        {fr ? 'À lire aussi' : 'Keep reading'}
-                    </h2>
+                    <h2 className="text-sm font-semibold">{copy.blog.keepReading}</h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         {related.map(other => (
                             <Link
@@ -269,7 +267,7 @@ export function BlogPost() {
                                     {other.data.title}
                                 </h3>
                                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
-                                    {fr ? 'Lire l’article' : 'Read article'}
+                                    {copy.blog.readArticle}
                                     <ArrowRightIcon size={16} weight="Linear" />
                                 </span>
                             </Link>

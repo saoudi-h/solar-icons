@@ -14,6 +14,7 @@ import { NoiseSvg } from '~/components/ui/noise-svg'
 import { useNavigateTo } from '~/hooks/use-navigate-to'
 import { localizePath } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
+import { linkLabel } from '~/lib/link-label'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
@@ -208,19 +209,21 @@ export const PackageCard: React.FC<PackageCardProps> = ({
             ? (variants[selectedVariantIndex] ?? variants[0])
             : undefined
     const effectiveStatus = activeVariant?.status ?? status
-    const effectiveContent =
-        (locale === 'fr' ? (activeVariant?.contentFr ?? contentFr) : undefined) ??
-        activeVariant?.content ??
-        content
+    // A card carries its English description and, per locale, a translated one:
+    // a language without one falls back to English rather than to nothing.
+    const effectiveContent = linkLabel(
+        {
+            label: activeVariant?.content ?? content,
+            fr: activeVariant?.contentFr ?? contentFr,
+        },
+        locale
+    )
     const effectiveLink = activeVariant?.link ?? link
     const effectiveGithubLink = activeVariant?.githubLink ?? githubLink
     const effectiveRegistryLink = activeVariant?.registryLink ?? registryLink
     const effectiveNpmLink = activeVariant?.npmLink ?? npmLink
     const registryLabel = activeVariant?.registryTooltip ?? registryTooltip
-    const effectiveRegistryTooltip =
-        locale === 'fr' && registryLabel
-            ? `Voir sur ${registryLabel.replace(/ Package$/, '')}`
-            : (registryLabel ?? copy.npm)
+    const effectiveRegistryTooltip = registryLabel ? copy.registryTooltip(registryLabel) : copy.npm
     const effectiveRegistryIcon = activeVariant?.registryIcon ?? registryIcon
     const packageLink = effectiveRegistryLink ?? effectiveNpmLink
     const linksLabel = copy.links(activeVariant ? `${title} (${activeVariant.label})` : title)

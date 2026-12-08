@@ -5,10 +5,11 @@ import { ShareIcon } from '@solar-icons/react/dynamic/share'
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button'
 
 import { Button } from '~/components/ui/button'
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
 export function ShareButton({ url }: { url: string }) {
-    const fr = useSiteLocale() === 'fr'
+    const copy = useSiteCopy(useSiteLocale()).share
     const [checked, onCopy] = useCopyButton(async () => {
         await navigator.clipboard.writeText(`${window.location.origin}${url}`)
     })
@@ -21,7 +22,7 @@ export function ShareButton({ url }: { url: string }) {
             size="sm"
             className="rounded-full"
             colors="secondary">
-            {checked ? (fr ? 'Lien copié' : 'Copied') : fr ? 'Partager' : 'Share'}
+            {checked ? copy.copied : copy.share}
             {checked ? (
                 <CopyIcon size={16} weight="Linear" />
             ) : (

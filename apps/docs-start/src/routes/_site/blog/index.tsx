@@ -5,7 +5,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { PostCover } from '~/components/blog/post-cover'
 import { TagPill, blogTagLabel } from '~/components/blog/tag-pill'
 import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { numberLocales } from '~/lib/i18n'
 import { blogIndexRoute } from '~/lib/locale-route'
+import { siteSeo } from '~/lib/seo-copy'
+import { useSiteCopy } from '~/lib/site-copy'
 import { blogSourceFor } from '~/lib/source'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
@@ -30,11 +33,8 @@ export function validateBlogSearch(search: Record<string, unknown>): BlogSearch 
 
 export function blogIndexHead(locale: Locale) {
     return seo({
-        title: 'Blog',
-        description:
-            locale === 'fr'
-                ? 'Articles, guides et nouveautés de Solar Icons pour le web, les applications mobiles, les frameworks côté serveur, Figma et les outils de développement assisté par IA.'
-                : 'Engineering notes, guides, and releases for Solar Icons across web, mobile, server frameworks, Figma, and AI coding tools.',
+        title: siteSeo[locale].blog.title,
+        description: siteSeo[locale].blog.description,
         path: localizePath('/blog', locale),
         image: '/og/blog/image.png',
         alternates: localeAlternates('/blog'),
@@ -49,7 +49,7 @@ export const Route = createFileRoute('/_site/blog/')({
 
 function formatDate(value: Date | string, locale: Locale) {
     const date = value instanceof Date ? value : new Date(value)
-    return date.toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', {
+    return date.toLocaleDateString(numberLocales[locale], {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -58,7 +58,7 @@ function formatDate(value: Date | string, locale: Locale) {
 
 export function BlogIndex() {
     const locale = useSiteLocale()
-    const fr = locale === 'fr'
+    const copy = useSiteCopy(locale)
     const blogSource = blogSourceFor(locale)
     const blogRoute = blogIndexRoute(locale)
     const tag = useSearch({
@@ -114,9 +114,7 @@ export function BlogIndex() {
             <header>
                 <h1 className="font-heading text-4xl font-light md:text-5xl">Blog</h1>
                 <p className="mt-4 max-w-2xl text-base/relaxed text-muted-foreground">
-                    {fr
-                        ? 'Des articles sur Solar Icons, le design d’interface et le développement.'
-                        : 'Articles about Solar Icons, interface design, and development.'}
+                    {copy.blog.description}
                 </p>
                 <div className="mt-5 flex items-center gap-4 text-sm">
                     <a
@@ -134,7 +132,7 @@ export function BlogIndex() {
 
             {tags.length > 0 && (
                 <nav
-                    aria-label={fr ? 'Filtrer les articles' : 'Filter articles'}
+                    aria-label={copy.blog.filterArticles}
                     className="mt-8 flex flex-wrap items-center gap-2 border-y border-border py-3">
                     <Link
                         {...blogRoute}
@@ -144,7 +142,7 @@ export function BlogIndex() {
                                 ? 'bg-foreground text-background'
                                 : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                         }`}>
-                        {fr ? 'Tous' : 'All'}
+                        {copy.blog.all}
                     </Link>
                     {tags.map(postTag => (
                         <Link
@@ -161,7 +159,7 @@ export function BlogIndex() {
                                         hover:bg-accent hover:text-foreground
                                       `
                               }`}>
-                            {blogTagLabel(postTag, locale)}
+                            {blogTagLabel(postTag, copy.blog.tags)}
                         </Link>
                     ))}
                 </nav>
@@ -169,14 +167,12 @@ export function BlogIndex() {
 
             {filteredPosts.length === 0 && (
                 <div className="py-12 text-center">
-                    <p className="text-sm text-muted-foreground">
-                        {fr ? 'Aucun article trouvé.' : 'No articles found.'}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{copy.blog.noArticles}</p>
                     <Link
                         {...blogRoute}
                         search={{}}
                         className="mt-3 inline-block text-sm font-medium text-primary">
-                        {fr ? 'Voir tous les articles' : 'View all articles'}
+                        {copy.blog.viewAll}
                     </Link>
                 </div>
             )}
@@ -198,7 +194,7 @@ export function BlogIndex() {
                                         </time>
                                         {isDraft(featuredPost) && (
                                             <span className="rounded-full bg-warning/15 px-2.5 py-1 font-medium text-warning">
-                                                {fr ? 'Brouillon' : 'Draft'}
+                                                {copy.blog.draftBadge}
                                             </span>
                                         )}
                                     </div>
@@ -219,7 +215,7 @@ export function BlogIndex() {
                                     </div>
 
                                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                                        {fr ? 'Lire l’article' : 'Read article'}
+                                        {copy.blog.readArticle}
                                         <ArrowRightIcon
                                             size={16}
                                             weight="Linear"
@@ -240,9 +236,7 @@ export function BlogIndex() {
 
                     {restPosts.length > 0 && (
                         <section className="mt-14 border-t border-border pt-10">
-                            <h2 className="text-sm font-semibold">
-                                {fr ? 'Derniers articles' : 'Latest articles'}
-                            </h2>
+                            <h2 className="text-sm font-semibold">{copy.blog.latestArticles}</h2>
                             <div className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2">
                                 {restPosts.map(post => (
                                     <article key={post.url} className="group flex flex-col">
@@ -262,7 +256,7 @@ export function BlogIndex() {
                                                 </time>
                                                 {isDraft(post) && (
                                                     <span className="rounded-full bg-warning/15 px-2.5 py-1 font-medium text-warning">
-                                                        {fr ? 'Brouillon' : 'Draft'}
+                                                        {copy.blog.draftBadge}
                                                     </span>
                                                 )}
                                             </div>

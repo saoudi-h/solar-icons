@@ -3,8 +3,9 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home'
 
 import { Footer } from '~/components/ui-blocks/footer'
 import { config } from '~/config'
-import { localizePath } from '~/lib/i18n'
+import { i18n, localizePath } from '~/lib/i18n'
 import { homeOptions } from '~/lib/layout-options'
+import { useSiteCopy } from '~/lib/site-copy'
 import { SiteStatsProvider } from '~/lib/site-stats-context'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
@@ -15,23 +16,28 @@ export const Route = createFileRoute('/_site')({
 function SiteLayout() {
     const pathname = useRouterState({ select: state => state.location.pathname })
     const locale = useSiteLocale()
+    const copy = useSiteCopy(locale)
     const isIconsPage = localizePath(pathname, 'en') === '/icons'
+    // English is the language `config` is written in; every other language
+    // relabels it from its own copy module.
     const footer =
-        locale === 'fr'
-            ? {
+        locale === i18n.defaultLanguage
+            ? config.footer
+            : {
                   ...config.footer,
-                  bottomText: `© ${new Date().getFullYear()} Solar Icons. Code sous licence MIT. Icônes de 480 Design (CC BY 4.0).`,
+                  bottomText:
+                      copy.footer.bottomText?.(new Date().getFullYear()) ??
+                      config.footer.bottomText,
                   sections: config.footer.sections.map(section => ({
                       ...section,
-                      title: footerLabels[section.title] ?? section.title,
+                      title: copy.footer.labels[section.title] ?? section.title,
                       links: section.links.map(link => ({
                           ...link,
-                          url: localizePath(link.url, 'fr'),
-                          label: footerLabels[link.label] ?? link.label,
+                          url: localizePath(link.url, locale),
+                          label: copy.footer.labels[link.label] ?? link.label,
                       })),
                   })),
               }
-            : config.footer
 
     return (
         <SiteStatsProvider>
@@ -41,17 +47,4 @@ function SiteLayout() {
             </HomeLayout>
         </SiteStatsProvider>
     )
-}
-
-const footerLabels: Record<string, string> = {
-    Community: 'Communauté',
-    Resources: 'Ressources',
-    'Other projects': 'Autres projets',
-    'Request an icon': 'Demander une icône',
-    Contribute: 'Contribuer',
-    Issues: 'Tickets',
-    'Figma library': 'Bibliothèque Figma',
-    'Figma plugin': 'Plugin Figma',
-    License: 'Licence',
-    Changelog: 'Notes de version',
 }

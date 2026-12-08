@@ -16,6 +16,7 @@ import { VersionBanner } from '~/components/version-banner'
 import { languages, localeFromPath } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
 import { docsOptions } from '~/lib/layout-options'
+import { useSiteCopy } from '~/lib/site-copy'
 import { source } from '~/lib/source'
 import { seo } from '~/utils/seo'
 
@@ -103,12 +104,13 @@ export function DocsPageView({ page }: { page: DocPage }) {
     const MDX = page.data.body
     const markdownUrl = `${page.url}.mdx`
     const locale = localeFromPath(page.url)
+    const copy = useSiteCopy(locale)
     const tree = source.getPageTree(locale)
 
     return (
         <>
             <VersionBanner />
-            <DocsLayout tree={tree} {...docsOptions(locale)}>
+            <DocsLayout tree={tree} {...docsOptions(locale, copy.nav)}>
                 <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
                     <DocsTitle>{page.data.title}</DocsTitle>
                     <DocsDescription>{page.data.description}</DocsDescription>
