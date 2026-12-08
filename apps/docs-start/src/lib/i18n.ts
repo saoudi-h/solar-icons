@@ -23,6 +23,17 @@ export const i18n: I18nConfig<Locale> = {
     fallbackLanguage: 'en',
 }
 
+/**
+ * Name of each locale, written in that locale.
+ *
+ * A reader looking for their own language recognises it only in its own script:
+ * `Français` rather than `French`, and later `日本語` rather than `Japanese`.
+ */
+export const languageNames: Record<Locale, string> = {
+    en: 'English',
+    fr: 'Français',
+}
+
 /** Locale of a pathname, falling back to the default language. */
 export function localeFromPath(pathname: string): Locale {
     const [first] = pathname.split('/').filter(Boolean)
