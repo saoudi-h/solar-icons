@@ -2,7 +2,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 import { useOriginFilter } from './context'
 
 const RECENT_MONTHS = 3
@@ -21,7 +21,7 @@ export function isRecentExtension(addedAt?: string, now = new Date()): boolean {
 
 /** Small semantic marker for an extension added within the recent window. */
 export function RecentIconDot() {
-    const copy = iconsCopy[useSiteLocale()].origin
+    const copy = useIconsCopy(useSiteLocale()).origin
     return (
         <Tooltip>
             <TooltipTrigger asChild>
@@ -36,7 +36,7 @@ export function RecentIconDot() {
 
 /** Narrows the catalogue to the icons added by the project. */
 export function ExtendedFilterToggle({ className }: { className?: string }) {
-    const copy = iconsCopy[useSiteLocale()].origin
+    const copy = useIconsCopy(useSiteLocale()).origin
     const [origin, setOrigin] = useOriginFilter()
     const active = origin === 'extended'
 

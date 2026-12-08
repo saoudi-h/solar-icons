@@ -6,7 +6,7 @@ import { useMemo } from 'react'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { categoryLabel, iconsCopy } from '../../copy'
+import { categoryLabel, useIconsCopy } from '../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -21,7 +21,7 @@ interface CategoryNavProps {
 
 export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
     const locale = useSiteLocale()
-    const copy = iconsCopy[locale].categories
+    const copy = useIconsCopy(locale).categories
     const [viewMode, setViewMode] = useViewModeURL()
     const [activeCategory, setActiveCategory] = useAtom(activeCategoryAtom)
     const filteredIcons = useAtomValue(filteredIconsAtom)

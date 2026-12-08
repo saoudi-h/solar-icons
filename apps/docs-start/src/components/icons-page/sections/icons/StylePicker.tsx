@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 import { CONTROL_FOCUS, CONTROL_SURFACE } from './surface'
 
 interface StylePickerProps {
@@ -27,7 +27,7 @@ export const STYLE_LABELS: Record<Weight, string> = {
 }
 
 export const StylePicker: React.FC<StylePickerProps> = ({ value, onChange, className }) => {
-    const copy = iconsCopy[useSiteLocale()].style
+    const copy = useIconsCopy(useSiteLocale()).style
     const validStyles = STYLES_ORDER.filter(s => (STYLES as readonly string[]).includes(s))
 
     return (

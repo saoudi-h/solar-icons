@@ -8,7 +8,7 @@ import { localizePath } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 const TOOLS = [
     {
@@ -36,7 +36,7 @@ const TOOLS = [
 
 export const AiToolsCards = () => {
     const locale = useSiteLocale()
-    const copy = homeCopy[locale].aiTools.cards
+    const copy = useHomeCopy(locale).aiTools.cards
 
     return (
         <div className="flex flex-col justify-center gap-7 md:pl-6">

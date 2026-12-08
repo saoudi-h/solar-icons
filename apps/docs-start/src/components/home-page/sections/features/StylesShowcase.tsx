@@ -21,7 +21,7 @@ import type { KeyboardEvent } from 'react'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 /*
  * A cover-flow of colourful tiles. Each tile is one icon in one style; the six styles come one
@@ -113,7 +113,7 @@ function Tile({
 }
 
 export const StylesShowcase = () => {
-    const copy = homeCopy[useSiteLocale()].features
+    const copy = useHomeCopy(useSiteLocale()).features
     const ref = useRef<HTMLDivElement>(null)
     const inView = useInView(ref, { margin: '-60px' })
     const reduceMotion = useReducedMotion()

@@ -6,7 +6,7 @@ import { CopyButton } from '~/components/ui/CopyButton'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../../copy'
+import { useIconsCopy } from '../../../copy'
 
 const pre = (props: ComponentProps<'pre'>, code: string, copyText: string) => (
     <CodeBlock
@@ -29,7 +29,7 @@ const pre = (props: ComponentProps<'pre'>, code: string, copyText: string) => (
 )
 
 export const CodeBlockTemplate = ({ code, lang }: { code: string; lang: string }) => {
-    const copy = iconsCopy[useSiteLocale()].detail
+    const copy = useIconsCopy(useSiteLocale()).detail
 
     return (
         <DynamicCodeBlock

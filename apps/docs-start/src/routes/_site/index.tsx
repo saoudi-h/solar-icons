@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { catalogStats } from '~generated/utils'
 
-import { homeCopy } from '~/components/home-page/copy'
+import { useHomeCopy } from '~/components/home-page/copy'
 import { AiToolsSection } from '~/components/home-page/sections/ai-tools'
 import { CommunitySection } from '~/components/home-page/sections/community'
 import { FeaturesSection } from '~/components/home-page/sections/features'
@@ -34,7 +34,7 @@ function localizeButton(button: SuperButtonProps, label: string, locale: Locale)
 
 export function Home() {
     const locale = useSiteLocale()
-    const copy = homeCopy[locale]
+    const copy = useHomeCopy(locale)
     const hero = config.heroSection
 
     return (

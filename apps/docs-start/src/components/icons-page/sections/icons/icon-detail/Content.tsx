@@ -11,7 +11,7 @@ import { Icon } from '~/lib/icons'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { categoryLabel, iconsCopy } from '../../../copy'
+import { categoryLabel, useIconsCopy } from '../../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -115,7 +115,7 @@ interface ContentProps {
 
 export const Content: FC<ContentProps> = ({ onClose, placement }) => {
     const locale = useSiteLocale()
-    const copy = iconsCopy[locale].detail
+    const copy = useIconsCopy(locale).detail
     const isSide = placement === 'side'
     const ready = useShowcaseReady()
     const selectedIcon = useSelectedIcon()

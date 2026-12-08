@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 import { useShowNamesURL, useViewModeURL } from './context'
 import { CONTROL_FOCUS, CONTROL_SURFACE } from './surface'
 
@@ -22,7 +22,7 @@ const VIEW_MODES = [
 
 /** How the grid is laid out: flat or by category, with or without names. */
 export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) => {
-    const copy = iconsCopy[useSiteLocale()].view
+    const copy = useIconsCopy(useSiteLocale()).view
     const [viewMode, setViewMode] = useViewModeURL()
     const [showNames, setShowNames] = useShowNamesURL()
 

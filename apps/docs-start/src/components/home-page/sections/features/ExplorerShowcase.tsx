@@ -4,10 +4,10 @@ import { motion } from 'motion/react'
 import { OptimizedImage } from '~/components/ui/image'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 export const ExplorerShowcase = () => {
-    const copy = homeCopy[useSiteLocale()].features.explorerPreview
+    const copy = useHomeCopy(useSiteLocale()).features.explorerPreview
 
     return (
         <div className="relative mt-auto flex h-72 w-full flex-col">

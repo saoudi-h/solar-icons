@@ -8,7 +8,7 @@ import { Input } from '~/components/ui/input'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 
 interface SearchInputProps {
     disabled?: boolean
@@ -27,7 +27,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
     className,
     placeholder,
 }) => {
-    const copy = iconsCopy[useSiteLocale()].search
+    const copy = useIconsCopy(useSiteLocale()).search
     const inputRef = useRef<HTMLInputElement>(null)
 
     return (

@@ -26,7 +26,7 @@ import { projectLinks } from '~/lib/project-links'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { categoryLabel, iconsCopy } from '../../copy'
+import { categoryLabel, useIconsCopy } from '../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -44,6 +44,7 @@ import {
     useViewModeURL,
 } from './context'
 import { IconCard } from './IconCard'
+import { useGlossaryReady } from './use-glossary'
 import { searchIcons } from './utils'
 
 export const INITIAL_GRID_HEIGHT = 1024
@@ -73,7 +74,8 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     detailHeight = 0,
 }) => {
     const locale = useSiteLocale()
-    const copy = iconsCopy[locale]
+    const copy = useIconsCopy(locale)
+    const glossaryReady = useGlossaryReady(locale)
     const gridRef = useRef<GridImperativeAPI>(null)
     const listRef = useRef<ListImperativeAPI>(null)
     const wrapperRef = useRef<HTMLDivElement>(null)
@@ -83,7 +85,10 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     const setFilteredIcons = useSetAtom(filteredIconsAtom)
     const filteredIcons = useMemo(
         () => searchIcons({ keyword, categories: [], origin, locale }),
-        [keyword, origin, locale]
+        // `glossaryReady` rebuilds the index once the words of the language are
+        // in memory; before that the search only answers in English.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [keyword, origin, locale, glossaryReady]
     )
     const [viewMode, setViewMode] = useViewModeURL()
     const [urlCategory] = useCategoryURL()

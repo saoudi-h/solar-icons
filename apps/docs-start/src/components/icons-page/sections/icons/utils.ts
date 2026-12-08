@@ -3,7 +3,7 @@ import Fuse from 'fuse.js'
 import type { IconData } from '~generated/descriptions'
 
 import catalog from '~/generated/icon-catalog.json'
-import { tagGlossaryFr } from '~/lib/catalog-glossary'
+import { glossaryFor, type Glossary } from '~/lib/glossaries'
 import type { Locale } from '~/lib/i18n'
 
 import { categoryLabel } from '../../copy'
@@ -56,32 +56,39 @@ function searchForm(value: string): string {
 }
 
 /**
- * French words for an English term of the catalogue, as a list.
+ * Words of the catalogue, translated, for the language of the reader.
  *
  * A compound tag carries several ideas: "Image Delete" is an image *and* a
- * deletion. The glossary keeps one French phrase for it, so the words it does
- * not carry are looked up one by one rather than lost.
+ * deletion. The glossary keeps one phrase for it, so the words it does not carry
+ * are looked up one by one rather than lost.
  */
-function frenchWords(term: string): string[] {
-    const value = tagGlossaryFr[term]
+function frenchWords(glossary: Glossary, term: string): string[] {
+    const value = glossary[term]
     if (value) return (Array.isArray(value) ? value : [value]).map(searchForm)
     if (!term.includes(' ')) return []
 
-    return term.split(/\s+/).flatMap(frenchWords)
+    return term.split(/\s+/).flatMap(word => frenchWords(glossary, word))
 }
 
-/** Words an icon answers to in a language other than English. */
-function localizedTerms(icon: IconData, locale: Locale) {
-    if (locale === 'en') {
+/**
+ * Words an icon answers to in a language other than English.
+ *
+ * `glossary` is `undefined` while the words of the language are still being
+ * fetched, and for English: the caller then searches the English terms alone.
+ */
+function localizedTerms(icon: IconData, locale: Locale, glossary?: Glossary) {
+    if (!glossary) {
         return { localizedCategory: [], localizedName: [], localizedTags: [] }
     }
 
     // The name is an identifier and stays as it is, but its words still have to
     // be reachable in French: the icon called `home` is the one a reader looking
     // for "maison" means, even when its tags name a brand of smart speaker.
-    const localizedName = new Set(icon.name.split('-').flatMap(frenchWords))
+    const localizedName = new Set(icon.name.split('-').flatMap(word => frenchWords(glossary, word)))
     const localizedTags = new Set(
-        [...(icon.tags ?? []), ...(icon.categoryTags ?? [])].flatMap(frenchWords)
+        [...(icon.tags ?? []), ...(icon.categoryTags ?? [])].flatMap(term =>
+            frenchWords(glossary, term)
+        )
     )
 
     return {
@@ -132,13 +139,17 @@ export const searchIcons = ({
             : categoryFilteredIcons
 
     if (keyword?.trim()) {
-        const localized = locale !== 'en'
-        const indexKey = `${origin}:${locale}`
+        // Until the words of the language are fetched, the explorer answers with
+        // the English index rather than with nothing at all. The caller searches
+        // again once the glossary has arrived, which rebuilds the localized one.
+        const glossary = locale === 'en' ? undefined : glossaryFor(locale)
+        const localized = glossary !== undefined
+        const indexKey = `${origin}:${localized ? locale : 'en'}`
         let fuseSearch = categories?.length ? undefined : indexes.get(indexKey)
         if (!fuseSearch) {
             const documents: SearchDocument[] = preFilteredIcons.map(icon => ({
                 ...icon,
-                ...localizedTerms(icon, locale),
+                ...localizedTerms(icon, locale, glossary),
             }))
             fuseSearch = new Fuse(documents, fuseOptions(localized))
             if (!categories?.length) indexes.set(indexKey, fuseSearch)

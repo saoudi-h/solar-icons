@@ -12,7 +12,7 @@ import { projectLinks } from '~/lib/project-links'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 import { DocsShowcase } from './DocsShowcase'
 import { DxShowcase } from './DxShowcase'
 import { ExplorerShowcase } from './ExplorerShowcase'
@@ -24,7 +24,7 @@ import { StylesShowcase } from './StylesShowcase'
 
 export const FeaturesSection = () => {
     const locale = useSiteLocale()
-    const copy = homeCopy[locale].features
+    const copy = useHomeCopy(locale).features
 
     // Stagger animation variants
     const containerVariants = {

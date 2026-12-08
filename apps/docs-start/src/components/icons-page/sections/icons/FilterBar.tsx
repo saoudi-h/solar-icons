@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 import { ColorSwatch } from './ColorSwatch'
 import {
     activeCategoryAtom,
@@ -50,7 +50,7 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
     className,
     stretch = false,
 }) => {
-    const copy = iconsCopy[useSiteLocale()].appearance
+    const copy = useIconsCopy(useSiteLocale()).appearance
     const [weight] = useStyleURL()
     const themeDefaults = useThemeDefaultColors()
     const {
@@ -145,7 +145,7 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
  * them. Search never leaves the bar.
  */
 export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawerExtras }) => {
-    const copy = iconsCopy[useSiteLocale()]
+    const copy = useIconsCopy(useSiteLocale())
     const ready = useShowcaseReady()
     const [filteredCount] = useAtom(filteredCountAtom)
     const [keyword, setKeyword] = useSearchKeyword()

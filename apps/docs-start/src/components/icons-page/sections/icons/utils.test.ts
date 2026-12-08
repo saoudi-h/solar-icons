@@ -1,8 +1,16 @@
 import Fuse from 'fuse.js'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
+
+import { loadGlossary } from '~/lib/glossaries'
 
 import original from '../../../../../generated/descriptions'
 import { getAllIcons, searchIcons } from './utils'
+
+// The words of a language are a separate chunk in the browser, fetched on
+// demand. The tests have to ask for them the way the page does.
+beforeAll(async () => {
+    await loadGlossary('fr')
+})
 
 describe('compact explorer catalogue', () => {
     it('preserves every name, tag and extension field used by the explorer', () => {

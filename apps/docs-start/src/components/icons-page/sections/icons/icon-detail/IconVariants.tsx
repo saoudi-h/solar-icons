@@ -8,7 +8,7 @@ import { iconWeights } from '~/lib/resolveIconUtils'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../../copy'
+import { useIconsCopy } from '../../../copy'
 import { useSelectedIcon, useShowcaseReady, useStyleURL } from '../context'
 import { useIconPreview } from '../icon-registry'
 import { STYLE_LABELS } from '../StylePicker'
@@ -47,7 +47,7 @@ interface VariantProps {
 
 /** One style of the selected icon. Clicking it makes it the current style. */
 const Variant: FC<VariantProps> = ({ name, weight, isCurrent, square, onSelect }) => {
-    const copy = iconsCopy[useSiteLocale()].detail
+    const copy = useIconsCopy(useSiteLocale()).detail
     // All six styles use generated SVG data and the same provider-aware renderer.
     const ready = useShowcaseReady()
     const { Icon, error, retry } = useIconPreview(name, weight)

@@ -17,7 +17,7 @@ import { Icon } from '~/lib/icons'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 export type PackageStatus =
     | 'released'
@@ -68,7 +68,7 @@ export interface PackageSectionProps {
 }
 
 export const PackagesSection: React.FC<PackageSectionProps> = ({ packages }) => {
-    const copy = homeCopy[useSiteLocale()].packages
+    const copy = useHomeCopy(useSiteLocale()).packages
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
     const itemVariants = {
         hidden: { opacity: 0, y: 100 },
@@ -200,7 +200,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
     variants,
 }) => {
     const locale = useSiteLocale()
-    const copy = homeCopy[locale].packages
+    const copy = useHomeCopy(locale).packages
     const navigateTo = useNavigateTo()
     const [selectedVariantIndex, setSelectedVariantIndex] = useState(0)
     const activeVariant =

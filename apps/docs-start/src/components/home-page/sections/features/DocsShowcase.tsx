@@ -4,10 +4,10 @@ import React from 'react'
 import { Icon } from '~/lib/icons'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 export const DocsShowcase = () => {
-    const copy = homeCopy[useSiteLocale()].features.docsPreview
+    const copy = useHomeCopy(useSiteLocale()).features.docsPreview
     const [isOpen, setIsOpen] = React.useState(false)
     const containerRef = React.useRef<HTMLDivElement>(null)
     const isInView = useInView(containerRef, { once: true, margin: '-50px' })

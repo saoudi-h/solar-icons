@@ -12,12 +12,12 @@ import { localizePath } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 import { AiToolsCards } from './AiToolsCards'
 
 export const AiToolsSection = () => {
     const locale = useSiteLocale()
-    const copy = homeCopy[locale].aiTools
+    const copy = useHomeCopy(locale).aiTools
 
     return (
         <SectionMotion

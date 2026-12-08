@@ -22,7 +22,7 @@ import heroInitial from '~/generated/hero-initial.json'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 type ControlDirection = 'up' | 'down'
 type HeroTheme = 'light' | 'dark'
@@ -584,7 +584,7 @@ const HeroStrokeReadout: FC<HeroStrokeReadoutProps> = ({
     shouldReduceMotion,
     className,
 }) => {
-    const copy = homeCopy[useSiteLocale()].heroRotation
+    const copy = useHomeCopy(useSiteLocale()).heroRotation
 
     return (
         <div
@@ -624,7 +624,7 @@ interface HeroRotationReadoutsProps {
 }
 
 const HeroRotationReadouts: FC<HeroRotationReadoutsProps> = ({ visual }) => {
-    const copy = homeCopy[useSiteLocale()].heroRotation
+    const copy = useHomeCopy(useSiteLocale()).heroRotation
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 

@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../../copy'
+import { useIconsCopy } from '../../../copy'
 import { useSelectedIcon, useSelectedIconName } from '../context'
 import { PANEL_SURFACE } from '../surface'
 import { Content } from './Content'
@@ -29,7 +29,7 @@ export const IconDetail: FC<IconDetailProps> = ({ placement, onHeightChange }) =
     const selectedIcon = useSelectedIcon()
     const [, setIconName] = useSelectedIconName()
     const panelRef = useRef<HTMLDivElement>(null)
-    const copy = iconsCopy[useSiteLocale()].detail
+    const copy = useIconsCopy(useSiteLocale()).detail
     const reduceMotion = useReducedMotion()
     const isSheet = placement === 'sheet'
 

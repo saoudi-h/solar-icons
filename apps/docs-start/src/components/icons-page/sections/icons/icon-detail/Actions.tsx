@@ -11,7 +11,7 @@ import type { IconStyle } from '~/generated/icon-chunk-loaders'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../../copy'
+import { useIconsCopy } from '../../../copy'
 import {
     DEFAULT_VALUES,
     useSelectedIcon,
@@ -116,7 +116,7 @@ async function renderToCanvas(
 }
 
 export const Actions: FC = () => {
-    const copy = iconsCopy[useSiteLocale()].actions
+    const copy = useIconsCopy(useSiteLocale()).actions
     const selectedIcon = useSelectedIcon()
     const [weight] = useStyleURL()
     const {

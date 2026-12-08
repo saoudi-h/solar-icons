@@ -21,10 +21,10 @@ import { projectLinks } from '~/lib/project-links'
 import { useSiteStats } from '~/lib/site-stats-context'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 export const CommunitySection = () => {
-    const copy = homeCopy[useSiteLocale()].community
+    const copy = useHomeCopy(useSiteLocale()).community
     const { stars, weeklyDownloads } = useSiteStats()
 
     // Stagger animation variants
@@ -178,7 +178,7 @@ const communityIcons = [
 ]
 
 const CommunityIconGrid = ({ stars }: { stars: number }) => {
-    const copy = homeCopy[useSiteLocale()].community
+    const copy = useHomeCopy(useSiteLocale()).community
     const reduceMotion = useReducedMotion()
 
     return (

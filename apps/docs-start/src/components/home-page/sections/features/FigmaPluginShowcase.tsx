@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 
 const searches = [
     { query: 'security', icons: [ShieldCheckIcon, LockIcon, KeyIcon] },
@@ -68,7 +68,7 @@ export function FigmaPluginShowcase() {
         }
     }, [animate])
 
-    const copy = homeCopy[useSiteLocale()].features
+    const copy = useHomeCopy(useSiteLocale()).features
     const { query, icons } = searches[index] ?? searches[0]
     const typed = query.slice(0, length)
 

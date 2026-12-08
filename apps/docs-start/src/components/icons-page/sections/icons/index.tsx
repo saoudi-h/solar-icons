@@ -5,7 +5,7 @@ import { useMediaQuery } from '~/hooks/use-media-query'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
-import { iconsCopy } from '../../copy'
+import { useIconsCopy } from '../../copy'
 import { CategoryNav } from './CategoryNav'
 import { ShowcaseProvider } from './context'
 import { FilterBar } from './FilterBar'
@@ -24,7 +24,7 @@ import { IconNameTooltipProvider } from './IconNameTooltip'
  * and the grid gives up the sheet's height instead.
  */
 export const IconShowcase: React.FC<{ className?: string }> = ({ className }) => {
-    const copy = iconsCopy[useSiteLocale()]
+    const copy = useIconsCopy(useSiteLocale())
     // Match the grid during SSR so the category list cannot stretch the row.
     const [gridHeight, setGridHeight] = useState(INITIAL_GRID_HEIGHT)
     const [sheetHeight, setSheetHeight] = useState(0)

@@ -35,7 +35,7 @@ import { UserIcon } from '@solar-icons/react/dynamic/user'
 
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { homeCopy } from '../../copy'
+import { useHomeCopy } from '../../copy'
 import { FigmaMark } from './FigmaMark'
 
 const icons = [
@@ -77,7 +77,7 @@ const icons = [
 
 /** The library as it looks when opened: a Figma file full of icons, cropped by the card's fade. */
 export function FigmaLibraryShowcase() {
-    const copy = homeCopy[useSiteLocale()].features
+    const copy = useHomeCopy(useSiteLocale()).features
 
     return (
         <div

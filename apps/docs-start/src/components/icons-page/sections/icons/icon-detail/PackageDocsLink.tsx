@@ -6,7 +6,7 @@ import { Link } from '~/components/ui/link'
 import { localizePath } from '~/lib/i18n'
 import { useSiteLocale } from '~/lib/use-site-locale'
 
-import { iconsCopy } from '../../../copy'
+import { useIconsCopy } from '../../../copy'
 
 /**
  * Link from an icon's snippet to its package documentation.
@@ -17,6 +17,7 @@ import { iconsCopy } from '../../../copy'
  */
 export const PackageDocsLink: FC<{ href: string; name: string }> = ({ href, name }) => {
     const locale = useSiteLocale()
+    const copy = useIconsCopy(locale)
 
     return (
         <Button
@@ -25,7 +26,7 @@ export const PackageDocsLink: FC<{ href: string; name: string }> = ({ href, name
             className="h-auto justify-start self-start p-0 text-xs"
             asChild>
             <Link href={localizePath(href, locale)}>
-                {iconsCopy[locale].detail.getStarted} <span className="font-heading">{name}</span>{' '}
+                {copy.detail.getStarted} <span className="font-heading">{name}</span>{' '}
                 <ArrowRightUpIcon size={16} />
             </Link>
         </Button>
