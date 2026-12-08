@@ -72,4 +72,51 @@ describe('compact explorer catalogue', () => {
         expect(searchIcons({ keyword: 'home', locale: 'fr' }).length).toBeGreaterThan(0)
         expect(searchIcons({ keyword: 'maison', locale: 'en' })).toEqual([])
     })
+
+    it('finds the same icons with or without the accent or ligature', () => {
+        const names = (term: string) =>
+            searchIcons({ keyword: term, locale: 'fr' }).map(icon => icon.name)
+
+        for (const [plain, accented] of [
+            ['oeil', 'œil'],
+            ['coeur', 'cœur'],
+            ['cle', 'clé'],
+            ['reseau', 'réseau'],
+        ] as const) {
+            expect(names(plain), plain).toEqual(names(accented))
+            expect(names(plain).length, plain).toBeGreaterThan(0)
+        }
+    })
+
+    it('ranks the icon a French word names, not the ones that merely mention it', () => {
+        // The icon is called `home`; its tags name smart speakers, so the word
+        // used to rank those first.
+        expect(
+            searchIcons({ keyword: 'maison', locale: 'fr' })
+                .slice(0, 3)
+                .map(icon => icon.name)
+        ).toContain('home')
+
+        expect(
+            searchIcons({ keyword: 'coeur', locale: 'fr' })
+                .slice(0, 5)
+                .some(icon => icon.name.includes('heart'))
+        ).toBe(true)
+
+        expect(searchIcons({ keyword: 'dossier', locale: 'fr' })[0]?.name).toBe('folder')
+    })
+
+    it('accepts the words a French reader really types', () => {
+        for (const [term, expected] of [
+            ['poubelle', 'trash-bin'],
+            ['accueil', 'home'],
+        ] as const) {
+            const names = searchIcons({ keyword: term, locale: 'fr' }).map(icon => icon.name)
+            expect(names.length, term).toBeGreaterThan(0)
+            expect(
+                names.some(name => name.includes(expected)),
+                term
+            ).toBe(true)
+        }
+    })
 })

@@ -16,10 +16,11 @@
  * - Omit a term when French uses the same word (`audio`, `menu`, `digital`):
  *   the English one already matches.
  * - Never translate an identifier (`github`, `figma`, `svg`, `react`, `npm`).
- * - One French word per English term. Synonyms belong in a separate discussion,
- *   otherwise two icons for the same idea drift apart.
+ * - One French word per English term, or an array when several words are the
+ *   ordinary way to look for the same thing ("poubelle" and "corbeille"). Words
+ *   that describe different things stay apart.
  */
-export const tagGlossaryFr: Record<string, string> = {
+export const tagGlossaryFr: Record<string, string | string[]> = {
     '20 seconds': 'seconde',
     '30 seconds': 'seconde',
     'Alien Craft': 'soucoupe',
@@ -410,7 +411,8 @@ export const tagGlossaryFr: Record<string, string> = {
     bill: 'facture',
     'bill cancellation': 'annulation',
     billfold: 'portefeuille',
-    bin: 'corbeille',
+    bin: ['corbeille', 'poubelle'],
+    trash: ['corbeille', 'poubelle'],
     binder: 'classeur',
     binoculars: 'jumelle',
     biology: 'biologie',
@@ -1574,7 +1576,7 @@ export const tagGlossaryFr: Record<string, string> = {
     hold: 'tenir',
     holder: 'portefeuille',
     hole: 'trou',
-    home: 'maison',
+    home: ['maison', 'accueil'],
     'home house': 'maison',
     'home-security': 'maison',
     hook: 'crochet',
@@ -2213,7 +2215,8 @@ export const tagGlossaryFr: Record<string, string> = {
     paragraph: 'paragraphe',
     'paragraph indent': 'indenter',
     'paragraph outdent': 'désindenter',
-    parameter: 'paramètre',
+    parameter: ['paramètre', 'réglage'],
+    parameters: ['paramètres', 'réglages'],
     parentheses: 'parenthèse',
     park: 'parc',
     parking: 'stationnement',
@@ -2747,7 +2750,7 @@ export const tagGlossaryFr: Record<string, string> = {
     'server update': 'serveur',
     settee: 'canapé',
     setting: 'réglage',
-    settings: 'réglages',
+    settings: ['réglages', 'paramètres'],
     setup: 'installation',
     shadow: 'ombre',
     shake: 'poignée',

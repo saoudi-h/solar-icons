@@ -9,9 +9,10 @@
 The maintainer superseded the documentation-only scope and pilot rollout. French
 now covers the home page, icon explorer, blog and both documentation versions.
 English keeps its existing URLs, and French uses corresponding paths under
-`/fr`. The shared header owns the language menu and keeps the current path,
-query and anchor. There are no translation notices or language suffixes in the
-sidebar. Translation provenance and freshness remain repository tooling.
+`/fr`. Each layout keeps the header it already had: the site pages use their own
+bar, the documentation uses the Fumadocs one through its `languageSelect` slot.
+Both keep the current path, query and anchor. There are no translation notices
+or language suffixes in the sidebar. Translation provenance and freshness remain repository tooling.
 
 The Fumadocs link adapter resolves site links in the active locale. Technical
 identifiers, package names, code snippets and heading IDs are shared across

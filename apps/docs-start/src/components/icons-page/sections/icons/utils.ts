@@ -27,24 +27,67 @@ const baseKeys = ['name', 'tags', 'category', 'categoryTags'] as const
  * The English fields stay: a developer looks for `folder` whatever the site
  * shows, because that is the name in the package. The localized words are
  * added, so someone who reads "Dossiers" can type "dossiers" and find it.
+ *
+ * The translated terms are kept apart and as a list, not glued into one string.
+ * Fuse lowers the score of long fields, so a single paragraph of every tag of an
+ * icon pushed the obvious result (`home` for "maison") behind icons that merely
+ * mention the word.
  */
-type SearchDocument = IconData & { localized: string }
+type SearchDocument = IconData & {
+    localizedCategory: string[]
+    localizedName: string[]
+    localizedTags: string[]
+}
+
+/**
+ * Search form of a word: no accent, no ligature, lower case.
+ *
+ * French is typed on keyboards that do not always offer `œ` or the accents, so
+ * a reader writes `coeur`, `oeil`, `cle`. Indexing and replacing the query the
+ * same way makes both spellings meet.
+ */
+function searchForm(value: string): string {
+    return value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/œ/gi, 'oe')
+        .replace(/æ/gi, 'ae')
+        .toLowerCase()
+}
+
+/** French words for an English term of the catalogue, as a list. */
+function frenchWords(term: string): string[] {
+    const value = tagGlossaryFr[term]
+    if (!value) return []
+
+    return (Array.isArray(value) ? value : [value]).map(searchForm)
+}
 
 /** Words an icon answers to in a language other than English. */
-function localizedTerms(icon: IconData, locale: Locale): string {
-    const terms = [categoryLabel(icon.category, locale)]
+function localizedTerms(icon: IconData, locale: Locale) {
+    if (locale === 'en') {
+        return { localizedCategory: [], localizedName: [], localizedTags: [] }
+    }
 
-    const glossary = locale === 'fr' ? tagGlossaryFr : undefined
-    if (!glossary) return terms.join(' ')
+    // The name is an identifier and stays as it is, but its words still have to
+    // be reachable in French: the icon called `home` is the one a reader looking
+    // for "maison" means, even when its tags name a brand of smart speaker.
+    const localizedName = new Set(icon.name.split('-').flatMap(frenchWords))
+    const localizedTags = new Set(
+        [...(icon.tags ?? []), ...(icon.categoryTags ?? [])].flatMap(frenchWords)
+    )
 
-    for (const tag of icon.tags ?? []) terms.push(glossary[tag] ?? '')
-    for (const tag of icon.categoryTags ?? []) terms.push(glossary[tag] ?? '')
-
-    return terms.filter(Boolean).join(' ')
+    return {
+        localizedCategory: [searchForm(categoryLabel(icon.category, locale))],
+        localizedName: [...localizedName],
+        localizedTags: [...localizedTags],
+    }
 }
 
 const fuseOptions = (localized: boolean) => ({
-    keys: localized ? [...baseKeys, 'localized'] : [...baseKeys],
+    keys: localized
+        ? [...baseKeys, 'localizedCategory', 'localizedName', 'localizedTags']
+        : [...baseKeys],
     threshold: 0.2,
     ignoreLocation: true,
 })
@@ -88,13 +131,13 @@ export const searchIcons = ({
         if (!fuseSearch) {
             const documents: SearchDocument[] = preFilteredIcons.map(icon => ({
                 ...icon,
-                localized: localized ? localizedTerms(icon, locale) : '',
+                ...localizedTerms(icon, locale),
             }))
             fuseSearch = new Fuse(documents, fuseOptions(localized))
             if (!categories?.length) indexes.set(indexKey, fuseSearch)
         }
 
-        const terms = keyword.toLowerCase().trim().split(/\s+/).filter(Boolean)
+        const terms = keyword.trim().split(/\s+/).filter(Boolean).map(searchForm)
         const query: string | { $and: string[] } =
             terms.length > 1 ? { $and: terms } : (terms[0] as string)
 
