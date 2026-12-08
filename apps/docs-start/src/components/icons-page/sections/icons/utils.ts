@@ -55,12 +55,19 @@ function searchForm(value: string): string {
         .toLowerCase()
 }
 
-/** French words for an English term of the catalogue, as a list. */
+/**
+ * French words for an English term of the catalogue, as a list.
+ *
+ * A compound tag carries several ideas: "Image Delete" is an image *and* a
+ * deletion. The glossary keeps one French phrase for it, so the words it does
+ * not carry are looked up one by one rather than lost.
+ */
 function frenchWords(term: string): string[] {
     const value = tagGlossaryFr[term]
-    if (!value) return []
+    if (value) return (Array.isArray(value) ? value : [value]).map(searchForm)
+    if (!term.includes(' ')) return []
 
-    return (Array.isArray(value) ? value : [value]).map(searchForm)
+    return term.split(/\s+/).flatMap(frenchWords)
 }
 
 /** Words an icon answers to in a language other than English. */

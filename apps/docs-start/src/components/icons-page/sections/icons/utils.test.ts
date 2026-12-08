@@ -119,4 +119,14 @@ describe('compact explorer catalogue', () => {
             ).toBe(true)
         }
     })
+
+    it('keeps both ideas of a compound tag', () => {
+        // "Image Delete" used to keep only "image", so its deletion was lost.
+        expect(searchIcons({ keyword: 'supprimer', locale: 'fr' }).length).toBeGreaterThan(0)
+        expect(
+            searchIcons({ keyword: 'eclair', locale: 'fr' })
+                .map(icon => icon.name)
+                .some(name => name.includes('bolt'))
+        ).toBe(true)
+    })
 })
