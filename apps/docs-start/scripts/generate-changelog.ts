@@ -1,6 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { languages, type Locale } from '../src/lib/i18n'
+
 const PACKAGES = [
     { id: 'blazor', label: 'Blazor', pkg: 'SolarIcons.Blazor' },
     { id: 'react', label: 'React', pkg: '@solar-icons/react' },
@@ -80,9 +82,6 @@ function readPackageChangelog(id: string): string {
 }
 
 const REPO_URL = 'https://github.com/saoudi-h/solar-icons'
-
-const LOCALES = ['en', 'fr'] as const
-type Locale = (typeof LOCALES)[number]
 
 /**
  * The words this page owns, per locale.
@@ -174,10 +173,10 @@ function render(locale: Locale): string {
     return lines.join('\n')
 }
 
-for (const locale of LOCALES) {
+for (const locale of languages) {
     const dir = join(import.meta.dirname, '..', 'content', 'docs', locale, 'v2', 'community')
     mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'changelog.mdx'), render(locale))
 }
 
-console.log(`Generated changelog.mdx for ${LOCALES.join(', ')} with ${PACKAGES.length} packages`)
+console.log(`Generated changelog.mdx for ${languages.join(', ')} with ${PACKAGES.length} packages`)

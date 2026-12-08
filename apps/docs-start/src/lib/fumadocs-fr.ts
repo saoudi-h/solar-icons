@@ -62,6 +62,7 @@ export const fumadocsFrench: Partial<Translations> = {
  * A `Record`, so a language either brings its own or is reported as missing while
  * the site is built, rather than quietly showing the English chrome.
  */
-export const fumadocsTranslations: Partial<Record<Locale, Partial<Translations>>> = {
+export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefined> = {
+    en: undefined,
     fr: fumadocsFrench,
 }
