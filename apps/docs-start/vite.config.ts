@@ -13,6 +13,8 @@ const appRoot = fileURLToPath(new URL('.', import.meta.url))
 const srcDir = path.join(appRoot, 'src')
 
 const docsPaths = collectDocsPaths()
+// Only the pages a locale really has: an untranslated page is a 404 by design.
+const frenchDocsPaths = collectDocsPaths(path.join(appRoot, 'content', 'docs', 'fr'))
 
 const staticPages = [
     { path: '/404', prerender: { enabled: true, outputPath: '/404.html' } },
@@ -26,6 +28,10 @@ const staticPages = [
     ...docsPaths.map(docsPath => ({
         path: `/llms-page/docs/${docsPath}`,
         prerender: { enabled: true, outputPath: `/docs/${docsPath}.mdx` },
+    })),
+    ...frenchDocsPaths.map(docsPath => ({
+        path: `/fr/docs/${docsPath}`,
+        prerender: { enabled: true },
     })),
 ]
 

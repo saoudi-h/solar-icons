@@ -19,6 +19,7 @@ import { Route as SitemapXmlRouteImport } from './routes/sitemap-xml'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteIconsRouteImport } from './routes/_site/icons'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
+import { Route as LangDocsSplatRouteImport } from './routes/$lang/docs/$'
 import { Route as SiteBlogIndexRouteImport } from './routes/_site/blog/index'
 import { Route as SiteBlogSplatRouteImport } from './routes/_site/blog/$'
 import { Route as DocsPathMdxRouteImport } from './routes/docs/$path.mdx'
@@ -73,6 +74,11 @@ const DocsSplatRoute = DocsSplatRouteImport.update({
   path: '/docs/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangDocsSplatRoute = LangDocsSplatRouteImport.update({
+  id: '/$lang/docs/$',
+  path: '/$lang/docs/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteBlogIndexRoute = SiteBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-xml': typeof SitemapXmlRoute
   '/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
+  '/$lang/docs/$': typeof LangDocsSplatRoute
   '/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
   '/': typeof SiteIndexRoute
+  '/$lang/docs/$': typeof LangDocsSplatRoute
   '/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/_site/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
   '/_site/': typeof SiteIndexRoute
+  '/$lang/docs/$': typeof LangDocsSplatRoute
   '/_site/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/sitemap-xml'
     | '/icons'
     | '/docs/$'
+    | '/$lang/docs/$'
     | '/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/icons'
     | '/docs/$'
     | '/'
+    | '/$lang/docs/$'
     | '/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/_site/icons'
     | '/docs/$'
     | '/_site/'
+    | '/$lang/docs/$'
     | '/_site/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   LlmsTxtRoute: typeof LlmsTxtRoute
   SitemapXmlRoute: typeof SitemapXmlRoute
   DocsSplatRoute: typeof DocsSplatRoute
+  LangDocsSplatRoute: typeof LangDocsSplatRoute
   DocsPathMdxRoute: typeof DocsPathMdxRoute
   LlmsPageDocsSplatRoute: typeof LlmsPageDocsSplatRoute
 }
@@ -275,6 +288,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/docs/$': {
+      id: '/$lang/docs/$'
+      path: '/$lang/docs/$'
+      fullPath: '/$lang/docs/$'
+      preLoaderRoute: typeof LangDocsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/blog/': {
       id: '/_site/blog/'
       path: '/blog'
@@ -331,6 +351,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsTxtRoute: LlmsTxtRoute,
   SitemapXmlRoute: SitemapXmlRoute,
   DocsSplatRoute: DocsSplatRoute,
+  LangDocsSplatRoute: LangDocsSplatRoute,
   DocsPathMdxRoute: DocsPathMdxRoute,
   LlmsPageDocsSplatRoute: LlmsPageDocsSplatRoute,
 }

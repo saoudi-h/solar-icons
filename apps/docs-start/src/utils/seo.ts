@@ -9,6 +9,13 @@ export interface SeoOptions {
     imageHeight?: number
     type?: 'website' | 'article'
     noIndex?: boolean
+    /**
+     * Every language this page really exists in, `x-default` included.
+     *
+     * Reciprocal by construction: each variant lists the same set, and each one
+     * lists itself, which is what search engines expect.
+     */
+    alternates?: Array<{ hreflang: string; path: string }>
 }
 
 /**
@@ -25,6 +32,7 @@ export function seo({
     imageHeight = 630,
     type = 'website',
     noIndex,
+    alternates,
 }: SeoOptions) {
     const url = absoluteUrl(path)
     const fullTitle =
@@ -56,6 +64,13 @@ export function seo({
             ...(imageUrl ? [{ name: 'twitter:image', content: imageUrl }] : []),
             ...(noIndex ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
         ],
-        links: [{ rel: 'canonical', href: url }],
+        links: [
+            { rel: 'canonical', href: url },
+            ...(alternates ?? []).map(alternate => ({
+                rel: 'alternate',
+                hreflang: alternate.hreflang,
+                href: absoluteUrl(alternate.path),
+            })),
+        ],
     }
 }

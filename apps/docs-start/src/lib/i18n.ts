@@ -1,11 +1,15 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
 /**
- * Locale list of the documentation. English is the source of truth and the only
- * content today; a locale is added here once its pages exist, never before, so
- * an untranslated page can never be published under a foreign URL.
+ * Locale list of the documentation. English is the source of truth, so a locale
+ * is added here once its pages exist, never before: an untranslated page can
+ * never be published under a foreign URL.
+ *
+ * French is the pilot. Its pages carry `translatedFrom`, the English commit they
+ * were made from, and `reviewed`, which stays `false` until a native speaker
+ * reads the page.
  */
-export const languages = ['en'] as const
+export const languages = ['en', 'fr'] as const
 
 export type Locale = (typeof languages)[number]
 
