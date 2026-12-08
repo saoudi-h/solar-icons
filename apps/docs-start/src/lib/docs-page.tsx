@@ -12,9 +12,10 @@ import { use } from 'react'
 import { LanguageSelect } from '~/components/docs/language-select'
 import { DocsRate } from '~/components/docs/rate'
 import { TocActiveMarker } from '~/components/docs/toc-active-marker'
+import { TranslationNotice } from '~/components/docs/translation-notice'
 import { useMDXComponents } from '~/components/mdx'
 import { VersionBanner } from '~/components/version-banner'
-import { languageNames, languages, type Locale } from '~/lib/i18n'
+import { languageNames, languages, i18n, type Locale } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
 import { docsOptions } from '~/lib/layout-options'
 import { localizePageTree } from '~/lib/page-tree'
@@ -170,6 +171,11 @@ export function DocsPageView({ page }: { page: DocPage }) {
             <VersionBanner />
             <DocsLayout tree={tree} {...docsOptions}>
                 <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
+                    <TranslationNotice
+                        locale={locale}
+                        reviewed={page.data.reviewed === true}
+                        englishUrl={getDocPage(page.slugs, i18n.defaultLanguage)?.url ?? page.url}
+                    />
                     <DocsTitle>{page.data.title}</DocsTitle>
                     <DocsDescription>{page.data.description}</DocsDescription>
                     <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
