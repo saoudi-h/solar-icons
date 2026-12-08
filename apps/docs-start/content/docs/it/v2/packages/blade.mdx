@@ -1,0 +1,109 @@
+---
+title: Laravel Blade
+description: Solar Icons per le viste Laravel Blade, powered by Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Installazione
+
+Solar Icons Blade si basa su [Blade Icons](https://github.com/driesvints/blade-icons). Consulta il readme di Blade Icons per funzionalità aggiuntive come la cache e gli attributi predefiniti. Con oltre 8.000 SVG forniti, ti consigliamo vivamente di attivare la [cache delle icone](https://github.com/driesvints/blade-icons#icon-caching).
+
+## Icone statiche [#static-icons]
+
+Le icone sono fornite in sei stili (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) come componenti Blade autochiudenti, che si compilano in SVG inline:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Passa classi e stili inline come per qualsiasi componente Blade:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Imposta la dimensione con `width`/`height` e regola la larghezza del tratto delle icone Linear, Broken e LineDuotone con `stroke-width`:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Gli stili duotone (`bold-duotone`, `line-duotone`) espongono un secondo colore tramite variabili CSS, risolte dal browser al momento del rendering:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Icone dinamiche [#dynamic-icons]
+
+Un unico componente copre ogni icona e stile. Cambia stile lato server o renderizza nomi di icone provenienti dal database:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` ha valore predefinito `linear`. Nomi o pesi sconosciuti falliscono subito con un'eccezione, invece di renderizzare silenziosamente un output rotto.
+
+## Helper PHP [#php-helper]
+
+Blade Icons espone anche un helper lato PHP, utile fuori dai template (mailable, notifiche, pacchetti):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## Enum PHP [#php-enum]
+
+Ogni icona canonica è disponibile come caso di enum tipizzato, utile con Filament e altre UI basate su PHP:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Asset SVG grezzi [#raw-svg-assets]
+
+Pubblica gli SVG grezzi per usarli come asset statici:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Questi file sono normalizzati per l'uso nei framework: come i componenti, sono forniti senza un `stroke-width` incorporato, quindi un `<img>` autonomo viene renderizzato con la larghezza del tratto predefinita dell'SVG. Preferisci i componenti, oppure `@solar-icons/static` quando ti serve l'immagine grezza con i suoi valori predefiniti.
+
+## Configurazione
+
+Pubblica il file di configurazione per impostare classi o attributi predefiniti applicati a ogni icona:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Gli SVG forniti non hanno intenzionalmente alcun attributo `class`, così una classe passata non può mai duplicarlo. Per puntare a tutte le icone Solar in una volta, imposta qui una classe globale (ad esempio `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Hai trovato un bug nel livello PHP? Aprilo nel [repository
+    blade](https://github.com/solar-icons/blade). Per le richieste di nuove icone e tutto il resto,
+    usa il [repository principale](https://github.com/saoudi-h/solar-icons) così che tutti i feedback restino in un unico
+    posto.
+</Callout>

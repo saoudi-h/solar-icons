@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons per React. Supporta stili dinamici e configurazione globale.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/react` per le applicazioni React standard. Supporta stili dinamici, un contesto di configurazione globale e il rendering lato client e lato server.
+
+```package-install
+@solar-icons/react
+```
+
+## Funzionalità [#features]
+
+- **Cambio di stile in fase di esecuzione**: cambia stile in fase di esecuzione con la prop `weight`.
+- **Stile globale**: definisci gli stili predefiniti con `SolarProvider`.
+- **Compatibile con il tree-shaking**: nel bundle entrano solo le icone che importi.
+- **Pronto per RSC e SSR**: funziona con il rendering lato server (SSR) e i Server Components.
+
+## Utilizzo [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+I componenti icona accettano tutti gli attributi HTML SVG standard oltre alle seguenti props:
+
+| Prop       | Tipo                                                                            | Valore predefinito        | Descrizione                                    |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Imposta il colore dell'icona. Ereditato dal provider.   |
+| `size`     | `string \| number`                                                              | `1em`          | Imposta larghezza e altezza. Ereditate dal provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Imposta lo stile dell'icona. Ereditato dal provider.       |
+| `mirrored` | `boolean`                                                                       | `false`        | Specchia l'icona in orizzontale se `true`.         |
+| `alt`      | `string`                                                                        | `undefined`    | Titolo per l'accessibilità.                           |
+
+---
+
+## Importazioni per categoria [#category-imports]
+
+Importa tutte le icone di una categoria come un unico oggetto:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

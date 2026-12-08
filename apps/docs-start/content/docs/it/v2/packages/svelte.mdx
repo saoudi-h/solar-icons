@@ -1,0 +1,149 @@
+---
+title: Svelte
+description: SolarProvider, useSolar, variabili CSS, duotone e spessore del tratto per Svelte 5.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+
+```package-install
+@solar-icons/svelte
+```
+
+Richiede Svelte 5.0+. Usa le runes (`$props`, `$derived`, `$bindable`).
+
+## Modelli di import [#import-patterns]
+
+```ts
+// Per stile (import nominato, nessun suffisso di stile: lo stile è nel percorso)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Singola icona (export predefinito, più leggera sul dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Di livello superiore (import nominato, suffisso di stile nel nome)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## Utilizzo base [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartColore dell'icona="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## Spessore del tratto [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Le prop del provider supportano il binding bidirezionale (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | CSS Variable                | Fallback       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Il provider non imposta valori predefiniti. Le icone usano questi valori tramite CSS quando non specifichi provider o prop.
+
+## Icone dinamiche [#dynamic-icons]
+
+Il percorso `@solar-icons/svelte/dynamic` esporta icone commutabili a runtime (un singolo componente per icona logica con una prop `weight`):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+Pesi disponibili: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
+
+## useSolar
+
+Devi chiamarlo dentro un `<SolarProvider>`.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Attuale: {solar.color}
+</button>
+```
+
+Mantieni `solar` come singolo oggetto. Leggere `solar.color` è reattivo perché il getter del provider rivaluta la prop a ogni accesso. La destrutturazione (`const { color } = useSolar()`) cattura il valore iniziale e perde la reattività.
+
+## Prop delle icone
+
+| Prop               | Type               | Description            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | Colore dell'icona      |
+| `size`             | `string \| number` | Larghezza e altezza       |
+| `strokeWidth`      | `string \| number` | Spessore del tratto         |
+| `secondaryColor`   | `string`           | Colore di accento duotone |
+| `secondaryOpacity` | `number`           | Opacità dell'accento duotone |
+| `isolated`         | `boolean`          | Ignora il provider     |
+| `alt`              | `string`           | Etichetta di accessibilità |
+
+Tutti gli attributi SVG standard passano all'elemento `<svg>` (`class`, `style`, `data-*`, `role`, `aria-*`, ecc.).
+
+## Variabili CSS
+
+Same as [React](/docs/v2/packages/react#css-variables).
+
+## Classi CSS
+
+Every icon renders with class `solar` plus `solar-{name}-{style}`. See the [React page](/docs/v2/packages/react#css-classes).
+
+## Solo ESM
+
+`@solar-icons/svelte` è disponibile solo in ESM. `require()` non funziona.

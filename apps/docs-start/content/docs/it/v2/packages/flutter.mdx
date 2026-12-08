@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Solar Icons come widget Flutter, generati dal catalogo statico.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Widget statici [#static-widgets]
+
+Ogni icona è fornita con un widget per stile. Lo stile compare nel percorso di import e nel nome del widget, e viene incorporato solo l'SVG di quello stile:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+I barrel degli stili (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) e la radice del pacchetto esportano gli stessi widget con gli stessi nomi.
+
+## Widget dinamici [#dynamic-widgets]
+
+Un widget copre tutte le icone e tutti gli stili quando il nome o lo stile è noto solo a runtime. Incorpora tutti e sei gli SVG: preferisci i widget statici quando lo stile è noto in anticipo:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Ogni widget dinamico espone anche le sue sei varianti. Passane una a `SolarIcon` quando vuoi i dati direttamente:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Tema [#theme]
+
+`SolarProvider` imposta i valori predefiniti per le icone al suo interno. Vincono gli argomenti dell'icona, poi il provider, poi `IconTheme` ambientale. La larghezza del tratto ricade su `1.5`. Anche `style` ricade sul provider, così un unico wrapper può impostare lo stile per tutti i widget dinamici al suo interno; i widget statici disegnano sempre il proprio stile:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+Passa `isolated: true` per ignorare `SolarProvider` e `IconTheme` ambientale e usare i valori predefiniti del pacchetto: 24 px, `#1C274C` e un tratto di 1,5.
+
+## Duotone
+
+`boldDuotone` e `lineDuotone` dipingono un secondo colore sul livello di accento. `secondaryColor` ricade sul colore primario, `secondaryOpacity` su `0.5`:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Nomi deprecati [#deprecated-names]
+
+Le icone rinominate continuano a funzionare tramite typedef `@Deprecated` che puntano al widget canonico:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## Accessibilità [#accessibility]
+
+Passa `semanticLabel` per annunciare l'icona agli screen reader. Le icone senza etichetta sono escluse dalla semantica:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

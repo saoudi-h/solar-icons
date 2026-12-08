@@ -1,0 +1,103 @@
+---
+title: Icone rinominate
+description: Icone rinominate nella v2. I vecchi nomi non vengono più esportati.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+La v2 ha rimosso 37 nomi di icone senza mantenere alias deprecati. Il codice che importa uno di questi vecchi nomi non compila più.
+
+## Ridenominazioni dall'issue #493 [#renames-from-issue-493]
+
+Erano refusi e nomi incoerenti nel sorgente Figma, corretti nella v2.
+
+| Nome precedente             | Nuovo nome                 |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## Ridenominazioni dal shim di compatibilità con la versione precedente della v2 [#renames-from-the-v2-backward-compat-shim]
+
+Erano alias deprecati nella v2 (export `@deprecated` che puntano al nome corretto). La v2 rimuove questi alias.
+
+| Nome precedente | Nuovo nome       |
+| --------------- | ---------------- |
+| `magnifer`      | `magnifier`      |
+| `infinity`      | `infinite`       |
+| `condicioner`   | `conditioner`    |
+| `siderbar`      | `sidebar`        |
+| `plaaylist`     | `playlist`       |
+| `pallete`       | `palette`        |
+| `tuneing`       | `tuning`         |
+| `horizontall`   | `horizontal`     |
+| `minimlistic`   | `minimalistic`   |
+| `spedometer`    | `speedometer`    |
+| `happly`        | `happy`          |
+| `clound`        | `cloud`          |
+| `recive`        | `receive`        |
+| `essentional`   | `essential`      |
+
+## Ridenominazioni per collisione di barrel [#barrel-collision-renames]
+
+Queste icone avevano nomi che finivano con una parola di stile (`bold`, `broken`), il che causava collisioni tra il barrel principale e il barrel dinamico negli auto-import di Nuxt. Sono state rinominate per eliminare l'ambiguità.
+
+| Nome precedente            | Nuovo nome              |
+| -------------------------- | ----------------------- |
+| `bone-broken`              | `bone-fracture`         |
+| `heart-broken`             | `heart-crack`           |
+| `link-broken`              | `unlink`                |
+| `link-broken-minimalistic` | `unlink-minimalistic`   |
+| `text`                     | `text-format`           |
+
+## Normalizzazioni nel catalogo attuale [#current-catalogue-normalizations]
+
+Il catalogo ha poi standardizzato alcuni nomi di famiglia senza rimuovere subito i vecchi export. Le versioni attuali dei pacchetti mantengono questi vecchi nomi come alias deprecati, mentre il codemod li normalizza quando migri il codice dell'applicazione:
+
+| Nome deprecato  | Nome canonico        |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## Migrazione
+
+Nel tuo codice, sostituisci ogni vecchio nome con quello nuovo, sia nel percorso di import sia nel nome del componente.
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```
