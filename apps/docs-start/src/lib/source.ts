@@ -20,6 +20,20 @@ const docs = defineDocs({
     dir: './content/docs',
     docs: {
         async: true,
+        /**
+         * The translation fields of a page. `translatedFrom` is the English
+         * commit the translation was made from, so freshness is a git question
+         * rather than a guess; `reviewed` stays false until a native speaker
+         * has read the page, and the page says so until then.
+         *
+         * Declared here because the default page schema strips what it does not
+         * know, which silently dropped all three.
+         */
+        schema: pageSchema.extend({
+            translatedFrom: z.string().optional(),
+            translatedAt: z.coerce.date().optional(),
+            reviewed: z.boolean().optional(),
+        }),
         postprocess: {
             includeProcessedMarkdown: true,
             extractLinkReferences: true,
