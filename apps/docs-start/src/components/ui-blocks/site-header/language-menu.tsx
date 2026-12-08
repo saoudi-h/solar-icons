@@ -12,6 +12,9 @@ const languageFlags = {
     en: 'circle-flags:gb',
     fr: 'circle-flags:fr',
     es: 'circle-flags:es',
+    'pt-br': 'circle-flags:br',
+    it: 'circle-flags:it',
+    id: 'circle-flags:id',
 } satisfies Record<Locale, string>
 
 function LanguageFlag({ language, className }: { language: Locale; className: string }) {

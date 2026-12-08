@@ -134,3 +134,48 @@ test('the Spanish site prerenders its pages and searches Spanish documentation',
     await result.click()
     await expect(page).toHaveURL(/\/es\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
+
+test('the pt-BR, Italian and Indonesian sites prerender and are in the sitemap', async ({
+    request,
+}) => {
+    const cases = [
+        ['pt-br', 'Como criar'],
+        ['it', 'Come costruire'],
+        ['id', 'Cara Membangun'],
+    ] as const
+    const sitemap = await (await request.get('/sitemap.xml')).text()
+
+    for (const [locale, blogTitle] of cases) {
+        for (const [path, title] of [
+            [`/${locale}`, 'Solar Icons'],
+            [`/${locale}/blog`, 'Blog'],
+            [`/${locale}/blog/build-consistent-icon-system-react`, blogTitle],
+            [`/${locale}/docs/v2/packages/react`, 'React'],
+        ] as const) {
+            const response = await request.get(path)
+            expect(response.status(), path).toBe(200)
+            const html = await response.text()
+            expect(html).toContain(`<html lang="${locale}"`)
+            expect(html).toMatch(new RegExp(`<h1[^>]*>[^<]*${title}`))
+            expect(html).not.toContain('[EN]')
+            expect(sitemap).toContain(`https://solar-icons.dev${path}`)
+        }
+    }
+})
+
+test('the Brazilian Portuguese documentation searches in Portuguese', async ({ page }) => {
+    await page.goto('/pt-br/docs/v2')
+    const search = page.getByRole('combobox', { name: 'Buscar' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /Buscar/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('acessibilidade')
+    const result = page.getByRole('option', { name: /Acessibilidade/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/pt-br\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
