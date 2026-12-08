@@ -1,0 +1,99 @@
+---
+title: Migrasi SolidJS
+description: Tingkatkan @solar-icons/solid ke v2.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) menulis ulang impor Solid yang deterministik dan melaporkan kasus kategori atau namespace yang memerlukan pilihan manual. Tinjau pratinjaunya sebelum mengikuti panduan ini.
+
+## Jalur impor [#import-paths]
+
+**Sebelum:**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**Sesudah (per gaya):**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## Penamaan komponen [#component-naming]
+
+Semua komponen kini menggunakan sufiks `Icon` (misalnya `HomeIcon`, `HeartBoldIcon`). Impor barrel per gaya (`@solar-icons/solid/bold`) menggunakan nama pendek (`HomeIcon`), impor tingkat atas menggunakan nama yang dibedakan (`HomeBoldIcon`).
+
+Impor file tunggal menggunakan ekspor bernama: `@solar-icons/solid/bold/home` mengekspor `HomeIcon`.
+
+## Kedaluwarsa: prop `mirrored` dihapus [#deprecated-mirrored-prop-removed]
+
+v2 menghapus prop `mirrored`. Gunakan CSS `transform: scaleX(-1)` sebagai gantinya.
+
+## Impor kategori dihapus [#category-imports-removed]
+
+**Sebelum:**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Penggunaan:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**Sesudah:**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Penggunaan:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## Baru: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+Mengembalikan `Accessor` Solid. Pertahankan `solar` sebagai satu objek tunggal. Memanggil `solar.color()` mengevaluasi ulang sinyal. Destrukturisasi (`const { color } = useSolar()`) mengambil cuplikan nilai dan kehilangan reaktivitas.
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>Current: {solar.color()}</button>
+}
+```
+
+## Baru: Duotone dan lebar goresan [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## Impor dinamis (opsional) [#dynamic-imports-optional]
+
+Gunakan `@solar-icons/solid/dynamic` hanya ketika Anda mengganti gaya pada saat runtime. Untuk sebagian besar aplikasi, jalur per gaya pada baris sebelumnya adalah pilihan yang tepat.
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+Komponen dinamis membundel keenam gaya. Render satu atau enam, bundlenya sama.

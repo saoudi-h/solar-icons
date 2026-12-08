@@ -1,0 +1,59 @@
+---
+title: Migrasi React Native
+description: Tingkatkan @solar-icons/react-native ke v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat menulis ulang impor React Native yang umum dan melaporkan pola kategori, namespace, dan prop yang tidak didukung. Tinjau pratinjaunya sebelum menerapkan perubahan paket dan API di bawah ini.
+
+## Jalur impor [#import-paths]
+
+**Sesudah:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` selalu berupa angka [#size-is-always-number]
+
+**Sebelum:** `size="32"`  
+**Sesudah:** `size={32}`
+
+## Impor kategori dihapus [#category-imports-removed]
+
+**Sebelum:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**Sesudah:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## Tanpa variabel CSS [#no-css-variables]
+
+Nilai diatasi melalui prop atau SolarProvider (React Context).
+
+## Baru: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## Baru: Duotone dan lebar goresan [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

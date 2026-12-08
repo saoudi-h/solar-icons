@@ -1,0 +1,137 @@
+---
+title: Vue
+description: Solar Icons untuk Vue. Mendukung gaya dinamis dan konfigurasi global.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/vue` dalam aplikasi Vue 3. Paket ini mendukung gaya dinamis, konfigurasi global, dan berfungsi dengan Vue 3 dan Nuxt.
+
+```package-install
+@solar-icons/vue
+```
+
+## Fitur
+
+- **Weight dinamis**: Ubah gaya saat runtime menggunakan prop `weight`.
+- **Gaya global**: Tetapkan gaya default menggunakan `SolarProvider` atau plugin.
+- **Dapat di-tree-shake**: Hanya membundel ikon yang Anda impor.
+- **Siap TypeScript**: Definisi tipe lengkap disertakan.
+
+## Penggunaan
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props
+
+Komponen ikon menerima atribut SVG standar di samping prop berikut:
+
+| Prop       | Tipe                                                                            | Default        | Keterangan                                       |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Menetapkan warna ikon. Diwariskan dari provider.   |
+| `size`     | `string \| number`                                                              | `24`           | Menetapkan lebar dan tinggi. Diwariskan dari provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Menetapkan gaya ikon. Diwariskan dari provider.       |
+| `mirrored` | `boolean`                                                                       | `false`        | Membalik ikon secara horizontal jika `true`.         |
+| `alt`      | `string`                                                                        | `undefined`    | Judul aksesibilitas.                           |
+
+---
+
+## Penggunaan Lanjutan
+
+### Konfigurasi Global dengan `SolarProvider`
+
+Bungkus komponen dengan `SolarProvider` untuk menerapkan pengaturan default:
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Plugin Vue
+
+Sebagai alternatif, konfigurasikan default secara global melalui plugin Vue:
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API
+
+Akses dan ubah pengaturan secara dinamis menggunakan `useSolar`:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Perbesar Ukuran</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### Impor Berdasarkan Kategori
+
+Impor koleksi berdasarkan kategori sebagai satu objek:
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## Integrasi Nuxt
+
+Untuk proyek Nuxt 3, gunakan paket khusus `@solar-icons/nuxt` untuk dukungan impor otomatis.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

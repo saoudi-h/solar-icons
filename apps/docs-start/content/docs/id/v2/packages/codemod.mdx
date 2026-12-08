@@ -1,0 +1,26 @@
+---
+title: Codemod
+description: Migrasi konservatif yang bersifat opt-in dari Solar Icons v1 ke v2.
+icon: glyphs-poly:code
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+## Asisten interaktif [#interactive-assistant]
+
+Mode interaktif mendeteksi framework yang didukung, menanyakan strategi React dan Vue bila relevan, dan memerlukan konfirmasi sebelum menulis berkas.
+
+## Migrasi terprogram [#scripted-migrations]
+
+Gunakan argumen untuk skrip, CI, atau migrasi yang dapat diulang. Perintah ini menampilkan pratinjau perubahan kecuali `--write` disertakan:
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+Lihat [`@solar-icons/codemod`](https://www.npmjs.com/package/@solar-icons/codemod) untuk referensi migrasi lengkap.

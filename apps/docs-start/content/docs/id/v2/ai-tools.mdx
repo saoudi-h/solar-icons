@@ -1,0 +1,107 @@
+---
+title: Alat AI
+description: Cari, periksa, dan gunakan Solar Icons dari terminal, klien MCP, dan agen coding.
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons menyediakan alat lokal untuk pengembang dan agen coding. CLI dan server MCP menggunakan katalog statis yang sama, sehingga nama ikon, gaya, dan cuplikan framework tetap selaras dengan paketnya.
+
+## CLI
+
+Gunakan `@solar-icons/cli` untuk mencari katalog, memeriksa ikon, menghasilkan impor atau SVG, dan mencantumkan kategori serta gaya yang tersedia.
+
+Pasang sebagai dependensi pengembangan:
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+Atau jalankan tanpa menambahkannya ke proyek Anda:
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+Perintah yang berguna:
+
+| Perintah         | Tujuan                                                                |
+| ---------------- | --------------------------------------------------------------------- |
+| `search <query>` | Temukan ikon berdasarkan nama, tag, atau kategori.                    |
+| `get <name>`     | Dapatkan cuplikan impor ikon dan keluaran SVG.                        |
+| `list`           | Cantumkan ikon, secara opsional difilter berdasarkan kategori atau gaya. |
+| `info <name>`    | Tampilkan metadata dan jalur impor untuk ikon.                        |
+| `categories`     | Cantumkan semua kategori katalog.                                     |
+| `styles`         | Cantumkan enam gaya yang tersedia dan token provider.                 |
+| `overview`       | Tampilkan informasi katalog, paket, Figma, dan dokumentasi.           |
+
+Teruskan `--framework` untuk mendapatkan cuplikan khusus framework dan `--json` untuk keluaran yang dapat dibaca mesin:
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+Katalog dibaca secara lokal dari `@solar-icons/static`. Setelah paket terpasang, pencarian tidak memerlukan kunci API atau permintaan jaringan.
+
+## MCP
+
+Gunakan `@solar-icons/mcp` jika klien AI Anda mendukung Model Context Protocol. Server berkomunikasi melalui input dan output standar dan memaparkan katalog tanpa menjalankan layanan web.
+
+Tambahkan server ini ke konfigurasi klien MCP Anda:
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+Server memaparkan alat berikut:
+
+| Alat                    | Tujuan                                                              |
+| ----------------------- | ------------------------------------------------------------------- |
+| `solar_search_icons`    | Cari berdasarkan nama, tag, atau kategori.                          |
+| `solar_get_icon`        | Kembalikan cuplikan impor, URL CDN, dan SVG untuk satu ikon.        |
+| `solar_list_icons`      | Cantumkan ikon, secara opsional difilter berdasarkan kategori.      |
+| `solar_info_icon`       | Tampilkan metadata dan semua jalur impor framework.                 |
+| `solar_overview`        | Kembalikan informasi katalog, paket, Figma, dan dokumentasi.        |
+| `solar_list_categories` | Cantumkan 37 kategori katalog.                                      |
+| `solar_list_styles`     | Cantumkan enam gaya dan token provider.                             |
+
+Jalankan server secara langsung saat menguji penyiapan MCP lokal:
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+Proses ini sengaja senyap pada output standar selain pesan MCP. Gunakan inspektor MCP atau klien Anda untuk memanggil alat-alat tersebut.
+
+## Skills [#skills]
+
+Pasang skill Solar Icons di lingkungan agen coding:
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+Skill ini mengajarkan agen untuk:
+
+- mendeteksi framework dan memilih paket Solar Icons yang cocok;
+- mencari katalog dengan `npx @solar-icons/cli` alih-alih menebak nama ikon;
+- memilih impor gaya statis atau dinamis;
+- menggunakan variabel CSS, `SolarProvider`, prop duotone, dan lebar goresan dengan benar;
+- memuat referensi khusus framework jika impor atau migrasi memerlukan lebih banyak detail.
+
+Sumber dan detail pemasangan tersedia di [skills.sh](https://skills.sh/saoudi-h/solar-icons).
+
+## Migrasi ke v2 [#migrate-to-v2]
+
+Untuk proyek v1 yang sudah ada, gunakan [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod) sebelum panduan migrasi framework. Alat ini mempratinjau perubahan deterministik, mendukung mode interaktif dan JSON, serta melaporkan kasus yang masih memerlukan keputusan manual.

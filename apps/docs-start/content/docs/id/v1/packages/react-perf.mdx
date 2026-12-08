@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons untuk React, dioptimalkan untuk ukuran bundel minimal.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/react-perf` untuk build produksi yang mengutamakan ukuran bundel. Setiap komponen hanya membundel satu gaya ikon.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Fitur
+
+- **Fokus pada performa**: Setiap varian gaya adalah komponen terpisah (misalnya `HomeBold`).
+- **Ukuran bundel minimal**: Tree-shaking menghapus semua gaya yang tidak digunakan dari build.
+- **Siap TypeScript**: Definisi tipe lengkap disertakan.
+
+## Penggunaan
+
+Impor komponen menggunakan gabungan nama dan weight-nya:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Impor Berdasarkan Jalur Gaya
+
+Untuk nama komponen yang lebih bersih, impor dari titik masuk khusus gaya:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props
+
+Komponen ikon menerima atribut SVG HTML standar di samping prop berikut:
+
+| Prop       | Tipe               | Default        | Keterangan                             |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number` | `1em`          | Menetapkan lebar dan tinggi.           |
+| `mirrored` | `boolean`          | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`           | `undefined`    | Judul aksesibilitas.                   |

@@ -1,0 +1,129 @@
+---
+title: Migrasi Vue
+description: Migrasi dari @solar-icons/vue ke v2. Pilih jalur impor per gaya secara default, jalur dinamis untuk pergantian gaya pada saat runtime.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 memisahkan paket ini menjadi dua jalur impor. Pilih jalur yang sesuai dengan penggunaan Anda.
+
+- **Jalur per gaya** (default): satu gaya per komponen, dapat di-tree-shake pada tingkat impor. Gunakan ini untuk sebagian besar aplikasi.
+- **Jalur dinamis**: satu komponen yang membundel keenam gaya dan beralih melalui `weight`. Gunakan hanya ketika Anda mengganti gaya pada saat runtime.
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat memigrasi impor dan template Vue yang deterministik dalam mode pratinjau. Gunakan `--vue-v1-mode static` untuk keluaran per gaya yang direkomendasikan, atau `dynamic` ketika gaya komponen berubah pada saat runtime. Selesaikan penyedia dan perubahan manual yang dilaporkan dengan panduan ini.
+
+## Jalur impor [#import-paths]
+
+Direktori gaya kebab-case.
+
+**Sebelum (pra-v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Sesudah (direkomendasikan — per gaya):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Sesudah (hanya untuk pergantian saat runtime — dinamis):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+Barrel tingkat atas mengekspor nama yang dibedakan:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Penamaan komponen [#component-naming]
+
+Ketika gaya berada dalam jalur impor, nama kehilangan sufiks gaya dan memperoleh sufiks `Icon` (`Home` → `HomeIcon`). Lihat [migrasi React](/docs/v2/migration-to-v2/react#component-naming) untuk aturan penamaan lengkap. Nama ikon yang terpisah juga diganti namanya di v2. Lihat [halaman Penggantian Nama Ikon](/docs/v2/migration-to-v2/icon-renames).
+
+## Impor kategori dihapus [#category-imports-removed]
+
+```js
+// Sebelum — mengimpor seluruh kategori
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Sesudah (direkomendasikan — per gaya):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Sesudah (hanya untuk pergantian saat runtime — dinamis):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## Prop `weight` dihapus [#weight-prop-removed]
+
+Paket tunggal pra-v2 membundel enam gaya per komponen dan beralih melalui `weight`. v2 menghapus `weight` dari jalur per gaya. Jalur dinamis mempertahankannya.
+
+**Sebelum:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Sesudah (direkomendasikan — per gaya, tanpa `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Sesudah (hanya untuk pergantian saat runtime — dinamis, mempertahankan `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## Prop `mirrored` dihapus [#mirrored-prop-removed]
+
+Gunakan CSS `scaleX(-1)` sebagai gantinya.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Prop template Vue menggunakan kebab-case: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone dan lebar goresan [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

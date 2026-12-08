@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, variabel CSS, duotone, dan lebar goresan untuk React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Pola impor [#import-patterns]
+
+```jsx
+// Per gaya (tanpa akhiran gaya dalam nama - gaya ada dalam jalur)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Ikon tunggal (lebih ringan di server dev — menghindari penyelesaian ~8 rb modul)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Tingkat atas (akhiran gaya dalam nama - jalur tidak menentukan gaya)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dinamis (penggantian gaya saat runtime)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Penggunaan dasar [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartWarna ikon="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Gaya BoldDuotone dan LineDuotone menampilkan jalur aksen sekunder. Kendalikan dengan `secondaryColor` dan `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartWarna ikon="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Lebar goresan [#stroke-width]
+
+Ikon Linear, Broken, dan LineDuotone menerima `strokeWidth`. Bawaannya `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Bungkus aplikasi Anda dengan `SolarProvider` untuk menetapkan nilai bawaan. Ikon mewarisi melalui cascade CSS tanpa render ulang.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Provider menetapkan properti khusus CSS pada `<div>` dengan `display: contents`. Mengubah nilai hanya memperbarui pembungkusnya. Ikon tidak dirender ulang.
+
+### Prop provider [#provider-props]
+
+| Prop               | Variabel CSS                | Nilai cadangan       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider tidak menetapkan nilai bawaan. Ikon menggunakan nilai cadangan ini melalui CSS ketika tidak ada provider atau prop yang ditentukan.
+
+## useSolar
+
+Akses dan ubah nilai provider dari komponen turunan mana pun. Harus dipanggil di dalam `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color}</button>
+}
+```
+
+## Prop ikon [#icon-props]
+
+Setiap ikon menerima prop ini ditambah atribut SVG standar (`ref`, `className`, `style`, dll.).
+
+| Prop               | Tipe               | Deskripsi                                           |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | Warna ikon. Menimpa provider.                       |
+| `size`             | `string \| number` | Lebar dan tinggi. Angka menjadi `{n}px`.             |
+| `strokeWidth`      | `string \| number` | Lebar goresan untuk Linear/Broken/LineDuotone.           |
+| `secondaryColor`   | `string`           | Warna aksen duotone.                                 |
+| `secondaryOpacity` | `number`           | Opasitas aksen duotone (0–1).                         |
+| `isolated`         | `boolean`          | Mengabaikan provider. Menggunakan `24px`, `currentColor`, `1.5`. |
+| `alt`              | `string`           | Label aksesibilitas. Menampilkan `<title>` dalam SVG.        |
+
+## Ikon dinamis [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+Prop `weight` menerima `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## Variabel CSS [#css-variables]
+
+Ikon menyelesaikan penataan melalui properti khusus CSS.
+
+| Variabel                    | Peran                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | Warna isian dan goresan                      |
+| `--solar-size`              | Lebar dan tinggi                           |
+| `--solar-stroke-width`      | Lebar goresan untuk Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Warna sekunder untuk gaya duotone         |
+| `--solar-secondary-opacity` | Opasitas sekunder untuk gaya duotone       |
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon ditampilkan dengan dua kelas:
+
+| Kelas                  | Deskripsi                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar`                | Ada pada setiap ikon. Gunakan untuk penataan global.             |
+| `solar-{name}-{style}` | Khusus untuk ikon dan gayanya (mis. `solar-heart-bold`). |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Khusus ESM [#esm-only]
+
+`@solar-icons/react` khusus ESM. `require()` tidak berfungsi. Gunakan sintaks `import` atau `await import()`. Semua paket V2 mengikuti konvensi ini.

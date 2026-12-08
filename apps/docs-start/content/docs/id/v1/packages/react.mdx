@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons untuk React. Mendukung gaya dinamis dan konfigurasi global.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/react` untuk aplikasi React standar. Paket ini mendukung gaya dinamis, konteks konfigurasi global, dan rendering klien/server.
+
+```package-install
+@solar-icons/react
+```
+
+## Fitur
+
+- **Weight dinamis**: Ubah gaya saat runtime menggunakan prop `weight`.
+- **Gaya global**: Tetapkan gaya default menggunakan `SolarProvider`.
+- **Dapat di-tree-shake**: Hanya membundel ikon yang Anda impor.
+- **Siap RSC & SSR**: Berfungsi dengan Server-Side Rendering (SSR) dan Server Components.
+
+## Penggunaan
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props
+
+Komponen ikon menerima semua atribut SVG HTML standar di samping prop berikut:
+
+| Prop       | Tipe                                                                            | Default        | Keterangan                                      |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Menetapkan warna ikon. Diwariskan dari provider. |
+| `size`     | `string \| number`                                                              | `1em`          | Menetapkan lebar dan tinggi. Diwariskan dari provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Menetapkan gaya ikon. Diwariskan dari provider. |
+| `mirrored` | `boolean`                                                                       | `false`        | Membalik ikon secara horizontal jika `true`.    |
+| `alt`      | `string`                                                                        | `undefined`    | Judul aksesibilitas.                            |
+
+---
+
+## Impor Berdasarkan Kategori
+
+Impor semua ikon dalam sebuah kategori sebagai satu objek:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

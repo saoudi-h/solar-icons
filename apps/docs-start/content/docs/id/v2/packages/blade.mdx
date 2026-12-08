@@ -1,0 +1,110 @@
+---
+title: Laravel Blade
+description: Solar Icons untuk tampilan Laravel Blade, didukung oleh Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Pemasangan
+
+Solar Icons Blade menggunakan [Blade Icons](https://github.com/driesvints/blade-icons) di balik layar. Silakan merujuk pada berkas README Blade Icons untuk fungsi tambahan seperti caching dan atribut bawaan. Dengan lebih dari 8.000 SVG yang disertakan, kami sangat menyarankan mengaktifkan [caching ikon](https://github.com/driesvints/blade-icons#icon-caching).
+
+## Ikon statis [#static-icons]
+
+Ikon tersedia dalam enam gaya (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) sebagai komponen Blade mandiri yang dikompilasi menjadi SVG sebaris:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Sertakan kelas dan gaya sebaris seperti komponen Blade lainnya:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Atur ukuran ikon dengan `width`/`height` dan sesuaikan goresan ikon dengan `stroke-width`:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Gaya duotone (`bold-duotone`, `line-duotone`) mengekspos warna kedua melalui variabel CSS, yang diselesaikan browser pada waktu render:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Ikon dinamis [#dynamic-icons]
+
+Satu komponen mencakup setiap ikon dan gaya. Beralihlah gaya di sisi server atau render nama ikon yang berasal dari basis data:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` secara bawaan bernilai `linear`. Nama atau bobot yang tidak dikenal akan gagal segera dengan pengecualian, alih-alih merender keluaran yang rusak secara diam-diam.
+
+## Pembantu PHP [#php-helper]
+
+Blade Icons juga mengekspos pembantu sisi PHP, yang berguna di luar templat (mailables, notifikasi, paket):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## Enum PHP [#php-enum]
+
+Setiap ikon kanonis tersedia sebagai kasus enum bertipe, yang berguna dengan Filament dan UI berbasis PHP lainnya:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Aset SVG mentah [#raw-svg-assets]
+
+Publikasikan SVG mentah untuk menggunakannya sebagai aset statis:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Berkas-berkas ini dinormalkan untuk penggunaan framework: seperti komponennya, berkas-berkas ini disertakan
+tanpa `stroke-width` bawaan, sehingga `<img>` mandiri akan dirender dengan lebar goresan bawaan SVG.
+Utamakan komponen, atau `@solar-icons/static` bila Anda membutuhkan karya seni mentah dengan nilai bawaannya sendiri.
+
+## Konfigurasi
+
+Publikasikan berkas konfigurasi untuk menetapkan kelas atau atribut bawaan yang diterapkan ke setiap ikon:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    SVG yang disertakan sengaja tidak membawa atribut `class`, sehingga kelas yang diserahkan tidak akan pernah menggandakannya. Untuk menyasar semua ikon Solar sekaligus, tetapkan kelas global di sini (misalnya `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Menemukan bug di lapisan PHP? Buka di [repositori blade](https://github.com/solar-icons/blade). Untuk permintaan ikon baru dan segala sesuatu lainnya,
+    gunakan [repositori utama](https://github.com/saoudi-h/solar-icons) agar semua umpan balik tetap berada di satu
+    tempat.
+</Callout>

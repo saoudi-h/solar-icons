@@ -1,0 +1,109 @@
+---
+title: Angular
+description: Komponen berbasis signals untuk Solar Icons. Dioptimalkan untuk Angular 17+ dengan tree-shaking asli.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Gunakan `@solar-icons/angular` untuk mengintegrasikan ikon Solar ke dalam aplikasi Angular 17+. Dibangun dengan Signals dan Standalone Components.
+
+## Instalasi
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## Usage
+
+### Komponen
+
+Impor komponen ikon individual:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## Rendering Dinamis
+
+Untuk pencarian saat runtime atau pergantian nama dinamis, gunakan direktif `SolarIcon`.
+
+### 1. Daftarkan ikon
+
+Daftarkan ikon agar dapat dicari secara dinamis:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. Render ikon dinamis
+
+Impor `SolarIcon` dan berikan nama atau kelas komponen ke `solarIcon`:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Pencarian berdasarkan nama yang terdaftar -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Referensi kelas langsung -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="Peringatan IDE">
+    Angular mungkin memperingatkan bahwa komponen tidak digunakan (`NG8113`) saat mereferensikan kelas secara langsung.
+    Anda dapat mengabaikan peringatan ini dengan aman.
+</Callout>
+
+## Input & Props
+
+Komponen ikon mendukung input berikut:
+
+| Input      | Tipe               | Default          | Keterangan                                  |
+| ---------- | ------------------ | ---------------- | ------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | Piksel atau satuan CSS (misalnya `32`, `'2rem'`). |
+| `color`    | `string`           | `'currentColor'` | Nilai warna CSS.                            |
+| `alt`      | `string`           | `undefined`      | Menambahkan `<title>` dan label aksesibilitas. |
+| `mirrored` | `boolean`          | `false`          | Membalik ikon secara horizontal.             |
+
+Saat `alt` ditetapkan, komponen me-render tag `<title>` untuk pembaca layar. Jika tidak, nilai default-nya adalah `aria-hidden="true"`.
+
+## Pemilih Atribut
+
+Paket ini menargetkan SVG menggunakan pemilih atribut (misalnya `solarHeartBold` pada `<svg>`), bukan tag pembungkus khusus.
+
+```html
+<!-- Elemen SVG asli -->
+<svg solarHeartBold [size]="24" />
+```
+
+Hal ini menjaga pohon DOM tetap bersih, memungkinkan penargetan CSS secara langsung, dan menghindari overhead elemen pembungkus.

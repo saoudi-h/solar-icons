@@ -1,0 +1,201 @@
+---
+title: Angular
+description: SolarProvider, useSolar, variabel CSS, duotone, dan lebar goresan untuk Angular 17+.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+Komponen standalone dengan input berbasis sinyal. Nama komponen PascalCase berawalan `Solar` dengan pemilih atribut pada `<svg>`.
+
+## Pola impor [#import-patterns]
+
+```ts
+// Tingkat atas (semua ikon + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Ikon dinamis
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## Komponen statis [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## Lebar goresan [#stroke-width]
+
+Gaya Linear, LineDuotone, dan Broken mendukung `strokeWidth`:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+Bungkus subpohon untuk membagikan gaya ikon melalui properti kustom CSS:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| Input              | Variabel CSS                | Cadangan        |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+Provider tidak menetapkan nilai bawaan. Ikon kembali ke nilai-nilai ini melalui CSS bila provider atau input tidak ditentukan.
+
+## useSolar
+
+Panggil `useSolar()` di dalam komponen yang merupakan **keturunan** dari `<solar-provider>` untuk mengakses status provider. Provider harus menjadi leluhur dalam templat, bukan anak.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+Komponen yang menggunakan `useSolar()` harus diproyeksikan ke dalam `<solar-provider>` (providerlah yang membungkusnya):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+Tetapkan nilai bawaan dengan properti `<solar-provider>`. Di komponen anak, bacalah dari `useSolar()` dan tulislah kepadanya **hanya** sebagai respons terhadap peristiwa pengguna. Penulisan awal di konstruktor anak akan ditimpa oleh input provider. Hindarilah.
+</Callout>
+
+## Ikon dinamis [#dynamic-icons]
+
+Dua fitur pelengkap berbagi nama ini tetapi memecahkan masalah yang berbeda.
+
+### Komponen multi-gaya [#multi-style-components]
+
+Impor komponen yang menggabungkan keenam gaya dan beralih melalui `weight`. Gunakan secara langsung dalam templat Anda. Tidak perlu direktif.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+Tersedia dari `@solar-icons/angular/dynamic` (barrel) atau `@solar-icons/angular/dynamic/home` (tunggal).
+
+### Rendering dinamis dengan `SolarIcon` [#dynamic-rendering-with-solaricon]
+
+Direktif `SolarIcon` membuat ikon pada waktu runtime dari kelas komponen atau nama terdaftar. Gunakan bila ikon yang akan dirender hanya diketahui pada waktu runtime (berbasis data, CMS, konfigurasi pengguna).
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| Penggunaan                    | Impor           | Memerlukan registri |
+| ----------------------------- | --------------- | ------------------- |
+| `[solarIcon]="SomeClass"`     | Referensi kelas | Tidak               |
+| `solarIcon="'RegisterName'"`  | Nama string     | `provideSolarIcons` |
+
+`SolarIcon` menerima `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel`, dan `titleAttr`. Semuanya diteruskan ke ikon yang dibuat. Menghapus input (menetapkannya ke `undefined`) mengatur ulang ikon ke nilai bawaannya.
+
+## Properti ikon [#icon-props]
+
+| Input              | Tipe               | Keterangan                                       |
+| ------------------ | ------------------ | ------------------------------------------------ |
+| `color`            | `string`           | Warna ikon                                       |
+| `size`             | `string \| number` | Lebar dan tinggi                                 |
+| `strokeWidth`      | `string \| number` | Lebar goresan                                    |
+| `secondaryColor`   | `string`           | Warna aksen duotone                              |
+| `secondaryOpacity` | `number`           | Opasitas aksen duotone                           |
+| `isolated`         | `boolean`          | Mengabaikan provider                             |
+| `alt`              | `string`           | Label aksesibilitas. Merender `<title>` di SVG.  |
+| `ariaLabel`        | `string`           | Atribut `aria-label`                             |
+| `titleAttr`        | `string`           | Teks `<title>` eksplisit                         |
+
+Input Angular menggunakan camelCase. Ikatlah dalam templat dengan `[strokeWidth]="2"`, bukan `[stroke-width]`.
+
+## Variabel CSS [#css-variables]
+
+Ikon membaca dari properti kustom CSS bila input eksplisit dihilangkan:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon dirender dengan kelas `solar` ditambah `solar-{kebab-name}-{style}`. Misalnya, `SolarHeartBold` dirender dengan `solar solar-heart-bold`.
+
+## Khusus ESM [#esm-only]
+
+`@solar-icons/angular` khusus ESM.

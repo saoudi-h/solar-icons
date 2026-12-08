@@ -1,0 +1,128 @@
+---
+title: Migrasi Svelte
+description: Tingkatkan @solar-icons/svelte ke v2.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat menulis ulang impor Svelte yang umum dan melaporkan sintaks kategori warisan untuk migrasi manual. Jalankan pratinjaunya sebelum menerapkan perubahan Svelte 5 dan API di bawah ini.
+
+## Persyaratan [#requirements]
+
+v2 memerlukan Svelte 5.0+ (runes). Jika Anda menggunakan Svelte 4, tingkatkan Svelte terlebih dahulu.
+
+## Jalur impor [#import-paths]
+
+Direktori kebab-case, ekstensi `.svelte` pada impor ikon tunggal:
+
+**Sebelum:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**Sesudah (ikon tunggal):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**Sesudah (barrel per gaya):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**Sesudah (tingkat atas):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## Penamaan komponen [#component-naming]
+
+Semua komponen kini menggunakan sufiks `Icon` (misalnya `HomeIcon`, `HeartBoldIcon`). Impor barrel per gaya (`@solar-icons/svelte/bold`) menggunakan nama pendek (`HomeIcon`), impor tingkat atas menggunakan nama yang dibedakan (`HomeBoldIcon`).
+
+Impor file tunggal menggunakan ekspor default (konvensi Svelte). Ganti PascalCase dengan kebab-case: `@solar-icons/svelte/bold/home` (ekstensi `.svelte` diatasi secara otomatis).
+
+## Impor kategori dihapus [#category-imports-removed]
+
+**Sebelum:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**Sesudah:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## Kedaluwarsa: prop `mirrored` dihapus [#deprecated-mirrored-prop-removed]
+
+v2 menghapus prop `mirrored`. Gunakan CSS `transform: scaleX(-1)` sebagai gantinya.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Red</button>
+```
+
+Harus dipanggil di dalam `<SolarProvider>`. Pertahankan `solar` sebagai satu objek tunggal; membaca `solar.color` bersifat reaktif. Destrukturisasi mengambil cuplikan nilai dan kehilangan reaktivitas.
+
+## Impor dinamis [#dynamic-imports]
+
+Ikon yang dapat diganti pada saat runtime melalui `@solar-icons/svelte/dynamic`. Gunakan ini hanya ketika Anda mengganti gaya pada saat runtime. Untuk sebagian besar aplikasi, jalur per gaya pada baris sebelumnya adalah pilihan yang tepat.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+Komponen dinamis membundel keenam gaya. Render satu atau enam, bundlenya sama.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Prop penyedia bersifat `$bindable()` untuk pengikatan dua arah.
+
+## Kaskade variabel CSS [#css-variable-cascade]
+
+`SolarProvider` menetapkan properti kustom CSS pada `<div style="display: contents">` pembungkus. Ikon membaca nilai-nilai ini melalui fallback `var()`. Anda dapat menimpa nilai apa pun pada elemen induk:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## Duotone dan lebar goresan [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

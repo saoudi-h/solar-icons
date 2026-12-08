@@ -1,0 +1,40 @@
+---
+title: Memilih Paket
+description: Bandingkan paket Solar Icons standar dan yang dioptimalkan untuk performa.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Beberapa paket framework tersedia dalam dua varian: **Standar** dan **Performa** (`-perf`).
+
+---
+
+## Perbandingan
+
+| Fitur                    | Paket Standar                | Paket Performa (`-perf`)            |
+| ------------------------ | ---------------------------- | ----------------------------------- |
+| **Gaya Dinamis**         | ✅ Ya                        | ❌ Tidak                            |
+| **Ukuran Bundel**        | Lebih besar                  | ✅ Lebih kecil                      |
+| **Konfigurasi Global**   | ✅ Ya                        | ❌ Tidak                            |
+| **Kasus Penggunaan Utama** | Pengembangan, gaya dinamis | Produksi, aplikasi kritis performa |
+
+---
+
+## Cara Kerjanya
+
+- **Paket standar** membundel keenam gaya di dalam setiap komponen. Anda dapat mengganti gaya saat runtime menggunakan prop `weight`, atau mengonfigurasi nilai default secara global menggunakan context provider.
+- **Paket performa** hanya membundel satu gaya per komponen (misalnya `HomeBold`). Gaya yang tidak digunakan dihilangkan melalui tree-shaking dan dikeluarkan dari build.
+
+---
+
+## Contoh React
+
+- `@solar-icons/react`: Paket standar. Semua gaya tersedia dalam setiap ikon. Mendukung konfigurasi global.
+- `@solar-icons/react-perf`: Paket performa. Setiap ikon mencakup satu gaya saja, sehingga ukuran bundel minimal.
+
+[**Dokumentasi @solar-icons/react →**](/docs/v1/packages/react)  
+[**Dokumentasi @solar-icons/react-perf →**](/docs/v1/packages/react)

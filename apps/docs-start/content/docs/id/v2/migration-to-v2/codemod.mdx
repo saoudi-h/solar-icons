@@ -1,0 +1,118 @@
+---
+title: Codemod v2
+description: Pratinjau dan terapkan migrasi sumber yang konservatif dari Solar Icons v1 ke v2.
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod` membantu memindahkan proyek dari v1 ke v2. Alat ini menulis ulang impor dan nama komponen yang deterministik, lalu melaporkan pola yang memerlukan keputusan manual. Alat ini merupakan alat bantu migrasi, bukan jaminan bahwa setiap aplikasi telah termigrasi sepenuhnya.
+
+<Callout type="warn" title="Tinjau diff migrasi">
+    Codemod tidak dapat membuktikan bahwa suatu aplikasi berperilaku dengan benar. Jalankan dari
+    working tree yang bersih, periksa diff-nya, lalu jalankan pemeriksaan tipe, pengujian, dan build produksi Anda.
+</Callout>
+
+## Migrasi proyek [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### Pratinjau migrasi
+
+        Jalankan codemod dari akar proyek Anda. Jalankan pertama bersifat hanya-baca: alat ini mencetak file yang akan diubah dan setiap diagnostik.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### Terapkan perubahan yang telah ditinjau
+
+        Tambahkan `--write` hanya setelah meninjau pratinjau. Commit atau stash pekerjaan Anda terlebih dahulu agar diff yang dihasilkan tetap mudah diperiksa.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### Pasang dan verifikasi v2
+
+        Pasang dependensi v2, hapus paket seperti `@solar-icons/react-perf` yang tidak lagi ada di v2, dan jalankan pemeriksaan proyek Anda.
+    </Step>
+
+</Steps>
+
+Perintah ini memindai file sumber aplikasi dan mengabaikan folder hasil generasi dan dependensi seperti `node_modules`, `dist`, dan `.git`.
+
+## Gunakan asisten interaktif [#use-the-interactive-assistant]
+
+Saat melakukan migrasi secara manual, biarkan asisten mendeteksi proyek dan memandu pilihan. Asisten hanya meminta strategi React atau Vue ketika framework tersebut ada, dan meminta konfirmasi sebelum menulis file.
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+Untuk skrip dan CI, gunakan argumen sebagai gantinya. Direktori posisional bersifat opsional, `--cwd` tetap tersedia untuk skrip yang sudah ada, dan `--json` menulis laporan yang dapat dibaca mesin.
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## Pilih mode migrasi [#choose-the-migration-mode]
+
+Komponen React dan Vue v1 dapat menjadi impor v2 per gaya atau impor v2 dinamis.
+
+- `--react-v1-mode static` adalah default. Nilai `weight` literal menjadi impor per gaya, yang hanya menyimpan gaya tersebut dalam bundle.
+- `--react-v1-mode dynamic` mempertahankan komponen ikon dinamis dan prop `weight`-nya. Pilih ini ketika gaya benar-benar berubah pada saat runtime.
+- `--vue-v1-mode static` dan `--vue-v1-mode dynamic` memberikan pilihan yang sama untuk Vue.
+
+Sebagai contoh, migrasi React statis mengubah ini:
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+menjadi ini:
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## Apa yang dapat dimigrasi [#what-it-can-migrate]
+
+Codemod memiliki adapter untuk React, React-Perf, React Native, Vue, Nuxt, Svelte, Solid, dan Angular. Alat ini menangani penggantian nama ikon yang diketahui, jalur impor v1 yang umum, konsolidasi paket React-Perf, konfigurasi `namePrefix` Nuxt, dan pemilih Angular yang deterministik dalam template sebaris dan template eksternal yang dapat diatasi.
+
+Alat ini juga memperbarui rentang paket v1 yang cocok dalam `package.json`. Pasang paket v2 setelahnya, lalu hapus paket seperti `@solar-icons/react-perf` yang tidak lagi ada di v2.
+
+## Tinjau setiap diagnostik [#review-every-diagnostic]
+
+Beberapa pola v1 tidak memiliki padanan v2 yang aman tunggal. Codemod menyerahkan keputusan tersebut kepada Anda dan mencetak peringatan dengan file, baris, dan kolom. Perhatikan khususnya:
+
+- impor kategori dan namespace yang dapat menyertakan jauh lebih banyak ikon daripada yang dimaksudkan;
+- penyedia dan API konteks yang desain v2-nya berbeda dari v1;
+- gaya yang bergantung pada runtime saat menggunakan mode statis;
+- prop `mirrored` yang telah dihapus;
+- template Angular yang tidak dapat diatasi dari sumber komponennya.
+
+Gunakan panduan migrasi framework untuk menyelesaikan kasus-kasus tersebut secara manual. Codemod dengan sengaja lebih memilih peringatan yang jelas daripada menebak dan diam-diam mengubah perilaku aplikasi.
+
+## Verifikasi hasil [#verify-the-result]
+
+Pelaksanaan codemod yang berhasil bukanlah pengganti verifikasi tingkat aplikasi. Periksa template, penyedia, penggunaan komponen dinamis, dan ukuran bundle dalam proyek yang menggunakannya.
+
+## Panduan framework [#framework-guides]
+
+Ikuti [panduan migrasi](/docs/v2/migration-to-v2) yang sesuai setelah proses otomatis selesai. Panduan tersebut mendokumentasikan perubahan API dan langkah manual untuk setiap framework.

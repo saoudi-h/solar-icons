@@ -1,0 +1,119 @@
+---
+title: Nuxt
+description: Modul Nuxt Solar Icons. Mendukung impor otomatis dan konfigurasi global.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/nuxt` untuk mengintegrasikan ikon Solar ke dalam aplikasi Nuxt 3+. Paket ini membungkus `@solar-icons/vue` untuk mengaktifkan impor otomatis, konfigurasi global, dan optimasi SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Fitur
+
+- **Impor otomatis**: Ikon terdaftar sebagai komponen Vue global dengan awalan opsional.
+- **Gaya global**: Tetapkan prop default langsung dalam `nuxt.config.ts`.
+- **Optimasi SSR**: Sudah dikonfigurasi untuk server-side rendering Nuxt 3.
+
+## Konfigurasi
+
+Konfigurasikan opsi dalam `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Awalan komponen (default: 'Solar')
+        autoImport: true, // Impor otomatis semua ikon (default: true)
+        provider: true, // Aktifkan konteks provider global (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Penggunaan
+
+### Komponen Impor Otomatis
+
+Dengan impor otomatis aktif, render ikon secara langsung menggunakan nama berawalan (default: `Solar` + Kategori + NamaIkon):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Impor Manual
+
+Anda juga dapat mengimpor secara manual menggunakan alias jalur:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Alias yang tersedia:
+
+- `#solar-icons` - Mengekspor komponen Vue.
+- `#solar-icons/lib` - Mengekspor utilitas (misalnya `SolarProvider`, `useSolar`).
+- `#solar-icons/category` - Mengekspor set ikon berdasarkan kategori.
+
+### Composition API
+
+Baca atau perbarui pengaturan default secara dinamis:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props
+
+Komponen ikon menerima atribut SVG standar di samping prop berikut:
+
+| Prop       | Tipe                                                                            | Default        | Keterangan                             |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number`                                                              | `24`           | Menetapkan lebar dan tinggi.           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Menetapkan gaya ikon.                  |
+| `mirrored` | `boolean`                                                                       | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Judul aksesibilitas.                   |

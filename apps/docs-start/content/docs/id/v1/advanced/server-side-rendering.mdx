@@ -1,0 +1,55 @@
+---
+title: Server-Side Rendering (SSR)
+description: Gunakan Solar Icons dalam lingkungan SSR seperti Next.js atau Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Paket `@solar-icons/react` mendukung rendering sisi klien dan sisi server.
+
+<Callout title="Catatan">
+    Panduan ini berlaku untuk `@solar-icons/react`. Paket `@solar-icons/react-perf` berfungsi dengan SSR
+    secara langsung tanpa konfigurasi tambahan.
+</Callout>
+
+## Titik Masuk Standar vs. SSR
+
+Paket `@solar-icons/react` menyediakan dua titik masuk:
+
+1. **`@solar-icons/react`**: Titik masuk standar. Menggunakan React Context API (`SolarProvider` dan `useSolar`) untuk mengelola gaya default. Komponen-komponen ini menggunakan direktif `"use client"` agar kompatibel dengan Next.js App Router.
+2. **`@solar-icons/react/ssr`**: Titik masuk SSR khusus. Komponen tidak menggunakan React Context API dan tetap sebagai Server Components (tanpa direktif `"use client"`).
+
+### Mengapa Perbedaannya?
+
+React Server Components tidak dapat menggunakan Context API. Titik masuk `/ssr` mengekspor komponen tanpa state yang membaca prop secara langsung. Hal ini menjaga build server tetap ramping dan dapat diprediksi.
+
+---
+
+## Penggunaan Next.js App Router
+
+Jika Anda menggunakan `SolarProvider`, render-lah dalam komponen klien. Untuk ikon individual, gunakan impor standar.
+
+Untuk me-render ikon sebagai Server Components murni tanpa JavaScript sisi klien, impor dari `/ssr`:
+
+```jsx
+// Render di server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### Kapan Menggunakan `@solar-icons/react/ssr`
+
+- Anda me-render ikon di server dan tidak menggunakan `SolarProvider` untuk gaya global.
+- Anda ingin meminimalkan JavaScript sisi klien.

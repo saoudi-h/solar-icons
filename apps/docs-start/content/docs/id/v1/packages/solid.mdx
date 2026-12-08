@@ -1,0 +1,114 @@
+---
+title: Solid
+description: Komponen SolidJS untuk Solar Icons.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/solid` dalam aplikasi SolidJS. Paket ini memiliki komponen reaktif yang dioptimalkan untuk ukuran bundel minimal.
+
+```package-install
+@solar-icons/solid
+```
+
+## Fitur
+
+- **Siap SolidJS**: Reaktivitas dioptimalkan.
+- **Dapat di-tree-shake**: Hanya membundel ikon yang Anda impor.
+- **Siap TypeScript**: Definisi tipe lengkap disertakan.
+
+## Penggunaan
+
+Impor ikon dari suatu gaya dan gunakan sebagai komponen Solid:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props
+
+Komponen ikon menerima atribut SVG standar di samping prop berikut:
+
+| Prop       | Tipe               | Default        | Keterangan                             |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number` | `1em`          | Menetapkan lebar dan tinggi.           |
+| `mirrored` | `boolean`          | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`           | `undefined`    | Judul aksesibilitas.                   |
+
+---
+
+## Pola Impor
+
+### Impor Berdasarkan Gaya
+
+Impor semua ikon dalam suatu gaya:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+Gaya yang tersedia: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Impor Berdasarkan Kategori
+
+Impor ikon dalam sebuah kategori:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### Impor Komponen Langsung
+
+Impor komponen individual secara langsung:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## Komponen IconBase
+
+Gunakan `IconBase` untuk membuat ikon khusus:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

@@ -1,0 +1,103 @@
+---
+title: Penggantian Nama Ikon
+description: Ikon yang diganti namanya di v2. Nama lama tidak lagi diekspor.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 menghapus 37 nama ikon tanpa mempertahankan alias kedaluwarsa. Kode yang mengimpor salah satu nama lama akan gagal dikompilasi.
+
+## Penggantian nama dari isu #493 [#renames-from-issue-493]
+
+Ini adalah kesalahan ketik dan penamaan yang tidak konsisten dalam sumber Figma, diperbaiki di v2.
+
+| Nama lama                    | Nama baru                   |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`               |
+| `magic-stick-3`             | `magic-wand-3`               |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## Penggantian nama dari shim kompatibilitas mundur v2 [#renames-from-the-v2-backward-compat-shim]
+
+Ini adalah alias kedaluwarsa di v2 (ekspor `@deprecated` yang menunjuk ke nama yang benar). v2 menghapus alias tersebut.
+
+| Nama lama      | Nama baru       |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Penggantian nama akibat tabrakan barrel [#barrel-collision-renames]
+
+Ikon-ikon ini memiliki nama yang diakhiri kata gaya (`bold`, `broken`), yang menyebabkan tabrakan penamaan antara barrel utama dan barrel dinamis dalam impor otomatis Nuxt. Diganti namanya untuk menghilangkan ambiguitas.
+
+| Nama lama                   | Nama baru              |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## Normalisasi katalog saat ini [#current-catalogue-normalizations]
+
+Katalog kemudian menstandardisasi beberapa nama keluarga tanpa langsung menghapus ekspor lama. Rilis paket saat ini mempertahankan nama lama ini sebagai alias kedaluwarsa, sementara codemod menormalisasikannya ketika memigrasi kode aplikasi:
+
+| Nama kedaluwarsa | Nama kanonis       |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## Migrasi
+
+Dalam basis kode Anda, ganti setiap nama lama dengan nama baru dalam jalur impor dan nama komponen.
+
+```jsx
+// Sebelum
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// Sesudah
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Sebelum
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// Sesudah
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

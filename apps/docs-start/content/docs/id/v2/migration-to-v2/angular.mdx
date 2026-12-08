@@ -1,0 +1,147 @@
+---
+title: Migrasi Angular
+description: Tingkatkan @solar-icons/angular ke v2.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat mengganti nama impor dan pemilih Angular yang deterministik dalam template sebaris atau template eksternal yang dapat diatasi. Alat ini melaporkan template dan perubahan API yang tidak dapat disimpulkan dengan aman, yang harus Anda lengkapi dengan panduan ini.
+
+## Komponen standalone [#standalone-components]
+
+Komponen v2 bersifat standalone. Komponen tersebut sudah bersifat standalone sebelum v2. Tidak perlu penghapusan modul.
+
+## Nama komponen [#component-names]
+
+v2 menggunakan impor PascalCase berawalan `Solar` dengan sufiks gaya. Sebelum v2, ikon menggunakan nama bersufiks gaya tanpa awalan.
+
+**Sebelum (pra-v2):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**Sesudah (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 menambahkan `<solar-provider>` untuk berbagi gaya melalui properti kustom CSS:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+API yang digerakkan oleh komponen anak untuk komponen di dalam `<solar-provider>`:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+Tetapkan default dengan prop `<solar-provider>`. Dalam komponen anak, baca dari `useSolar()` dan tulis ke sana **hanya** sebagai respons terhadap peristiwa pengguna. Penulisan awal dalam konstruktor anak akan ditimpa oleh input penyedia. Hindari itu.
+</Callout>
+
+## Duotone dan lebar goresan [#duotone-and-stroke-width]
+
+v2 menambahkan dukungan duotone dan kontrol lebar goresan untuk gaya linear:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## Input tambahan [#additional-inputs]
+
+Ikon v2 menerima input tambahan:
+
+| Input              | Tipe               | Deskripsi                       |
+| ------------------ | ------------------ | --------------------------------- |
+| `strokeWidth`      | `string \| number` | Lebar goresan (hanya gaya linear) |
+| `secondaryColor`   | `string`           | Warna aksen duotone              |
+| `secondaryOpacity` | `number`           | Opasitas aksen duotone            |
+| `isolated`         | `boolean`          | Mengabaikan variabel CSS penyedia    |
+| `alt`              | `string`           | Label aksesibilitas               |
+| `ariaLabel`        | `string`           | Atribut `aria-label`            |
+| `titleAttr`        | `string`           | Teks `<title>` eksplisit           |
+
+Sebelum v2, hanya `size`, `color`, `alt`, dan `mirrored` yang tersedia.
+
+## Perenderan dinamis (pra-v2) [#dynamic-rendering-pre-v2]
+
+Direktif `SolarDynamicIcon` lama + registri `provideSolarIcons` masih tersedia, diganti namanya menjadi `SolarIcon`. Berfungsi identik. Daftarkan ikon berdasarkan nama, lalu render berdasarkan string atau referensi kelas.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## Komponen dinamis multi-gaya [#multi-style-dynamic-components]
+
+v2 menambahkan komponen multi-gaya yang membundel semua 6 gaya dalam satu komponen dan beralih melalui input `weight`.
+
+Impor dari titik masuk baru `@solar-icons/angular/dynamic`:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+Gunakan secara langsung dalam template:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+Komponen-komponen ini independen dari `SolarIcon`. Tidak perlu direktif, registri, atau penyedia.
+
+### Mana yang dipilih [#which-to-choose]
+
+| Kebutuhan                                     | Solusi                                             |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Satu gaya, satu file, bundle minimal      | Komponen statis (`SolarHomeBold`)                   |
+| Ganti gaya pada saat runtime pada ikon yang diketahui | Komponen multi-gaya (`SolarHome` dari `./dynamic`) |
+| Ikon dari API / CMS / konfigurasi pengguna       | Direktif `SolarIcon` + `provideSolarIcons`          |
+
+## Kelas CSS [#css-classes]
+
+v2 menambahkan kelas CSS dasar `solar` ditambah varian per ikon `solar-{kebab}-{style}` pada setiap ikon:
+
+```html
+<svg solarHomeBold></svg>
+<!-- dirender dengan: class="solar solar-home-bold" -->
+```
+
+Sebelum v2, ikon tidak memiliki kelas CSS.
