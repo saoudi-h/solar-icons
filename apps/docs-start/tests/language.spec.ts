@@ -32,7 +32,12 @@ test('the header language menu keeps the current page and explorer query', async
     expect(flagMasks).toHaveLength(3)
     expect(new Set(flagMasks).size).toBe(flagMasks.length)
 
+    // The documentation keeps its own layout: no site header above it, and the
+    // menu sits in the sidebar footer, next to GitHub and the theme switch.
+    await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/fr/docs/v2/packages/react#import-patterns')
+    await expect(page.locator('[data-site-header]')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Changer de langue/ })).toHaveCount(1)
     await page.getByRole('button', { name: /Changer de langue/ }).click()
     await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveAttribute(
         'href',
@@ -74,8 +79,8 @@ test('the French site prerenders its pages and searches French documentation', a
     await expect(async () => {
         if (!(await search.isVisible())) {
             await page
-                .locator('[data-site-header]')
-                .getByRole('button', { name: 'Rechercher' })
+                .getByRole('button', { name: /Rechercher/ })
+                .first()
                 .click()
         }
         await expect(search).toBeVisible({ timeout: 1_000 })
