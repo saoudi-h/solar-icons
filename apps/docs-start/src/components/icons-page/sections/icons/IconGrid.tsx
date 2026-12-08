@@ -82,8 +82,8 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     const [, setDisplayedIcons] = useAtom<IconData[]>(displayedIconsAtom)
     const setFilteredIcons = useSetAtom(filteredIconsAtom)
     const filteredIcons = useMemo(
-        () => searchIcons({ keyword, categories: [], origin }),
-        [keyword, origin]
+        () => searchIcons({ keyword, categories: [], origin, locale }),
+        [keyword, origin, locale]
     )
     const [viewMode, setViewMode] = useViewModeURL()
     const [urlCategory] = useCategoryURL()

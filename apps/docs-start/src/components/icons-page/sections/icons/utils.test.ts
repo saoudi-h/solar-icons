@@ -45,4 +45,18 @@ describe('compact explorer catalogue', () => {
         }
         expect(searchIcons({ keyword: '   ' })).toEqual(getAllIcons())
     })
+
+    it('finds a category in the language shown and keeps the English identifier', () => {
+        const french = searchIcons({ keyword: 'dossiers', locale: 'fr' })
+
+        // The explorer shows "Dossiers", so the word has to find something.
+        expect(french.length).toBeGreaterThan(0)
+        expect(french.every(icon => icon.category === 'folders')).toBe(true)
+
+        // The slug is what the package exports, so it still answers in French.
+        expect(searchIcons({ keyword: 'folders', locale: 'fr' }).length).toBeGreaterThan(0)
+
+        // And English has no reason to answer to the French word.
+        expect(searchIcons({ keyword: 'dossiers', locale: 'en' })).toEqual([])
+    })
 })
