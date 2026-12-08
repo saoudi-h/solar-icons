@@ -18,6 +18,7 @@ export type Glossary = Record<string, string | string[]>
 const loaders: Record<Locale, () => Promise<Glossary>> = {
     en: () => Promise.resolve({}),
     fr: () => import('./fr').then(module => module.tagGlossaryFr),
+    es: () => import('./es').then(module => module.tagGlossaryEs),
 }
 
 /** Glossaries already fetched, by locale. */

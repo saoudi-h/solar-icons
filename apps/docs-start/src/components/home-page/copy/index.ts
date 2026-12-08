@@ -20,6 +20,7 @@ export type { HomeCopy }
 const loaders: Record<Locale, () => Promise<{ default: HomeCopy }>> = {
     en: () => import('./en'),
     fr: () => import('./fr'),
+    es: () => import('./es'),
 }
 
 const pending = new Map<Locale, Promise<HomeCopy>>()

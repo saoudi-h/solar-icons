@@ -11,6 +11,7 @@ import { cn } from '~/lib/utils'
 const languageFlags = {
     en: 'circle-flags:gb',
     fr: 'circle-flags:fr',
+    es: 'circle-flags:es',
 } satisfies Record<Locale, string>
 
 function LanguageFlag({ language, className }: { language: Locale; className: string }) {
