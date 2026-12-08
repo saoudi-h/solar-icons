@@ -9,11 +9,12 @@ import {
 import { DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page'
 import { use } from 'react'
 
+import { LanguageSelect } from '~/components/docs/language-select'
 import { DocsRate } from '~/components/docs/rate'
 import { TocActiveMarker } from '~/components/docs/toc-active-marker'
 import { useMDXComponents } from '~/components/mdx'
 import { VersionBanner } from '~/components/version-banner'
-import { languages } from '~/lib/i18n'
+import { languageNames, languages, type Locale } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
 import { docsOptions } from '~/lib/layout-options'
 import { localizePageTree } from '~/lib/page-tree'
@@ -89,6 +90,37 @@ function alternatesOf(page: DocPage): Array<{ hreflang: string; path: string }> 
     return alternates
 }
 
+/** Slugs of the documentation root, the entry point a locale without this page offers. */
+const DOCS_ROOT_SLUGS = ['v2']
+
+export type LanguageTarget = {
+    locale: Locale
+    name: string
+    url: string
+    /** False when the locale has no page here and links to its documentation root instead. */
+    translated: boolean
+}
+
+/**
+ * Languages the selector offers on a page.
+ *
+ * A locale that has not translated the page links to its own documentation
+ * root: the selector must never lead to a 404, and a reader who does not read
+ * English is better served by a translated entry point than by nothing. A
+ * locale with neither this page nor a root is left out, since it would have
+ * nothing to show.
+ */
+export function languageTargetsOf(page: DocPage): LanguageTarget[] {
+    return languages.flatMap((locale): LanguageTarget[] => {
+        const name = languageNames[locale]
+        const translated = getDocPage(page.slugs, locale)
+        if (translated) return [{ locale, name, url: translated.url, translated: true }]
+
+        const root = getDocPage(DOCS_ROOT_SLUGS, locale)
+        return root ? [{ locale, name, url: root.url, translated: false }] : []
+    })
+}
+
 /**
  * Head of a documentation page, shared by the English route and the localized
  * one. `page.url` already carries the locale prefix, so nothing here has to know
@@ -146,6 +178,9 @@ export function DocsPageView({ page }: { page: DocPage }) {
                             markdownUrl={markdownUrl}
                             githubUrl={`https://github.com/saoudi-h/solar-icons/blob/main/apps/docs-start/content/docs/${page.path}`}
                         />
+                        <div className="ml-auto">
+                            <LanguageSelect targets={languageTargetsOf(page)} locale={locale} />
+                        </div>
                     </div>
                     <DocsBody>
                         <TocActiveMarker />
