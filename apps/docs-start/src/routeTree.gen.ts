@@ -13,6 +13,7 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as ApiSearchRouteImport } from './routes/api-search'
 import { Route as BlogRssXmlRouteImport } from './routes/blog-rss-xml'
+import { Route as FrBlogRssXmlRouteImport } from './routes/fr-blog-rss-xml'
 import { Route as LlmsFullTxtRouteImport } from './routes/llms-full-txt'
 import { Route as LlmsTxtRouteImport } from './routes/llms-txt'
 import { Route as SitemapXmlRouteImport } from './routes/sitemap-xml'
@@ -22,8 +23,13 @@ import { Route as DocsSplatRouteImport } from './routes/docs/$'
 import { Route as LangDocsSplatRouteImport } from './routes/$lang/docs/$'
 import { Route as SiteBlogIndexRouteImport } from './routes/_site/blog/index'
 import { Route as SiteBlogSplatRouteImport } from './routes/_site/blog/$'
+import { Route as SiteFrIndexRouteImport } from './routes/_site/fr/index'
+import { Route as SiteFr404RouteImport } from './routes/_site/fr/404'
+import { Route as SiteFrIconsRouteImport } from './routes/_site/fr/icons'
 import { Route as DocsPathMdxRouteImport } from './routes/docs/$path.mdx'
 import { Route as LlmsPageDocsSplatRouteImport } from './routes/llms-page/docs/$'
+import { Route as SiteFrBlogIndexRouteImport } from './routes/_site/fr/blog/index'
+import { Route as SiteFrBlogSplatRouteImport } from './routes/_site/fr/blog/$'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -42,6 +48,11 @@ const ApiSearchRoute = ApiSearchRouteImport.update({
 const BlogRssXmlRoute = BlogRssXmlRouteImport.update({
   id: '/blog-rss-xml',
   path: '/blog-rss-xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrBlogRssXmlRoute = FrBlogRssXmlRouteImport.update({
+  id: '/fr-blog-rss-xml',
+  path: '/fr-blog-rss-xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsFullTxtRoute = LlmsFullTxtRouteImport.update({
@@ -89,6 +100,21 @@ const SiteBlogSplatRoute = SiteBlogSplatRouteImport.update({
   path: '/blog/$',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteFrIndexRoute = SiteFrIndexRouteImport.update({
+  id: '/fr/',
+  path: '/fr/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFr404Route = SiteFr404RouteImport.update({
+  id: '/fr/404',
+  path: '/fr/404',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFrIconsRoute = SiteFrIconsRouteImport.update({
+  id: '/fr/icons',
+  path: '/fr/icons',
+  getParentRoute: () => SiteRoute,
+} as any)
 const DocsPathMdxRoute = DocsPathMdxRouteImport.update({
   id: '/docs/$path/mdx',
   path: '/docs/$path/mdx',
@@ -99,12 +125,23 @@ const LlmsPageDocsSplatRoute = LlmsPageDocsSplatRouteImport.update({
   path: '/llms-page/docs/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteFrBlogIndexRoute = SiteFrBlogIndexRouteImport.update({
+  id: '/fr/blog/',
+  path: '/fr/blog/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFrBlogSplatRoute = SiteFrBlogSplatRouteImport.update({
+  id: '/fr/blog/$',
+  path: '/fr/blog/$',
+  getParentRoute: () => SiteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/': typeof SiteIndexRoute
   '/api-search': typeof ApiSearchRoute
   '/blog-rss-xml': typeof BlogRssXmlRoute
+  '/fr-blog-rss-xml': typeof FrBlogRssXmlRoute
   '/llms-full-txt': typeof LlmsFullTxtRoute
   '/llms-txt': typeof LlmsTxtRoute
   '/sitemap-xml': typeof SitemapXmlRoute
@@ -112,14 +149,20 @@ export interface FileRoutesByFullPath {
   '/docs/$': typeof DocsSplatRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/blog/$': typeof SiteBlogSplatRoute
+  '/fr/404': typeof SiteFr404Route
+  '/fr/icons': typeof SiteFrIconsRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
   '/blog/': typeof SiteBlogIndexRoute
+  '/fr/': typeof SiteFrIndexRoute
+  '/fr/blog/$': typeof SiteFrBlogSplatRoute
+  '/fr/blog/': typeof SiteFrBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/api-search': typeof ApiSearchRoute
   '/blog-rss-xml': typeof BlogRssXmlRoute
+  '/fr-blog-rss-xml': typeof FrBlogRssXmlRoute
   '/llms-full-txt': typeof LlmsFullTxtRoute
   '/llms-txt': typeof LlmsTxtRoute
   '/sitemap-xml': typeof SitemapXmlRoute
@@ -128,9 +171,14 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/blog/$': typeof SiteBlogSplatRoute
+  '/fr/404': typeof SiteFr404Route
+  '/fr/icons': typeof SiteFrIconsRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
   '/blog': typeof SiteBlogIndexRoute
+  '/fr': typeof SiteFrIndexRoute
+  '/fr/blog/$': typeof SiteFrBlogSplatRoute
+  '/fr/blog': typeof SiteFrBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -138,6 +186,7 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/api-search': typeof ApiSearchRoute
   '/blog-rss-xml': typeof BlogRssXmlRoute
+  '/fr-blog-rss-xml': typeof FrBlogRssXmlRoute
   '/llms-full-txt': typeof LlmsFullTxtRoute
   '/llms-txt': typeof LlmsTxtRoute
   '/sitemap-xml': typeof SitemapXmlRoute
@@ -146,9 +195,14 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/_site/blog/$': typeof SiteBlogSplatRoute
+  '/_site/fr/404': typeof SiteFr404Route
+  '/_site/fr/icons': typeof SiteFrIconsRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
+  '/_site/fr/': typeof SiteFrIndexRoute
+  '/_site/fr/blog/$': typeof SiteFrBlogSplatRoute
+  '/_site/fr/blog/': typeof SiteFrBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -157,6 +211,7 @@ export interface FileRouteTypes {
     | '/'
     | '/api-search'
     | '/blog-rss-xml'
+    | '/fr-blog-rss-xml'
     | '/llms-full-txt'
     | '/llms-txt'
     | '/sitemap-xml'
@@ -164,14 +219,20 @@ export interface FileRouteTypes {
     | '/docs/$'
     | '/$lang/docs/$'
     | '/blog/$'
+    | '/fr/404'
+    | '/fr/icons'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
     | '/blog/'
+    | '/fr/'
+    | '/fr/blog/$'
+    | '/fr/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
     | '/api-search'
     | '/blog-rss-xml'
+    | '/fr-blog-rss-xml'
     | '/llms-full-txt'
     | '/llms-txt'
     | '/sitemap-xml'
@@ -180,15 +241,21 @@ export interface FileRouteTypes {
     | '/'
     | '/$lang/docs/$'
     | '/blog/$'
+    | '/fr/404'
+    | '/fr/icons'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
     | '/blog'
+    | '/fr'
+    | '/fr/blog/$'
+    | '/fr/blog'
   id:
     | '__root__'
     | '/404'
     | '/_site'
     | '/api-search'
     | '/blog-rss-xml'
+    | '/fr-blog-rss-xml'
     | '/llms-full-txt'
     | '/llms-txt'
     | '/sitemap-xml'
@@ -197,9 +264,14 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/$lang/docs/$'
     | '/_site/blog/$'
+    | '/_site/fr/404'
+    | '/_site/fr/icons'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
     | '/_site/blog/'
+    | '/_site/fr/'
+    | '/_site/fr/blog/$'
+    | '/_site/fr/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -207,6 +279,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   ApiSearchRoute: typeof ApiSearchRoute
   BlogRssXmlRoute: typeof BlogRssXmlRoute
+  FrBlogRssXmlRoute: typeof FrBlogRssXmlRoute
   LlmsFullTxtRoute: typeof LlmsFullTxtRoute
   LlmsTxtRoute: typeof LlmsTxtRoute
   SitemapXmlRoute: typeof SitemapXmlRoute
@@ -244,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/blog-rss-xml'
       fullPath: '/blog-rss-xml'
       preLoaderRoute: typeof BlogRssXmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr-blog-rss-xml': {
+      id: '/fr-blog-rss-xml'
+      path: '/fr-blog-rss-xml'
+      fullPath: '/fr-blog-rss-xml'
+      preLoaderRoute: typeof FrBlogRssXmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms-full-txt': {
@@ -309,6 +389,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteBlogSplatRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/fr/': {
+      id: '/_site/fr/'
+      path: '/fr'
+      fullPath: '/fr/'
+      preLoaderRoute: typeof SiteFrIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/fr/404': {
+      id: '/_site/fr/404'
+      path: '/fr/404'
+      fullPath: '/fr/404'
+      preLoaderRoute: typeof SiteFr404RouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/fr/icons': {
+      id: '/_site/fr/icons'
+      path: '/fr/icons'
+      fullPath: '/fr/icons'
+      preLoaderRoute: typeof SiteFrIconsRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/docs/$path/mdx': {
       id: '/docs/$path/mdx'
       path: '/docs/$path/mdx'
@@ -323,6 +424,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsPageDocsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/fr/blog/': {
+      id: '/_site/fr/blog/'
+      path: '/fr/blog'
+      fullPath: '/fr/blog/'
+      preLoaderRoute: typeof SiteFrBlogIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/fr/blog/$': {
+      id: '/_site/fr/blog/$'
+      path: '/fr/blog/$'
+      fullPath: '/fr/blog/$'
+      preLoaderRoute: typeof SiteFrBlogSplatRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
@@ -330,14 +445,24 @@ interface SiteRouteChildren {
   SiteIconsRoute: typeof SiteIconsRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteBlogSplatRoute: typeof SiteBlogSplatRoute
+  SiteFr404Route: typeof SiteFr404Route
+  SiteFrIconsRoute: typeof SiteFrIconsRoute
   SiteBlogIndexRoute: typeof SiteBlogIndexRoute
+  SiteFrIndexRoute: typeof SiteFrIndexRoute
+  SiteFrBlogSplatRoute: typeof SiteFrBlogSplatRoute
+  SiteFrBlogIndexRoute: typeof SiteFrBlogIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteIconsRoute: SiteIconsRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteBlogSplatRoute: SiteBlogSplatRoute,
+  SiteFr404Route: SiteFr404Route,
+  SiteFrIconsRoute: SiteFrIconsRoute,
   SiteBlogIndexRoute: SiteBlogIndexRoute,
+  SiteFrIndexRoute: SiteFrIndexRoute,
+  SiteFrBlogSplatRoute: SiteFrBlogSplatRoute,
+  SiteFrBlogIndexRoute: SiteFrBlogIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
@@ -347,6 +472,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   ApiSearchRoute: ApiSearchRoute,
   BlogRssXmlRoute: BlogRssXmlRoute,
+  FrBlogRssXmlRoute: FrBlogRssXmlRoute,
   LlmsFullTxtRoute: LlmsFullTxtRoute,
   LlmsTxtRoute: LlmsTxtRoute,
   SitemapXmlRoute: SitemapXmlRoute,

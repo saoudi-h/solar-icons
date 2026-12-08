@@ -4,6 +4,24 @@
 - Scope: `apps/docs-start` content, routing, search, typography
 - Provenance: session discussion 2026-12-08, triggered by translated pages surfacing a DOM crash (#772); revised after an independent review (Claude Opus 5.5, Antigravity)
 
+## Site-wide French revision (2026-12-08)
+
+The maintainer superseded the documentation-only scope and pilot rollout. French
+now covers the home page, icon explorer, blog and both documentation versions.
+English keeps its existing URLs, and French uses corresponding paths under
+`/fr`. The shared header owns the language menu and keeps the current path,
+query and anchor. There are no translation notices or language suffixes in the
+sidebar. Translation provenance and freshness remain repository tooling.
+
+The Fumadocs link adapter resolves site links in the active locale. Technical
+identifiers, package names, code snippets and heading IDs are shared across
+locales. Fumadocs' static search export indexes both languages and the provider
+passes the current locale. The per-page Markdown output follows the page
+language. The root machine-readable `llms.txt` and `llms-full.txt` remain
+English entry points. Additional locale batches are outside this revision.
+
+The original decision follows for historical context.
+
 ## Context
 
 The site is English only. Visitors already translate it with the browser, which is how the crash in #772 was found: page translation rewrote the DOM under React.

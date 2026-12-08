@@ -3,7 +3,7 @@ import { pageSchema } from 'fumadocs-core/source/schema'
 import { defineCollections, defineDocs } from 'fumadocs-mdx/macro'
 import { z } from 'zod'
 
-import { i18n } from './i18n'
+import { i18n, type Locale } from './i18n'
 import {
     type IconifyFrameworkIcon,
     iconifyIcons,
@@ -20,20 +20,6 @@ const docs = defineDocs({
     dir: './content/docs',
     docs: {
         async: true,
-        /**
-         * The translation fields of a page. `translatedFrom` is the English
-         * commit the translation was made from, so freshness is a git question
-         * rather than a guess; `reviewed` stays false until a native speaker
-         * has read the page, and the page says so until then.
-         *
-         * Declared here because the default page schema strips what it does not
-         * know, which silently dropped all three.
-         */
-        schema: pageSchema.extend({
-            translatedFrom: z.string().optional(),
-            translatedAt: z.coerce.date().optional(),
-            reviewed: z.boolean().optional(),
-        }),
         postprocess: {
             includeProcessedMarkdown: true,
             extractLinkReferences: true,
@@ -42,20 +28,33 @@ const docs = defineDocs({
     },
 })
 
+const blogPageSchema = pageSchema.extend({
+    author: z.string(),
+    date: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    image: z.string().optional(),
+    imageWidth: z.number().int().positive().optional(),
+    imageHeight: z.number().int().positive().optional(),
+    featured: z.boolean().default(false),
+    status: z.enum(['draft', 'published']).default('published'),
+})
+
 const blog = defineCollections({
     type: 'doc',
     dir: './content/blog',
     async: true,
-    schema: pageSchema.extend({
-        author: z.string(),
-        date: z.coerce.date(),
-        tags: z.array(z.string()).optional(),
-        image: z.string().optional(),
-        imageWidth: z.number().int().positive().optional(),
-        imageHeight: z.number().int().positive().optional(),
-        featured: z.boolean().default(false),
-        status: z.enum(['draft', 'published']).default('published'),
-    }),
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
+const frenchBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-fr',
+    async: true,
+    schema: blogPageSchema,
     postprocess: {
         includeProcessedMarkdown: true,
         extractLinkReferences: true,
@@ -83,3 +82,12 @@ export const blogSource = loader({
     baseUrl: '/blog',
     source: blog.toFumadocsSource(),
 })
+
+const frenchBlogSource = loader({
+    baseUrl: '/fr/blog',
+    source: frenchBlog.toFumadocsSource(),
+})
+
+export function blogSourceFor(locale: Locale) {
+    return locale === 'fr' ? frenchBlogSource : blogSource
+}

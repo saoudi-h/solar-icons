@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { SVGProps } from 'react'
 import icons from '~generated/icons.json'
 
@@ -32,6 +32,7 @@ const bundledIcons = icons as Record<string, BundledIcon>
  * the build when a name is missing from the bundle.
  */
 export function Icon({ icon, className, width, height, ...props }: IconProps) {
+    const id = useId()
     const bundled = typeof icon === 'string' ? bundledIcons[icon] : icon
     const [fetched, setFetched] = useState<BundledIcon | null>(null)
 
@@ -68,6 +69,11 @@ export function Icon({ icon, className, width, height, ...props }: IconProps) {
     const data = bundled ?? fetched
     if (!data) return null
 
+    // Mask and gradient IDs must be unique when an icon is rendered more than once.
+    const body = data.body
+        .replace(/(\sid=")([^"]+)"/g, `$1${id}-$2"`)
+        .replace(/(url\(#|href="#)([^")]+)/g, `$1${id}-$2`)
+
     const collection = typeof icon === 'string' ? icon.slice(0, icon.indexOf(':')) : undefined
 
     return (
@@ -81,7 +87,7 @@ export function Icon({ icon, className, width, height, ...props }: IconProps) {
             width={width ?? '1em'}
             height={height ?? '1em'}
             viewBox={`${data.left} ${data.top} ${data.width} ${data.height}`}
-            dangerouslySetInnerHTML={{ __html: data.body }}
+            dangerouslySetInnerHTML={{ __html: body }}
             {...props}
         />
     )

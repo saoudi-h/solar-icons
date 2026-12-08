@@ -14,8 +14,10 @@ import {
 } from '~/components/ui/drawer'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { iconsCopy } from '../../copy'
 import { ColorSwatch } from './ColorSwatch'
 import {
     activeCategoryAtom,
@@ -48,6 +50,7 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
     className,
     stretch = false,
 }) => {
+    const copy = iconsCopy[useSiteLocale()].appearance
     const [weight] = useStyleURL()
     const themeDefaults = useThemeDefaultColors()
     const {
@@ -76,8 +79,8 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
     return (
         <div className={cn('flex items-center gap-1.5', stretch && 'flex-wrap', className)}>
             <GeometryControl
-                label="Size"
-                tooltip="Icon size, also the density of the grid"
+                label={copy.size}
+                tooltip={copy.sizeTip}
                 value={size}
                 onChange={setSize}
                 min={16}
@@ -87,8 +90,8 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
                 className={slider}
             />
             <GeometryControl
-                label="Stroke"
-                tooltip="Stroke width (line styles)"
+                label={copy.stroke}
+                tooltip={copy.strokeTip}
                 value={strokeWidth}
                 onChange={setStrokeWidth}
                 min={0.5}
@@ -100,16 +103,24 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
                 disabled={!hasStroke}
                 className={slider}
             />
-            <ColorSwatch label="Primary color" color={color} setColor={setColor} />
             <ColorSwatch
-                label="Duotone color"
+                label={copy.primaryColor}
+                hexLabel={copy.hexValue(copy.primaryColor)}
+                copyLabel={copy.copyColor(copy.primaryColor)}
+                color={color}
+                setColor={setColor}
+            />
+            <ColorSwatch
+                label={copy.duotoneColor}
+                hexLabel={copy.hexValue(copy.duotoneColor)}
+                copyLabel={copy.copyColor(copy.duotoneColor)}
                 color={duotoneColor}
                 setColor={setSecondaryColor}
                 disabled={!isDuotone}
             />
             <GeometryControl
-                label="Opacity"
-                tooltip="Opacity of the duotone shape"
+                label={copy.opacity}
+                tooltip={copy.opacityTip}
                 value={duotoneOpacity}
                 onChange={setSecondaryOpacity}
                 min={0}
@@ -134,6 +145,7 @@ const AppearanceControls: React.FC<{ className?: string; stretch?: boolean }> = 
  * them. Search never leaves the bar.
  */
 export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawerExtras }) => {
+    const copy = iconsCopy[useSiteLocale()]
     const ready = useShowcaseReady()
     const [filteredCount] = useAtom(filteredCountAtom)
     const [keyword, setKeyword] = useSearchKeyword()
@@ -185,14 +197,14 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
                 <button
                     type="button"
                     onClick={reset}
-                    aria-label="Reset filters"
+                    aria-label={copy.appearance.reset}
                     data-vaul-no-drag
                     className={ICON_BUTTON}>
                     <RestartIcon className="size-4 scale-x-[-1]" isolated />
                 </button>
             </TooltipTrigger>
             <TooltipContent>
-                <p>Reset search and appearance</p>
+                <p>{copy.appearance.resetTip}</p>
             </TooltipContent>
         </Tooltip>
     )
@@ -222,14 +234,14 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
                         <PopoverTrigger asChild>
                             <button
                                 type="button"
-                                aria-label="Appearance"
+                                aria-label={copy.appearance.button}
                                 className={cn(ICON_BUTTON, 'max-md:hidden xl:hidden')}>
                                 <Tuning2Icon className="size-4" isolated />
                             </button>
                         </PopoverTrigger>
                     </TooltipTrigger>
                     <TooltipContent>
-                        <p>Size, stroke and colors</p>
+                        <p>{copy.appearance.buttonTip}</p>
                     </TooltipContent>
                 </Tooltip>
                 <PopoverContent
@@ -252,7 +264,7 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
                 <DrawerTrigger asChild>
                     <button
                         type="button"
-                        aria-label="Filters and appearance"
+                        aria-label={copy.appearance.drawerButton}
                         className={cn(ICON_BUTTON, 'md:hidden')}>
                         <Tuning2Icon className="size-4" isolated />
                     </button>
@@ -271,7 +283,7 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
                     )}
                     style={{ '--initial-transform': 'calc(100% + 8px)' } as React.CSSProperties}>
                     <DrawerHeader className="px-1 pt-1 pb-3">
-                        <DrawerTitle>Filters and appearance</DrawerTitle>
+                        <DrawerTitle>{copy.appearance.drawerTitle}</DrawerTitle>
                     </DrawerHeader>
                     <div className="flex flex-col gap-2">
                         <StylePicker

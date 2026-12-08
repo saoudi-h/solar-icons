@@ -4,39 +4,46 @@ import { ArrowRightUpIcon } from '@solar-icons/react/dynamic/arrow-right-up'
 import React from 'react'
 
 import { Link } from '~/components/ui/link'
+import { localizePath } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
+import { useSiteLocale } from '~/lib/use-site-locale'
 
-const tools = [
+import { homeCopy } from '../../copy'
+
+const TOOLS = [
     {
+        key: 'mcp',
         name: 'MCP',
         packageName: '@solar-icons/mcp',
-        description: 'Direct catalog access for Cursor, Claude, and coding agents.',
         icon: 'bxl:mcp',
         href: '/docs/v2/ai-tools#mcp',
     },
     {
+        key: 'skill',
         name: 'Skill',
         packageName: 'solar-icons',
-        description: 'Framework-aware import rules and accurate icon matching.',
         icon: 'material-symbols:code',
         href: '/docs/v2/ai-tools#skills',
     },
     {
+        key: 'cli',
         name: 'CLI',
         packageName: '@solar-icons/cli',
-        description: 'Instant terminal search and framework snippet generation.',
         icon: 'grommet-icons:cli',
         href: '/docs/v2/ai-tools#cli',
     },
 ] as const
 
 export const AiToolsCards = () => {
+    const locale = useSiteLocale()
+    const copy = homeCopy[locale].aiTools.cards
+
     return (
         <div className="flex flex-col justify-center gap-7 md:pl-6">
-            {tools.map(tool => (
+            {TOOLS.map(tool => (
                 <Link
                     key={tool.name}
-                    href={tool.href}
+                    href={localizePath(tool.href, locale)}
                     className="group flex items-start gap-4 transition-all duration-150">
                     <div
                         className="
@@ -61,7 +68,7 @@ export const AiToolsCards = () => {
                             </span>
                         </div>
                         <p className="mt-1 text-sm/relaxed text-muted-foreground">
-                            {tool.description}
+                            {copy[tool.key]}
                         </p>
                     </div>
 

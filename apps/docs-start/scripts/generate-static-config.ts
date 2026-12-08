@@ -12,7 +12,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { i18n } from '../src/lib/i18n'
-import { appRoot, collectDocsPaths } from './docs-paths'
+import { appRoot } from './docs-paths'
 
 const publicDir = path.join(appRoot, 'public')
 
@@ -23,16 +23,12 @@ await mkdir(publicDir, { recursive: true })
 
 /**
  * The markdown pages, the search index and the XML feeds are prerendered
- * files. Cloudflare guesses the type from the extension, so the ones that
- * need another type get an explicit rule.
- *
- * The markdown pages are listed one by one: a `/docs/*` rule would also
- * catch the HTML pages of the same directory.
+ * files. Match Markdown by extension so the HTML keeps its default type and
+ * the number of rules stays independent of how many pages we publish.
  */
 const headers = [
-    ...collectDocsPaths().map(
-        docsPath => `/docs/${docsPath}.mdx\n  Content-Type: text/markdown; charset=utf-8`
-    ),
+    '/*.mdx\n  Content-Type: text/markdown; charset=utf-8',
+    '/fr/blog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8',
     '/api/search\n  Content-Type: application/json; charset=utf-8',
     '/sitemap.xml\n  Content-Type: application/xml; charset=utf-8',
     '/blog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8',
@@ -62,6 +58,7 @@ const defaultLocaleDocs = `/${i18n.defaultLanguage}/docs`
 
 const redirects = [
     '/docs /docs/v2 308',
+    '/fr/docs /fr/docs/v2 308',
     `${defaultLocaleDocs} /docs 301`,
     `${defaultLocaleDocs}/* /docs/:splat 301`,
 ]

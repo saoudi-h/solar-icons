@@ -8,8 +8,10 @@ import { useEffect, useState, type FC } from 'react'
 import { toast } from 'sonner'
 
 import type { IconStyle } from '~/generated/icon-chunk-loaders'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { iconsCopy } from '../../../copy'
 import {
     DEFAULT_VALUES,
     useSelectedIcon,
@@ -114,6 +116,7 @@ async function renderToCanvas(
 }
 
 export const Actions: FC = () => {
+    const copy = iconsCopy[useSiteLocale()].actions
     const selectedIcon = useSelectedIcon()
     const [weight] = useStyleURL()
     const {
@@ -168,10 +171,10 @@ export const Actions: FC = () => {
             const svgText = await fetchSvgText(selectedIcon.name, styleSlug)
             const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' })
             fileSaver.saveAs(blob, `${selectedIcon.name}-${styleSlug}.svg`)
-            toast.success('SVG downloaded')
+            toast.success(copy.svgDownloaded)
         } catch (error) {
             console.error('SVG download error:', error)
-            toast.error('Failed to download SVG')
+            toast.error(copy.svgDownloadFailed)
         }
     }
 
@@ -188,10 +191,10 @@ export const Actions: FC = () => {
             } else {
                 await navigator.clipboard.writeText(await source)
             }
-            toast.success('SVG copied to clipboard')
+            toast.success(copy.svgCopied)
         } catch (error) {
             console.error('SVG copy error:', error)
-            toast.error('Failed to copy SVG')
+            toast.error(copy.svgCopyFailed)
         }
     }
 
@@ -205,10 +208,10 @@ export const Actions: FC = () => {
             )
             if (!blob) throw new Error('PNG blob creation failed')
             fileSaver.saveAs(blob, `${selectedIcon.name}-${styleSlug}.png`)
-            toast.success('PNG downloaded')
+            toast.success(copy.pngDownloaded)
         } catch (error) {
             console.error('PNG download error:', error)
-            toast.error('Failed to generate PNG')
+            toast.error(copy.pngDownloadFailed)
         }
     }
 
@@ -224,10 +227,10 @@ export const Actions: FC = () => {
                     )
             )
             await navigator.clipboard.write([new ClipboardItem({ 'image/png': image })])
-            toast.success('PNG copied to clipboard')
+            toast.success(copy.pngCopied)
         } catch (error) {
             console.error('PNG copy error:', error)
-            toast.error('Failed to copy PNG')
+            toast.error(copy.pngCopyFailed)
         }
     }
 
@@ -236,10 +239,10 @@ export const Actions: FC = () => {
     const handleShare = async () => {
         try {
             await navigator.clipboard.writeText(window.location.href)
-            toast.success('Link copied to clipboard')
+            toast.success(copy.linkCopied)
         } catch (error) {
             console.error('Share error:', error)
-            toast.error('Failed to copy link')
+            toast.error(copy.linkCopyFailed)
         }
     }
 
@@ -269,7 +272,7 @@ export const Actions: FC = () => {
                   disabled:pointer-events-none disabled:opacity-50
                 ">
                 <CopyIcon size={15} isolated />
-                Copy SVG
+                {copy.copySvg}
             </button>
             <button
                 type="button"
@@ -278,13 +281,13 @@ export const Actions: FC = () => {
                 onClick={() => void run('copy-png', handleCopyPNG)}
                 className={cn(secondary, 'col-span-3')}>
                 <CopyIcon size={15} isolated />
-                Copy PNG
+                {copy.copyPng}
             </button>
             <button
                 type="button"
                 disabled={busy !== null}
                 aria-busy={busy === 'svg'}
-                aria-label="Get SVG"
+                aria-label={copy.downloadSvg}
                 onClick={() => void run('svg', handleDownloadSVG)}
                 className={cn(secondary, 'col-span-2')}>
                 <DownloadMinimalisticIcon size={15} isolated />
@@ -294,7 +297,7 @@ export const Actions: FC = () => {
                 type="button"
                 disabled={busy !== null}
                 aria-busy={busy === 'png'}
-                aria-label="Get PNG"
+                aria-label={copy.downloadPng}
                 onClick={() => void run('png', handleDownloadPNG)}
                 className={cn(secondary, 'col-span-2')}>
                 <DownloadMinimalisticIcon size={15} isolated />
@@ -307,7 +310,7 @@ export const Actions: FC = () => {
                 onClick={() => void run('share', handleShare)}
                 className={cn(secondary, 'col-span-2')}>
                 <LinkMinimalistic2Icon size={15} isolated />
-                Share
+                {copy.share}
             </button>
         </div>
     )

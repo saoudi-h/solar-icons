@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { catalogStats, categories } from '~generated/utils'
 
 import { IconsContent } from '~/components/icons-page/IconsContent'
+import { localeAlternates } from '~/lib/i18n'
 import { seo } from '~/utils/seo'
 
 const styles = ['bold', 'bold-duotone', 'broken', 'linear', 'line-duotone', 'outline'] as const
@@ -16,7 +17,7 @@ type IconSearch = {
     origin?: 'all' | 'extended'
 }
 
-function validateSearch(search: Record<string, unknown>): IconSearch {
+export function validateSearch(search: Record<string, unknown>): IconSearch {
     return {
         ...search,
         icon: typeof search.icon === 'string' ? search.icon : undefined,
@@ -42,6 +43,7 @@ export const Route = createFileRoute('/_site/icons')({
             description: `Browse, filter, and copy ${catalogStats.formattedIconCount} SVG icons across ${catalogStats.styleCount} styles for React, Vue, Svelte, Flutter, Blade, Rails, Blazor, and Figma.`,
             path: '/icons',
             image: '/og/icons/image.png',
+            alternates: localeAlternates('/icons'),
         }),
     component: IconsPage,
 })

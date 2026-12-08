@@ -1,0 +1,103 @@
+---
+title: Migration React
+description: Migrer de @solar-icons/react vers la v2. Choisissez le chemin d'import par style par défaut, le chemin dynamique pour changer de style à l'exécution.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+L'ancien `@solar-icons/react` embarquait chaque icône avec ses six styles et changeait via `weight="Bold"`. La v2 sépare le paquet en deux chemins d'import. Choisissez celui qui correspond à votre usage.
+
+- **Chemin par style** (défaut) : un style par composant, compatible avec le tree shaking. C'est le choix de la grande majorité des cas. La plupart des applications affichent une icône dans un seul style et n'en changent jamais à l'exécution.
+- **Chemin dynamique** : un seul composant par icône, qui embarque les six styles et change via `weight`. À réserver aux cas où vous échangez des styles à l'exécution.
+
+## Essayer d'abord le codemod [#try-the-codemod-first]
+
+Le [codemod v2](/docs/v2/migration-to-v2/codemod) sait migrer les imports React déterministes en mode aperçu et signaler les cas ambigus. Lancez-le avec `--react-v1-mode static` pour la sortie par style recommandée, ou choisissez `dynamic` lorsque les poids changent à l'exécution. Terminez ensuite ce guide pour le provider, le SSR et les changements manuels signalés.
+
+## Chemin d'import [#import-path]
+
+Même paquet, chemins d'import différents.
+
+**Avant (avant la v2) :**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**Après (recommandé — par style) :**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**Après (uniquement si vous changez de style à l'exécution — dynamique) :**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+L'ensemble des styles est `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`. L'import dynamique embarque les six. Que vous en affichiez un ou cinq, le bundle est identique.
+
+## Nommage des composants [#component-naming]
+
+Tous les composants v2 gagnent un suffixe `Icon`.
+
+- Le barrel par style (`@solar-icons/react/bold`) exporte `HeartIcon`.
+- Le barrel racine (`@solar-icons/react`) exporte `HeartBoldIcon` (nom désambiguïsé).
+- Le barrel dynamique (`@solar-icons/react/dynamic`) exporte `HeartIcon`.
+
+## Export par défaut du namespace supprimé [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+Cet export n'existe plus. Importez les icônes individuellement, par style.
+
+## Imports par catégorie supprimés [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**Après (recommandé — par style) :**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**Après (uniquement pour un changement à l'exécution — dynamique) :**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## Sous-chemin SSR supprimé [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+La v2 supprime le sous-chemin `/ssr`. Toutes les icônes sont rendues côté serveur par défaut.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## Nouvelles fonctionnalités [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity` et `strokeWidth` font désormais partie de chaque paquet de framework web. Voir la [page du paquet React](/docs/v2/packages/react) pour l'API complète.

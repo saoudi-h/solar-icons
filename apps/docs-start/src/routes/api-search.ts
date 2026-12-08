@@ -11,18 +11,7 @@ export const Route = createFileRoute('/api-search')({
     server: {
         handlers: {
             GET: async () => {
-                const search = createFromSource(source, {
-                    // https://docs.orama.com/open-source/supported-languages
-                    language: 'english',
-                })
-
-                const index = await search.export()
-
-                return new Response(JSON.stringify(index), {
-                    headers: {
-                        'Content-Type': 'application/json; charset=utf-8',
-                    },
-                })
+                return createFromSource(source).staticGET()
             },
         },
     },

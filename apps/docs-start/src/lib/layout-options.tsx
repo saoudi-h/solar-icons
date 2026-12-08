@@ -6,6 +6,8 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
 import { Logo } from '~/components/ui-blocks/logo'
 import { SiteHeader } from '~/components/ui-blocks/site-header'
 
+import { localizePath, type Locale } from './i18n'
+
 export function baseOptions(): BaseLayoutProps {
     return {
         nav: {
@@ -37,19 +39,22 @@ export function baseOptions(): BaseLayoutProps {
     }
 }
 
-export const docsOptions: Omit<DocsLayoutProps, 'tree'> = {
-    ...baseOptions(),
-    sidebar: {
-        prefetch: false,
-    },
-    links: [
-        {
-            text: 'Explore Icons',
-            url: '/icons',
-            active: 'url',
-            icon: <Widget3Icon weight="BoldDuotone" />,
+export function docsOptions(locale: Locale): Omit<DocsLayoutProps, 'tree'> {
+    return {
+        ...baseOptions(),
+        nav: { title: <Logo />, url: localizePath('/', locale) },
+        sidebar: {
+            prefetch: false,
         },
-    ],
+        links: [
+            {
+                text: locale === 'fr' ? 'Explorer les icônes' : 'Explore Icons',
+                url: localizePath('/icons', locale),
+                active: 'url',
+                icon: <Widget3Icon weight="BoldDuotone" />,
+            },
+        ],
+    }
 }
 
 export const homeOptions: HomeLayoutProps = {

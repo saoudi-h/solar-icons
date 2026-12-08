@@ -33,6 +33,9 @@ import { StarIcon } from '@solar-icons/react/dynamic/star'
 import { SunIcon } from '@solar-icons/react/dynamic/sun'
 import { UserIcon } from '@solar-icons/react/dynamic/user'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
+
+import { homeCopy } from '../../copy'
 import { FigmaMark } from './FigmaMark'
 
 const icons = [
@@ -74,16 +77,18 @@ const icons = [
 
 /** The library as it looks when opened: a Figma file full of icons, cropped by the card's fade. */
 export function FigmaLibraryShowcase() {
+    const copy = homeCopy[useSiteLocale()].features
+
     return (
         <div
             role="img"
-            aria-label="A Figma file filled with Solar icons"
+            aria-label={copy.figmaLibraryPreview}
             className="-mb-6 mt-auto h-64 w-full overflow-hidden">
             <div className="h-80 rounded-2xl border border-foreground/10 bg-background shadow-sm">
                 <div className="flex h-12 items-center gap-2.5 border-b border-foreground/8 px-5">
                     <FigmaMark className="h-4" />
                     <span className="text-sm font-medium text-foreground">Solar Icons</span>
-                    <span className="text-sm text-muted-foreground">/ Library</span>
+                    <span className="text-sm text-muted-foreground">{copy.figmaLibraryFile}</span>
                 </div>
                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-6 px-5 pt-6">
                     {icons.map((Icon, index) => (

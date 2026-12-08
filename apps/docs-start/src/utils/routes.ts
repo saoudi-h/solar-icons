@@ -17,6 +17,27 @@ export function toTanStackLocation(href: string): TanStackLocation | null {
         ...(hash ? { hash } : {}),
     }
 
+    if (path === '/fr/docs' || path.startsWith('/fr/docs/')) {
+        return {
+            to: '/$lang/docs/$',
+            params: {
+                lang: 'fr',
+                _splat: decodeURIComponent(path.slice('/fr/docs/'.length) || 'v2'),
+            },
+            ...extras,
+        }
+    }
+
+    if (path === '/fr/blog' || path === '/fr/blog/') return { to: '/fr/blog', ...extras }
+
+    if (path.startsWith('/fr/blog/')) {
+        return {
+            to: '/fr/blog/$',
+            params: { _splat: decodeURIComponent(path.slice('/fr/blog/'.length)) },
+            ...extras,
+        }
+    }
+
     if (path === '/docs' || path.startsWith('/docs/')) {
         const splat = path.slice('/docs/'.length) || 'v2'
         return {
@@ -27,7 +48,7 @@ export function toTanStackLocation(href: string): TanStackLocation | null {
     }
 
     if (path === '/blog' || path === '/blog/') {
-        return { to: '/blog/', ...extras }
+        return { to: '/blog', ...extras }
     }
 
     if (path.startsWith('/blog/')) {

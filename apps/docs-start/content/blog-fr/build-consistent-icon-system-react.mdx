@@ -1,0 +1,173 @@
+---
+title: Construire un système d'icônes cohérent en React avec Solar Icons
+description: 'Imports par style, valeurs par défaut partagées et libellés SVG accessibles : de quoi garder des icônes prévisibles dans toute une interface React.'
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Un système d'icônes commence à dériver dès que chaque composant décide seul. Un bouton affiche une icône de 16 px, un autre de 20 px. Un troisième choisit un style différent parce que l'import était plus commode. Les couleurs viennent d'un mélange de CSS, de props codées en dur et de styles de texte hérités.
+
+Solar Icons donne aux applications React un petit jeu de frontières pour ces décisions : choisir le style visuel dans le chemin d'import, poser des valeurs partagées avec `SolarProvider`, et ne surcharger une icône que lorsque le composant a une vraie raison de différer.
+
+Cet article déroule cette mise en place avec l'API actuelle de `@solar-icons/react`.
+
+## Installer le paquet React [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+Le paquet fournit 1 692 icônes distinctes en six styles. Chaque style a son propre chemin d'import : l'import dit donc quel traitement visuel le composant utilise.
+
+## Choisir le style dans le chemin d'import [#choose-the-style-in-the-import-path]
+
+Commencez par un import propre à un style :
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+Le même nom d'icône existe dans les autres chemins de style :
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+Cette convention garde le choix du style visible au point d'appel. Elle permet aussi au paquet d'exposer des points d’entrée compatibles avec le tree shaking, propres à chaque style.
+
+Pour importer une icône par un chemin de module plus étroit, employez son nom en kebab-case :
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+Le composant garde le suffixe `Icon` dans les deux formes. Le style vit dans le chemin, pas dans le nom du composant.
+
+## Poser une fois les valeurs par défaut de l'application [#set-application-wide-defaults-once]
+
+Une fois le langage visuel par défaut arrêté, placez les valeurs communes à la frontière du système d'icônes :
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` écrit des propriétés CSS personnalisées sur un conteneur en `display: contents`. Les icônes placées en dessous lisent ces valeurs par la cascade CSS habituelle. Le provider contrôle la couleur, la taille, l'épaisseur de trait, ainsi que la couleur secondaire et l'opacité des styles duotone.
+
+Le provider fixe des valeurs par défaut. Une prop explicite sur une icône l'emporte :
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+La première icône reprend les valeurs du provider. La seconde emploie sa propre couleur et sa propre taille sans toucher aux valeurs par défaut du reste de l'arbre.
+
+## Choisir une stratégie de trait accordée au style [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons expose `strokeWidth` pour les styles dont le trait est réglable :
+
+| Styles                            | Épaisseur de trait                                 | Réglages duotone                                                   |
+| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, avec une valeur par défaut de `1.5` | `LineDuotone` accepte aussi `secondaryColor` et `secondaryOpacity` |
+| `Bold`, `Outline`, `BoldDuotone`  | Géométrie propre au style                          | `BoldDuotone` accepte `secondaryColor` et `secondaryOpacity`       |
+
+Cette distinction compte quand un design system change de densité. Une icône linéaire plus épaisse peut prendre une autre épaisseur de trait, tandis que passer de `Linear` à `Bold` change la géométrie du fichier au lieu d'appliquer le même réglage de trait.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+Utilisez le provider quand la valeur vaut pour toute l'interface, et une prop d'icône quand elle ne concerne qu'un composant. Cette séparation rend les exceptions faciles à retrouver en revue de design.
+
+## Faire travailler l'héritage CSS pour le composant [#make-css-inheritance-work-for-the-component]
+
+Les icônes Solar prennent `currentColor` par défaut, faute de prop de couleur ou de valeur de provider. Elles s'insèrent donc naturellement dans un texte, un lien ou un contrôle qui définit déjà une couleur :
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+Une taille explicite en `1em` garde l'icône solidaire de la taille du texte environnant. Vous pouvez employer n'importe quelle longueur CSS, comme `"1rem"` ou `"20px"`, et un nombre devient une valeur en pixels.
+
+Si une icône doit ignorer les valeurs d'un `SolarProvider` ancêtre, passez `isolated`. Le composant emploie alors `currentColor` pour la couleur, et des valeurs par défaut codées en dur pour la taille (`24px`) et l'épaisseur de trait (`1.5`). Réservez ce cas à une sortie volontaire d'un thème d'icônes partagé, pas au remplacement des props habituelles.
+
+## Traiter l'accessibilité à la bonne couche [#handle-accessibility-at-the-right-layer]
+
+Les composants d'icône Solar sont décoratifs par défaut. Si vous omettez `alt`, `aria-label` et `title`, le composant ajoute `aria-hidden="true"` au SVG.
+
+C'est le comportement attendu pour une icône placée dans un bouton déjà étiqueté :
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+Quand l'icône porte elle-même du sens, donnez-lui un libellé :
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+La prop `alt` ajoute un élément `<title>` dans le SVG et retire l'attribut `aria-hidden` décoratif. Pour l'interaction, gardez l'action sur un élément sémantique comme `button` ou `a` : l'icône accompagne ce contrôle plutôt que de le remplacer.
+
+## Un petit jeu de règles va plus loin qu'un grand jeu d'exceptions [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+Trois règles suffisent à garder un système d'icônes React prévisible :
+
+1. Importer le style visuel par un chemin propre à ce style.
+2. Poser les valeurs partagées de couleur, de taille et de trait à la frontière de l'application.
+3. N'ajouter une prop locale que lorsqu'un composant a une vraie raison de différer.
+
+Solar Icons fournit 1 692 icônes en six styles, plus des paquets pour d'autres frameworks et pour un usage sans framework. La même séparation entre le choix du style et les valeurs partagées donne à l'équipe un point de départ stable à mesure que l'interface grandit.
+
+Lisez le [guide du paquet React](/docs/v2/packages/react) pour l'API complète, ou [parcourez le catalogue d'icônes](/icons) pour comparer les styles avant de choisir un import.

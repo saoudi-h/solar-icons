@@ -1,0 +1,203 @@
+---
+title: Angular
+description: SolarProvider, useSolar, variables CSS, duotone et largeur de trait pour Angular 17+.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+Composants standalone avec entrées à base de signaux. Noms de composants en PascalCase préfixés par `Solar`, avec des sélecteurs d'attribut sur `<svg>`.
+
+## Schémas d'import [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## Composants statiques [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## Largeur de trait [#stroke-width]
+
+Les styles Linear, LineDuotone et Broken acceptent `strokeWidth` :
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+Enveloppez un sous-arbre pour partager le style des icônes via des propriétés CSS personnalisées :
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| Entrée             | Variable CSS                | Valeur de repli |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+Le provider ne fixe aucune valeur par défaut. Les icônes retombent sur ces valeurs par CSS lorsqu'aucun provider ni aucune entrée n'est précisé.
+
+## useSolar
+
+Appelez `useSolar()` dans un composant **descendant** de `<solar-provider>` pour accéder à l'état du provider. Le provider doit être un ancêtre dans le template, pas un enfant.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+Le composant qui utilise `useSolar()` doit être projeté dans `<solar-provider>` (c'est le provider qui l'enveloppe) :
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+Fixez les valeurs par défaut avec les entrées de `<solar-provider>`. Dans les composants enfants,
+lisez `useSolar()` et n'écrivez dedans **qu'en** réaction à des événements utilisateur. Les écritures
+initiales dans un constructeur d'enfant sont écrasées par les entrées du provider : évitez-les.
+</Callout>
+
+## Icônes dynamiques [#dynamic-icons]
+
+Deux fonctionnalités complémentaires portent ce nom, mais résolvent des problèmes différents.
+
+### Composants multi-styles [#multi-style-components]
+
+Importez un composant qui embarque les 6 styles et change via `weight`. Utilisez-le directement dans votre template. Aucune directive à ajouter.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+Disponible depuis `@solar-icons/angular/dynamic` (barrel) ou `@solar-icons/angular/dynamic/home` (une seule icône).
+
+### Rendu dynamique avec `SolarIcon` [#dynamic-rendering-with-solaricon]
+
+La directive `SolarIcon` crée des icônes à l'exécution à partir d'une classe de composant ou d'un nom enregistré. Utilisez-la lorsque l'icône à afficher n'est connue qu'à l'exécution (données, CMS, configuration utilisateur).
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| Usage                        | Import              | Registre requis     |
+| ---------------------------- | ------------------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | Référence de classe | Non                 |
+| `solarIcon="'RegisterName'"` | Nom en chaîne       | `provideSolarIcons` |
+
+`SolarIcon` accepte `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel` et `titleAttr`. Toutes ces entrées sont transmises à l'icône créée. Vider une entrée (la mettre à `undefined`) rétablit les valeurs par défaut de l'icône.
+
+## Props des icônes [#icon-props]
+
+| Entrée             | Type               | Description                                             |
+| ------------------ | ------------------ | ------------------------------------------------------- |
+| `color`            | `string`           | Couleur de l'icône                                      |
+| `size`             | `string \| number` | Largeur et hauteur                                      |
+| `strokeWidth`      | `string \| number` | Largeur de trait                                        |
+| `secondaryColor`   | `string`           | Couleur d'accent du duotone                             |
+| `secondaryOpacity` | `number`           | Opacité de l'accent duotone                             |
+| `isolated`         | `boolean`          | Ignore le provider                                      |
+| `alt`              | `string`           | Libellé d'accessibilité. Rend un `<title>` dans le SVG. |
+| `ariaLabel`        | `string`           | Attribut `aria-label`                                   |
+| `titleAttr`        | `string`           | Texte explicite du `<title>`                            |
+
+Les entrées Angular sont en camelCase. Liez-les dans les templates avec `[strokeWidth]="2"`, et non `[stroke-width]`.
+
+## Variables CSS [#css-variables]
+
+Les icônes lisent les propriétés CSS personnalisées lorsque les entrées explicites sont absentes :
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## Classes CSS [#css-classes]
+
+Chaque icône est rendue avec la classe `solar` et la classe `solar-{kebab-name}-{style}`. Par exemple, `SolarHeartBold` rend `solar solar-heart-bold`.
+
+## ESM uniquement [#esm-only]
+
+`@solar-icons/angular` est ESM uniquement.

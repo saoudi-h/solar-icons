@@ -7,9 +7,12 @@ import { SectionMotion } from '~/components/ui-blocks/animations/SectionMotion'
 import { Button } from '~/components/ui/button'
 import { Heading } from '~/components/ui/heading'
 import { Link } from '~/components/ui/link'
+import { localizePath } from '~/lib/i18n'
 import { projectLinks } from '~/lib/project-links'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { homeCopy } from '../../copy'
 import { DocsShowcase } from './DocsShowcase'
 import { DxShowcase } from './DxShowcase'
 import { ExplorerShowcase } from './ExplorerShowcase'
@@ -20,6 +23,9 @@ import { FrameworksShowcase } from './FrameworksShowcase'
 import { StylesShowcase } from './StylesShowcase'
 
 export const FeaturesSection = () => {
+    const locale = useSiteLocale()
+    const copy = homeCopy[locale].features
+
     // Stagger animation variants
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -57,11 +63,11 @@ export const FeaturesSection = () => {
                 variants={itemVariants}
                 className="flex flex-col items-center gap-4 text-center">
                 <Heading size="h1" className="text-3xl font-light md:text-5xl">
-                    Built for <span className="font-body text-muted-foreground">All</span>
+                    {copy.heading.lead}{' '}
+                    <span className="font-body text-muted-foreground">{copy.heading.accent}</span>
                 </Heading>
                 <p className="max-w-145 text-sm/relaxed text-muted-foreground md:text-base">
-                    A complete icon set with six visual styles, native frontend framework packages,
-                    autocomplete typings, and AI-ready documentation.
+                    {copy.intro}
                 </p>
             </motion.div>
 
@@ -71,10 +77,10 @@ export const FeaturesSection = () => {
                 <motion.div variants={itemVariants} className="flex md:col-span-7">
                     <BentoCard>
                         <BentoHeader
-                            title="Explore and Search"
-                            description="Filter 1,200+ icons by category, search by keywords, adjust size, weights, and copy code snippets for React, Svelte, Vue, etc."
-                            href="/icons"
-                            buttonText="Search"
+                            title={copy.cards.explorer.title}
+                            description={copy.cards.explorer.description}
+                            href={localizePath('/icons', locale)}
+                            buttonText={copy.cards.explorer.action}
                         />
                         <ExplorerShowcase />
                     </BentoCard>
@@ -84,10 +90,10 @@ export const FeaturesSection = () => {
                 <motion.div variants={itemVariants} className="flex md:col-span-5">
                     <BentoCard fade={false}>
                         <BentoHeader
-                            title="Native Framework Packages"
-                            description="One package per framework, built natively. No wrapper layer."
+                            title={copy.cards.packages.title}
+                            description={copy.cards.packages.description}
                             href="#available-packages"
-                            buttonText="Packages"
+                            buttonText={copy.cards.packages.action}
                         />
                         <FrameworksShowcase />
                     </BentoCard>
@@ -97,8 +103,8 @@ export const FeaturesSection = () => {
                 <motion.div variants={itemVariants} className="flex md:col-span-4">
                     <BentoCard fade={false}>
                         <BentoHeader
-                            title="Six Visual Styles"
-                            description="Every icon comes in six styles, from light lines to solid shapes."
+                            title={copy.cards.styles.title}
+                            description={copy.cards.styles.description}
                         />
                         <StylesShowcase />
                     </BentoCard>
@@ -108,10 +114,10 @@ export const FeaturesSection = () => {
                 <motion.div variants={itemVariants} className="flex md:col-span-4">
                     <BentoCard>
                         <BentoHeader
-                            title="AI-Ready Documentation"
-                            description="Includes llms.txt and llms-full.txt context files for AI agents. Copy any page as Markdown to load documentation into Claude, ChatGPT, or Cursor."
-                            href="/docs/v2"
-                            buttonText="Docs"
+                            title={copy.cards.aiDocs.title}
+                            description={copy.cards.aiDocs.description}
+                            href={localizePath('/docs/v2', locale)}
+                            buttonText={copy.cards.aiDocs.action}
                         />
                         <DocsShowcase />
                     </BentoCard>
@@ -121,8 +127,8 @@ export const FeaturesSection = () => {
                 <motion.div variants={itemVariants} className="flex md:col-span-4">
                     <BentoCard>
                         <BentoHeader
-                            title="Type-Safe Autocomplete"
-                            description="Get autocomplete suggestions for icon weights and parameters in VS Code or Cursor. Features inline JSDoc typings and syntax-highlighted previews."
+                            title={copy.cards.dx.title}
+                            description={copy.cards.dx.description}
                         />
                         <DxShowcase />
                     </BentoCard>
@@ -133,10 +139,10 @@ export const FeaturesSection = () => {
                     <BentoCard>
                         <BentoHeader
                             mark={<FigmaMark className="h-5" />}
-                            title="Figma Library"
-                            description="Every icon, in all six styles, as editable components."
+                            title={copy.cards.figmaLibrary.title}
+                            description={copy.cards.figmaLibrary.description}
                             href={projectLinks.figmaLibrary}
-                            buttonText="Open library"
+                            buttonText={copy.cards.figmaLibrary.action}
                         />
                         <FigmaLibraryShowcase />
                     </BentoCard>
@@ -146,10 +152,10 @@ export const FeaturesSection = () => {
                     <BentoCard fade={false}>
                         <BentoHeader
                             mark={<FigmaMark className="h-5" />}
-                            title="Figma Plugin"
-                            description="Search the catalogue and insert icons without leaving Figma."
+                            title={copy.cards.figmaPlugin.title}
+                            description={copy.cards.figmaPlugin.description}
                             href={projectLinks.figmaPlugin}
-                            buttonText="Get plugin"
+                            buttonText={copy.cards.figmaPlugin.action}
                         />
                         <FigmaPluginShowcase />
                     </BentoCard>

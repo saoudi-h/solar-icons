@@ -1,0 +1,109 @@
+---
+title: Laravel Blade
+description: Solar Icons pour les vues Laravel Blade, propulsé par Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Installation
+
+Solar Icons Blade s'appuie sur [Blade Icons](https://github.com/driesvints/blade-icons). Reportez-vous au readme de Blade Icons pour les fonctionnalités supplémentaires, comme la mise en cache et les attributs par défaut. Avec plus de 8 000 SVG livrés, nous recommandons vivement d'activer la [mise en cache des icônes](https://github.com/driesvints/blade-icons#icon-caching).
+
+## Icônes statiques [#static-icons]
+
+Les icônes sont livrées en six styles (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) sous forme de composants Blade auto-fermants, compilés en SVG en ligne :
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Passez des classes et des styles en ligne comme pour tout composant Blade :
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Réglez la taille avec `width`/`height` et la largeur de trait des icônes Linear, Broken et LineDuotone avec `stroke-width` :
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Les styles duotone (`bold-duotone`, `line-duotone`) exposent une seconde couleur via des variables CSS, résolues par le navigateur au rendu :
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Icônes dynamiques [#dynamic-icons]
+
+Un seul composant couvre toutes les icônes et tous les styles. Changez de style côté serveur ou affichez des noms d'icônes venant de la base de données :
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` vaut `linear` par défaut. Un nom ou un poids inconnu échoue immédiatement par une exception, plutôt que de produire un rendu cassé en silence.
+
+## Helper PHP [#php-helper]
+
+Blade Icons expose aussi un helper côté PHP, utile hors des templates (mailables, notifications, paquets) :
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## Enum PHP [#php-enum]
+
+Chaque icône canonique existe comme cas d'enum typé, utile avec Filament et les autres interfaces pilotées par PHP :
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Fichiers SVG bruts [#raw-svg-assets]
+
+Publiez les SVG bruts pour les utiliser comme fichiers statiques :
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Ces fichiers sont normalisés pour un usage en framework : comme les composants, ils sont livrés sans `stroke-width` figé, si bien qu'une balise `<img>` seule s'affiche avec la largeur de trait par défaut du SVG. Préférez les composants, ou `@solar-icons/static` si vous voulez le dessin brut avec ses propres valeurs par défaut.
+
+## Configuration
+
+Publiez le fichier de configuration pour définir les classes ou attributs par défaut appliqués à chaque icône :
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Les SVG livrés ne portent volontairement aucun attribut `class`, pour qu'une classe passée ne puisse jamais le dupliquer. Pour cibler toutes les icônes Solar d'un coup, définissez ici une classe globale (par exemple `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Un bug dans la couche PHP ? Ouvrez-le dans le [dépôt
+    blade](https://github.com/solar-icons/blade). Pour les demandes de nouvelles icônes et tout le
+    reste, utilisez le [dépôt principal](https://github.com/saoudi-h/solar-icons) afin que tous les
+    retours restent au même endroit.
+</Callout>

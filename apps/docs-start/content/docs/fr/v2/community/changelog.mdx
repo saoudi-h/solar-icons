@@ -1,0 +1,2289 @@
+---
+title: Journal des modifications
+description: Historique complet des versions de tous les paquets Solar Icons.
+icon: solar:clipboard-list-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Blazor
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/blazor/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    SolarIcons.Blazor sur GitHub →
+</a>
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Extension du catalogue à 1 576 familles d'icônes (9 456 SVG)
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Correction du ton secondaire des icônes duotone, qui rendait plus clair que prévu sur environ 300 icônes (par exemple `printer` en Bold Duotone). L'opacité secondaire était appliquée sur le groupe puis de nouveau sur chaque élément qu'il contient, d'où une multiplication (0,25 au lieu de 0,5 par défaut). Elle n'est désormais appliquée qu'une fois par couche d'accent : `--solar-secondary-opacity` veut donc bien dire ce qu'elle dit.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Ajout de 38 familles d'icônes de la communauté issues du contributeur Grand Magus et alignement de waterdrop
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Ajout de 28 nouvelles icônes dans 12 catégories (1 479 icônes sur six styles, 8 874 variantes SVG).
+
+### v2.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Rétablissement des dessins corrigés du catalogue, y compris les formes de trait modifiables et les détails en pointillés, depuis la source Figma maintenue. Aucune icône n'est ajoutée ni retirée.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - `SolarProvider` pose les variables CSS Solar sur une enveloppe en `display: contents` et accepte `@bind-` sur chaque valeur.
+- **Autre :** - `SolarContext` se propage aux descendants, qui lisent les valeurs et les modifient avec `SetColorAsync` et les autres setters dans les modes de rendu interactifs.
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - La description du paquet et le README ne présentent plus le paquet comme un aperçu non publié, et les instructions d'installation renvoient à NuGet.org.
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fblazor%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - Composants Blazor natifs pour tout le catalogue, styles statiques et dynamiques générés, alias de compatibilité, accessibilité, thème par CSS et réglages duotone.
+- **Autre :** - Contrôles de dérive du catalogue, un playground Blazor, vérification du rendu et sondes indépendantes de consommation NuGet et de trimming.
+- **Autre :** - Cible de bibliothèque .NET 8, avec validation du rendu et du WebAssembly trimmé sur .NET 8 et .NET 10.
+- **Autre :** - Génération TypeScript, un playground séparé sous `apps/blazor-app`, des mesures de compilation et des comparaisons statique/dynamique pour 1, 50 et toutes les icônes.
+- **Autre :** - Vérifications d'échappement des attributs, coexistence de noms qualifiés avec une autre bibliothèque d'icônes et vérification navigateur des consommateurs publiés.
+
+## React
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/react/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/react sur GitHub →
+</a>
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.5
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.5"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Déclaration de `@types/react` en dépendance pair optionnelle, pour que les fichiers `.d.mts` publiés résolvent leurs imports de types `react` avec les installateurs stricts (store virtuel isolé ou global de pnpm, Yarn PnP, linkeur isolé de Bun).
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **`@solar-icons/react-perf` est intégré à `@solar-icons/react` et abandonné.** Remplacez les imports `@solar-icons/react-perf` par `@solar-icons/react`. Le codemod de migration le fait automatiquement.
+- **Autre :** - **Entrée `/ssr` supprimée.** Utilisez les icônes dynamiques (`@solar-icons/react/dynamic`) pour changer de poids à l'exécution.
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie et l'export `styled` de la racine disparaissent. Importez par style (`@solar-icons/react/bold`) ou par icône (`@solar-icons/react/bold/home`).
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** avec thème par variables CSS (`--solar-color`, `--solar-size`, `--solar-stroke-width`, `--solar-secondary-color`, `--solar-secondary-opacity`).
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/react/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** fix: résolution de la spécificité des styles en ligne qui empêchait les classes utilitaires de remplacer la taille de l'icône
+- **Correctif :** - mise à jour des fichiers readme
+
+### v2.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Correction des fautes d'orthographe et renommage d'icônes dans tout le monorepo, avec la correction de fautes comme Magnifer -> Magnifier et la fourniture d'alias dépréciés pour la compatibilité ascendante.
+- **Correctif :** Correction : génération correcte des alias dépréciés pour la JSDoc (release forcée).
+- **Correctif :** Correction : génération correcte de la JSDoc @deprecated pour les icônes aliasées et garantie de leur export.
+- **Correctif :** - chore: passage de la bêta à la version stable
+
+### v2.0.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Mise à jour de la configuration tsdown pour générer une structure d'exports lib/\* correcte
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Refonte du système de génération d'icônes, avec une structure de fichiers et un nommage améliorés
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Optimisation du tree-shaking avec des exports explicites et un build non bundlé.
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Rupture :** - Passage à ESM uniquement, suppression du support CJS
+
+### v1.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact%401.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Rupture :** Première version majeure : paquet React optimisé pour Solar Icons, avec des imports souples et de meilleures performances.
+
+## Vue
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/vue/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/vue sur GitHub →
+</a>
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.0.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Publication de la version stable en 2.0.1 : la chaîne de version `2.0.0` ne peut pas être republiée, car un build non publié de 2025 a laissé une pierre tombale définitive sur le registre npm (E400 « Cannot publish over previously published version »).
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Des exports nommés partout.** Les imports par défaut fichier par fichier (`import HomeBold from ...`) laissent place à des exports nommés (`import { HomeBoldIcon } from ...`).
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie disparaissent. Importez par style (`@solar-icons/vue/bold`) ou par icône (`@solar-icons/vue/bold/home`).
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** avec thème par variables CSS (`--solar-color`, `--solar-size`, `--solar-stroke-width`, `--solar-secondary-color`, `--solar-secondary-opacity`).
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/vue/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** fix: résolution de la spécificité des styles en ligne qui empêchait les classes utilitaires de remplacer la taille de l'icône
+- **Correctif :** SolarIconsPlugin applique désormais les valeurs configurées en variables CSS `--solar-*` sur `document.body` (côté client), si bien que les icônes reprennent la configuration du plugin sans `<SolarProvider>`. `useSolar()` fonctionne dans n'importe quel composant après l'installation du plugin, et appeler `setColor`/`setSize` met à jour toutes les icônes.
+- **Correctif :** - mise à jour des fichiers readme
+
+### v1.2.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%401.2.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+### v1.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%401.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Correction des fautes d'orthographe et renommage d'icônes dans tout le monorepo, avec la correction de fautes comme Magnifer -> Magnifier et la fourniture d'alias dépréciés pour la compatibilité ascendante.
+- **Correctif :** Correction : génération correcte des alias dépréciés en fichiers séparés, pour garantir leur export.
+- **Correctif :** - chore: passage de la bêta à la version stable
+
+### v1.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%401.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** - Suppression du code spécifique à Nuxt devenu inutile (simplifie le paquet)
+
+### v1.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fvue%401.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Rupture :** - Première version du paquet @solar-icons/vue
+
+## Svelte
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/svelte/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/svelte sur GitHub →
+</a>
+
+### v2.6.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.6.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Ajout des extensions `.js` / `/index.js` explicites aux imports et exports relatifs, pour que les types se résolvent avec `moduleResolution: "node16"` et `"nodenext"`, annotation des `$props()` des icônes statiques avec `IconProps`, et suppression de la dépendance non bundlée `@solar-icons/core/runtime` dans les fichiers `lib` publiés.
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie disparaissent. Importez par style (`@solar-icons/svelte/bold`) ou par icône (`@solar-icons/svelte/bold/home`).
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** avec thème par variables CSS (`--solar-color`, `--solar-size`, `--solar-stroke-width`, `--solar-secondary-color`, `--solar-secondary-opacity`).
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/svelte/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** fix: résolution de la spécificité des styles en ligne qui empêchait les classes utilitaires de remplacer la taille de l'icône
+- **Correctif :** Correction des cartes d'export publics, pour que chaque point d'entrée documenté pointe vers un vrai fichier publié :
+- **Correctif :** - mise à jour des fichiers readme
+
+### v1.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%401.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+### v1.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%401.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Correction des fautes d'orthographe et renommage d'icônes dans tout le monorepo, avec la correction de fautes comme Magnifer -> Magnifier et la fourniture d'alias dépréciés pour la compatibilité ascendante.
+- **Correctif :** Correction : génération correcte des alias dépréciés en fichiers séparés, pour garantir leur export.
+- **Correctif :** - chore: passage de la bêta à la version stable
+
+### v1.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsvelte%401.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction des problèmes de publication des paquets
+
+## Solid
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/solid/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/solid sur GitHub →
+</a>
+
+### v2.6.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.6.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Ajout d'un tableau d'orientation Solid 1 / Solid 2 renvoyant à `@solar-icons/solid-v2` dans le README du paquet.
+
+### v2.6.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.6.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction des imports profonds d'icônes d'alias dépréciées comme `bold/chat-square-2` et `dynamic/chat-square-2`, qui échouaient à l'exécution parce que leurs fichiers `.mjs` étaient omis de la sortie de build.
+
+### v2.6.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.6.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix(solid): correction des exports SSR, du bundling des icônes dynamiques et du packaging Solid 1
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.5
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.5"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement de la compatibilité avec Solid 1. Le build 2.3.3 importait un runtime qui n'existe que dans Solid 2 : les icônes ne se chargeaient pas dans les projets Solid 1.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie disparaissent. Importez par style (`@solar-icons/solid/bold`) ou par icône (`@solar-icons/solid/bold/home`).
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** avec thème par variables CSS (`--solar-color`, `--solar-size`, `--solar-stroke-width`, `--solar-secondary-color`, `--solar-secondary-opacity`).
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/solid/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** fix: résolution de la spécificité des styles en ligne qui empêchait les classes utilitaires de remplacer la taille de l'icône
+- **Correctif :** - mise à jour des fichiers readme
+
+### v1.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid%401.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+## Solid 2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/solid-v2/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/solid-v2 sur GitHub →
+</a>
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fsolid-v2%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Dépendances pairs stables requises : `solid-js` et `@solidjs/web` `^2.0.0`, avec un README mis à jour pour la sortie stable de Solid 2.
+
+## Angular
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/angular/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/angular sur GitHub →
+</a>
+
+### v2.6.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.6.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Ajout des extensions `.js` / `/index.js` explicites aux imports et exports relatifs, pour que les types et les modules ESM se résolvent avec `moduleResolution: "node16"` et `"nodenext"`.
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie disparaissent. Importez par style (`@solar-icons/angular/bold`) ou par icône (`@solar-icons/angular/bold/home`).
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** avec thème par variables CSS (`--solar-color`, `--solar-size`, `--solar-stroke-width`, `--solar-secondary-color`, `--solar-secondary-opacity`).
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/angular/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** Liaison de `ariaLabel` à l'attribut `aria-label` et rendu de `titleAttr` (ou `alt`) en enfant `<title>` sur les icônes statiques et dynamiques, pour que les entrées d'accessibilité documentées exposent réellement un nom accessible. La directive `SolarIcon` transmet désormais aussi les valeurs `undefined` : vider une entrée rétablit donc les valeurs par défaut de l'icône.
+- **Correctif :** fix: résolution de la spécificité des styles en ligne qui empêchait les classes utilitaires de remplacer la taille de l'icône
+- **Correctif :** - mise à jour des fichiers readme
+
+### v1.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fangular%401.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+## React Native
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/react-native/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/react-native sur GitHub →
+</a>
+
+### v2.6.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.6.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction des imports profonds d'icônes d'alias dépréciées comme `bold/chat-square-2`, qui échouaient à l'exécution parce que leurs fichiers `.mjs` étaient omis de la sortie de build.
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.5
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.5"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Déclaration de `@types/react` en dépendance pair optionnelle, pour que les fichiers `.d.mts` publiés résolvent leurs imports de types `react` avec les installateurs stricts (store virtuel isolé ou global de pnpm, Yarn PnP, linkeur isolé de Bun).
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Pas de variables CSS.** Le thème passe par `<SolarProvider>` (contexte React) et par les props : `prop → provider → default`.
+- **Autre :** - **`size` n'accepte qu'un nombre** (pixels).
+- **Autre :** - **`alt` correspond à `accessible` + `accessibilityLabel`** sur le SVG.
+- **Autre :** - **Suffixe `Icon` sur tous les noms de composants.** `Home` devient `HomeIcon`.
+- **Autre :** - **Chemins d'import par style.** Les imports par catégorie disparaissent. Importez par style (`@solar-icons/react-native/bold`) ou par icône (`@solar-icons/react-native/bold/home`).
+- **Autre :** - **Prop `mirrored` supprimée.**
+- **Autre :** - **Props duotone renommées.** `duotoneColor`/`duotoneOpacity` → `secondaryColor`/`secondaryOpacity`.
+- **Autre :** - **Renommages d'icônes.** Certains noms ont changé (`weigher` → `scale`, ...). Voir le [guide de migration](https://solar-icons.vercel.app/docs/v2/migration-to-v2/icon-renames).
+- **Autre :** - **ESM uniquement.** `require()` ne fonctionne plus.
+- **Autre :** - **`<SolarProvider>` + `useSolar()`** (contexte React) pour les valeurs par défaut globales.
+- **Autre :** - **Icônes dynamiques** (`@solar-icons/react-native/dynamic`) avec changement de `weight` à l'exécution.
+- **Autre :** - **Codemod de migration** : `npx @solar-icons/codemod` migre automatiquement les projets v1.
+- **Correctif :** Correction des cartes d'export publics, pour que chaque point d'entrée documenté pointe vers un vrai fichier publié :
+- **Correctif :** La prop `alt` documentée correspond désormais à `accessible` et `accessibilityLabel` sur l'élément SVG, ce qui donne un nom accessible à l'icône sur iOS et Android.
+- **Correctif :** - mise à jour des fichiers readme
+
+### v1.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%401.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+
+### v1.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%401.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Correction des fautes d'orthographe et renommage d'icônes dans tout le monorepo, avec la correction de fautes comme Magnifer -> Magnifier et la fourniture d'alias dépréciés pour la compatibilité ascendante.
+- **Correctif :** Correction : génération correcte des alias dépréciés en fichiers séparés, pour garantir leur export.
+- **Correctif :** - chore: passage de la bêta à la version stable
+
+### v1.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Freact-native%401.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - mise à jour du README
+
+## JavaScript
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/js/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/js sur GitHub →
+</a>
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.5.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction du ton secondaire des icônes duotone, qui rendait plus clair que prévu sur environ 300 icônes (par exemple `printer` en Bold Duotone). L'opacité secondaire était appliquée sur le groupe puis de nouveau sur chaque élément qu'il contient, d'où une multiplication (0,25 au lieu de 0,5 par défaut). Elle n'est désormais appliquée qu'une fois par couche d'accent : `--solar-secondary-opacity` veut donc bien dire ce qu'elle dit.
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fjs%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction des cartes d'export publics, pour que chaque point d'entrée documenté pointe vers un vrai fichier publié :
+- **Correctif :** - mise à jour des fichiers readme
+
+## Static
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/static/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/static sur GitHub →
+</a>
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+
+### v2.5.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.5.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction du ton secondaire des icônes duotone, qui rendait plus clair que prévu sur environ 300 icônes (par exemple `printer` en Bold Duotone). L'opacité secondaire était appliquée sur le groupe puis de nouveau sur chaque élément qu'il contient, d'où une multiplication (0,25 au lieu de 0,5 par défaut). Elle n'est désormais appliquée qu'une fois par couche d'accent : `--solar-secondary-opacity` veut donc bien dire ce qu'elle dit.
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Correction des métadonnées sémantiques des icônes dans le catalogue statique publié, y compris les tags faux positifs et les tags de catégorie, et ajout d'un garde-fou de non-régression sur les erreurs de métadonnées déjà relues. Le catalogue du plugin Figma doit être reconstruit et publié à la main après la sortie du paquet.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fstatic%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Enrichissement des métadonnées d'icônes avec des tags précis pour améliorer la pertinence de la recherche
+- **Correctif :** - mise à jour des fichiers readme
+
+## Nuxt
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/nuxt/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/nuxt sur GitHub →
+</a>
+
+### v2.6.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.6.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 576 familles d'icônes (9 456 SVG) :
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.5.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.5.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 517 familles d'icônes (9 102 SVG) et livraison de dessins harmonisés :
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.4.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.4.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue à 1 479 familles d'icônes (8 874 SVG) et livraison de dessins affinés :
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.3.4
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.3.4"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rétablissement des dessins Solar corrigés depuis la source Figma relue. Conservation de la géométrie de trait modifiable, des détails en pointillés corrigés et des couleurs neutres vis-à-vis du thème dans tout le catalogue, sans ajouter ni retirer d'icône.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.3.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.3.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.3.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.3.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Application des dernières corrections Figma au catalogue SVG Solar Icons généré.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.3.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.3.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Rafraîchissement des paquets générés avec le dernier catalogue d'icônes, des métadonnées enrichies et des inventaires publics corrigés.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.3.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.3.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Ajout de la série d'extensions Solar suivante : barcode, barcode-scan, binoculars, bot, brain,
+- **Correctif :** ajoute les icônes étendues `add`, `minus`, `close`, `exclamation-mark` et
+- **Correctif :** - Dépendances mises à jour [, ] :
+
+### v2.0.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.0.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.0.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.0.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: correction du nom de l'icône ticket-star, conservation des exports de compatibilité ticker-star et rafraîchissement du SVG logout Bold
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.0.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.0.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Republication en 2.0.1 pour que la dépendance épinglée `@solar-icons/vue` se résolve : la version 2.0.0 publiée épinglait `@solar-icons/vue` sur la version exacte `2.0.0`, indisponible.
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Autre :** - **Options du module revues.** `color`, `size`, `strokeWidth`, `weight` ont été retirés de `SolarNuxtModuleOptions` dans les premières bêtas de la v2 ; l'API finale est `namePrefix`, `autoImport`, `provider` (`true` par défaut) et les options de style `color`, `size`, `strokeWidth`, `secondaryColor`, `secondaryOpacity` (appliquées quand `provider: true`).
+- **Autre :** - **Les noms auto-importés changent.** `{prefix}{IconName}{Style}Icon` pour le barrel principal, `{prefix}{IconName}Icon` pour les icônes dynamiques.
+- **Autre :** - **Option `mirrored` supprimée.**
+- **Autre :** - **Mode provider global** (`provider: true`) : le module fournit un `SolarState` global et écrit les variables `--solar-*` sur `document.body` (côté client). `useSolar()` fonctionne partout.
+- **Autre :** - **Icônes dynamiques** auto-importées avec changement de `weight` à l'exécution.
+- **Autre :** - **Alias `#solar-icons`** pour des imports explicites avec un support TypeScript complet.
+- **Correctif :** Conservation des valeurs par défaut du module (couleur `currentColor`, taille 24, largeur de trait 1.5, couleur secondaire `currentColor`, opacité secondaire 0.5) lorsque seules quelques options de style sont fixées dans `solarIcons`, au lieu d'abandonner celles qui ne le sont pas. Le module avertit aussi désormais lorsque les options de style sont ignorées parce que `provider: false` est fixé.
+- **Correctif :** - mise à jour des fichiers readme
+- **Correctif :** - Dépendances mises à jour [, , ] :
+
+### v1.2.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.2.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** fix: icône logout Bold
+- **Correctif :** - Dépendances mises à jour [] :
+
+### v1.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Correction des fautes d'orthographe et renommage d'icônes dans tout le monorepo, avec la correction de fautes comme Magnifer -> Magnifier et la fourniture d'alias dépréciés pour la compatibilité ascendante.
+- **Correctif :** - chore: passage de la bêta à la version stable
+- **Correctif :** - Dépendances mises à jour [, ] :
+
+### v1.1.3
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.1.3"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Le passage de @solar-icons/vue de dépendance pair à dépendance directe simplifie l'installation à un seul paquet et garantit la compatibilité des versions, conformément aux bonnes pratiques des modules Nuxt.
+
+### v1.1.2
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.1.2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Correction de la référence au plugin runtime après la conversion du build TS vers JS
+
+### v1.1.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.1.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - L'option --stub provoquait des problèmes de build dans le script prepack. Ce correctif la retire pour garantir un build correct du paquet pendant la phase prepack.
+
+### v1.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** - Correction critique d'une dépendance
+
+### v1.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fnuxt%401.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** - Dépendances mises à jour [] :
+
+## Codemod
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/blob/main/packages/codemod/CHANGELOG.md"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    @solar-icons/codemod sur GitHub →
+</a>
+
+### v2.2.1
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fcodemod%402.2.1"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Validation de la configuration de publication de confiance OIDC npm dans le workflow de release. Aucun changement fonctionnel.
+
+### v2.2.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fcodemod%402.2.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Rafraîchissement du catalogue d'icônes et des paquets de framework générés avec les dernières corrections de qualité des SVG. Ajout du nom canonique `chart-square-2` tout en conservant `chat-square-2` comme alias de compatibilité déprécié, et maintien du codemod et des métadonnées des paquets alignés sur le catalogue mis à jour.
+
+### v2.1.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fcodemod%402.1.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Nouveauté :** Extension du catalogue de 1 268 à 1 379 icônes sur les six styles, y compris les extensions de couverture shadcn/ui et les variantes de familles. Conservation des changements de nommage de fichiers et de chat sans rupture via des alias dépréciés, normalisation de ces alias pendant les migrations codemod, et exposition du catalogue mis à jour dans la CLI, le MCP, le paquet static et les paquets de framework.
+
+### v2.0.0
+
+<a
+    href="https://github.com/saoudi-h/solar-icons/releases/tag/%40solar-icons%2Fcodemod%402.0.0"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+    Version sur GitHub →
+</a>
+
+- **Correctif :** Migration de toutes les dépendances Solar Icons v1 d'une section, et non plus du seul `@solar-icons/react-perf` : les projets combinant react-perf avec Vue, React, React Native ou d'autres paquets de framework dans la même section de dépendances restaient partiellement migrés.
+- **Correctif :** Ajout de la CLI de migration Solar Icons v2, avec des adaptateurs prudents pour React, React Native, Vue, Nuxt, Svelte, Solid et Angular. Elle propose un assistant de migration interactif et des options déterministes pour les scripts et la CI.
+- **Correctif :** Exécution correcte de la CLI de migration lorsqu'elle est installée via npm ou invoquée avec `npx @solar-icons/codemod`.

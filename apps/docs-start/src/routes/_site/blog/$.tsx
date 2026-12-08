@@ -1,6 +1,6 @@
 import { ArrowLeftIcon } from '@solar-icons/react/dynamic/arrow-left'
 import { ArrowRightIcon } from '@solar-icons/react/dynamic/arrow-right'
-import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound, useParams } from '@tanstack/react-router'
 import { InlineTOC } from 'fumadocs-ui/components/inline-toc'
 import type { ComponentProps } from 'react'
 import { use, useState } from 'react'
@@ -11,7 +11,9 @@ import { TagPill } from '~/components/blog/tag-pill'
 import { useMDXComponents } from '~/components/mdx'
 import { Button } from '~/components/ui/button'
 import { OptimizedImage } from '~/components/ui/image'
-import { blogSource } from '~/lib/source'
+import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { blogSourceFor } from '~/lib/source'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
 import { absoluteUrl, site } from '~/utils/site'
 
@@ -20,7 +22,7 @@ interface AuthorProfile {
     avatar?: string
 }
 
-type BlogPost = ReturnType<typeof blogSource.getPages>[number]
+type BlogPost = ReturnType<ReturnType<typeof blogSourceFor>['getPages']>[number]
 
 function isDraft(page: BlogPost) {
     return (page.data.status as string | undefined) === 'draft'
@@ -55,79 +57,90 @@ function resolveAuthorProfile(author: string): AuthorProfile {
     return AUTHOR_PROFILES[author] ?? { name: author }
 }
 
-function formatDate(value: Date | string) {
+function formatDate(value: Date | string, locale: Locale) {
     const date = value instanceof Date ? value : new Date(value)
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
     })
 }
 
+export async function loadBlogPost(slug: string, locale: Locale) {
+    const page = blogSourceFor(locale).getPage([slug])
+    if (!page || !isVisible(page)) throw notFound()
+
+    await page.data.preload()
+    return { slug }
+}
+
+export function blogPostHead(slug: string | undefined, locale: Locale) {
+    const page = slug === undefined ? undefined : blogSourceFor(locale).getPage([slug])
+    if (!page || slug === undefined) return {}
+    const image = (page.data.image as string | undefined) ?? `/og/blog/${slug}/image.png`
+    const headData = seo({
+        title: page.data.title,
+        description:
+            page.data.description ??
+            `${locale === 'fr' ? 'Blog de Solar Icons' : 'Solar Icons blog'}: ${page.data.title}`,
+        path: page.url,
+        image,
+        imageWidth: page.data.imageWidth,
+        imageHeight: page.data.imageHeight,
+        type: 'article',
+        alternates: localeAlternates(page.url),
+    })
+    const publishedDate =
+        page.data.date instanceof Date
+            ? page.data.date.toISOString()
+            : new Date(page.data.date as string).toISOString()
+    const articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        inLanguage: locale,
+        headline: page.data.title,
+        description:
+            page.data.description ??
+            `${locale === 'fr' ? 'Blog de Solar Icons' : 'Solar Icons blog'}: ${page.data.title}`,
+        datePublished: publishedDate,
+        image: absoluteUrl(image),
+        url: absoluteUrl(page.url),
+        author: {
+            '@type': 'Person',
+            name: 'Saoudi Hakim',
+            url: 'https://hakimsaoudi.dev',
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: site.name,
+            url: site.url,
+        },
+    }
+
+    return {
+        ...headData,
+        scripts: [
+            {
+                type: 'application/ld+json',
+                children: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
+            },
+        ],
+    }
+}
+
 export const Route = createFileRoute('/_site/blog/$')({
-    loader: async ({ params }) => {
-        const page = blogSource.getPage([params._splat ?? ''])
-        if (!page || !isVisible(page)) throw notFound()
-
-        await page.data.preload()
-
-        return { slug: params._splat ?? '' }
-    },
-    head: ({ loaderData }) => {
-        const slug = loaderData?.slug
-        const page = slug !== undefined ? blogSource.getPage([slug]) : undefined
-        if (!page || slug === undefined) return {}
-
-        const image = (page.data.image as string | undefined) ?? `/og/blog/${slug}/image.png`
-        const headData = seo({
-            title: page.data.title,
-            description: page.data.description ?? `Solar Icons blog: ${page.data.title}`,
-            path: page.url,
-            image,
-            imageWidth: page.data.imageWidth,
-            imageHeight: page.data.imageHeight,
-            type: 'article',
-        })
-        const publishedDate =
-            page.data.date instanceof Date
-                ? page.data.date.toISOString()
-                : new Date(page.data.date as string).toISOString()
-        const articleSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: page.data.title,
-            description: page.data.description ?? `Solar Icons blog: ${page.data.title}`,
-            datePublished: publishedDate,
-            image: absoluteUrl(image),
-            url: absoluteUrl(page.url),
-            author: {
-                '@type': 'Person',
-                name: 'Saoudi Hakim',
-                url: 'https://hakimsaoudi.dev',
-            },
-            publisher: {
-                '@type': 'Organization',
-                name: site.name,
-                url: site.url,
-            },
-        }
-
-        return {
-            ...headData,
-            scripts: [
-                {
-                    type: 'application/ld+json',
-                    children: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
-                },
-            ],
-        }
-    },
+    loader: ({ params }) => loadBlogPost(params._splat ?? '', 'en'),
+    head: ({ loaderData }) => blogPostHead(loaderData?.slug, 'en'),
     component: BlogPost,
 })
 
-function BlogPost() {
-    const { slug } = Route.useLoaderData()
-    const page = blogSource.getPage([slug])
+export function BlogPost() {
+    const slug = useParams({ strict: false, select: params => params._splat })
+    const locale = useSiteLocale()
+    const fr = locale === 'fr'
+    const blogSource = blogSourceFor(locale)
+    const blogUrl = fr ? '/fr/blog' : '/blog'
+    const page = blogSource.getPage([slug ?? ''])
     if (!page) throw notFound()
 
     const [avatarFailed, setAvatarFailed] = useState(false)
@@ -153,18 +166,16 @@ function BlogPost() {
     return (
         <main className="mx-auto w-full max-w-3xl min-w-0 overflow-x-clip px-6 py-10">
             <Link
-                to="/blog"
+                to={blogUrl}
                 search={{}}
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <ArrowLeftIcon size={16} weight="Linear" />
-                Back to blog
+                {fr ? 'Retour au blog' : 'Back to blog'}
             </Link>
 
             {isDraft(page) && (
                 <div className="mt-6 rounded-2xl border border-warning/35 bg-warning/10 px-4 py-3 text-sm">
-                    Draft. This article is only visible in development. Set{' '}
-                    <code className="rounded-sm bg-warning/15 px-1 py-0.5">status: published</code>{' '}
-                    to publish it.
+                    {fr ? 'Brouillon visible en développement.' : 'Draft visible in development.'}
                 </div>
             )}
 
@@ -198,7 +209,7 @@ function BlogPost() {
                     <div className="min-w-0">
                         <div className="truncate text-sm font-semibold">{author.name}</div>
                         <div className="text-xs text-muted-foreground">
-                            {formatDate(page.data.date as Date)}
+                            {formatDate(page.data.date as Date, locale)}
                         </div>
                     </div>
                 </div>
@@ -226,14 +237,14 @@ function BlogPost() {
                     variant="outline"
                     colors="secondary"
                     className="rounded-full">
-                    <Link to="/blog" search={{}}>
+                    <Link to={blogUrl} search={{}}>
                         <ArrowLeftIcon size={16} weight="Linear" />
-                        More articles
+                        {fr ? 'Plus d’articles' : 'More articles'}
                     </Link>
                 </Button>
                 <Button asChild size="lg" variant="default" className="rounded-full">
-                    <Link to="/docs/$" params={{ _splat: 'v2' }}>
-                        Read the docs
+                    <Link to={localizePath('/docs/v2', locale)}>
+                        {fr ? 'Lire la documentation' : 'Read the docs'}
                         <ArrowRightIcon size={16} weight="Linear" />
                     </Link>
                 </Button>
@@ -241,7 +252,9 @@ function BlogPost() {
 
             {related.length > 0 && (
                 <section className="mt-12">
-                    <h2 className="text-sm font-semibold">Keep reading</h2>
+                    <h2 className="text-sm font-semibold">
+                        {fr ? 'À lire aussi' : 'Keep reading'}
+                    </h2>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         {related.map(other => (
                             <Link
@@ -249,13 +262,13 @@ function BlogPost() {
                                 to={other.url}
                                 className="group rounded-2xl border border-border p-5 transition-colors hover:bg-card">
                                 <div className="text-xs text-muted-foreground">
-                                    {formatDate(other.data.date as Date)}
+                                    {formatDate(other.data.date as Date, locale)}
                                 </div>
                                 <h3 className="mt-3 font-heading text-lg font-bold group-hover:text-primary">
                                     {other.data.title}
                                 </h3>
                                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
-                                    Read article
+                                    {fr ? 'Lire l’article' : 'Read article'}
                                     <ArrowRightIcon size={16} weight="Linear" />
                                 </span>
                             </Link>

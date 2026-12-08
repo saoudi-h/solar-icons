@@ -1,12 +1,10 @@
-import { ArrowRightUpIcon } from '@solar-icons/react/linear/arrow-right-up'
 import { useEffect, useState, type FC } from 'react'
 
-import { Button } from '~/components/ui/button'
-import { Link } from '~/components/ui/link'
 import { cn, toPascalCase } from '~/lib/utils'
 
 import { useSelectedIcon, useStyleURL, weightToStyleSlug } from '../context'
 import { CodeBlockTemplate } from './CodeBlockTemplate'
+import { PackageDocsLink } from './PackageDocsLink'
 
 type SolidTarget = 'v2' | 'v1'
 
@@ -52,16 +50,7 @@ export const SolidCode: FC = () => {
     return (
         <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button
-                    variant="link"
-                    size="default"
-                    className="h-auto justify-start self-start p-0 text-xs"
-                    asChild>
-                    <Link href="/docs/v2/packages/solid">
-                        Get started with <span className="font-heading">Solid</span>{' '}
-                        <ArrowRightUpIcon size={16} />
-                    </Link>
-                </Button>
+                <PackageDocsLink href="/docs/v2/packages/solid" name="Solid" />
                 <div
                     role="group"
                     aria-label="Solid version"

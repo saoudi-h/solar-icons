@@ -18,7 +18,10 @@ import type { MotionValue } from 'motion/react'
 import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
+
+import { homeCopy } from '../../copy'
 
 /*
  * A cover-flow of colourful tiles. Each tile is one icon in one style; the six styles come one
@@ -110,6 +113,7 @@ function Tile({
 }
 
 export const StylesShowcase = () => {
+    const copy = homeCopy[useSiteLocale()].features
     const ref = useRef<HTMLDivElement>(null)
     const inView = useInView(ref, { margin: '-60px' })
     const reduceMotion = useReducedMotion()
@@ -169,7 +173,7 @@ export const StylesShowcase = () => {
             ref={ref}
             role="group"
             aria-roledescription="carousel"
-            aria-label="Every icon in its six styles, one after the other. Use the arrow keys to move."
+            aria-label={copy.stylesCarousel}
             tabIndex={0}
             onPointerEnter={() => (paused.current = true)}
             onPointerLeave={() => (paused.current = false)}

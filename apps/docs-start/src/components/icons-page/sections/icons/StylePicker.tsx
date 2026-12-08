@@ -3,8 +3,10 @@ import { STYLES, type Weight } from '@solar-icons/core/runtime'
 import { DialogIcon } from '@solar-icons/react/dynamic/dialog'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { iconsCopy } from '../../copy'
 import { CONTROL_FOCUS, CONTROL_SURFACE } from './surface'
 
 interface StylePickerProps {
@@ -25,6 +27,7 @@ export const STYLE_LABELS: Record<Weight, string> = {
 }
 
 export const StylePicker: React.FC<StylePickerProps> = ({ value, onChange, className }) => {
+    const copy = iconsCopy[useSiteLocale()].style
     const validStyles = STYLES_ORDER.filter(s => (STYLES as readonly string[]).includes(s))
 
     return (
@@ -35,7 +38,7 @@ export const StylePicker: React.FC<StylePickerProps> = ({ value, onChange, class
                 className
             )}
             role="radiogroup"
-            aria-label="Style">
+            aria-label={copy.group}>
             {validStyles.map(style => {
                 const isActive = style === value
                 return (

@@ -17,6 +17,9 @@ const docsPaths = collectDocsPaths()
 const frenchDocsPaths = collectDocsPaths(path.join(appRoot, 'content', 'docs', 'fr'))
 
 const staticPages = [
+    ...['/fr', '/fr/icons', '/fr/blog'].map(path => ({ path, prerender: { enabled: true } })),
+    { path: '/fr/404', prerender: { enabled: true, outputPath: '/fr/404.html' } },
+    { path: '/fr-blog-rss-xml', prerender: { enabled: true, outputPath: '/fr/blog/rss.xml' } },
     { path: '/404', prerender: { enabled: true, outputPath: '/404.html' } },
     { path: '/docs/v2', prerender: { enabled: true } },
     { path: '/docs/v1', prerender: { enabled: true } },
@@ -32,6 +35,10 @@ const staticPages = [
     ...frenchDocsPaths.map(docsPath => ({
         path: `/fr/docs/${docsPath}`,
         prerender: { enabled: true },
+    })),
+    ...frenchDocsPaths.map(docsPath => ({
+        path: `/llms-page/docs/fr/${docsPath}`,
+        prerender: { enabled: true, outputPath: `/fr/docs/${docsPath}.mdx` },
     })),
 ]
 

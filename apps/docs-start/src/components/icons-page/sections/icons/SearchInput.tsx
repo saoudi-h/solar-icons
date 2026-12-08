@@ -5,7 +5,10 @@ import { MinimalisticMagnifierIcon } from '@solar-icons/react/linear/minimalisti
 import { useRef } from 'react'
 
 import { Input } from '~/components/ui/input'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
+
+import { iconsCopy } from '../../copy'
 
 interface SearchInputProps {
     disabled?: boolean
@@ -22,8 +25,9 @@ export const SearchInput: React.FC<SearchInputProps> = ({
     onChange,
     count,
     className,
-    placeholder = 'Search icons…',
+    placeholder,
 }) => {
+    const copy = iconsCopy[useSiteLocale()].search
     const inputRef = useRef<HTMLInputElement>(null)
 
     return (
@@ -39,8 +43,8 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                 ref={inputRef}
                 type="search"
                 disabled={disabled}
-                aria-label="Search icons"
-                placeholder={placeholder}
+                aria-label={copy.label}
+                placeholder={placeholder ?? copy.placeholder}
                 value={value}
                 onChange={e => onChange(e.target.value)}
                 className="
@@ -58,7 +62,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                     !value && 'pointer-events-none'
                 )}>
                 <span
-                    aria-label={`${count} icons`}
+                    aria-label={copy.count(count)}
                     className="
                       font-mono text-xs text-foreground/60 tabular-nums
                       transition-[opacity,scale] duration-200
@@ -66,7 +70,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                       group-focus-within:scale-75 group-focus-within:opacity-0
                     ">
                     <NumberFlow
-                        locales="en-US"
+                        locales={copy.countLocale}
                         value={count}
                         format={{ minimumIntegerDigits: 1 }}
                     />
@@ -74,7 +78,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                 {value && (
                     <button
                         type="button"
-                        aria-label="Clear search"
+                        aria-label={copy.clear}
                         onClick={() => {
                             onChange('')
                             inputRef.current?.focus()

@@ -1,0 +1,75 @@
+---
+title: Migration React-Perf
+description: Migrer de @solar-icons/react-perf vers @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` était le paquet de performances d'avant la v2 : un style par composant, compatible avec le tree shaking, sans changement dynamique ni provider. En v2, ce modèle devient la valeur par défaut. Désinstallez `react-perf` et installez `react`.
+
+## Essayer d'abord le codemod [#try-the-codemod-first]
+
+Le [codemod v2](/docs/v2/migration-to-v2/codemod) sait réécrire les motifs d'import React-Perf courants en imports `@solar-icons/react` v2. Relisez ses diagnostics avant de retirer `@solar-icons/react-perf` : les motifs inhabituels par catégorie et par namespace demandent encore une décision manuelle.
+
+## Paquet [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Nommage des composants [#component-naming]
+
+Ajoutez le suffixe `Icon`. Le suffixe de style dépend du chemin d'import.
+
+**Avant (racine, suffixe de style dans le nom) :**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Après :**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Avant (par style, pas de suffixe de style dans le nom) :**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Après :**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Chemins d'import [#import-paths]
+
+Les dossiers de style passent en kebab-case : `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` supprimé [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Valeur par défaut de `size` modifiée [#size-default-changed]
+
+Elle valait `1em`, elle vaut désormais `24px`. Les tailles explicites fonctionnent comme avant.
+
+## Nouvelles fonctionnalités [#new-features]
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` pour le duotone et `strokeWidth` sont désormais disponibles. Voir la [page du paquet React](/docs/v2/packages/react).

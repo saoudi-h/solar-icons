@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
 
+import { localizePath } from '~/lib/i18n'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { toTanStackLocation } from '~/utils/routes'
 
 /**
@@ -13,11 +15,18 @@ export function FrameworkLink({
     prefetch,
     ...props
 }: { href?: string; prefetch?: boolean } & Omit<ComponentProps<'a'>, 'href'>) {
-    if (href?.startsWith('#')) return <a href={href} {...props} />
+    const locale = useSiteLocale()
+    const target =
+        href && /^\/(?:[?#]|$|(?:docs|icons|blog|404)(?:[/?#]|$))/.test(href)
+            ? localizePath(href, locale)
+            : href
+    if (target?.startsWith('#') || /\.(?:mdx|xml)(?:[?#]|$)/.test(target ?? '')) {
+        return <a href={target} {...props} />
+    }
 
     const preload = prefetch === false ? false : 'intent'
-    const location = toTanStackLocation(href ?? '/')
-    if (!location) return <a href={href} {...props} />
+    const location = toTanStackLocation(target ?? '/')
+    if (!location) return <a href={target} {...props} />
 
     return (
         <Link

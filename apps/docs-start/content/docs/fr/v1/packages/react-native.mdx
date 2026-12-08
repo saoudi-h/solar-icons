@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons pour React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Utilisez `@solar-icons/react-native` pour intégrer les icônes Solar dans des applications React Native et Expo. Le paquet nécessite `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Fonctionnalités [#features]
+
+- **7 476 icônes** : chaque variante de style est compilée pour React Native.
+- **Compatible Expo** : fonctionne sans configuration dans un environnement Expo.
+- **Prêt pour TypeScript** : définitions de types complètes incluses.
+
+---
+
+## Méthodes d'import [#import-methods]
+
+Le paquet propose trois stratégies d'import. Toutes permettent au bundler d’éliminer les icônes inutilisées.
+
+### 1. Importer par style [#1-import-by-style]
+
+Importez plusieurs icônes d'un même style :
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Importer globalement par nom [#2-import-globally-by-name]
+
+Importez des icônes suffixées par leur style depuis la racine :
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Importer par catégorie [#3-import-by-category]
+
+Importez depuis le chemin d'une catégorie et d'un style précis :
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+Tous les composants acceptent les props standard étendues depuis `SvgProps` de `react-native-svg` (sauf `width` et `height`) :
+
+| Prop       | Type               | Défaut           | Description                         |
+| :--------- | :----------------- | :--------------- | :---------------------------------- |
+| `size`     | `number \| string` | `24`             | Largeur et hauteur de l'icône.      |
+| `color`    | `string`           | `'currentColor'` | Couleur de remplissage ou de trait. |
+| `mirrored` | `boolean`          | `false`          | Retourne l'icône horizontalement.   |
+
+---
+
+## Détails techniques [#technical-details]
+
+### Points d'entrée du paquet [#package-entry-points]
+
+| Point d'entrée | Contenu                                                    |
+| :------------- | :--------------------------------------------------------- |
+| `.`            | Exports globaux et types.                                  |
+| `./[Style]`    | Bundles propres à un style (par exemple `Bold`, `Linear`). |
+| `./category/*` | Imports directs d'icônes individuelles.                    |
+| `./lib/*`      | Logique interne, `IconBase` et types TypeScript.           |

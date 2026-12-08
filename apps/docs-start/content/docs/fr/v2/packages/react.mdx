@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, variables CSS, duotone et largeur de trait pour React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Schémas d'import [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Utilisation de base [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Les styles BoldDuotone et LineDuotone rendent un tracé d'accent secondaire. Contrôlez-le avec `secondaryColor` et `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Largeur de trait [#stroke-width]
+
+Les icônes Linear, Broken et LineDuotone acceptent `strokeWidth`. La valeur par défaut est `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Enveloppez votre application dans `SolarProvider` pour fixer les valeurs par défaut. Les icônes en héritent par la cascade CSS, sans nouveau rendu.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Le provider pose des propriétés CSS personnalisées sur un `<div>` en `display: contents`. Changer une valeur ne met à jour que ce conteneur : les icônes ne sont pas re-rendues.
+
+### Props du provider [#provider-props]
+
+| Prop               | Variable CSS                | Valeur de repli |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+Le provider ne fixe aucune valeur par défaut. Les icônes retombent sur ces valeurs par CSS lorsqu'aucun provider ni aucune prop n'est précisé.
+
+## useSolar
+
+Lisez et modifiez les valeurs du provider depuis n'importe quel composant descendant. Le hook doit être appelé à l'intérieur d'un `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color}</button>
+}
+```
+
+## Props des icônes [#icon-props]
+
+Toutes les icônes acceptent ces props, ainsi que les attributs SVG standard (`ref`, `className`, `style`, etc.).
+
+| Prop               | Type               | Description                                                |
+| ------------------ | ------------------ | ---------------------------------------------------------- |
+| `color`            | `string`           | Couleur de l'icône. Prioritaire sur le provider.           |
+| `size`             | `string \| number` | Largeur et hauteur. Une valeur numérique devient `{n}px`.  |
+| `strokeWidth`      | `string \| number` | Largeur de trait pour Linear/Broken/LineDuotone.           |
+| `secondaryColor`   | `string`           | Couleur d'accent du duotone.                               |
+| `secondaryOpacity` | `number`           | Opacité de l'accent duotone (0–1).                         |
+| `isolated`         | `boolean`          | Ignore le provider. Utilise `24px`, `currentColor`, `1.5`. |
+| `alt`              | `string`           | Libellé d'accessibilité. Rend un `<title>` dans le SVG.    |
+
+## Icônes dynamiques [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+La prop `weight` accepte `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## Variables CSS [#css-variables]
+
+Les icônes résolvent leur style par des propriétés CSS personnalisées.
+
+| Variable                    | Rôle                                            |
+| --------------------------- | ----------------------------------------------- |
+| `--solar-color`             | Couleur de remplissage et de trait              |
+| `--solar-size`              | Largeur et hauteur                              |
+| `--solar-stroke-width`      | Largeur de trait pour Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Couleur secondaire des styles duotone           |
+| `--solar-secondary-opacity` | Opacité secondaire des styles duotone           |
+
+## Classes CSS [#css-classes]
+
+Chaque icône est rendue avec deux classes :
+
+| Classe                 | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | Présente sur toutes les icônes. À utiliser pour un style global. |
+| `solar-{name}-{style}` | Propre à l'icône et au style (par exemple `solar-heart-bold`).   |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## ESM uniquement [#esm-only]
+
+`@solar-icons/react` est ESM uniquement. `require()` ne fonctionne pas. Utilisez la syntaxe `import` ou `await import()`. Tous les paquets v2 suivent cette convention.

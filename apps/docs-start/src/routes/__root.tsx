@@ -7,7 +7,9 @@ import type { ReactNode } from 'react'
 import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
-import { localeFromPath } from '~/lib/i18n'
+import { fumadocsFrench } from '~/lib/fumadocs-fr'
+import { localeFromPath, localizePath } from '~/lib/i18n'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
 import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
 
@@ -57,7 +59,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                 url: site.url,
                 name: site.name,
                 description: site.description,
-                inLanguage: 'en-US',
+                inLanguage: lang,
             },
             {
                 '@type': 'SoftwareApplication',
@@ -98,6 +100,10 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <JotaiProvider>
                     <RootProvider
                         components={{ Link: FrameworkLink }}
+                        i18n={{
+                            locale: lang,
+                            translations: lang === 'fr' ? fumadocsFrench : undefined,
+                        }}
                         search={{
                             options: {
                                 // The index is prerendered to `/api/search` and read
@@ -146,14 +152,16 @@ function RootDocument({ children }: { children: ReactNode }) {
     )
 }
 
-function NotFound() {
+export function NotFound() {
+    const locale = useSiteLocale()
+    const fr = locale === 'fr'
     return (
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6">
             <h1 className="text-3xl font-semibold">404</h1>
             <p className="text-muted-foreground">
-                This page does not exist.{' '}
-                <Link to="/" className="underline underline-offset-4">
-                    Back to the home page
+                {fr ? 'Cette page est introuvable.' : 'This page does not exist.'}{' '}
+                <Link to={localizePath('/', locale)} className="underline underline-offset-4">
+                    {fr ? 'Retour à l’accueil' : 'Back to the home page'}
                 </Link>
                 .
             </p>

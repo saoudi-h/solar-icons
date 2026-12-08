@@ -3,8 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { FC } from 'react'
 import { useEffect, useRef } from 'react'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { iconsCopy } from '../../../copy'
 import { useSelectedIcon, useSelectedIconName } from '../context'
 import { PANEL_SURFACE } from '../surface'
 import { Content } from './Content'
@@ -27,6 +29,7 @@ export const IconDetail: FC<IconDetailProps> = ({ placement, onHeightChange }) =
     const selectedIcon = useSelectedIcon()
     const [, setIconName] = useSelectedIconName()
     const panelRef = useRef<HTMLDivElement>(null)
+    const copy = iconsCopy[useSiteLocale()].detail
     const reduceMotion = useReducedMotion()
     const isSheet = placement === 'sheet'
 
@@ -124,7 +127,7 @@ export const IconDetail: FC<IconDetailProps> = ({ placement, onHeightChange }) =
                 <motion.div
                     ref={panelRef}
                     role="region"
-                    aria-label="Icon details"
+                    aria-label={copy.region}
                     key="details"
                     initial={{ opacity: 0, ...offset }}
                     animate={{ opacity: 1, x: 0, y: 0 }}

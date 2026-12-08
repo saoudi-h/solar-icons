@@ -1,4 +1,5 @@
 'use client'
+
 import { DislikeIcon } from '@solar-icons/react/linear/dislike'
 import { LikeIcon } from '@solar-icons/react/linear/like'
 import { useRouterState } from '@tanstack/react-router'
@@ -7,6 +8,7 @@ import { buttonVariants } from 'fumadocs-ui/components/ui/button'
 import { Collapsible, CollapsibleContent } from 'fumadocs-ui/components/ui/collapsible'
 import { type SyntheticEvent, useEffect, useState, useTransition } from 'react'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
 const rateButtonVariants = cva(
@@ -44,6 +46,7 @@ export function Rate({
 }: {
     onRateAction: (url: string, feedback: Feedback) => Promise<ActionResponse>
 }) {
+    const fr = useSiteLocale() === 'fr'
     const url = useRouterState({ select: state => state.location.pathname })
     const [previous, setPrevious] = useState<Result | null>(null)
     const [opinion, setOpinion] = useState<'good' | 'bad' | null>(null)
@@ -97,7 +100,9 @@ export function Rate({
             }}
             className="border-y py-3">
             <div className="flex flex-row items-center gap-2">
-                <p className="pe-2 text-sm font-medium">How is this guide?</p>
+                <p className="pe-2 text-sm font-medium">
+                    {fr ? 'Ce guide vous a-t-il aidé ?' : 'How is this guide?'}
+                </p>
                 <button
                     disabled={previous !== null}
                     className={cn(
@@ -109,7 +114,7 @@ export function Rate({
                         setOpinion('good')
                     }}>
                     <LikeIcon />
-                    Good
+                    {fr ? 'Oui' : 'Good'}
                 </button>
                 <button
                     disabled={previous !== null}
@@ -122,7 +127,7 @@ export function Rate({
                         setOpinion('bad')
                     }}>
                     <DislikeIcon />
-                    Bad
+                    {fr ? 'Non' : 'Bad'}
                 </button>
             </div>
             <CollapsibleContent className="mt-3">
@@ -132,7 +137,7 @@ export function Rate({
                           flex flex-col items-center gap-3 rounded-xl bg-fd-card px-3 py-6
                           text-center text-sm text-fd-muted-foreground
                         `}>
-                        <p>Thank you for your feedback!</p>
+                        <p>{fr ? 'Merci pour votre retour !' : 'Thank you for your feedback!'}</p>
                         <div className="flex flex-row items-center gap-2">
                             <a
                                 href={previous.response?.githubUrl}
@@ -144,7 +149,7 @@ export function Rate({
                                     }),
                                     'text-xs'
                                 )}>
-                                View on GitHub
+                                {fr ? 'Voir sur GitHub' : 'View on GitHub'}
                             </a>
 
                             <button
@@ -158,7 +163,7 @@ export function Rate({
                                     setOpinion(previous.opinion)
                                     setPrevious(null)
                                 }}>
-                                Submit Again
+                                {fr ? 'Envoyer un autre avis' : 'Submit Again'}
                             </button>
                         </div>
                     </div>
@@ -175,7 +180,7 @@ export function Rate({
                               placeholder:text-fd-muted-foreground
                               focus-visible:outline-none
                             `}
-                            placeholder="Leave your feedback..."
+                            placeholder={fr ? 'Laissez votre avis…' : 'Leave your feedback...'}
                             onKeyDown={e => {
                                 if (!e.shiftKey && e.key === 'Enter') {
                                     submit(e)
@@ -186,7 +191,7 @@ export function Rate({
                             type="submit"
                             className={cn(buttonVariants({ color: 'outline' }), `w-fit px-3`)}
                             disabled={isPending}>
-                            Submit
+                            {fr ? 'Envoyer' : 'Submit'}
                         </button>
                     </form>
                 )}

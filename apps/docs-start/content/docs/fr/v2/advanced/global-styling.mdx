@@ -1,0 +1,185 @@
+---
+title: Style global
+description: Comment Solar Icons gère le style, la cascade de variables CSS, les règles de priorité, l'imbrication de providers et le mode isolé.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 utilise des propriétés CSS personnalisées, et non le contexte React ni des props résolues à l'exécution, pour transmettre les valeurs par défaut. L'élément enveloppe n'est pas mis à jour quand une prop change : c'est la cascade CSS native du navigateur qui propage les valeurs.
+
+## Cascade de variables CSS [#css-variable-cascade]
+
+`SolarProvider` pose des propriétés CSS personnalisées sur un `<div>` en `display: contents`. Chaque icône à l'intérieur lit ces variables par l'héritage CSS normal.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+Le provider pose `--solar-color: #3b82f6` sur l'enveloppe. L'icône lit `var(--solar-color, currentColor)` pour son remplissage et son trait.
+
+## Règles de priorité [#priority-rules]
+
+Lorsque plusieurs sources définissent la même propriété, la gagnante suit les règles ci-dessous.
+
+1. **Prop explicite sur l'icône** (priorité maximale). Pose un style en ligne sur le SVG.
+2. **SolarProvider** (variables CSS). L'icône lit `var(--solar-color, currentColor)`. Quand le provider définit la variable, elle existe et l'icône l'utilise.
+3. **Parent CSS direct** (uniquement si l'icône est `isolated` ou qu'aucun provider n'existe). La prop `isolated` force `currentColor` sur l'icône, qui se résout sur la propriété `color` de l'ancêtre CSS le plus proche.
+4. **Valeur par défaut du système** (`24px`, `currentColor`, `1.5`).
+
+### Exemple [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` lit `var(--solar-color, currentColor)`. Le provider définit `--solar-color: red`. La variable existe : l'icône est **rouge**.
+- `ArrowDownIcon isolated` ignore complètement la variable CSS du provider. L'attribut `color` du SVG passe à `currentColor`, qui se résout sur le `color: blue` du bouton. L'icône est **bleue**.
+- `ArrowLeftIcon color="yellow"` pose `color: yellow` en ligne sur le SVG. Un style en ligne l'emporte sur tout. L'icône est **jaune**.
+
+## Mode isolé [#isolated-mode]
+
+Posez `isolated` sur une icône pour la déconnecter du `SolarProvider`. L'icône lit alors ses valeurs depuis son parent CSS (via `currentColor` pour la couleur) et utilise des valeurs figées pour la taille et le trait.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+Quand `isolated` vaut `true` :
+
+- Couleur : `currentColor`. Se résout sur la propriété `color` de l'ancêtre CSS le plus proche
+- Taille : `24px` (figée)
+- Largeur de trait : `1.5` (figée)
+- Variables CSS du duotone : `initial` (réinitialisées à la valeur du navigateur)
+
+Utilisez `isolated` lorsque :
+
+- une icône se trouve dans un parent stylé (bouton, lien, carte) et doit reprendre sa couleur ;
+- une icône est rendue dans un portail ou un shadow DOM, où l'héritage des variables CSS se casse ;
+- vous voulez qu'un sous-arbre d'icônes s'écarte du thème global.
+
+## Imbrication de providers [#provider-nesting]
+
+Imbriquez des `SolarProvider` pour remplacer les valeurs d'un sous-arbre.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+C'est la cascade de variables CSS qui gère l'imbrication. Le `<div>` d'enveloppe du provider le plus interne a une spécificité supérieure, pour les icônes qu'il contient, à celle du provider externe, parce qu'il est plus proche dans l'arbre DOM.
+
+## Le provider est facultatif [#provider-is-optional]
+
+`SolarProvider` n'est pas obligatoire. Chaque icône résout son style d'abord dans les props, puis dans les variables CSS, puis dans les valeurs par défaut du système. Omettez le provider et passez les props directement :
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR et composants serveur [#ssr-and-server-components]
+
+Comme le provider s'appuie sur des variables CSS, le `<div>` d'enveloppe ne change pas après le montage. Le provider et ses icônes sont rendus côté serveur en HTML simple. Seul `useSolar`, le hook qui lit et écrit l'état du provider, exige un composant client.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## Valeurs duotone par défaut [#duotone-defaults]
+
+Les icônes duotone (`BoldDuotone`, `LineDuotone`) ont un tracé d'accent secondaire. Les variables CSS de cet accent ont des valeurs de repli intégrées :
+
+- `--solar-secondary-color` retombe sur `currentColor`. Sans provider, l'accent reprend la couleur principale de l'icône.
+- `--solar-secondary-opacity` retombe sur `0.5`. C'est le rendu duotone standard de Solar.
+
+Définissez `secondaryColor` et `secondaryOpacity` sur le provider ou sur une icône pour remplacer ces valeurs.
+
+## Classes CSS [#css-classes]
+
+Chaque icône est rendue avec deux classes :
+
+| Classe                 | S'applique à                                |
+| ---------------------- | ------------------------------------------- |
+| `solar`                | Toutes les icônes                           |
+| `solar-{name}-{style}` | Toutes les icônes (statiques ou dynamiques) |
+
+**Les icônes statiques** portent le style du chemin d'import : `@solar-icons/react/bold` produit `solar solar-heart-bold`.
+
+**Les icônes dynamiques** (`@solar-icons/react/dynamic`) n'ajoutent pas leur propre classe. En interne, elles rendent un composant statique qui porte la classe correspondant au poids actif. Ainsi `<HeartIcon weight="Linear" />` produit `solar solar-heart-linear`, et passer à `weight="Bold"` donne `solar solar-heart-bold`.
+
+Utilisez `.solar` pour le style global des icônes, et `.solar-heart-bold` pour cibler une icône précise dans un style précis.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Notes par framework [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` rend un `<div>` en `display: contents` et pose les variables CSS en valeurs `style` en ligne. `useSolar()` renvoie des setters qui mettent ces variables à jour.
+
+### Svelte
+
+Les props du provider sont `$bindable()`. La liaison bidirectionnelle permet de piloter le provider depuis un état externe :
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` est un composant standalone avec entrées à base de signaux. Il injecte `SolarService`, qui porte les valeurs sous forme de `signal` Angular. La fonction `useSolar()` renvoie la même instance de `SolarService`.
+
+### React Native
+
+React Native n'a pas de variables CSS. `SolarProvider` utilise le contexte React et `useState`. Les valeurs se résolvent par `prop → context → default`. Le modèle de cascade ne s'applique pas : chaque icône lit explicitement sa valeur dans le provider ancêtre le plus proche.

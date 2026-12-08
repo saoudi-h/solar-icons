@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons pour les vues Ruby on Rails via le helper solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Nécessite Ruby 3.1+ et Rails 7+. Le railtie inclut le helper dans chaque template de vue et de mailer : aucun initialiseur n'est nécessaire.
+
+## Utilisation [#usage]
+
+Le helper intègre le SVG sans réseau et sans JavaScript :
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Options :
+
+- `weight:` l'une de `linear` (défaut), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` fixe `width` et `height` ensemble
+- `stroke_width:` remplace la largeur de trait des icônes Linear, Broken et Line Duotone
+- `secondary_color:` et `secondary_opacity:` (de 0 à 1) stylent la couche d'accent des deux styles duotone
+- `alt:` rend un `<title>` accessible et retire l'`aria-hidden` par défaut
+- tout autre mot-clé devient un attribut SVG (`style:`, `class:`, ...) ; `class:` fusionne avec les valeurs par défaut configurées
+
+Un nom ou un poids inconnu lève une exception au lieu de produire un rendu cassé.
+
+## Constantes de recherche [#lookup-constants]
+
+Des constantes générées rendent le catalogue et les six poids explorables dans l'éditeur, et les fautes de frappe remontent en `NameError` :
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` accepte ces constantes partout où il accepte des chaînes de nom ou de poids. Les constantes d'icônes sont autoloadées : une application qui ne passe que des chaînes ne les charge jamais. Pour une énumération à l'exécution, utilisez `SolarIcons.icon_names(style)`.
+
+## Configuration
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Voir [`solar_icons`](https://rubygems.org/gems/solar_icons) pour l'historique des versions.

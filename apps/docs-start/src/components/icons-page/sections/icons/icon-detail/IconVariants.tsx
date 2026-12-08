@@ -5,8 +5,10 @@ import type { FC } from 'react'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { iconWeights } from '~/lib/resolveIconUtils'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { iconsCopy } from '../../../copy'
 import { useSelectedIcon, useShowcaseReady, useStyleURL } from '../context'
 import { useIconPreview } from '../icon-registry'
 import { STYLE_LABELS } from '../StylePicker'
@@ -45,6 +47,7 @@ interface VariantProps {
 
 /** One style of the selected icon. Clicking it makes it the current style. */
 const Variant: FC<VariantProps> = ({ name, weight, isCurrent, square, onSelect }) => {
+    const copy = iconsCopy[useSiteLocale()].detail
     // All six styles use generated SVG data and the same provider-aware renderer.
     const ready = useShowcaseReady()
     const { Icon, error, retry } = useIconPreview(name, weight)
@@ -56,7 +59,7 @@ const Variant: FC<VariantProps> = ({ name, weight, isCurrent, square, onSelect }
                     type="button"
                     aria-pressed={isCurrent}
                     disabled={!ready}
-                    aria-label={`${STYLE_LABELS[weight]} variant`}
+                    aria-label={copy.variant(STYLE_LABELS[weight])}
                     onClick={() => {
                         if (error) retry()
                         onSelect(weight)
@@ -77,7 +80,7 @@ const Variant: FC<VariantProps> = ({ name, weight, isCurrent, square, onSelect }
                         <Icon size={26} />
                     ) : (
                         <span aria-hidden="true" className="text-[10px] text-muted-foreground">
-                            {error ? 'Retry' : null}
+                            {error ? copy.retry : null}
                         </span>
                     )}
                 </button>

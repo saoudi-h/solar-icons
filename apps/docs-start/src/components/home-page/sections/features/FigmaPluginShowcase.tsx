@@ -16,6 +16,10 @@ import { MagnifierIcon } from '@solar-icons/react/linear/magnifier'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
+
+import { homeCopy } from '../../copy'
+
 const searches = [
     { query: 'security', icons: [ShieldCheckIcon, LockIcon, KeyIcon] },
     { query: 'weather', icons: [SunIcon, CloudIcon, MoonIcon] },
@@ -64,6 +68,7 @@ export function FigmaPluginShowcase() {
         }
     }, [animate])
 
+    const copy = homeCopy[useSiteLocale()].features
     const { query, icons } = searches[index] ?? searches[0]
     const typed = query.slice(0, length)
 
@@ -71,12 +76,14 @@ export function FigmaPluginShowcase() {
         <div
             ref={ref}
             role="img"
-            aria-label="The Solar Icons plugin: typing a word shows the matching icons"
+            aria-label={copy.figmaPluginPreview}
             className="mt-auto flex h-60 w-full flex-col items-center justify-center gap-5">
             <div className="flex h-12 w-full max-w-sm items-center gap-3 rounded-xl border border-foreground/10 bg-background px-4 shadow-sm">
                 <MagnifierIcon aria-hidden size={18} className="text-muted-foreground" />
                 <span aria-hidden className="text-base text-foreground">
-                    {typed || <span className="text-muted-foreground">Search icons</span>}
+                    {typed || (
+                        <span className="text-muted-foreground">{copy.figmaPluginSearch}</span>
+                    )}
                     {typed && (
                         <span className="ml-px inline-block h-4 w-px translate-y-0.5 bg-primary motion-safe:animate-pulse" />
                     )}

@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
+import { type Locale } from '~/lib/i18n'
 import { getLLMText } from '~/lib/llm-text'
 import { source } from '~/lib/source'
 
@@ -12,7 +13,8 @@ export const Route = createFileRoute('/llms-page/docs/$')({
         handlers: {
             GET: async ({ params }) => {
                 const slugs = params._splat?.split('/').filter(Boolean) ?? []
-                const page = source.getPage(slugs)
+                const locale: Locale = slugs[0] === 'fr' ? 'fr' : 'en'
+                const page = source.getPage(locale === 'fr' ? slugs.slice(1) : slugs, locale)
                 if (!page) throw notFound()
 
                 return new Response(await getLLMText(page), {
