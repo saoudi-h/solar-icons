@@ -22,7 +22,7 @@ function LanguageFlag({ language, className }: { language: Locale; className: st
     )
 }
 
-export function LanguageMenu() {
+export function LanguageMenu({ className }: { className?: string }) {
     const locale = useSiteLocale()
     const href = useRouterState({ select: state => state.location.href })
     const label = locale === 'fr' ? 'Changer de langue' : 'Change language'
@@ -32,14 +32,17 @@ export function LanguageMenu() {
             <PopoverTrigger
                 type="button"
                 aria-label={`${label} · ${languageNames[locale]}`}
-                className="
+                className={cn(
+                    `
                   group flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5
                   rounded-full bg-accent/50 px-2 text-foreground
                   hover:bg-accent
                   focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none
                   data-[state=open]:bg-accent
                   sm:gap-2 sm:px-3
-                ">
+                `,
+                    className
+                )}>
                 <LanguageFlag language={locale} className="size-5" />
                 <AltArrowDownIcon
                     aria-hidden

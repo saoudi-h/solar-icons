@@ -12,7 +12,6 @@ import { use } from 'react'
 import { DocsRate } from '~/components/docs/rate'
 import { TocActiveMarker } from '~/components/docs/toc-active-marker'
 import { useMDXComponents } from '~/components/mdx'
-import { SiteHeader } from '~/components/ui-blocks/site-header'
 import { VersionBanner } from '~/components/version-banner'
 import { languages, localeFromPath } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
@@ -108,7 +107,6 @@ export function DocsPageView({ page }: { page: DocPage }) {
 
     return (
         <>
-            <SiteHeader className="relative!" />
             <VersionBanner />
             <DocsLayout tree={tree} {...docsOptions(locale)}>
                 <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
