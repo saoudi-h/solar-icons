@@ -56,6 +56,8 @@ function parseChangelog(content: string): ParsedEntry[] {
                             .replace(/- \[#\d+\]\([^)]+\)\s*/g, '')
                             .replace(/\[`[a-f0-9]+`\]\([^)]+\)\s*/g, '')
                             .replace(/Thanks\s+\[@[^\]]+\]\([^)]+\)!\s*-?\s*/g, '')
+                            // The source line already starts with a bullet.
+                            .replace(/^-\s+/, '')
                             .trim()
                     )
                     .filter(Boolean)
@@ -77,83 +79,105 @@ function readPackageChangelog(id: string): string {
     }
 }
 
-function typeLabel(type: string): string {
-    switch (type) {
-        case 'major':
-            return 'Breaking'
-        case 'minor':
-            return 'Feature'
-        case 'patch':
-            return 'Fix'
-        default:
-            return 'Other'
-    }
-}
-
 const REPO_URL = 'https://github.com/saoudi-h/solar-icons'
 
-const lines: string[] = [
-    '---',
-    'title: Changelog',
-    'description: Full release history for all Solar Icons packages.',
-    'icon: solar:clipboard-list-bold-duotone',
-    '---',
-    '',
-]
+const LOCALES = ['en', 'fr'] as const
+type Locale = (typeof LOCALES)[number]
 
-for (const pkg of PACKAGES) {
-    const raw = readPackageChangelog(pkg.id)
-    const entries = parseChangelog(raw)
-    const changelogUrl = `${REPO_URL}/blob/main/packages/${pkg.id}/CHANGELOG.md`
-
-    lines.push(`## ${pkg.label}`)
-    lines.push('')
-    lines.push(
-        `<a href="${changelogUrl}" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">${pkg.pkg} on GitHub →</a>`
-    )
-    lines.push('')
-
-    if (entries.length === 0) {
-        lines.push('*No changelog available.*')
-        lines.push('')
-        continue
+/**
+ * The words this page owns, per locale.
+ *
+ * The release entries themselves are read from the packages' CHANGELOG files and
+ * stay in English: they change with every publication, and asking for a
+ * translation at that moment would put a translation step inside the release
+ * process. The page around them is translated, so a French reader still gets a
+ * French title, French headings and French labels.
+ */
+const TEXT: Record<
+    Locale,
+    {
+        title: string
+        description: string
+        onGitHub: string
+        releaseOnGitHub: string
+        empty: string
+        typeLabel: Record<string, string>
     }
+> = {
+    en: {
+        title: 'Changelog',
+        description: 'Full release history for all Solar Icons packages.',
+        onGitHub: 'on GitHub →',
+        releaseOnGitHub: 'Release on GitHub →',
+        empty: 'No changelog available.',
+        typeLabel: { major: 'Breaking', minor: 'Feature', patch: 'Fix', other: 'Other' },
+    },
+    fr: {
+        title: 'Notes de version',
+        description: 'Historique complet des versions de tous les paquets Solar Icons.',
+        onGitHub: 'sur GitHub →',
+        releaseOnGitHub: 'Version sur GitHub →',
+        empty: 'Aucun journal disponible.',
+        typeLabel: { major: 'Rupture', minor: 'Nouveauté', patch: 'Correctif', other: 'Autre' },
+    },
+}
 
-    for (const entry of entries) {
-        const releaseUrl = `${REPO_URL}/releases/tag/%40solar-icons%2F${pkg.id}%40${entry.version}`
-        lines.push(`### v${entry.version}`)
+function render(locale: Locale): string {
+    const text = TEXT[locale]
+    const lines: string[] = [
+        '---',
+        `title: ${text.title}`,
+        `description: ${text.description}`,
+        'icon: solar:clipboard-list-bold-duotone',
+        '---',
+        '',
+    ]
+
+    for (const pkg of PACKAGES) {
+        const raw = readPackageChangelog(pkg.id)
+        const entries = parseChangelog(raw)
+        const changelogUrl = `${REPO_URL}/blob/main/packages/${pkg.id}/CHANGELOG.md`
+
+        lines.push(`## ${pkg.label}`)
         lines.push('')
         lines.push(
-            `<a href="${releaseUrl}" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Release on GitHub →</a>`
+            `<a href="${changelogUrl}" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">${pkg.pkg} ${text.onGitHub}</a>`
         )
         lines.push('')
 
-        for (const section of entry.sections) {
-            const label = typeLabel(section.type)
-            for (const item of section.items) {
-                lines.push(`- **${label}:** ${item}`)
-            }
+        if (entries.length === 0) {
+            lines.push(`*${text.empty}*`)
+            lines.push('')
+            continue
         }
 
-        lines.push('')
+        for (const entry of entries) {
+            const releaseUrl = `${REPO_URL}/releases/tag/%40solar-icons%2F${pkg.id}%40${entry.version}`
+            lines.push(`### v${entry.version}`)
+            lines.push('')
+            lines.push(
+                `<a href="${releaseUrl}" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">${text.releaseOnGitHub}</a>`
+            )
+            lines.push('')
+
+            for (const section of entry.sections) {
+                const label = text.typeLabel[section.type] ?? text.typeLabel.other
+                for (const item of section.items) {
+                    lines.push(`- **${label}:** ${item}`)
+                }
+            }
+
+            lines.push('')
+        }
     }
+
+    return lines.join('\n')
 }
 
-const output = lines.join('\n')
+for (const locale of LOCALES) {
+    const dir = join(import.meta.dirname, '..', 'content', 'docs', locale, 'v2', 'community')
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, 'changelog.mdx'), render(locale))
+}
 
-const outPath = join(
-    import.meta.dirname,
-    '..',
-    'content',
-    'docs',
-    'en',
-    'v2',
-    'community',
-    'changelog.mdx'
-)
-mkdirSync(join(import.meta.dirname, '..', 'content', 'docs', 'en', 'v2', 'community'), {
-    recursive: true,
-})
-writeFileSync(outPath, output)
-
-console.log(`Generated changelog.mdx with ${PACKAGES.length} packages`)
+console.log(`Generated changelog.mdx for ${LOCALES.join(', ')} with ${PACKAGES.length} packages`)
