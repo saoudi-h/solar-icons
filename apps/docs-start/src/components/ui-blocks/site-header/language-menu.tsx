@@ -22,7 +22,13 @@ function LanguageFlag({ language, className }: { language: Locale; className: st
     )
 }
 
-export function LanguageMenu({ className }: { className?: string }) {
+export function LanguageMenu({
+    className,
+    showLabel = false,
+}: {
+    className?: string
+    showLabel?: boolean
+}) {
     const locale = useSiteLocale()
     const href = useRouterState({ select: state => state.location.href })
     const label = locale === 'fr' ? 'Changer de langue' : 'Change language'
@@ -44,15 +50,23 @@ export function LanguageMenu({ className }: { className?: string }) {
                     className
                 )}>
                 <LanguageFlag language={locale} className="size-5" />
+                {showLabel ? (
+                    <span lang={locale} className="truncate font-medium">
+                        {languageNames[locale]}
+                    </span>
+                ) : null}
                 <AltArrowDownIcon
                     aria-hidden
-                    className="
+                    className={cn(
+                        `
                       hidden size-3.5 text-muted-foreground transition-transform duration-200
                       ease-out
                       group-data-[state=open]:rotate-180
                       motion-reduce:transition-none
                       min-[360px]:block
-                    "
+                    `,
+                        showLabel && 'ms-auto'
+                    )}
                 />
             </PopoverTrigger>
             <PopoverContent

@@ -77,7 +77,7 @@ export function docsOptions(locale: Locale): Omit<DocsLayoutProps, 'tree'> {
  * the same everywhere.
  */
 function DocsLanguageSelect({ className }: ComponentProps<'button'>) {
-    return <LanguageMenu className={className} />
+    return <LanguageMenu className={className} showLabel />
 }
 
 /** The menu names the active language itself, so the slot label stays empty. */
