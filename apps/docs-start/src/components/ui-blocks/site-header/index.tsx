@@ -412,11 +412,14 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
         return () => window.removeEventListener('scroll', updateScrollState)
     }, [])
 
+    // z-40, below the z-50 portal layer (Fumadocs search, dialogs, drawers,
+    // popovers): a modal must cover the chrome, otherwise the header paints
+    // over a search dialog opened near the top of a short viewport.
     return (
         <header
             {...props}
             data-site-header
-            className={cn('sticky top-0 z-60 w-full shrink-0', className)}
+            className={cn('sticky top-0 z-40 w-full shrink-0', className)}
             style={{ height: SITE_HEADER_RESERVED_HEIGHT }}>
             <div className="absolute inset-x-0 top-4 px-0 md:px-10">
                 <div className="mx-auto w-full max-w-384">

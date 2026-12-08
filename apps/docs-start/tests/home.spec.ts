@@ -85,3 +85,22 @@ test('the Solid package card defaults to Solid 2 and switches cleanly to Solid 1
         '/docs/v2/packages/solid'
     )
 })
+
+test('the search dialog opens above the site header on a short viewport', async ({ page }) => {
+    // At 600px tall the dialog top (50% - 250px = 50px) falls inside the
+    // header band. The header used to sit at z-60 over the z-50 dialog, so
+    // the top of the search box was painted under the header pill.
+    await page.setViewportSize({ width: 1280, height: 600 })
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'Open search' }).click()
+    const dialog = page.locator('#fd-search-dialog-content')
+    await expect(dialog).toBeVisible()
+
+    const headerCoversDialog = await dialog.evaluate(element => {
+        const rect = element.getBoundingClientRect()
+        const topmost = document.elementFromPoint(rect.left + rect.width / 2, rect.top + 4)
+        return rect.top < 100 && topmost !== null && !element.contains(topmost)
+    })
+    expect(headerCoversDialog).toBe(false)
+})
