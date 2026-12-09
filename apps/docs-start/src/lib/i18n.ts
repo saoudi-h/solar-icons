@@ -66,11 +66,11 @@ export function localizePath(url: string, locale: Locale): string {
     const end = url.search(/[?#]/)
     const pathname = end === -1 ? url : url.slice(0, end)
     const suffix = end === -1 ? '' : url.slice(end)
-    const currentLocale = localeFromPath(pathname)
-    const unprefixed =
-        currentLocale === i18n.defaultLanguage
-            ? pathname
-            : pathname.slice(currentLocale.length + 1) || '/'
+    const [firstSegment] = pathname.split('/').filter(Boolean)
+    const hasLocalePrefix = languages.some(language => language === firstSegment)
+    const unprefixed = hasLocalePrefix
+        ? pathname.slice(firstSegment!.length + 1) || '/'
+        : pathname
 
     if (locale === i18n.defaultLanguage) return unprefixed + suffix
     return `/${locale}${unprefixed === '/' ? '' : unprefixed}${suffix}`

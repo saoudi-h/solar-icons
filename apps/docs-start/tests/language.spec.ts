@@ -2,6 +2,19 @@ import { expect, test } from '@playwright/test'
 
 import { languages } from '../src/lib/i18n'
 
+test('the default locale prefix redirects to the unprefixed address, once', async ({ request }) => {
+    for (const [from, to] of [
+        ['/en', '/'],
+        ['/en/icons', '/icons'],
+        ['/en/blog', '/blog'],
+        ['/en/blog/build-consistent-icon-system-react', '/blog/build-consistent-icon-system-react'],
+    ] as const) {
+        const response = await request.get(from, { maxRedirects: 5 })
+        expect(response.status(), from).toBe(200)
+        expect(new URL(response.url()).pathname, from).toBe(to)
+    }
+})
+
 test('the header language menu keeps the current page and explorer query', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 })
     await page.goto('/icons?search=heart')
@@ -148,15 +161,15 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['de', 'Ein konsistentes Icon-System'],
         ['nl', 'Zo bouw je'],
         ['pl', 'Jak zbudować'],
-        ['ja', 'Solar Icons で React'],
-        ['zh', '如何用 Solar Icons'],
+        ['ja', 'Solar Icons で React', 'ブログ'],
+        ['zh', '如何用 Solar Icons', '博客'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 
-    for (const [locale, blogTitle] of cases) {
+    for (const [locale, blogTitle, blogIndexTitle = 'Blog'] of cases) {
         for (const [path, title] of [
             [`/${locale}`, 'Solar Icons'],
-            [`/${locale}/blog`, 'Blog'],
+            [`/${locale}/blog`, blogIndexTitle],
             [`/${locale}/blog/build-consistent-icon-system-react`, blogTitle],
             [`/${locale}/docs/v2/packages/react`, 'React'],
         ] as const) {

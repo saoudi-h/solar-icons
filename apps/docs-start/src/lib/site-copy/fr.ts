@@ -58,6 +58,7 @@ const copy: SiteCopy = {
         },
     },
     blog: {
+        title: 'Blog',
         description: 'Des articles sur Solar Icons, le design d’interface et le développement.',
         filterArticles: 'Filtrer les articles',
         all: 'Tous',

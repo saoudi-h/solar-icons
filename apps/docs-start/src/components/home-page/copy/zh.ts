@@ -130,6 +130,8 @@ const copy: HomeCopy = {
         strokeWidth: '描边宽度',
         primary: '主色',
         duotone: '双色',
+        changeCategoryLabel: current => `更改图标类别，当前为${current}`,
+        changeStyleLabel: current => `更改图标样式，当前为${current}`,
     },
 }
 

@@ -58,6 +58,7 @@ const copy: SiteCopy = {
         },
     },
     blog: {
+        title: 'ブログ',
         description: 'Solar Icons、インターフェースデザイン、開発に関する記事。',
         filterArticles: '記事を絞り込み',
         all: 'すべて',

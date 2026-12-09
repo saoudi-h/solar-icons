@@ -57,6 +57,7 @@ const copy: SiteCopy = {
         },
     },
     blog: {
+        title: '博客',
         description: '关于 Solar Icons、界面设计与开发的文章。',
         filterArticles: '筛选文章',
         all: '全部',

@@ -133,6 +133,8 @@ const copy: HomeCopy = {
         strokeWidth: 'Épaisseur du trait',
         primary: 'Principale',
         duotone: 'Duotone',
+        changeCategoryLabel: current => `Changer la catégorie d'icône, actuellement ${current}`,
+        changeStyleLabel: current => `Changer le style d'icône, actuellement ${current}`,
     },
 }
 

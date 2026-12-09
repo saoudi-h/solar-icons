@@ -58,6 +58,7 @@ const copy: SiteCopy = {
         },
     },
     blog: {
+        title: 'Blog',
         description: 'Artikel tentang Solar Icons, desain antarmuka, dan pengembangan.',
         filterArticles: 'Filter artikel',
         all: 'Semua',

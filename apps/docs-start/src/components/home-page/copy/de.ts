@@ -131,6 +131,8 @@ const copy: HomeCopy = {
         strokeWidth: 'Strichstärke',
         primary: 'Primär',
         duotone: 'Duotone',
+        changeCategoryLabel: current => `Iconkategorie ändern, aktuell ${current}`,
+        changeStyleLabel: current => `Iconstil ändern, aktuell ${current}`,
     },
 }
 

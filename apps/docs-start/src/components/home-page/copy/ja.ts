@@ -5,8 +5,8 @@ import type { HomeCopy } from './types'
 const copy: HomeCopy = {
     hero: {
         title: {
-            part1: 'Solar Icons for',
-            part2: 'Modern Frameworks',
+            part1: 'Solar Icons を、',
+            part2: 'モダンフレームワークへ',
         },
         content: `${catalogStats.formattedIconCount} 個のユニークなアイコンを6スタイルで、モダンなWeb／モバイルフレームワーク向けにパッケージ化。`,
         exploreIcons: 'アイコンを探索',
@@ -131,6 +131,8 @@ const copy: HomeCopy = {
         strokeWidth: 'ストローク幅',
         primary: 'プライマリ',
         duotone: 'Duotone',
+        changeCategoryLabel: current => `アイコンのカテゴリを変更（現在：${current}）`,
+        changeStyleLabel: current => `アイコンのスタイルを変更（現在：${current}）`,
     },
 }
 

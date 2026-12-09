@@ -22,6 +22,8 @@ import heroInitial from '~/generated/hero-initial.json'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { categoryLabel } from '~/components/icons-page/copy/categories'
+
 import { useHomeCopy } from '../../copy'
 
 type ControlDirection = 'up' | 'down'
@@ -368,6 +370,8 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
 }) => {
     const [style, setStyle] = useAtom(styleAtom)
     const [categoryIndex, setCategoryIndex] = useAtom(categoryIndexAtom)
+    const locale = useSiteLocale()
+    const copy = useHomeCopy(locale).heroRotation
     const [rotationState, setRotationState] = useAtom(heroRotationStateAtom)
     const visual = useMemo(() => resolveHeroVisual(rotationState), [rotationState])
     const shouldReduceMotion = useReducedMotion()
@@ -448,10 +452,10 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                           active:bg-primary/40
                         `}
                         type="button"
-                        aria-label={`Change icon category, currently ${HERO_CATEGORIES[categoryIndex]!.label}`}
+                        aria-label={copy.changeCategoryLabel(categoryLabel(HERO_CATEGORIES[categoryIndex]!.slug, locale))}
                         onClick={() => setNextCategory()}>
                         <SlidingControlLabel
-                            value={HERO_CATEGORIES[categoryIndex]!.label}
+                            value={categoryLabel(HERO_CATEGORIES[categoryIndex]!.slug, locale)}
                             direction="up"
                             shouldReduceMotion={shouldReduceMotion}
                         />
@@ -467,7 +471,7 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                           active:bg-primary/40
                         `}
                         type="button"
-                        aria-label={`Change icon style, currently ${style}`}
+                        aria-label={copy.changeStyleLabel(style)}
                         onClick={() => setNextStyle()}>
                         <SlidingControlLabel
                             value={style}
