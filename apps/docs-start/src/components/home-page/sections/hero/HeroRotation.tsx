@@ -810,7 +810,7 @@ export const HeroRotation: FC = () => {
     return (
         <div data-hero-rotation-stage style={heroRotationStyle} className="relative min-h-0 w-full">
             <HeroRotationReadouts visual={visual} />
-            <div data-hero-rotation-wheel className="absolute inset-x-0">
+            <div data-hero-rotation-wheel dir="ltr" className="absolute inset-x-0">
                 <RotatingCircles
                     selectedStyle={shown.style}
                     iconSet={shown.set}

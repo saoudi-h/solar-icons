@@ -44,7 +44,21 @@ const copy: SiteCopy = {
         submit: 'إرسال',
     },
     footer: {
-        labels: {},
+        bottomText: year =>
+            `© ${year} Solar Icons. الكود مرخص بموجب MIT. الأيقونات من 480 Design (CC BY 4.0).`,
+        labels: {
+            Documentation: 'الوثائق',
+            Community: 'المجتمع',
+            Resources: 'الموارد',
+            'Other projects': 'مشاريع أخرى',
+            'Request an icon': 'اطلب أيقونة',
+            Contribute: 'ساهم',
+            Issues: 'المشاكل',
+            'Figma library': 'مكتبة Figma',
+            'Figma plugin': 'إضافة Figma',
+            License: 'الترخيص',
+            Changelog: 'سجل التغييرات',
+        },
     },
     blog: {
         title: 'المدونة',
