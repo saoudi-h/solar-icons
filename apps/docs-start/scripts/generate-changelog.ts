@@ -215,6 +215,14 @@ const TEXT: Record<
         empty: 'Değişiklik günlüğü kullanılamıyor.',
         typeLabel: { major: 'Kırıcı değişiklik', minor: 'Yeni özellik', patch: 'Düzeltme', other: 'Diğer' },
     },
+    vi: {
+        title: 'Ghi chú phát hành',
+        description: 'Toàn bộ lịch sử phát hành của mọi gói Solar Icons.',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'Phát hành trên GitHub →',
+        empty: 'Nhật ký thay đổi không khả dụng.',
+        typeLabel: { major: 'Thay đổi phá vỡ', minor: 'Tính năng mới', patch: 'Bản sửa lỗi', other: 'Khác' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',

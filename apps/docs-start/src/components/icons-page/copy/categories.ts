@@ -533,6 +533,46 @@ const CATEGORY_LABELS_TR: Record<string, string> = {
     weather: 'Hava durumu',
 }
 
+const CATEGORY_LABELS_VI: Record<string, string> = {
+    arrows: 'Oklar',
+    'arrows-action': 'Eylem okları',
+    astronomy: 'Astronomi',
+    building: 'Binalar',
+    business: 'İş dünyası',
+    call: 'Aramalar',
+    devices: 'Cihazlar',
+    faces: 'Yüzler',
+    files: 'Dosyalar',
+    folders: 'Klasörler',
+    food: 'Yiyecekler',
+    hands: 'Eller',
+    home: 'Ev',
+    it: 'Bilişim',
+    like: 'Tepkiler',
+    list: 'Listeler',
+    map: 'Haritalar',
+    medicine: 'Tıp',
+    messages: 'Mesajlar',
+    money: 'Para',
+    nature: 'Doğa',
+    notes: 'Notlar',
+    notifications: 'Bildirimler',
+    parts: 'Parçalar',
+    school: 'Okul',
+    search: 'Arama',
+    security: 'Güvenlik',
+    settings: 'Ayarlar',
+    shopping: 'Alışveriş',
+    sports: 'Spor',
+    'text-formatting': 'Metin biçimlendirme',
+    time: 'Zaman',
+    tools: 'Araçlar',
+    ui: 'Arayüz',
+    users: 'Kullanıcılar',
+    video: 'Video',
+    weather: 'Hava durumu',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -671,6 +711,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     ru: CATEGORY_LABELS_RU,
     hi: CATEGORY_LABELS_HI,
     tr: CATEGORY_LABELS_TR,
+    vi: CATEGORY_LABELS_VI,
 }
 
 /** Label of a catalogue category, in the reader's language. */
