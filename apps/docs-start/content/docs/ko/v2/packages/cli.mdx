@@ -1,0 +1,30 @@
+---
+title: CLI
+description: 터미널에서 아이콘을 검색, 검사, 내보내기 위한 Solar Icons 커맨드라인 인터페이스.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## 검색 [#search]
+
+CLI는 `@solar-icons/static`을 진실의 원본으로 삼아 유지 중인 카탈로그를 오프라인으로 검색합니다:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## 검사 및 내보내기 [#inspect-and-export]
+
+스타일, 카테고리, 메타데이터를 나열하고 빌드에 필요한 정확한 SVG 본문을 내보내세요. 프로그래밍 방식으로 사용하려면 `--json`을 전달하세요:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+전체 명령 참조는 [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli)를 참고하세요.

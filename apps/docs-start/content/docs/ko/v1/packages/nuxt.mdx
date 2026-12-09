@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Solar Icons Nuxt 모듈. 자동 가져오기와 전역 설정을 지원합니다.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Nuxt 3+ 애플리케이션에 Solar 아이콘을 통합하려면 `@solar-icons/nuxt`를 사용하세요. 이 모듈은 `@solar-icons/vue`를 감싸 자동 가져오기, 전역 설정, SSR 최적화를 제공합니다.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## 기능 [#features]
+
+- **자동 가져오기**: 아이콘을 선택적 접두사와 함께 전역 Vue 컴포넌트로 등록합니다.
+- **전역 스타일**: `nuxt.config.ts`에서 기본 Props를 직접 설정합니다.
+- **SSR 최적화**: Nuxt 3 서버 사이드 렌더링을 위해 사전 설정되었습니다.
+
+## 설정 [#configuration]
+
+`nuxt.config.ts`에서 옵션을 설정하세요.
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## 사용법 [#usage]
+
+### 자동 가져오기된 컴포넌트 [#auto-imported-components]
+
+자동 가져오기가 활성화되면 접두사가 붙은 이름(기본값: `Solar` + 카테고리 + 아이콘 이름)으로 아이콘을 직접 렌더링하세요.
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### 수동 가져오기 [#manual-imports]
+
+경로 별칭을 사용해 수동으로 가져올 수도 있습니다.
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+사용 가능한 별칭:
+
+- `#solar-icons` - Vue 컴포넌트를 내보냅니다.
+- `#solar-icons/lib` - 유틸리티(예: `SolarProvider`, `useSolar`)를 내보냅니다.
+- `#solar-icons/category` - 카테고리별 아이콘 세트를 내보냅니다.
+
+### Composition API [#composition-api]
+
+기본 설정을 동적으로 읽거나 업데이트하세요.
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">크기 조정</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+아이콘 컴포넌트는 다음 Props와 함께 표준 SVG 속성을 허용합니다.
+
+| Prop       | 타입                                                                            | 기본값         | 설명                     |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | 아이콘 색상을 설정합니다. |
+| `size`     | `string \| number`                                                              | `24`           | 너비와 높이를 설정합니다. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | 아이콘 스타일을 설정합니다. |
+| `mirrored` | `boolean`                                                                       | `false`        | `true`이면 아이콘을 가로로 뒤집습니다. |
+| `alt`      | `string`                                                                        | `undefined`    | 접근성 제목입니다.       |

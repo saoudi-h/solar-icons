@@ -1,0 +1,130 @@
+---
+title: React Native
+description: React Native 0.72+를 위한 React Context 기반 SolarProvider, 듀오톤, 선 굵기입니다. react-native-svg가 필요합니다.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg`는 피어 의존성입니다. 프로젝트에서 이미 사용하지 않는다면 수동으로 설치하세요.
+
+`react-native-svg`의 `<Svg>`를 렌더링합니다. CSS 변수는 없습니다. 값은 JavaScript에서 해석됩니다.
+
+## 가져오기 패턴 [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## 기본 사용법 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size`는 항상 숫자(픽셀)입니다.
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 선 굵기 [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+React Context를 사용합니다.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | Fallback         | Description             |
+| ------------------ | ---------------- | ----------------------- |
+| `color`            | `'currentColor'` | 아이콘 색상             |
+| `size`             | `24`             | 픽셀 단위 크기(숫자)    |
+| `strokeWidth`      | `1.5`            | 선 굵기                 |
+| `secondaryColor`   | `'currentColor'` | 듀오톤 강조 색상        |
+| `secondaryOpacity` | `0.5`            | 듀오톤 강조 불투명도    |
+
+provider는 기본값을 설정하지 않습니다. provider나 속성을 지정하지 않으면 아이콘은 이 값으로 대체됩니다.
+
+## useSolar
+
+`<SolarProvider>` 내부에서 호출해야 합니다.
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`색상: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## 아이콘 속성 [#icon-props]
+
+| Prop               | Type               | Fallback       | Description                                                                 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------------- |
+| `color`            | `string`           | `currentColor` | 아이콘 색상                                                                 |
+| `size`             | `number`           | `24`           | 픽셀 단위 크기(숫자만)                                                      |
+| `strokeWidth`      | `number \| string` | `1.5`          | 선 굵기                                                                     |
+| `secondaryColor`   | `string`           | `currentColor` | 듀오톤 강조 색상                                                            |
+| `secondaryOpacity` | `number`           | `0.5`          | 듀오톤 강조 불투명도                                                        |
+| `isolated`         | `boolean`          | `false`        | provider를 무시합니다                                                       |
+| `alt`              | `string`           | —              | 접근성 레이블입니다. SVG의 `accessible` + `accessibilityLabel`에 매핑됩니다 |
+
+속성을 생략하면 `SolarProvider` 값으로, 그다음 위의 기본값으로 대체됩니다.
+
+## 웹 React와의 차이 [#differences-from-web-react]
+
+- CSS 변수는 없습니다. 해석 순서: `prop → context → default`.
+- `size`는 `number`만 받습니다(픽셀).
+- `react-native-svg`의 `<Svg>`를 렌더링합니다.
+
+## CSS 클래스 [#css-classes]
+
+React Native는 CSS 클래스를 사용하지 않습니다. 스타일링은 속성(`color`, `size`, `strokeWidth`)과 `SolarProvider` 컨텍스트를 통해 합니다.
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/react-native`는 ESM 전용입니다.

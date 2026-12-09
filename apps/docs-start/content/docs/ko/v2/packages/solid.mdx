@@ -1,0 +1,170 @@
+---
+title: SolidJS
+description: Solid 2(@solar-icons/solid-v2) 및 Solid 1(@solar-icons/solid)을 위한 SolarProvider, useSolar, CSS 변수, 듀오톤, 선 굵기입니다.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+`solid-js` 및 `@solidjs/web` `^2.0.0`과 Solid 2 JSX 빌드(`tsconfig.json`에 `"jsxImportSource": "@solidjs/web"`를 설정한 `@solidjs/vite-plugin` 3 또는 `unplugin-solid` 3)가 필요합니다.
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+`solid-js` `^1.6.0`이 필요합니다.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `@solar-icons/solid-v2`의 `v2`는 Solar Icons 메이저 버전이 아니라 **Solid 메이저 버전**을 가리킵니다. `@solar-icons/solid-v2`와 `@solar-icons/solid`는 동일한 Solar Icons v2 API를 공유합니다. 가져오기 경로, 컴포넌트 이름, 속성, CSS 변수, CSS 클래스가 동일합니다.
+</Callout>
+
+## 가져오기 패턴 [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## 기본 사용법 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 선 굵기 [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+내부적으로 Solid 시그널을 사용합니다.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Solid `Accessor`를 반환합니다. `<SolarProvider>` 내부에서 호출해야 합니다.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>현재: {color()}</button>
+}
+```
+
+## 아이콘 속성 [#icon-props]
+
+| Prop               | Type               | Description            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 아이콘 색상            |
+| `size`             | `string \| number` | 너비와 높이            |
+| `strokeWidth`      | `string \| number` | 선 굵기                |
+| `secondaryColor`   | `string`           | 듀오톤 강조 색상       |
+| `secondaryOpacity` | `number`           | 듀오톤 강조 불투명도   |
+| `isolated`         | `boolean`          | provider를 무시합니다  |
+| `alt`              | `string`           | 접근성 레이블          |
+
+모든 표준 SVG 속성이 그대로 전달됩니다.
+
+## CSS 변수 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables)와 동일합니다.
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 `solar` 클래스와 `solar-{name}-{style}` 클래스로 렌더링됩니다. [React 페이지](/docs/v2/packages/react#css-classes)를 참고하세요.
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/solid-v2`와 `@solar-icons/solid` 모두 ESM 전용입니다. `require()`는 동작하지 않습니다.
+
+## Solid 2와 Solid 1 [#solid-2-vs-solid-1]
+
+Solid 1과 Solid 2는 컴파일러 출력, 런타임(`solid-js/web`이 `@solidjs/web`이 됨), 반응성 규칙, JSX 타입에서 차이가 있습니다. 하나의 빌드로는 서버 렌더링, 하이드레이션, 타입 지정에서 타협 없이 두 버전을 모두 지원할 수 없으므로 두 패키지가 나란히 존재합니다. `@solar-icons/solid`는 Solid 1용으로 적극적으로 유지되며 더 이상 사용되지 않는 것이 아닙니다.
+
+| Topic              | `@solar-icons/solid-v2` (Solid 2)                                        | `@solar-icons/solid` (Solid 1) |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------ |
+| Peer dependency    | `solid-js` 및 `@solidjs/web`, `^2.0.0`                                   | `solid-js` `^1.6.0`            |
+| JSX types          | `@solidjs/web`의 `JSX`                                                   | `solid-js`의 `JSX`             |
+| `class`            | 문자열, 배열, 객체(Solid 2 클래스 값)                                    | 문자열                         |
+| `useSolar` setters | Solid 2 시그널 쓰기처럼 일괄 처리됩니다. DOM은 다음 플러시 시점에 업데이트됩니다 | 즉시 적용됩니다                |
+| No provider        | `useSolar()`가 Solid 컨텍스트 오류를 발생시킵니다                        | `useSolar()`가 오류를 발생시킵니다 |
+
+전체 패키지 메타데이터는 [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) 및 [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid)를 참고하세요.

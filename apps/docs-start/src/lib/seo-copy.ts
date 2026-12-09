@@ -293,26 +293,26 @@ export const siteSeo: Record<Locale, SiteSeo> = {
     },
     ko: {
         home: {
-            title: 'Solar Icons：アプリとFigma向けのSVGアイコン',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)} 個のオープンソースSVGアイコンを${styles}スタイルで、アプリとFigmaデザイン向けに提供します。`,
+            title: 'Solar Icons: 앱과 Figma를 위한 SVG 아이콘',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)}개의 오픈 소스 SVG 아이콘을 ${styles}가지 스타일로 제공하며, 앱과 Figma 디자인에 사용할 수 있습니다.`,
         },
         icons: {
-            title: 'SVGアイコンを探索',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)} 個のSVGアイコンを${styles}スタイルで閲覧、絞り込み、コピーできます。アプリとFigma向け。`,
+            title: 'SVG 아이콘 탐색',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)}개의 SVG 아이콘을 ${styles}가지 스타일로 탐색하고 필터링해 복사할 수 있습니다. 앱과 Figma용 아이콘입니다.`,
         },
         blog: {
-            title: 'ブログ',
-            titlePrefix: 'Solar Iconsブログ',
+            title: '블로그',
+            titlePrefix: 'Solar Icons 블로그',
             description:
-                'Web、モバイル、サーバーフレームワーク、Figma、AIコーディングツール向けのSolar Iconsの技術ノート、ガイド、新機能情報。',
+                '웹, 모바일, 서버 프레임워크, Figma, AI 코딩 도구를 위한 Solar Icons의 기술 노트, 가이드, 릴리스 정보입니다.',
         },
         notFound: {
-            title: 'ページが見つかりません',
-            description: 'このページは存在しません。',
+            title: '페이지를 찾을 수 없음',
+            description: '이 페이지는 존재하지 않습니다.',
         },
         rss: {
-            title: 'Solar Iconsブログ',
-            description: 'Solar Iconsのストーリー、ガイド、製品ノート。',
+            title: 'Solar Icons 블로그',
+            description: 'Solar Icons의 이야기, 가이드, 제품 노트입니다.',
         },
     },
     zh: {

@@ -1,0 +1,201 @@
+---
+title: Angular
+description: Angular 17+를 위한 SolarProvider, useSolar, CSS 변수, 듀오톤, 선 두께.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+신호 기반 입력을 사용하는 스탠드얼론 컴포넌트입니다. `Solar` 접두사의 PascalCase 컴포넌트 이름과 `<svg>`에 대한 속성 선택자를 사용합니다.
+
+## 임포트 패턴 [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## 정적 컴포넌트 [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## 선 두께 [#stroke-width]
+
+Linear, LineDuotone, Broken 스타일은 `strokeWidth`를 지원합니다:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+CSS 커스텀 속성을 통해 아이콘 스타일을 공유하려면 하위 트리를 래핑하세요:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| 입력               | CSS 변수                    | 기본값         |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+공급자는 기본값을 설정하지 않습니다. 공급자나 입력이 지정되지 않으면 아이콘은 CSS를 통해 이 값으로 대체됩니다.
+
+## useSolar
+
+`<solar-provider>`의 **후손**인 컴포넌트 안에서 `useSolar()`를 호출해 공급자 상태에 접근하세요. 공급자는 템플릿에서 자식이 아닌 조상이어야 합니다.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+`useSolar()`를 사용하는 컴포넌트는 `<solar-provider>` 안으로 투영되어야 합니다(공급자가 컴포넌트를 감쌉니다):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+`<solar-provider>` props로 기본값을 설정하세요. 자식 컴포넌트에서는 `useSolar()`를 읽고 사용자 이벤트에만 반응하여 **쓰세요**. 자식 생성자에서의 초기 쓰기는 공급자의 입력에 의해 재정의됩니다. 피하세요.
+</Callout>
+
+## 동적 아이콘 [#dynamic-icons]
+
+두 가지 보완 기능이 이 이름을 공유하지만 서로 다른 문제를 해결합니다.
+
+### 다중 스타일 컴포넌트 [#multi-style-components]
+
+6가지 스타일을 모두 포함하고 `weight`로 전환되는 컴포넌트를 가져오세요. 템플릿에서 바로 사용하세요. 지시자는 필요하지 않습니다.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+`@solar-icons/angular/dynamic`(배럴) 또는 `@solar-icons/angular/dynamic/home`(단일)에서 사용할 수 있습니다.
+
+### `SolarIcon`을 사용한 동적 렌더링 [#dynamic-rendering-with-solaricon]
+
+`SolarIcon` 지시자는 컴포넌트 클래스나 등록된 이름으로부터 런타임에 아이콘을 생성합니다. 렌더링할 아이콘이 런타임에야 알려질 때(데이터 기반, CMS, 사용자 구성) 사용하세요.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| 사용법                       | 가져오기     | 레지스트리 필요     |
+| ---------------------------- | ------------ | ------------------- |
+| `[solarIcon]="SomeClass"`    | 클래스 참조  | 아니요              |
+| `solarIcon="'RegisterName'"` | 문자열 이름  | `provideSolarIcons` |
+
+`SolarIcon`은 `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel`, `titleAttr`를 받습니다. 모두 생성된 아이콘으로 전달됩니다. 입력 삭제(`undefined`로 설정)는 아이콘을 기본값으로 재설정합니다.
+
+## 아이콘 props [#icon-props]
+
+| 입력               | 유형               | 설명                                    |
+| ------------------ | ------------------ | --------------------------------------- |
+| `color`            | `string`           | 아이콘 색상                             |
+| `size`             | `string \| number` | 너비와 높이                             |
+| `strokeWidth`      | `string \| number` | 선 두께                                 |
+| `secondaryColor`   | `string`           | 듀오톤 강조 색상                        |
+| `secondaryOpacity` | `number`           | 듀오톤 강조 불투명도                    |
+| `isolated`         | `boolean`          | 공급자 무시                             |
+| `alt`              | `string`           | 접근성 레이블. SVG에 `<title>`을 렌더링합니다. |
+| `ariaLabel`        | `string`           | `aria-label` 속성                       |
+| `titleAttr`        | `string`           | 명시적 `<title>` 텍스트                 |
+
+Angular 입력은 camelCase입니다. 템플릿에서는 `[stroke-width]`가 아닌 `[strokeWidth]="2"`로 바인딩하세요.
+
+## CSS 변수 [#css-variables]
+
+명시적 입력이 생략되면 아이콘은 CSS 커스텀 속성에서 읽습니다:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 `solar` 클래스와 `solar-{kebab-name}-{style}` 클래스로 렌더링됩니다. 예를 들어 `SolarHeartBold`는 `solar solar-heart-bold`로 렌더링됩니다.
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/angular`는 ESM 전용입니다.

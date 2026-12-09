@@ -1,0 +1,59 @@
+---
+title: React Native 마이그레이션
+description: '@solar-icons/react-native를 v2로 업그레이드합니다.'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 먼저 codemod 사용해 보기 [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod)는 일반적인 React Native import를 다시 쓰고 지원되지 않는 카테고리, 네임스페이스, prop 패턴을 보고할 수 있습니다. 아래 패키지 및 API 변경 사항을 적용하기 전에 미리 보기를 검토하세요.
+
+## Import 경로 [#import-paths]
+
+**이후:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size`는 항상 숫자입니다 [#size-is-always-number]
+
+**이전:** `size="32"`  
+**이후:** `size={32}`
+
+## 카테고리 import 제거됨 [#category-imports-removed]
+
+**이전:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**이후:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## CSS 변수 없음 [#no-css-variables]
+
+값은 prop 또는 SolarProvider(React Context)를 통해 해석됩니다.
+
+## 새 기능: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## 새 기능: 듀오톤 및 획 두께 [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

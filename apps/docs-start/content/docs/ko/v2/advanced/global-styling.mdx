@@ -1,0 +1,185 @@
+---
+title: 전역 스타일
+description: Solar Icons가 스타일링, CSS 변수 캐스케이드, 우선순위 규칙, 프로바이더 중첩, 격리 모드를 처리하는 방식을 설명합니다.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2는 기본값을 전달하는 데 React Context나 런타임 prop 대신 CSS 커스텀 프로퍼티를 사용합니다. 래퍼 요소는 prop 변경 시 업데이트되지 않습니다. 브라우저의 네이티브 CSS 캐스케이드가 전파를 처리합니다.
+
+## CSS 변수 캐스케이드 [#css-variable-cascade]
+
+`SolarProvider`는 `display: contents`인 `<div>`에 CSS 커스텀 프로퍼티를 설정합니다. 내부 모든 아이콘은 일반 CSS 상속으로 이 변수를 읽습니다.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+프로바이더는 래퍼에 `--solar-color: #3b82f6`을 설정합니다. 아이콘은 채우기와 선에 `var(--solar-color, currentColor)`를 읽습니다.
+
+## 우선순위 규칙 [#priority-rules]
+
+여러 소스가 같은 프로퍼티를 설정하면 승자는 아래 규칙을 따릅니다.
+
+1. **아이콘의 명시적 prop**(최우선). SVG에 인라인 스타일을 설정합니다.
+2. **SolarProvider**(CSS 변수). 아이콘은 `var(--solar-color, currentColor)`를 읽습니다. 프로바이더가 변수를 설정하면 변수가 정의되어 아이콘이 이를 사용합니다.
+3. **직접 CSS 부모**(아이콘이 `isolated`이거나 프로바이더가 없을 때만). `isolated` prop은 아이콘에 `currentColor`를 강제하며, 이는 가장 가까운 CSS 조상의 `color` 프로퍼티로 해석됩니다.
+4. **시스템 기본값**(`24px`, `currentColor`, `1.5`).
+
+### 예시 [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon`은 `var(--solar-color, currentColor)`를 읽습니다. 프로바이더가 `--solar-color: red`를 설정합니다. 변수가 정의되어 있어 아이콘은 **빨간색**을 사용합니다.
+- `ArrowDownIcon isolated`는 프로바이더의 CSS 변수를 완전히 건너뜁니다. SVG의 `color` 속성은 `currentColor`로 설정되며, 이는 버튼의 `color: blue`로 해석됩니다. 아이콘은 **파란색**을 사용합니다.
+- `ArrowLeftIcon color="yellow"`는 SVG에 인라인 `color: yellow`를 설정합니다. 인라인 스타일이 모든 것을 이깁니다. 아이콘은 **노란색**을 사용합니다.
+
+## 격리 모드 [#isolated-mode]
+
+아이콘에 `isolated`를 설정하면 `SolarProvider`에서 분리됩니다. 아이콘은 CSS 부모에서 값을 읽고(색상은 `currentColor`를 통해), 크기와 선에는 하드코딩된 기본값을 사용합니다.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+`isolated`가 `true`이면 다음과 같습니다.
+
+- 색상: `currentColor`. 가장 가까운 CSS 조상의 `color` 프로퍼티로 해석됩니다.
+- 크기: `24px`(하드코딩됨)
+- 선 너비: `1.5`(하드코딩됨)
+- 듀오톤 CSS 변수: `initial`(브라우저 기본값으로 재초기화됨)
+
+다음 경우에 `isolated`를 사용하세요.
+
+- 아이콘이 스타일이 적용된 부모(버튼, 링크, 카드) 안에 있고 그 부모의 색상과 일치해야 할 때
+- 아이콘이 CSS 변수 상속이 깨지는 포털이나 shadow DOM에서 렌더링될 때
+- 아이콘 하위 트리가 전역 테마에서 벗어나야 할 때
+
+## 프로바이더 중첩 [#provider-nesting]
+
+하위 트리의 값을 재정의하려면 `SolarProvider` 컴포넌트를 중첩하세요.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+CSS 변수 캐스케이드가 중첩을 처리합니다. 내부 프로바이더의 래퍼 `<div>`는 DOM 트리에서 더 가깝게 위치하므로, 내부 아이콘에 대해 외부 프로바이더보다 구체성이 높습니다.
+
+## 프로바이더는 선택 사항입니다 [#provider-is-optional]
+
+`SolarProvider`는 필수가 아닙니다. 모든 아이콘은 먼저 prop에서, 그다음 CSS 변수에서, 마지막으로 시스템 기본값에서 스타일을 해석합니다. 프로바이더를 생략하고 prop을 직접 넘기세요.
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR 및 서버 컴포넌트 [#ssr-and-server-components]
+
+프로바이더가 CSS 변수를 사용하므로 래퍼 `<div>`는 마운트 후 변경되지 않습니다. 프로바이더와 아이콘은 서버에서 일반 HTML로 렌더링됩니다. 프로바이더 상태를 읽고 쓰는 훅인 `useSolar`만 클라이언트 컴포넌트가 필요합니다.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## 듀오톤 기본값 [#duotone-defaults]
+
+듀오톤 아이콘(`BoldDuotone`, `LineDuotone`)에는 보조 강조 경로가 있습니다. 이 강조에 쓰는 CSS 변수에는 내장 폴백이 있습니다.
+
+- `--solar-secondary-color`의 기본값은 `currentColor`입니다. 프로바이더가 없으면 강조가 아이콘의 주 색상을 물려받습니다.
+- `--solar-secondary-opacity`의 기본값은 `0.5`입니다. 표준 Solar 듀오톤 모양입니다.
+
+프로바이더나 개별 아이콘에 `secondaryColor`와 `secondaryOpacity`를 설정해 재정의하세요.
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 두 클래스로 렌더링됩니다.
+
+| 클래스                 | 적용 대상                                |
+| ---------------------- | ---------------------------------------- |
+| `solar`                | 모든 아이콘                              |
+| `solar-{name}-{style}` | 모든 아이콘(정적 또는 동적)              |
+
+**정적 아이콘**은 임포트 경로에서 스타일을 가져옵니다. `@solar-icons/react/bold`는 `solar solar-heart-bold`를 만듭니다.
+
+**동적 아이콘**(`@solar-icons/react/dynamic`)은 자체 클래스를 추가하지 않습니다. 내부적으로 활성 가중치와 일치하는 클래스를 가진 정적 컴포넌트를 렌더링합니다. 따라서 `<HeartIcon weight="Linear" />`는 `solar solar-heart-linear`을 만들고, `weight="Bold"`로 전환하면 `solar solar-heart-bold`가 됩니다.
+
+전역 아이콘 스타일링에는 `.solar`을 사용하세요. 특정 스타일의 특정 아이콘을 대상으로 하려면 `.solar-heart-bold`를 사용하세요.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## 프레임워크 참고 사항 [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider`는 `display: contents`인 `<div>`를 렌더링하고 CSS 변수를 인라인 `style` 값으로 설정합니다. `useSolar()`는 이 변수들을 업데이트하는 setter를 반환합니다.
+
+### Svelte
+
+프로바이더 prop은 `$bindable()`입니다. 양방향 바인딩으로 외부 상태에서 프로바이더를 제어할 수 있습니다.
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>`는 signal 기반 입력을 가진 독립형 컴포넌트입니다. 값을 Angular `signal`로 보유한 `SolarService`를 주입합니다. `useSolar()` 함수는 동일한 `SolarService` 인스턴스를 반환합니다.
+
+### React Native
+
+React Native에는 CSS 변수가 없습니다. `SolarProvider`는 React Context와 `useState`를 사용합니다. 값은 `prop → context → default` 순서로 해석됩니다. 캐스케이드 모델은 적용되지 않습니다. 각 아이콘은 가장 가까운 조상 프로바이더에서 값을 명시적으로 읽습니다.

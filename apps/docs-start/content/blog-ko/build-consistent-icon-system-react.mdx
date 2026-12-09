@@ -1,6 +1,6 @@
 ---
-title: Construire un système d'icônes cohérent en React avec Solar Icons
-description: 'Imports par style, valeurs par défaut partagées et libellés SVG accessibles : de quoi garder des icônes prévisibles dans toute une interface React.'
+title: Solar Icons로 React에서 일관된 아이콘 시스템 구축하기
+description: 스타일별 import, 공유 기본값, 접근성 있는 SVG 레이블을 사용해 React 인터페이스 전반에서 아이콘 동작을 예측 가능하게 유지하세요.
 author: saoudi-h
 date: 2026-08-25
 tags:
@@ -15,23 +15,23 @@ translatedAt: 2026-12-08
 reviewed: false
 ---
 
-Un système d'icônes commence à dériver dès que chaque composant décide seul. Un bouton affiche une icône de 16 px, un autre de 20 px. Un troisième choisit un style différent parce que l'import était plus commode. Les couleurs viennent d'un mélange de CSS, de props codées en dur et de styles de texte hérités.
+각 컴포넌트가 제멋대로 결정하기 시작하면 아이콘 시스템은 금세 어긋납니다. 어떤 버튼은 16px 아이콘을 렌더링하고, 다른 버튼은 20px를 사용합니다. 세 번째 버튼은 import가 편하다는 이유로 다른 스타일을 선택합니다. 색상은 CSS, 하드코딩된 prop, 상속된 텍스트 스타일이 뒤섞인 곳에서 가져옵니다.
 
-Solar Icons donne aux applications React un petit jeu de frontières pour ces décisions : choisir le style visuel dans le chemin d'import, poser des valeurs partagées avec `SolarProvider`, et ne surcharger une icône que lorsque le composant a une vraie raison de différer.
+Solar Icons는 React 애플리케이션에 이러한 결정을 위한 작은 경계를 제공합니다. import 경로에서 시각 스타일을 선택하고, `SolarProvider`로 공유 기본값을 설정한 뒤, 컴포넌트에 다른 값이 필요할 때만 개별 아이콘을 재정의합니다.
 
-Cet article déroule cette mise en place avec l'API actuelle de `@solar-icons/react`.
+이 글에서는 현재 `@solar-icons/react` API로 해당 구성을 단계별로 살펴봅니다.
 
-## Installer le paquet React [#install-the-react-package]
+## React 패키지 설치 [#install-the-react-package]
 
 ```bash
 pnpm add @solar-icons/react
 ```
 
-Le paquet fournit 1 692 icônes distinctes en six styles. Chaque style a son propre chemin d'import : l'import dit donc quel traitement visuel le composant utilise.
+이 패키지는 6가지 스타일에 걸쳐 서로 다른 아이콘 1,692개를 포함합니다. 각 스타일마다 전용 import 경로가 있어, import만 보고 컴포넌트가 어떤 시각 처리를 사용하는지 알 수 있습니다.
 
-## Choisir le style dans le chemin d'import [#choose-the-style-in-the-import-path]
+## import 경로에서 스타일 선택하기 [#choose-the-style-in-the-import-path]
 
-Commencez par un import propre à un style :
+스타일별 import부터 시작하세요:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear'
@@ -41,26 +41,26 @@ export function FavoriteButton() {
 }
 ```
 
-Le même nom d'icône existe dans les autres chemins de style :
+같은 아이콘 이름이 다른 스타일 경로에도 존재합니다:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/bold'
 import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
 ```
 
-Cette convention garde le choix du style visible au point d'appel. Elle permet aussi au paquet d'exposer des points d’entrée compatibles avec le tree shaking, propres à chaque style.
+이 import 규칙 덕분에 호출 지점에서 스타일 선택이 눈에 보입니다. 또한 패키지가 트리 셰이킹이 가능한 스타일별 진입점을 제공할 수 있습니다.
 
-Pour importer une icône par un chemin de module plus étroit, employez son nom en kebab-case :
+더 좁은 모듈 경로로 아이콘 하나만 import하려면 아이콘 이름을 kebab case로 사용하세요:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear/heart'
 ```
 
-Le composant garde le suffixe `Icon` dans les deux formes. Le style vit dans le chemin, pas dans le nom du composant.
+컴포넌트는 두 형태 모두에서 `Icon` 접미사를 유지합니다. 스타일은 컴포넌트 이름이 아니라 경로에 있습니다.
 
-## Poser une fois les valeurs par défaut de l'application [#set-application-wide-defaults-once]
+## 애플리케이션 전체 기본값은 한 번만 설정하기 [#set-application-wide-defaults-once]
 
-Une fois le langage visuel par défaut arrêté, placez les valeurs communes à la frontière du système d'icônes :
+애플리케이션의 기본 시각 언어가 정해지면, 공통 값을 아이콘 시스템의 경계에서 설정하세요:
 
 ```tsx
 import { SolarProvider } from '@solar-icons/react'
@@ -75,9 +75,9 @@ export function App() {
 }
 ```
 
-`SolarProvider` écrit des propriétés CSS personnalisées sur un conteneur en `display: contents`. Les icônes placées en dessous lisent ces valeurs par la cascade CSS habituelle. Le provider contrôle la couleur, la taille, l'épaisseur de trait, ainsi que la couleur secondaire et l'opacité des styles duotone.
+`SolarProvider`는 `display: contents` 래퍼에 CSS 사용자 정의 속성을 씁니다. 그 아래의 아이콘은 일반적인 CSS 캐스케이드를 통해 이 값들을 읽습니다. Provider는 색상, 크기, 선 굵기, 그리고 듀오톤 스타일이 사용하는 보조 색상과 불투명도를 제어합니다.
 
-Le provider fixe des valeurs par défaut. Une prop explicite sur une icône l'emporte :
+Provider는 기본값을 설정합니다. 아이콘에 명시한 prop이 우선합니다:
 
 ```tsx
 <SolarProvider color="#64748b" size={24}>
@@ -86,18 +86,18 @@ Le provider fixe des valeurs par défaut. Une prop explicite sur une icône l'em
 </SolarProvider>
 ```
 
-La première icône reprend les valeurs du provider. La seconde emploie sa propre couleur et sa propre taille sans toucher aux valeurs par défaut du reste de l'arbre.
+첫 번째 아이콘은 Provider 값을 읽습니다. 두 번째 아이콘은 트리 나머지 부분의 기본값은 바꾸지 않으면서 자체 색상과 크기를 사용합니다.
 
-## Choisir une stratégie de trait accordée au style [#pick-a-stroke-strategy-that-matches-the-style]
+## 스타일에 맞는 선 굵기 전략 선택하기 [#pick-a-stroke-strategy-that-matches-the-style]
 
-Solar Icons expose `strokeWidth` pour les styles dont le trait est réglable :
+Solar Icons는 설정 가능한 선을 사용하는 스타일에 `strokeWidth`를 제공합니다:
 
-| Styles                            | Épaisseur de trait                                 | Réglages duotone                                                   |
-| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------ |
-| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, avec une valeur par défaut de `1.5` | `LineDuotone` accepte aussi `secondaryColor` et `secondaryOpacity` |
-| `Bold`, `Outline`, `BoldDuotone`  | Géométrie propre au style                          | `BoldDuotone` accepte `secondaryColor` et `secondaryOpacity`       |
+| 스타일 | 선 굵기 | 듀오톤 제어 |
+| --- | --- | --- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, 기본값 `1.5` | `LineDuotone`은 `secondaryColor`와 `secondaryOpacity`도 받을 수 있습니다 |
+| `Bold`, `Outline`, `BoldDuotone` | 스타일 고유의 지오메트리 사용 | `BoldDuotone`은 `secondaryColor`와 `secondaryOpacity`를 받을 수 있습니다 |
 
-Cette distinction compte quand un design system change de densité. Une icône linéaire plus épaisse peut prendre une autre épaisseur de trait, tandis que passer de `Linear` à `Bold` change la géométrie du fichier au lieu d'appliquer le même réglage de trait.
+이 구분은 디자인 시스템의 밀도를 바꿀 때 중요합니다. 더 굵은 Linear 아이콘은 다른 선 굵기를 사용할 수 있지만, `Linear`에서 `Bold`로 바꾸는 것은 같은 선 설정을 적용하는 것이 아니라 에셋의 지오메트리 자체를 바꿉니다.
 
 ```tsx
 import { SettingsIcon } from '@solar-icons/react/linear'
@@ -113,11 +113,11 @@ export function IconExamples() {
 }
 ```
 
-Utilisez le provider quand la valeur vaut pour toute l'interface, et une prop d'icône quand elle ne concerne qu'un composant. Cette séparation rend les exceptions faciles à retrouver en revue de design.
+값이 인터페이스 전체에 속할 때는 Provider를 사용하세요. 값이 컴포넌트 하나에만 속할 때는 아이콘 prop을 사용하세요. 이 구분 덕분에 디자인 리뷰 때 예외를 쉽게 찾을 수 있습니다.
 
-## Faire travailler l'héritage CSS pour le composant [#make-css-inheritance-work-for-the-component]
+## CSS 상속이 컴포넌트에 맞게 동작하게 하기 [#make-css-inheritance-work-for-the-component]
 
-Les icônes Solar prennent `currentColor` par défaut, faute de prop de couleur ou de valeur de provider. Elles s'insèrent donc naturellement dans un texte, un lien ou un contrôle qui définit déjà une couleur :
+Solar 아이콘은 색상 prop이나 Provider 값이 없으면 기본적으로 `currentColor`를 사용합니다. 그래서 이미 색상이 정의된 텍스트, 링크, 컨트롤 안에 자연스럽게 어울립니다:
 
 ```tsx
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
@@ -126,48 +126,49 @@ export function BackLink() {
     return (
         <a className="text-slate-700 hover:text-slate-950" href="/settings">
             <ArrowLeftIcon size="1em" />
-            Back to settings
+            설정으로 돌아가기
         </a>
     )
 }
 ```
 
-Une taille explicite en `1em` garde l'icône solidaire de la taille du texte environnant. Vous pouvez employer n'importe quelle longueur CSS, comme `"1rem"` ou `"20px"`, et un nombre devient une valeur en pixels.
+명시적인 `size`를 주면 아이콘이 `1em`을 통해 주변 텍스트 크기에 맞춰집니다. `"1rem"`이나 `"20px"` 같은 CSS 길이 값을 쓸 수 있고, 숫자는 픽셀 값으로 변환됩니다.
 
-Si une icône doit ignorer les valeurs d'un `SolarProvider` ancêtre, passez `isolated`. Le composant emploie alors `currentColor` pour la couleur, et des valeurs par défaut codées en dur pour la taille (`24px`) et l'épaisseur de trait (`1.5`). Réservez ce cas à une sortie volontaire d'un thème d'icônes partagé, pas au remplacement des props habituelles.
+조상 `SolarProvider`의 값을 무시해야 하는 아이콘이 있다면 `isolated`를 전달하세요. 그러면 컴포넌트는 색상에 `currentColor`를 사용하고, 크기와 선 굵기에는 하드코딩된 기본값 `24px`과 `1.5`를 사용합니다. 이는 일반적인 컴포넌트 수준 prop을 대체하기 위한 것이 아니라, 공유 아이콘 테마에서 의도적으로 벗어날 때 사용하세요.
 
-## Traiter l'accessibilité à la bonne couche [#handle-accessibility-at-the-right-layer]
+## 접근성은 올바른 계층에서 처리하기 [#handle-accessibility-at-the-right-layer]
 
-Les composants d'icône Solar sont décoratifs par défaut. Si vous omettez `alt`, `aria-label` et `title`, le composant ajoute `aria-hidden="true"` au SVG.
+Solar 아이콘 컴포넌트는 기본적으로 장식용입니다. `alt`, `aria-label`, `title`을 생략하면 컴포넌트는 SVG에 `aria-hidden="true"`를 추가합니다.
 
-C'est le comportement attendu pour une icône placée dans un bouton déjà étiqueté :
+레이블이 있는 버튼 안에 아이콘이 있을 때는 이 동작이 맞습니다:
 
 ```tsx
 export function FavoriteButton() {
     return (
-        <button type="button" aria-label="Add to favorites">
+        <button type="button" aria-label="즐겨찾기에 추가">
             <HeartIcon size={20} />
         </button>
     )
 }
 ```
 
-Quand l'icône porte elle-même du sens, donnez-lui un libellé :
+아이콘 자체가 의미를 담고 있을 때는 레이블을 달아 주세요:
 
 ```tsx
-<HeartIcon alt="Favorite" size={24} />
+<HeartIcon alt="즐겨찾기" size={24} />
 ```
 
-La prop `alt` ajoute un élément `<title>` dans le SVG et retire l'attribut `aria-hidden` décoratif. Pour l'interaction, gardez l'action sur un élément sémantique comme `button` ou `a` : l'icône accompagne ce contrôle plutôt que de le remplacer.
+`alt` prop은 SVG 안에 `<title>` 요소를 추가하고 장식용 `aria-hidden` 속성을 막습니다. 상호작용이 필요하면 동작은 `button`이나 `a` 같은 시맨틱 요소에 두세요. 아이콘은 그 컨트롤을 대체하는 것이 아니라 보조해야 합니다.
 
-## Un petit jeu de règles va plus loin qu'un grand jeu d'exceptions [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+## 규칙을 적게 두면 예외를 잔뜩 두는 것보다 오래갑니다 [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
 
-Trois règles suffisent à garder un système d'icônes React prévisible :
+React 아이콘 시스템은 세 가지 규칙으로 예측 가능하게 유지할 수 있습니다:
 
-1. Importer le style visuel par un chemin propre à ce style.
-2. Poser les valeurs partagées de couleur, de taille et de trait à la frontière de l'application.
-3. N'ajouter une prop locale que lorsqu'un composant a une vraie raison de différer.
+1. 스타일별 경로에서 시각 스타일을 import하세요.
+2. 공유 색상, 크기, 선 굵기 기본값은 애플리케이션 경계에서 설정하세요.
+3. 컴포넌트가 실제로 달라질 이유가 있을 때만 로컬 prop을 추가하세요.
 
-Solar Icons fournit 1 692 icônes en six styles, plus des paquets pour d'autres frameworks et pour un usage sans framework. La même séparation entre le choix du style et les valeurs partagées donne à l'équipe un point de départ stable à mesure que l'interface grandit.
+Solar Icons는 6가지 스타일에 걸쳐 1,692개의 아이콘을 제공하며, 다른 프레임워크용 패키지와 프레임워크 없는 환경에서 쓸 수 있는 패키지도 함께 제공합니다. 스타일 선택과 공유 기본값을 분리해 두면 인터페이스가 커져도 팀이 안정적인 출발점을 유지할 수 있습니다.
 
-Lisez le [guide du paquet React](/docs/v2/packages/react) pour l'API complète, ou [parcourez le catalogue d'icônes](/icons) pour comparer les styles avant de choisir un import.
+전체 API는 [React 패키지 가이드](/docs/v2/packages/react)를 참고하고, import를 고르기 전에 스타일을 비교하려면 [아이콘 카탈로그](/icons)를 둘러보세요.
+

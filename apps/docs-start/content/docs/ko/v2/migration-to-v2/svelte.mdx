@@ -1,0 +1,128 @@
+---
+title: Svelte 마이그레이션
+description: '@solar-icons/svelte를 v2로 업그레이드합니다.'
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 먼저 codemod를 실행하세요 [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod)는 일반적인 Svelte 임포트를 다시 작성할 수 있으며, 수동 마이그레이션이 필요한 레거시 카테고리 구문을 보고합니다. 아래의 Svelte 5 및 API 변경 사항을 적용하기 전에 미리보기를 실행하세요.
+
+## 요구 사항 [#requirements]
+
+v2는 Svelte 5.0 이상(runes)이 필요합니다. Svelte 4를 사용 중이라면 먼저 Svelte를 업그레이드하세요.
+
+## 임포트 경로 [#import-paths]
+
+디렉터리는 kebab-case를 사용하며, 단일 아이콘 임포트에는 `.svelte` 확장자를 붙입니다:
+
+**이전:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**이후 (단일 아이콘):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**이후 (스타일별 barrel):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**이후 (최상위):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## 컴포넌트 이름 규칙 [#component-naming]
+
+모든 컴포넌트는 이제 `Icon` 접미사를 사용합니다 (예: `HomeIcon`, `HeartBoldIcon`). 스타일별 barrel 임포트(`@solar-icons/svelte/bold`)는 짧은 이름(`HomeIcon`)을 사용하고, 최상위 임포트는 구분된 이름(`HomeBoldIcon`)을 사용합니다.
+
+단일 파일 임포트는 기본 내보내기를 사용합니다 (Svelte 규칙). PascalCase를 kebab-case로 바꾸세요: `@solar-icons/svelte/bold/home` (`.svelte` 확장자는 자동으로 해석됩니다).
+
+## 카테고리 임포트 제거됨 [#category-imports-removed]
+
+**이전:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**이후:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## 사용 중단됨: `mirrored` prop 제거 [#deprecated-mirrored-prop-removed]
+
+v2는 `mirrored` prop을 제거합니다. 대신 CSS `transform: scaleX(-1)`을 사용하세요.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>빨간색</button>
+```
+
+`<SolarProvider>` 내부에서 호출해야 합니다. `solar`은 하나의 객체로 유지하세요. `solar.color`를 읽으면 반응형으로 동작합니다. 구조 분해하면 값이 스냅샷되어 반응성을 잃습니다.
+
+## 동적 임포트 [#dynamic-imports]
+
+`@solar-icons/svelte/dynamic`을 통해 런타임에 전환할 수 있는 아이콘입니다. 런타임에 스타일을 교체할 때만 사용하세요. 대부분의 앱에서는 위에서 설명한 스타일별 경로가 올바른 선택입니다.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+동적 컴포넌트는 여섯 가지 스타일을 모두 번들로 묶습니다. 하나를 렌더링하든 여섯 개를 렌더링하든 번들은 동일합니다.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Provider prop은 양방향 바인딩을 위해 `$bindable()`입니다.
+
+## CSS 변수 캐스케이드 [#css-variable-cascade]
+
+`SolarProvider`는 래퍼 요소 `<div style="display: contents">`에 CSS 사용자 정의 속성을 설정합니다. 아이콘은 `var()` 폴백을 통해 이러한 값을 읽습니다. 부모 요소에서 어떤 값도 재정의할 수 있습니다:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## 듀오톤과 스트로크 너비 [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

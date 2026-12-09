@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: Svelte 5를 위한 SolarProvider, useSolar, CSS 변수, 듀오톤, 선 굵기입니다.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Svelte 5.0+가 필요합니다. 룬(`$props`, `$derived`, `$bindable`)을 사용합니다.
+
+## 가져오기 패턴 [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## 기본 사용법 [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## 선 굵기 [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Provider 속성은 양방향 바인딩(`$bindable`)을 지원합니다.
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | CSS Variable                | Fallback       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider는 기본값을 설정하지 않습니다. provider나 속성을 지정하지 않으면 아이콘은 CSS를 통해 이 값으로 대체됩니다.
+
+## 동적 아이콘 [#dynamic-icons]
+
+`@solar-icons/svelte/dynamic` 경로는 런타임에 전환 가능한 아이콘을 내보냅니다(논리적 아이콘당 단일 컴포넌트에 `weight` 속성을 받습니다):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+사용 가능한 가중치: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
+
+## useSolar
+
+`<SolarProvider>` 내부에서 호출해야 합니다.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  현재: {solar.color}
+</button>
+```
+
+`solar`는 단일 객체로 유지하세요. `solar.color`를 읽으면 provider의 게터가 접근할 때마다 속성을 다시 평가하므로 반응형입니다. 구조 분해(`const { color } = useSolar()`)는 초기값을 스냅샷하여 반응성을 잃습니다.
+
+## 아이콘 속성 [#icon-props]
+
+| Prop               | Type               | Description            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 아이콘 색상            |
+| `size`             | `string \| number` | 너비와 높이            |
+| `strokeWidth`      | `string \| number` | 선 굵기                |
+| `secondaryColor`   | `string`           | 듀오톤 강조 색상       |
+| `secondaryOpacity` | `number`           | 듀오톤 강조 불투명도   |
+| `isolated`         | `boolean`          | provider를 무시합니다  |
+| `alt`              | `string`           | 접근성 레이블          |
+
+모든 표준 SVG 속성이 `<svg>` 요소(`class`, `style`, `data-*`, `role`, `aria-*` 등)로 그대로 전달됩니다.
+
+## CSS 변수 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables)와 동일합니다.
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 `solar` 클래스와 `solar-{name}-{style}` 클래스로 렌더링됩니다. [React 페이지](/docs/v2/packages/react#css-classes)를 참고하세요.
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/svelte`는 ESM 전용입니다. `require()`는 동작하지 않습니다.

@@ -1,0 +1,98 @@
+---
+title: 기본 사용법
+description: React에서 Solar Icons를 가져와 사용하세요.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 표준 패키지 (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+표준 패키지 컴포넌트는 6가지 스타일을 모두 포함합니다. `weight` prop을 사용하여 스타일을 교체하세요.
+
+### 가져오기 및 사용 [#import-and-use]
+
+아이콘을 직접 가져오세요:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### 스타일 (`weight`) [#style-weight]
+
+스타일을 변경하려면 `weight` prop을 사용하세요. 옵션은 `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`(기본값: `Linear`)입니다.
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+표준 컴포넌트는 표준 HTML SVG 속성에 더해 다음 prop을 받습니다:
+
+| Prop       | 타입               | 기본값         | 설명                                       |
+| ---------- | ------------------ | -------------- | ------------------------------------------ |
+| `color`    | `string`           | `currentColor` | 아이콘 색상을 설정합니다.                  |
+| `size`     | `string \| number` | `1em`          | 너비와 높이를 설정합니다.                  |
+| `weight`   | `IconWeight`       | `Linear`       | 아이콘 스타일을 설정합니다.                |
+| `mirrored` | `boolean`          | `false`        | `true`이면 아이콘을 수평으로 뒤집습니다.   |
+| `alt`      | `string`           | `undefined`    | 접근성 라벨입니다.                         |
+
+---
+
+## 성능 패키지 (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+성능 패키지 컴포넌트는 단일 스타일만 포함합니다.
+
+### 가져오기 및 사용 [#import-and-use-1]
+
+스타일별 아이콘을 가져오세요. 컴포넌트 이름은 아이콘 이름과 스타일을 결합합니다(예: `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+기본 아이콘 이름을 사용하려면 스타일별 진입점에서 가져올 수도 있습니다:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+이 컴포넌트들은 더 단순한 prop 집합을 받습니다:
+
+| Prop       | 타입               | 기본값         | 설명                                       |
+| ---------- | ------------------ | -------------- | ------------------------------------------ |
+| `color`    | `string`           | `currentColor` | 아이콘 색상을 설정합니다.                  |
+| `size`     | `string \| number` | `1em`          | 너비와 높이를 설정합니다.                  |
+| `mirrored` | `boolean`          | `false`        | `true`이면 아이콘을 수평으로 뒤집습니다.   |
+| `alt`      | `string`           | `undefined`    | 접근성 라벨입니다.                         |

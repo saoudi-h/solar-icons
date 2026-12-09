@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: React Native용 Solar Icons.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+React Native 및 Expo 애플리케이션에 Solar 아이콘을 통합하려면 `@solar-icons/react-native`를 사용하세요. `react-native-svg`가 필요합니다.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## 기능 [#features]
+
+- **아이콘 7,476개**: React Native용으로 컴파일된 모든 스타일 변형입니다.
+- **Expo 호환**: Expo 환경에서 바로 동작합니다.
+- **TypeScript 준비 완료**: 전체 타입 정의를 포함합니다.
+
+---
+
+## 가져오기 방식 [#import-methods]
+
+이 패키지는 세 가지 가져오기 전략을 제공합니다. 모든 방식은 트리 셰이킹이 가능합니다.
+
+### 1. 스타일별 가져오기 [#1-import-by-style]
+
+같은 스타일의 여러 아이콘을 가져오세요.
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. 이름으로 전역 가져오기 [#2-import-globally-by-name]
+
+루트에서 스타일 접미사가 붙은 아이콘을 가져오세요.
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. 카테고리별 가져오기 [#3-import-by-category]
+
+특정 카테고리와 스타일 경로에서 가져오세요.
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+모든 컴포넌트는 `react-native-svg`의 `SvgProps`를 확장한 표준 Props를 허용합니다(`width`와 `height`는 제외).
+
+| Prop       | 타입               | 기본값           | 설명                             |
+| :--------- | :----------------- | :--------------- | :------------------------------- |
+| `size`     | `number \| string` | `24`             | 아이콘 너비와 높이입니다.        |
+| `color`    | `string`           | `'currentColor'` | 아이콘 채우기 또는 선 색상입니다. |
+| `mirrored` | `boolean`          | `false`          | 아이콘을 가로로 뒤집습니다.      |
+
+---
+
+## 기술 세부 정보 [#technical-details]
+
+### 패키지 진입점 [#package-entry-points]
+
+| 진입점         | 내용                                                    |
+| :------------- | :------------------------------------------------------ |
+| `.`            | 전역 내보내기와 타입입니다.                          |
+| `./[Style]`    | 스타일별 번들입니다 (예: `Bold`, `Linear`).          |
+| `./category/*` | 개별 아이콘에 대한 직접 가져오기입니다.              |
+| `./lib/*`      | 핵심 로직, `IconBase`, TypeScript 타입입니다.        |

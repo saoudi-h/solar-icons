@@ -1,0 +1,155 @@
+---
+title: 전역 구성
+description: SolarProvider와 useSolar로 아이콘 스타일 기본값을 구성합니다.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider`는 내부 모든 아이콘으로 캐스케이드되는 CSS 커스텀 프로퍼티를 설정합니다. 아이콘은 리렌더링 없이 기본값을 물려받습니다.
+
+## 프로바이더 캐스케이드 [#provider-cascade]
+
+`SolarProvider`는 루트 가까이에 두세요. 하위 트리를 재정의하려면 프로바이더를 중첩하세요.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## CSS 변수 [#css-variables]
+
+| 프로바이더 prop    | CSS 변수                    | 역할                                         |
+| ------------------ | --------------------------- | -------------------------------------------- |
+| `color`            | `--solar-color`             | 채우기 및 선 색상                            |
+| `size`             | `--solar-size`              | 너비와 높이                                  |
+| `strokeWidth`      | `--solar-stroke-width`      | Linear/Broken/LineDuotone 선 너비            |
+| `secondaryColor`   | `--solar-secondary-color`   | 듀오톤 강조 색상                             |
+| `secondaryOpacity` | `--solar-secondary-opacity` | 듀오톤 강조 불투명도                         |
+
+개별 아이콘에서 변수를 재정의하면 프로바이더보다 우선합니다.
+
+## 동적 색상 테마 [#dynamic-color-themes]
+
+`useSolar`로 테마 전환을 만듭니다.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## 프레임워크 패턴 [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+프로바이더 prop은 `$bindable()`입니다.
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+CSS 변수 대신 React Context를 사용합니다.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## 격리된 아이콘 [#isolated-icons]
+
+`isolated`를 설정하면 아이콘이 `SolarProvider`에서 분리됩니다. 아이콘은 CSS 부모에서 `currentColor`를 읽고, 크기와 선에는 하드코딩된 기본값을 사용합니다.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+`isolated`가 설정하는 값의 전체 목록은 [전역 스타일 페이지](/docs/v2/advanced/global-styling#isolated-mode)를 참고하세요.
