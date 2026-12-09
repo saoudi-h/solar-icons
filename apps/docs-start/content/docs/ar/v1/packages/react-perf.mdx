@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons لـ React، محسّنة لأصغر حجم للحزمة.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/react-perf` لبنى الإنتاج حيث يكون حجم الحزمة حاسمًا. يجمع كل مكون نمط أيقونة واحدًا فقط.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## الميزات [#features]
+
+- **يركز على الأداء**: كل متغير من الأنماط مكون منفصل (مثل `HomeBold`).
+- **أصغر حجم للحزمة**: يزيل tree-shaking جميع الأنماط غير المستخدمة من البناء.
+- **جاهز لـ TypeScript**: تعريفات أنواع كاملة مضمنة.
+
+## الاستخدام [#usage]
+
+استورد المكونات باستخدام الاسم المركب من اسم الأيقونة والنمط:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### الاستيراد حسب مسار النمط [#import-by-style-path]
+
+لأسماء مكونات أنظف، استورد من نقطة دخول النمط المحددة:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+تقبل مكونات الأيقونات سمات SVG القياسية في HTML بالإضافة إلى هذه الخصائص:
+
+| Prop       | Type               | الافتراضي      | الوصف                                        |
+| ---------- | ------------------ | -------------- | -------------------------------------------- |
+| `color`    | `string`           | `currentColor` | يحدد لون الأيقونة.                            |
+| `size`     | `string \| number` | `1em`          | يحدد العرض والارتفاع.                         |
+| `mirrored` | `boolean`          | `false`        | يعكس الأيقونة أفقيًا إذا كان `true`.          |
+| `alt`      | `string`           | `undefined`    | عنوان إمكانية الوصول.                         |

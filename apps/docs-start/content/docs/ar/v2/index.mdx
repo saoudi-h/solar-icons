@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 1,692 أيقونة في 6 أنماط. حزمة واحدة لكل إطار. متغيرات CSS وduotone واستيرادات قابلة للاهتزاز الشجري.
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+يمنحك Solar Icons أيقونات مميزة عددها 1,692 في ستة أنماط: **Bold** و**Linear** و**Outline** و**BoldDuotone** و**LineDuotone** و**Broken**. مع ما مجموعه 10,152 متغيرًا.
+
+## حزم لكل إطار [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="مكونات Blazor أصلية بأنماط ثابتة وأوزان وقت تشغيل وسمات CSS."
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="React 18+ مع SolarProvider وuseSolar ومتغيرات CSS."
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="Vue 3.0+ مع SolarProvider وuseSolar ومتغيرات CSS."
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="Svelte 5 runes مع مزوّد $bindable وصادرات مسماة."
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="Solid 2 (@solar-icons/solid-v2) وSolid 1 (@solar-icons/solid) مع useSolar قائم على الإشارات."
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="مكونات Angular 17+ مستقلة مع مدخلات قائمة على الإشارات."
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="React Native 0.72+ مع react-native-svg."
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="وحدة Nuxt 3+ مع استيراد تلقائي وبادئة قابلة للإعداد."
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="مكونات Blade لجميع الأنماط الستة، إضافة إلى مكون ديناميكي وعدد PHP."
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="مساعد عرض لجميع الأنماط الستة، مع عناصر تحكم duotone وقيم إعداد افتراضية."
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="ودجتات لجميع الأنماط الستة، إضافة إلى السمات وعناصر تحكم duotone."
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="ملفات SVG وسبرايت ووحدات نصية مستقلة عن الإطار. لا يلزم JavaScript."
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="حقن DOM أصيل دون عبء VDOM. لا يلزم أي إطار."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="عاين وطبّق ترحيلات محافظة من Solar Icons v1 إلى v2."
+    />
+</Cards>
+
+## أدوات الذكاء الاصطناعي [#ai-tools]
+
+استخدم Solar Icons من الطرفية، واربطه بعميل MCP، أو امنح وكيل البرمجة مهارة واعية بالكتالوج.
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI وMCP والمهارات"
+        description="ابحث عن الأيقونات، واحصل على مقتطفات للأطر، واعرض الكتالوج لمهام سير العمل بمساعدة الذكاء الاصطناعي."
+    />
+</Cards>
+
+## ما تغيّر في v2 [#what-changed-in-v2]
+
+يُوحّد إصدار v2 المكتبة تحت واجهة برمجة واحدة عبر كل إطار.
+
+- **حزمة واحدة لكل إطار.** `@solar-icons/react` و`@solar-icons/vue` و`@solar-icons/svelte` و`@solar-icons/solid-v2` (Solid 2) و`@solar-icons/solid` (Solid 1) و`@solar-icons/angular` و`@solar-icons/react-native` و`@solar-icons/nuxt`. يُشحن Laravel Blade باسم `solar-icons/blade` على Packagist. يُشحن Rails باسم `solar_icons` على RubyGems. يُشحن Flutter باسم `flutter_solar_icons` على pub.dev. خيارات دون إطار: `@solar-icons/static` و`@solar-icons/js`. تدمج v2 ‏`@solar-icons/react-perf` في `@solar-icons/react`.
+- **الوضع الكلاسيكي افتراضيًا.** تُشحن كل أيقونة بنمط واحد لكل مكون، قابل للاهتزاز الشجري على مستوى الاستيراد. يستخدم تبديل النمط الديناميكي مسار استيراد `dynamic` منفصلًا.
+- **تتابع متغيرات CSS.** يضبط `SolarProvider` المتغيرات `--solar-color` و`--solar-size` و`--solar-stroke-width` ومتغيرات duotone على عنصر غلاف. ترث الأيقونات هذه عبر وراثة CSS العادية، دون إعادة تصيير عند التغيير.
+- **duotone مدمج.** تتحكم خاصيتا `secondaryColor` و`secondaryOpacity` في مسار تمييز duotone.
+- **التحكم في عرض الخط.** تقبل أيقونات Linear وBroken وLineDuotone خاصية `strokeWidth`. القيمة الافتراضية `1.5`.
+- **لاحقة `Icon` على أسماء المكونات.** ‏`HomeBoldIcon`، وليس `Home`. يستخدم Angular بادئة `Solar` ‏(`SolarHomeBold`) بدلًا من ذلك.
+- **مسارات استيراد kebab-case.** ‏`@solar-icons/react/bold/heart`، وليس `@solar-icons/react/Bold/Heart`.
+
+## صفحة الأيقونات [#icons-page]
+
+تصفّح جميع الأيقونات الـ 1,692 وابحث فيها مع معاينات مباشرة للأنماط وعناصر تحكم في الألوان وإعداد duotone.
+
+[استكشف الأيقونات ←](/icons)
+
+## Figma
+
+استخدم ملف Community الذي تتم صيانته لمكونات قابلة للتحرير، وجميع الأنماط الستة جنبًا إلى جنب والمتغيرات المحلية. استخدم الإضافة للبحث عن الأيقونات وإدراجها في تصميم موجود.
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="مكتبة Figma"
+        description="انسخ المكتبة كاملة وخصّص مكوناتها القابلة للتحرير."
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="إضافة Figma"
+        description="ابحث عن الأيقونات وأدرجها دون نسخ الملف كاملًا."
+    />
+</Cards>
+
+[افتح مكتبة Figma](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[احصل على إضافة Figma](https://www.figma.com/community/plugin/1664759238792120976)
+
+## الطلبات والمساهمات [#requests-and-contributions]
+
+هل تنقصك أيقونة؟ [اطلب واحدة](/docs/v2/community/request-an-icon) وصف حالة استخدامك. لا يلزم رسم أو شيفرة.
+
+للمساعدة في الشيفرة أو الوثائق أو تصميم الأيقونات، اقرأ [دليل المساهمة](/docs/v2/community/contributing).
+
+## الترحيل
+
+إذا كنت ترقّي من إصدار أقدم، اتبع [دليل الترحيل](/docs/v2/migration-to-v2) للحصول على شرح خطوة بخطوة لكل تغيير كاسر.
+
+## الشكر والتقدير [#acknowledgements]
+
+يغلّف هذا المشروع **Solar Icon Set** الذي أنشأته **480 Design**، والمرخص بموجب [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736).
+
+يستلهم التصميم من **Phosphor Icons** و**Lucide Icons**.

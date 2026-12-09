@@ -1,0 +1,71 @@
+---
+title: التكوين العام
+description: اضبط أنماط الأيقونات الافتراضية عالميًا.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+استخدم `SolarProvider` في `@solar-icons/react` لتعيين الأنماط الافتراضية للأيقونات المتداخلة.
+
+<Callout title="ملاحظة">
+    `SolarProvider` وخطاف `useSolar` متاحان فقط في حزمة `@solar-icons/react`. لا يُدعمان
+    في `@solar-icons/react-perf`.
+</Callout>
+
+## الاستخدام [#usage]
+
+غلّف شجرة المكونات الخاصة بك بـ `SolarProvider` ومرّر القيم الافتراضية. تستخدم الأيقونات المتداخلة هذه القيم الافتراضية ما لم تتجاوز الخصائص على المكون نفسه.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### الخصائص المقبولة [#accepted-properties]
+
+يقبل `SolarProvider` خصائص التكوين التالية:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## تكوينات مخصصة باستخدام `useSolar` [#custom-configurations-with-usesolar]
+
+استخدم خطاف `useSolar` لقراءة سياق التكوين الحالي أو تحديثه ديناميكيًا.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>تبديل النمط</span>
+        </button>
+    )
+}
+```

@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider وSolarContext ومتغيرات CSS وduotone وعرض الحد لـ Blazor على .NET 8 والإصدارات الأحدث.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+أضف مساحة الاسم إلى `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## أنماط الاستيراد [#import-patterns]
+
+كل أيقونة مكوّن في مساحة الاسم `SolarIcons.Blazor`. استيراد واحد يغطي الكتالوج كله.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+عندما تحدد مكتبة أيقونات أخرى الاسم نفسه، حدّد المكوّن والتعداد بالمؤهل الكامل:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## الاستخدام الأساسي [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+تتوفر كل أيقونة بأشكال `Bold` و`BoldDuotone` و`Broken` و`Linear` و`LineDuotone` و`Outline`. تحتفظ المكونات الثابتة فقط بالأيقونات التي تستخدمها، لأن تقليم .NET يزيل الباقي.
+
+## Duotone
+
+تعرض نمطا `BoldDuotone` و`LineDuotone` مسار تمييز ثانويًا. تحكّم به باستخدام `SecondaryColor` و`SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+يقبل `SecondaryOpacity` قيمًا من 0 إلى 1، بما في ذلك 0.
+
+## عرض الحد [#stroke-width]
+
+تقبل أيقونات `Linear` و`Broken` و`LineDuotone` الخاصية `StrokeWidth`. القيمة الافتراضية هي `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+غلّف جزءًا من تطبيقك في `SolarProvider` لتعيين القيم الافتراضية. ترثها الأيقونات عبر تسلسل CSS.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+يحدد المزوّد خصائص CSS مخصصة على `<div>` بخاصية `display: contents`. لا يضيف الغلاف أي صندوق إلى تخطيطك. تذهب السمات الإضافية مثل `class` و`style` على ذلك `<div>`.
+
+### معاملات المزوّد [#provider-parameters]
+
+| المعامل             | متغير CSS                 | القيمة البديلة |
+| ------------------ | --------------------------- | -------------- |
+| `Color`            | `--solar-color`             | `currentColor` |
+| `Size`             | `--solar-size`              | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+يحدد المزوّد فقط القيم التي تمرّرها. تستخدم الأيقونات عمود القيم البديلة عندما لا يوفّر أي مزوّد أو معامل قيمة. يصبح `Size` الرقمي بالبكسل.
+
+لكل معامل استدعاء مقابل `Changed`، بحيث تعمل `@bind-Color` و`@bind-Size` وسائر الروابط.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+يمكن لأي مكوّن داخل مزوّد قراءة قيم المزوّد وتغييرها. لا يملك Blazor خطافات، لذا يصل السياق بوصفه معاملًا متسلسلًا.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+يعرض `SolarContext` الخصائص `Size` و`Color` و`StrokeWidth` و`SecondaryColor` و`SecondaryOpacity`، وهي `null` عندما لا يحدد المزوّد شيئًا. كما يعرض `SetSizeAsync` و`SetColorAsync` و`SetStrokeWidthAsync` و`SetSecondaryColorAsync` و`SetSecondaryOpacityAsync`. مرّر `null` لمسح قيمة. يحدّث المُعيّن الغلاف، ويثير استدعاء `Changed` المقابل، ويعيد عرض المكونات أسفل المزوّد.
+
+يستبدل المزوّد المتداخل قيم أبيه. تتجاهل الأيقونات ذات `Isolated="true"` كل مزوّد.
+
+### أوضاع العرض [#render-modes]
+
+تعمل متغيرات CSS في كل وضع عرض. يتطلب السياق ومُعيّناته مكوّنًا تفاعليًا.
+
+| وضع العرض               | المتغيرات | قيم السياق | المُعيّنات |
+| ----------------------- | --------- | -------------- | ------- |
+| Static SSR              | نعم       | نعم            | لا      |
+| Interactive Server      | نعم       | نعم            | نعم     |
+| Interactive WebAssembly | نعم       | نعم            | نعم     |
+| Interactive Auto        | نعم       | نعم            | نعم     |
+
+لا تعبر القيمة المتسلسلة الحد الفاصل بين مكوّن ثابت ومكوّن تفاعلي. ضع المزوّد داخل المكوّن التفاعلي الذي يستخدم السياق، أو في تخطيط تفاعلي بحد ذاته. يحدد المزوّد في تخطيط ثابت مع ذلك متغيرات CSS لكل ما أسفله.
+
+## معاملات الأيقونة [#icon-parameters]
+
+تقبل كل أيقونة هذه المعاملات بالإضافة إلى أي سمة SVG، يمرّرها Blazor إلى عنصر `<svg>`.
+
+| المعامل             | النوع      | الوصف                                                                                            |
+| ------------------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | لون الأيقونة. يتجاوز المزوّد.                                                                        |
+| `Size`             | `string`  | العرض والارتفاع. تصبح الأرقام بكسل؛ تعمل أطوال CSS مثل `2rem`.                                       |
+| `StrokeWidth`      | `string`  | عرض الحد لـ Linear وBroken وLineDuotone.                                                             |
+| `SecondaryColor`   | `string`  | لون تمييز duotone.                                                                                   |
+| `SecondaryOpacity` | `double?` | شفافية تمييز duotone (من 0 إلى 1).                                                                    |
+| `Isolated`         | `bool`    | يتجاهل المزوّد. يستخدم `24px` و`currentColor` و`1.5`.                                                |
+| `Title`            | `string`  | تسمية قابلة للوصول. تعرض `<title>` في SVG.                                                           |
+| `Class`            | `string`  | فئات CSS، مدموجة مع فئات Solar.                                                                      |
+| `Style`            | `string`  | CSS مضمّن. يُطبّق بعد CSS الذي تولّده المعاملات الأخرى.                                              |
+
+## الأيقونات الديناميكية [#dynamic-icons]
+
+يدعم المكوّن الديناميكي الأنماط الستة كلها لأيقونة واحدة عبر `Weight`، وقيمته الافتراضية `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+يحمل `IconWeight` القيم `Bold` و`BoldDuotone` و`Broken` و`Linear` و`LineDuotone` و`Outline`. تحتفظ الأيقونة الديناميكية بالأنماط الستة لذلك الأيقونة في التطبيق المترجم، لذا فضّل المكونات الثابتة عندما لا يتغير النمط.
+
+## متغيرات CSS [#css-variables]
+
+تحلّ الأيقونات تنسيقها عبر خصائص CSS مخصصة. عيّنها على أي عنصر أب.
+
+| المتغير                   | الدور                                          |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | لون التعبئة والحد                           |
+| `--solar-size`              | العرض والارتفاع                              |
+| `--solar-stroke-width`      | عرض الحد لـ Linear/Broken/LineDuotone       |
+| `--solar-secondary-color`   | اللون الثانوي لأنماط duotone                  |
+| `--solar-secondary-opacity` | الشفافية الثانوية لأنماط duotone              |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## فئات CSS [#css-classes]
+
+تُعرض كل أيقونة بفئتين:
+
+| الفئة                  | الوصف                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | موجودة في كل أيقونة. استخدمها للتنسيق العام.                   |
+| `solar-{name}-{style}` | خاصة بالأيقونة والنمط (على سبيل المثال `solar-heart-bold`). |
+
+تستخدم الأيقونات الديناميكية `solar-{name}` دون لاحقة النمط.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## إمكانية الوصول [#accessibility]
+
+الأيقونات بلا تسمية زخرفية: تُعرض بـ`aria-hidden="true"`. مرّر `Title` أو `aria-label` أو `aria-labelledby` لعرض الأيقونة على التقنيات المساعدة.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+يُرمّز المكتبة نص العنوان ويحتفظ بأي سمة `aria-hidden` أو `role` تعيّنها. تحمل أسماء الأيقونات المهملة سمة C# ‏`[Obsolete]` مع الاسم البديل.
+
+## الاستضافة [#hosting]
+
+تعرض المكتبة SVG مضمّنًا دون تداخل JavaScript. وهي تعمل في Static SSR وInteractive Server وInteractive WebAssembly وInteractive Auto، ويختار تطبيقك وضع العرض. تستهدف .NET 8، ويُتحقق من عرضها ومخرجات WebAssembly المُقلَّمة مقابل تطبيقات .NET 8 و.NET 10.
+
+يعرض تبويب **Blazor** في [مستكشف الأيقونات](/icons) كود Razor للأيقونة والنمط المحددين. يشغّل ملعب `apps/blazor-app` المكونات الحقيقية في كل وضع عرض:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## الترخيص [#license]
+
+الكود MIT. الأيقونات CC BY 4.0 من [480 Design](https://www.figma.com/community/file/1166831539721848736)؛ النسبة مطلوبة. تتضمن حزمة NuGet ترخيص الكود وإشعار نسبة الطرف الثالث.

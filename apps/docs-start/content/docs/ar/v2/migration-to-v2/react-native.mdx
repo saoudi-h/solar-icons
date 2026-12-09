@@ -1,0 +1,59 @@
+---
+title: ترحيل React Native
+description: ترقية @solar-icons/react-native إلى v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) إعادة كتابة استيرادات React Native الشائعة والإبلاغ عن أنماط الفئة ومساحة الاسم والخاصية غير المدعومة. راجع معاينته قبل تطبيق تغييرات الحزمة وواجهة البرمجة أدناه.
+
+## مسارات الاستيراد [#import-paths]
+
+**بعد:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` دائمًا رقم [#size-is-always-number]
+
+**قبل:** `size="32"`  
+**بعد:** `size={32}`
+
+## إزالة استيرادات الفئة [#category-imports-removed]
+
+**قبل:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**بعد:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## لا متغيرات CSS [#no-css-variables]
+
+تُحلّ القيم عبر الخصائص أو SolarProvider (سياق React).
+
+## جديد: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## جديد: الدرجات الثنائية وعرض الخط [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

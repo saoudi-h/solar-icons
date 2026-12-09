@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: Solar Icons لـ Vue. يدعم الأنماط الديناميكية والتكوين العام.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/vue` في تطبيقات Vue 3. يدعم الأنماط الديناميكية والتكوين العام، ويعمل مع Vue 3 وNuxt.
+
+```package-install
+@solar-icons/vue
+```
+
+## الميزات [#features]
+
+- **أنماط ديناميكية**: غيّر الأنماط وقت التشغيل باستخدام خاصية `weight`.
+- **أنماط عامة**: عيّن الأنماط الافتراضية باستخدام `SolarProvider` أو إضافة.
+- **قابل لـ tree-shaking**: يُحزم فقط الأيقونات التي تستوردها.
+- **جاهز لـ TypeScript**: تعريفات أنواع كاملة مضمنة.
+
+## الاستخدام [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+تقبل مكونات الأيقونات سمات SVG القياسية بالإضافة إلى هذه الخصائص:
+
+| Prop       | Type                                                                            | الافتراضي | الوصف                                        |
+| ---------- | ------------------------------------------------------------------------------- | --------- | -------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | يحدد لون الأيقونة. يرث من الموفر.             |
+| `size`     | `string \| number`                                                              | `24`      | يحدد العرض والارتفاع. يرث من الموفر.          |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`  | يحدد نمط الأيقونة. يرث من الموفر.             |
+| `mirrored` | `boolean`                                                                       | `false`   | يعكس الأيقونة أفقيًا إذا كان `true`.          |
+| `alt`      | `string`                                                                        | `undefined` | عنوان إمكانية الوصول.                         |
+
+---
+
+## الاستخدام المتقدم [#advanced-usage]
+
+### التكوين العام باستخدام `SolarProvider` [#global-configuration-with-solarprovider]
+
+غلّف المكونات بـ `SolarProvider` لتطبيق الإعدادات الافتراضية:
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### إضافة Vue [#vue-plugin]
+
+بدلًا من ذلك، كوّن القيم الافتراضية عالميًا عبر إضافة Vue:
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### واجهة Composition API [#composition-api]
+
+ادخل إلى الإعدادات وعدّلها ديناميكيًا باستخدام `useSolar`:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">زيادة الحجم</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### الاستيراد حسب الفئة [#category-imports]
+
+استورد مجموعة مصنفة ككائن واحد:
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## تكامل Nuxt [#nuxt-integration]
+
+لمشاريع Nuxt 3، استخدم حزمة `@solar-icons/nuxt` المخصصة لدعم الاستيراد التلقائي.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

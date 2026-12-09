@@ -1,0 +1,173 @@
+---
+title: كيفية بناء نظام أيقونات متسق في React باستخدام Solar Icons
+description: استخدم عمليات الاستيراد الخاصة بكل نمط والقيم الافتراضية المشتركة وتسميات SVG التي يمكن الوصول إليها للحفاظ على سلوك الأيقونات متوقعًا في واجهة React بأكملها.
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+يبدأ نظام الأيقونات في الانحراف عندما يتخذ كل مكوّن قراراته بنفسه. يعرض أحد الأزرار أيقونة بحجم 16px، ويستخدم آخر حجم 20px. ويختار ثالث نمطًا مختلفًا لأن الاستيراد كان أسهل. وتأتي الألوان من مزيج من CSS وخصائص مكتوبة مباشرة في الشيفرة وأنماط نص موروثة.
+
+يمنح Solar Icons تطبيقات React مجموعة صغيرة من الحدود لهذه القرارات: اختيار النمط البصري في مسار الاستيراد، وتعيين القيم الافتراضية المشتركة باستخدام `SolarProvider`، وتجاوز أيقونة واحدة فقط عندما يحتاج المكوّن إلى قيمة مختلفة.
+
+يستعرض هذا المقال هذا الإعداد باستخدام واجهة `@solar-icons/react` الحالية.
+
+## تثبيت حزمة React [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+تتضمن الحزمة 1,692 أيقونة متميزة في ستة أنماط. ولكل نمط مسار استيراد خاص به، لذا يخبرك الاستيراد بالمعالجة البصرية التي يستخدمها المكوّن.
+
+## اختيار النمط في مسار الاستيراد [#choose-the-style-in-the-import-path]
+
+ابدأ باستيراد خاص بنمط معين:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+يوجد اسم الأيقونة نفسه في مسارات الأنماط الأخرى:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+تحافظ اتفاقية الاستيراد هذه على وضوح اختيار النمط عند موقع الاستدعاء. كما تتيح للحزمة عرض نقاط دخول خاصة بكل نمط وقابلة للاهتزاز الشجري (tree-shakeable).
+
+عندما تريد استيراد أيقونة واحدة عبر مسار وحدة أضيق، استخدم اسم الأيقونة بصيغة kebab case:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+يحتفظ المكوّن باللاحقة `Icon` في كلا الشكلين. ويوجد النمط في المسار، وليس في اسم المكوّن.
+
+## تعيين القيم الافتراضية على مستوى التطبيق مرة واحدة [#set-application-wide-defaults-once]
+
+بمجرد أن يختار التطبيق لغته البصرية الافتراضية، عيّن القيم المشتركة عند حد نظام الأيقونات:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+يكتب `SolarProvider` خصائص CSS مخصصة على غلاف يستخدم `display: contents`. وتقرأ الأيقونات الموجودة تحته تلك القيم عبر تسلسل CSS الطبيعي. ويتحكم المزوّد في اللون والحجم وعرض الخط واللون الثانوي والعتامة التي تستخدمها أنماط duotone.
+
+يضع المزوّد القيم الافتراضية. وتأخذ الخاصية الصريحة على الأيقونة الأولوية:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+تقرأ الأيقونة الأولى قيم المزوّد. وتستخدم الأيقونة الثانية لونها وحجمها الخاصين دون تغيير القيم الافتراضية لبقية الشجرة.
+
+## اختيار استراتيجية خط تناسب النمط [#pick-a-stroke-strategy-that-matches-the-style]
+
+يعرض Solar Icons الخاصية `strokeWidth` للأنماط التي تستخدم خطوطًا قابلة للتكوين:
+
+| الأنماط                            | عرض الخط                                  | عناصر التحكم في duotone                                                     |
+| ---------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
+| `Linear`, `Broken`, `LineDuotone`  | `strokeWidth`، بقيمة افتراضية `1.5`        | يقبل `LineDuotone` أيضًا `secondaryColor` و`secondaryOpacity`                 |
+| `Bold`, `Outline`, `BoldDuotone`   | استخدم هندسة النمط نفسه                    | يقبل `BoldDuotone` كلًا من `secondaryColor` و`secondaryOpacity`               |
+
+يهم هذا التمييز عندما يغيّر نظام التصميم كثافته. يمكن لأيقونة خطية أكثر سمكًا أن تستخدم عرض خط مختلفًا، بينما يؤدي التبديل من `Linear` إلى `Bold` إلى تغيير هندسة الأصل بدلًا من تطبيق إعداد الخط نفسه.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+استخدم المزوّد عندما تنتمي القيمة إلى الواجهة بأكملها. واستخدم خاصية الأيقونة عندما تنتمي القيمة إلى مكوّن واحد. يحافظ هذا الفصل على سهولة العثور على الاستثناءات أثناء مراجعة التصميم.
+
+## جعل توريث CSS يعمل لصالح المكوّن [#make-css-inheritance-work-for-the-component]
+
+تكون أيقونات Solar افتراضيًا بلون `currentColor` عندما لا توجد خاصية لون أو قيمة مزوّد. وهذا يجعلها تتناسب بشكل طبيعي داخل النصوص والروابط وعناصر التحكم التي تعرّف لونًا بالفعل:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+يحافظ الحجم الصريح على ارتباط الأيقونة بحجم النص المحيط عبر `1em`. يمكنك استخدام أي طول CSS، مثل `"1rem"` أو `"20px"`، ويصبح الرقم قيمة بالبكسل.
+
+إذا كان على أيقونة واحدة أن تتجاهل القيم القادمة من `SolarProvider` أعلى منها في الشجرة، مرّر `isolated`. وحينها يستخدم المكوّن `currentColor` للونه وقيمًا افتراضية مكتوبة مباشرة هي `24px` و`1.5` للحجم وعرض الخط. استخدم هذا للهروب المتعمد من سمة أيقونات مشتركة، وليس بديلًا عن الخصائص العادية على مستوى المكوّن.
+
+## معالجة إمكانية الوصول في الطبقة المناسبة [#handle-accessibility-at-the-right-layer]
+
+تكون مكوّنات أيقونات Solar زخرفية افتراضيًا. عندما تحذف `alt` و`aria-label` و`title`، يضيف المكوّن `aria-hidden="true"` إلى SVG.
+
+هذا هو السلوك الصحيح لأيقونة داخل زر موسوم:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+عندما تحمل الأيقونة نفسها معنى، أعطها تسمية:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+تضيف الخاصية `alt` عنصر `<title>` داخل SVG وتمنع سمة `aria-hidden` الزخرفية. وبالنسبة إلى السلوك التفاعلي، أبقِ الإجراء على عنصر دلالي مثل `button` أو `a`؛ ويجب أن تدعم الأيقونة عنصر التحكم هذا بدلًا من استبداله.
+
+## مجموعة صغيرة من القواعد تتوسع أبعد من مجموعة كبيرة من الاستثناءات [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+يمكنك الحفاظ على قابلية تنبؤ نظام أيقونات React بثلاث قواعد:
+
+1. استورد النمط البصري من مسار خاص بذلك النمط.
+2. عيّن القيم الافتراضية المشتركة للون والحجم والخط عند حد التطبيق.
+3. أضف خاصية محلية فقط عندما يكون لدى المكوّن سبب حقيقي ليختلف.
+
+يوفر Solar Icons 1,692 أيقونة عبر ستة أنماط، بالإضافة إلى حزم لأطر عمل أخرى وللاستخدام الخالي من أطر العمل. ويمنح الفصل نفسه بين اختيار النمط والقيم الافتراضية المشتركة الفريق نقطة بداية مستقرة مع نمو الواجهة.
+
+اقرأ [دليل حزمة React](/docs/v2/packages/react) للاطلاع على واجهة برمجة التطبيقات الكاملة، أو [تصفح كتالوج الأيقونات](/icons) لمقارنة الأنماط قبل اختيار الاستيراد.

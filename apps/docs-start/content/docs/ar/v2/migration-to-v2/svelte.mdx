@@ -1,0 +1,128 @@
+---
+title: ترحيل Svelte
+description: ترقية @solar-icons/svelte إلى v2.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) إعادة كتابة استيرادات Svelte الشائعة ويُبلغ عن صيغة الفئة القديمة للترحيل اليدوي. شغّل معاينته قبل تطبيق تغييرات Svelte 5 وواجهة البرمجة أدناه.
+
+## المتطلبات [#requirements]
+
+تتطلب v2 Svelte 5.0+‏ (runes). إذا كنت على Svelte 4، فقم بترقية Svelte أولًا.
+
+## مسارات الاستيراد [#import-paths]
+
+مجلدات بصيغة kebab-case، وامتداد `.svelte` على استيرادات الأيقونة الواحدة:
+
+**قبل:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**بعد (أيقونة واحدة):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**بعد (برميل النمط الواحد):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**بعد (المستوى العلوي):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## تسمية المكونات [#component-naming]
+
+تستخدم جميع المكونات الآن لاحقة `Icon` (مثل `HomeIcon`، `HeartBoldIcon`). تستخدم استيرادات برميل النمط الواحد (`@solar-icons/svelte/bold`) الاسم المختصر (`HomeIcon`)، وتستخدم الاستيرادات العلوية الاسم المُميّز (`HomeBoldIcon`).
+
+تستخدم استيرادات الملف الواحد التصدير الافتراضي (اتفاقية Svelte). استبدل PascalCase بصيغة kebab-case: `@solar-icons/svelte/bold/home` (يُحلّ امتداد `.svelte` تلقائيًا).
+
+## إزالة استيرادات الفئة [#category-imports-removed]
+
+**قبل:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**بعد:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## مهمل: إزالة خاصية `mirrored` [#deprecated-mirrored-prop-removed]
+
+تزيل v2 خاصية `mirrored`. استخدم CSS `transform: scaleX(-1)` بدلًا من ذلك.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Red</button>
+```
+
+يجب استدعاؤه داخل `<SolarProvider>`. احتفظ بـ `solar` ككائن واحد؛ قراءة `solar.color` تفاعلية. يلتقط التفكيك القيمة ويفقد التفاعلية.
+
+## الاستيرادات الديناميكية [#dynamic-imports]
+
+أيقونات قابلة للتبديل وقت التشغيل عبر `@solar-icons/svelte/dynamic`. استخدم هذا فقط عندما تبدّل الأنماط وقت التشغيل. في معظم التطبيقات، مسار النمط الواحد في الأسطر السابقة هو الخيار الصحيح.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+يجمع المكون الديناميكي الأنماط الستة كلها. سواء عرضت واحدًا أو ستة، فالحزمة هي نفسها.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+خصائص الموفّر هي `$bindable()` للربط ثنائي الاتجاه.
+
+## تتالي متغيرات CSS [#css-variable-cascade]
+
+يضع `SolarProvider` خصائص CSS مخصصة على `<div style="display: contents">` غلاف. تقرأ الأيقونات هذه القيم عبر بدائل `var()`. يمكنك تجاوز أي قيمة على عنصر أبوي:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## الدرجات الثنائية وعرض الخط [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

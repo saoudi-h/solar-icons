@@ -1,0 +1,103 @@
+---
+title: ترحيل React
+description: الترحيل من @solar-icons/react إلى v2. اختر مسار الاستيراد حسب النمط افتراضيًا، والمسار الديناميكي لتبديل النمط وقت التشغيل.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+كانت `@solar-icons/react` القديمة تجمع كل أيقونة مع أنماطها الستة كلها وتبدّل عبر `weight="Bold"`. تقسّم v2 الحزمة إلى مساري استيراد. اختر المسار الذي يناسب استخدامك.
+
+- **مسار النمط الواحد** (الافتراضي): نمط واحد لكل مكون، قابل لـ tree-shaking على مستوى الاستيراد. استخدمه في الغالبية العظمى من الحالات. تعرض معظم التطبيقات أيقونة بنمط واحد ولا تبدّلها أبدًا وقت التشغيل.
+- **المسار الديناميكي**: مكون واحد لكل أيقونة يجمع الأنماط الستة كلها ويبدّل عبر `weight`. استخدمه فقط عندما تبدّل الأنماط وقت التشغيل.
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) ترحيل استيرادات React الحتمية في وضع المعاينة والإبلاغ عن الحالات الغامضة. شغّله مع `--react-v1-mode static` للحصول على مخرجات النمط الواحد الموصى بها، أو اختر `dynamic` عندما تتغير الأوزان وقت التشغيل. أكمل هذا الدليل من أجل الموفّر وSSR والتغييرات اليدوية المُبلغ عنها.
+
+## مسار الاستيراد [#import-path]
+
+الحزمة نفسها، ومسارات استيراد مختلفة.
+
+**قبل (قبل v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**بعد (الموصى به — النمط الواحد):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**بعد (فقط إذا كنت تبدّل الأنماط وقت التشغيل — الديناميكي):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+مجموعة الأنماط الكاملة هي `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`. يجمع الاستيراد الديناميكي الأنماط الستة كلها. سواء عرضت خمسة منها أو واحدًا، فالحزمة هي نفسها.
+
+## تسمية المكونات [#component-naming]
+
+تكتسب جميع مكونات v2 لاحقة `Icon`.
+
+- يصدّر برميل النمط الواحد (`@solar-icons/react/bold`) الاسم `HeartIcon`.
+- يصدّر البرميل العلوي (`@solar-icons/react`) الاسم `HeartBoldIcon` (لتمييزه).
+- يصدّر البرميل الديناميكي (`@solar-icons/react/dynamic`) الاسم `HeartIcon`.
+
+## إزالة التصدير الافتراضي لمساحة الاسم [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+لم يعد هذا موجودًا. استورد الأيقونات بشكل فردي حسب النمط.
+
+## إزالة استيرادات الفئة [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**بعد (الموصى به — النمط الواحد):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**بعد (فقط للتبديل وقت التشغيل — الديناميكي):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## إزالة المسار الفرعي SSR [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+تزيل v2 المسار الفرعي `/ssr`. تُعرض جميع الأيقونات على الخادم افتراضيًا.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## الميزات الجديدة [#new-features]
+
+أصبحت `SolarProvider`، و`secondaryColor` / `secondaryOpacity`، و`strokeWidth` الآن جزءًا من كل حزمة إطار عمل ويب. اطّلع على [صفحة حزمة React](/docs/v2/packages/react) لمعرفة واجهة البرمجة الكاملة.

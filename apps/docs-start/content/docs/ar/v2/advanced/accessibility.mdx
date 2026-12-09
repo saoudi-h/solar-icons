@@ -1,0 +1,81 @@
+---
+title: إمكانية الوصول
+description: سمات ARIA والنص البديل وكيفية تعامل Solar Icons مع إمكانية الوصول افتراضيًا.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+يُصيّر Solar Icons عناصر `<svg>` بقيم افتراضية معقولة ويوفّر خصائص للتحكم الكامل.
+
+## السلوك الافتراضي [#default-behavior]
+
+كل أيقونة **زخرفية افتراضيًا**. إذا لم تمرّر تسمية لإمكانية الوصول، يُصيَّر SVG مع `aria-hidden="true"`. تتخطاها قارئات الشاشة.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+يطابق هذا [توصية WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) للصور الزخرفية.
+
+## توفير تسمية [#providing-a-label]
+
+مرّر `alt` لتحويل الأيقونة إلى عنصر ذي معنى. يحصل SVG على عنصر فرعي `<title>` ويزيل `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+تعلن قارئات الشاشة "Add to favorites, image".
+
+### سمات إضافية [#additional-attributes]
+
+استخدم `aria-label` أو `title` لتحكم أدق. كلاهما يمنع `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## تباين الألوان [#color-contrast]
+
+ترث الأيقونات لونها من تتابع CSS. قيمتها الافتراضية `currentColor`، ما يعني أن الأيقونة تطابق لون النص المحيط. استخدم تقنيات تباين ألوان CSS القياسية للنص، فتتبعها الأيقونات.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+عند ضبط ألوان صريحة باستخدام خاصية `color`، تحقق من نسبة التباين مقابل الخلفية:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## التركيز والتفاعل [#focus-and-interaction]
+
+الأيقونات غير قابلة للتركيز افتراضيًا. تمرّر أي معالجات أحداث ترفقها بها:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+بالنسبة إلى الأيقونات التي تعمل كعناصر تفاعلية، غلّفها بزر دلالي:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## سمات SVG [#svg-attributes]
+
+تقبل كل أيقونة سمات SVG القياسية (`className` و`style` و`onClick` و`onFocus` وغيرها). تمرَّر هذه إلى عنصر `<svg>`. استخدمها لأي احتياجات إضافية في ARIA أو التنسيق.

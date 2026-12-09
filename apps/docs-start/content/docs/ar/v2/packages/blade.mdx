@@ -1,0 +1,109 @@
+---
+title: Laravel Blade
+description: أيقونات Solar Icons لعروض Laravel Blade، تعمل بواسطة Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## التثبيت
+
+تستخدم Solar Icons Blade مكتبة [Blade Icons](https://github.com/driesvints/blade-icons) داخليًا. يُرجى الرجوع إلى readme الخاص بـ Blade Icons للاطلاع على وظائف إضافية مثل التخزين المؤقت والسمات الافتراضية. مع أكثر من 8,000 ملف SVG مُرسل، نوصي بشدة بتفعيل [التخزين المؤقت للأيقونات](https://github.com/driesvints/blade-icons#icon-caching).
+
+## الأيقونات الثابتة [#static-icons]
+
+تُرسل الأيقونات في ستة أنماط (`linear`، `bold`، `broken`، `outline`، `bold-duotone`، `line-duotone`) بوصفها مكونات Blade ذاتية الإغلاق تترجم إلى SVG مضمّن:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+مرّر الفئات والأنماط المضمّنة كما تفعل مع أي مكون Blade:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+حدّد حجم الأيقونات باستخدام `width`/`height`، واضبط عرض حد أيقونات Linear وBroken وLineDuotone باستخدام `stroke-width`:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+تعرض أنماط duotone‏ (`bold-duotone`، `line-duotone`) لونًا ثانيًا عبر متغيرات CSS، يحلّها المتصفح وقت العرض:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## الأيقونات الديناميكية [#dynamic-icons]
+
+يغطي مكوّن واحد كل أيقونة ونمط. بدّل الأنماط من جهة الخادم أو اعرض أسماء أيقونات قادمة من قاعدة البيانات:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+القيمة الافتراضية لـ`weight` هي `linear`. تفشل الأسماء أو الأوزان غير المعروفة فورًا باستثناء بدلًا من عرض مخرجات معطوبة بصمت.
+
+## دالة PHP المساعدة [#php-helper]
+
+تعرض Blade Icons أيضًا دالة مساعدة من جهة PHP، مفيدة خارج القوالب (الرسائل البريدية، الإشعارات، الحزم):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## تعداد PHP [#php-enum]
+
+تتوفر كل أيقونة قانونية بوصفها حالة تعداد مكتوبة النوع، مفيدة مع Filament وواجهات PHP الأخرى:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## أصول SVG الخام [#raw-svg-assets]
+
+انشر ملفات SVG الخام لاستخدامها أصولًا ثابتة:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+هذه الملفات مُطّبّعة للاستخدام داخل الأطر: فهي، شأنها شأن المكونات، تُرسل دون `stroke-width` ثابت، بحيث يُعرض `<img>` المستقل بعرض حد SVG الافتراضي. فضّل المكونات، أو `@solar-icons/static` عندما تحتاج إلى الرسم الخام بقيمه الافتراضية الخاصة.
+
+## التكوين
+
+انشر ملف التكوين لتعيين فئات أو سمات افتراضية تُطبّق على كل أيقونة:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    لا تحمل ملفات SVG المُرسلة عمدًا أي سمة `class`، بحيث لا يمكن أبدًا لفئة مُمرّرة أن تكررها. لاستهداف جميع أيقونات Solar دفعة واحدة، عيّن فئة عامة هنا (مثل `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    وجدت خطأً في طبقة PHP؟ افتحه في [مستودع
+    blade](https://github.com/solar-icons/blade). لطلبات الأيقونات الجديدة وكل شيء آخر،
+    استخدم [المستودع الرئيسي](https://github.com/saoudi-h/solar-icons) لتبقى جميع الملاحظات في مكان
+    واحد.
+</Callout>
