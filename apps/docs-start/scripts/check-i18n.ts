@@ -132,6 +132,7 @@ const CATEGORY_SUFFIX: Record<string, string> = {
     fr: 'FR',
     es: 'ES',
     'pt-br': 'PT_BR',
+    'pt-pt': 'PT_PT',
     it: 'IT',
     id: 'ID',
     de: 'DE',

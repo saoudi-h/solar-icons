@@ -13,6 +13,7 @@ const languageFlags = {
     fr: 'circle-flags:fr',
     es: 'circle-flags:es',
     'pt-br': 'circle-flags:br',
+    'pt-pt': 'circle-flags:pt',
     it: 'circle-flags:it',
     id: 'circle-flags:id',
     de: 'circle-flags:de',

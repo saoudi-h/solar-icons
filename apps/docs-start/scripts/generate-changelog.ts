@@ -135,6 +135,14 @@ const TEXT: Record<
         empty: 'Nenhum registro disponível.',
         typeLabel: { major: 'Ruptura', minor: 'Novidade', patch: 'Correção', other: 'Outro' },
     },
+    'pt-pt': {
+        title: 'Notas de versão',
+        description: 'Histórico completo de versões de todos os pacotes Solar Icons.',
+        onGitHub: 'no GitHub →',
+        releaseOnGitHub: 'Versão no GitHub →',
+        empty: 'Nenhum registro disponível.',
+        typeLabel: { major: 'Ruptura', minor: 'Novidade', patch: 'Correção', other: 'Outro' },
+    },
     it: {
         title: 'Note di versione',
         description: 'Cronologia completa delle versioni di tutti i pacchetti Solar Icons.',

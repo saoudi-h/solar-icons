@@ -156,6 +156,7 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
 }) => {
     const cases = [
         ['pt-br', 'Como criar'],
+        ['pt-pt', 'Como criar um sistema'],
         ['it', 'Come costruire'],
         ['id', 'Cara Membangun'],
         ['de', 'Ein konsistentes Icon-System'],
