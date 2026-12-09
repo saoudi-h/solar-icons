@@ -199,6 +199,14 @@ const TEXT: Record<
         empty: '暂无更新记录。',
         typeLabel: { major: '破坏性变更', minor: '新功能', patch: '修复', other: '其他' },
     },
+    ar: {
+        title: 'ملاحظات الإصدار',
+        description: 'السجل الكامل لإصدارات جميع حزم Solar Icons.',
+        onGitHub: '(GitHub) ←',
+        releaseOnGitHub: 'عرض الإصدار على GitHub ←',
+        empty: 'لا يوجد سجل تغييرات بعد.',
+        typeLabel: { major: 'كسر التوافق', minor: 'ميزة جديدة', patch: 'إصلاح', other: 'أخرى' },
+    },
 }
 
 function render(locale: Locale): string {

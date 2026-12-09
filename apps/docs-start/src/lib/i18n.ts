@@ -1,6 +1,6 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh'] as const
+export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh', 'ar'] as const
 
 export type Locale = (typeof languages)[number]
 
@@ -32,6 +32,7 @@ export const languageNames: Record<Locale, string> = {
     pl: 'Polski',
     ja: '日本語',
     zh: '简体中文',
+    ar: 'العربية',
 }
 
 /**
@@ -54,12 +55,18 @@ export const numberLocales: Record<Locale, string> = {
     pl: 'pl-PL',
     ja: 'ja-JP',
     zh: 'zh-CN',
+    ar: 'ar-EG-u-nu-latn',
 }
 
 /** Locale of a pathname, falling back to the default language. */
 export function localeFromPath(pathname: string): Locale {
     const [first] = pathname.split('/').filter(Boolean)
     return languages.find(language => language === first) ?? i18n.defaultLanguage
+}
+
+/** Writing direction of a locale: Arabic is the first right-to-left one. */
+export function localeDirection(locale: Locale): 'ltr' | 'rtl' {
+    return locale === 'ar' ? 'rtl' : 'ltr'
 }
 
 /** Changes the locale of a site URL while preserving its query and fragment. */

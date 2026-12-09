@@ -242,7 +242,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
               hover:bg-background/70
               md:min-h-64 md:min-w-64
             `}>
-            <div className={`absolute bottom-0 left-0 size-24 sm:size-32`}>
+            <div className={`absolute bottom-0 start-0 size-24 sm:size-32`}>
                 {
                     <Icon
                         icon={iconify}
@@ -308,7 +308,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                 )}
             </CardHeader>
             <CardContent
-                className={`relative flex-1 text-left text-sm font-light text-muted-foreground`}>
+                className={`relative flex-1 text-start text-sm font-light text-muted-foreground`}>
                 {activeVariant && (
                     <div className="mb-1.5">
                         <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-foreground/85">
@@ -374,7 +374,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                 transition={{
                     rotate: { duration: 0.5, ease: 'linear' },
                 }}
-                className={`absolute bottom-0 left-0 size-24 sm:size-32`}>
+                className={`absolute bottom-0 start-0 size-24 sm:size-32`}>
                 {<Icon icon={iconify} className="absolute inset-0 size-full" />}
             </motion.div>
         </Card>

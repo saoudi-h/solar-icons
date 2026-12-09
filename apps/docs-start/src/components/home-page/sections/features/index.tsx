@@ -214,7 +214,7 @@ const BentoHeader = ({
     href?: string
     buttonText?: string
 }) => (
-    <div className="relative mb-6 flex flex-col gap-1.5 text-left select-none">
+    <div className="relative mb-6 flex flex-col gap-1.5 text-start select-none">
         <div className="flex items-start justify-between gap-4">
             <h3
                 className={`

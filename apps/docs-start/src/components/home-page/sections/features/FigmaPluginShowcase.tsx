@@ -85,7 +85,7 @@ export function FigmaPluginShowcase() {
                         <span className="text-muted-foreground">{copy.figmaPluginSearch}</span>
                     )}
                     {typed && (
-                        <span className="ml-px inline-block h-4 w-px translate-y-0.5 bg-primary motion-safe:animate-pulse" />
+                        <span className="ms-px inline-block h-4 w-px translate-y-0.5 bg-primary motion-safe:animate-pulse" />
                     )}
                 </span>
             </div>

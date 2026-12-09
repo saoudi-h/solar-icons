@@ -11,10 +11,10 @@
 
 @theme {
     --font-body: 'Host Grotesk', 'Host Grotesk Fallback', 'Hiragino Kaku Gothic ProN',
-        'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans SC', 'Microsoft YaHei',
+        'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans SC', 'Microsoft YaHei', 'Noto Sans Arabic', 'Noto Kufi Arabic',
         sans-serif;
     --font-heading: Aleo, 'Aleo Fallback', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP',
-        'Noto Serif SC', 'Songti SC', serif;
+        'Noto Serif SC', 'Songti SC', 'Noto Naskh Arabic', serif;
     --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback';
 
     --radius-lg: var(--radius);

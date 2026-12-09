@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ sections, bottomText, showSurfac
                           relative my-14 mt-16 flex flex-col gap-12 px-12
                           lg:flex-row lg:gap-2
                         `}>
-                        <div className={`space-y-4 md:pr-8`}>
+                        <div className={`space-y-4 md:pe-8`}>
                             <div className="flex items-center justify-start">
                                 <Logo />
                             </div>
@@ -77,9 +77,9 @@ export const Footer: React.FC<FooterProps> = ({ sections, bottomText, showSurfac
                                                         href={link.url}
                                                         className={`
                                                           flex flex-row items-center gap-3
-                                                          rounded-md border-l-2 border-transparent
+                                                          rounded-md border-s-2 border-transparent
                                                           bg-linear-to-r from-transparent
-                                                          to-transparent py-1 pl-2
+                                                          to-transparent py-1 ps-2
                                                           text-muted-foreground transition-colors
                                                           duration-100 ease-linear
                                                           hover:border-primary hover:from-primary/30

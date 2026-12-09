@@ -48,19 +48,19 @@ function MenuToggleIcon({ open, reduceMotion }: { open: boolean; reduceMotion: b
     return (
         <span aria-hidden className="relative block size-5">
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ rotate: open ? 45 : 0, y: open ? 0 : -4 }}
                 transition={transition}
             />
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.4 : 1 }}
                 transition={transition}
             />
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ rotate: open ? -45 : 0, y: open ? 0 : 4 }}
                 transition={transition}
@@ -487,7 +487,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                 </Link>
                                 <nav
                                     aria-label={copy.header.primaryNavigation}
-                                    className="ml-2 hidden items-center gap-1 lg:flex">
+                                    className="ms-2 hidden items-center gap-1 lg:flex">
                                     {NAV_LINKS.map(link => (
                                         <SiteNavLink
                                             key={link.href}
@@ -497,7 +497,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                         />
                                     ))}
                                 </nav>
-                                <div className="ml-auto flex items-center gap-0.5">
+                                <div className="ms-auto flex items-center gap-0.5">
                                     <LanguageMenu />
                                     <div className="hidden items-center gap-0.5 lg:flex">
                                         <SiteSearchTrigger />

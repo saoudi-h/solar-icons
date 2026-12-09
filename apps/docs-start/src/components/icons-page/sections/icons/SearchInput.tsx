@@ -48,7 +48,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                 value={value}
                 onChange={e => onChange(e.target.value)}
                 className="
-                  h-10 w-full rounded-lg border-0 border-none! bg-foreground/[0.06] pr-14 pl-9
+                  h-10 w-full rounded-lg border-0 border-none! bg-foreground/[0.06] pe-14 ps-9
                   text-sm shadow-none
                   focus-visible:ring-2 focus-visible:ring-primary/70
                   dark:bg-foreground/[0.07]

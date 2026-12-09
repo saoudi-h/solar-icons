@@ -39,7 +39,7 @@ export const AiToolsCards = () => {
     const copy = useHomeCopy(locale).aiTools.cards
 
     return (
-        <div className="flex flex-col justify-center gap-7 md:pl-6">
+        <div className="flex flex-col justify-center gap-7 md:ps-6">
             {TOOLS.map(tool => (
                 <Link
                     key={tool.name}
@@ -54,7 +54,7 @@ export const AiToolsCards = () => {
                         <Icon icon={tool.icon} className="size-5" aria-hidden="true" />
                     </div>
 
-                    <div className="min-w-0 flex-1 text-left">
+                    <div className="min-w-0 flex-1 text-start">
                         <div className="flex items-baseline gap-2.5">
                             <span
                                 className="

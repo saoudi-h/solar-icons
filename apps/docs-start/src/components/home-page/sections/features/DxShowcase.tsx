@@ -37,7 +37,7 @@ export const DxShowcase = () => {
                         <span className="size-2.5 rounded-full bg-[#ff5f56]" />
                         <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
                         <span className="size-2.5 rounded-full bg-[#27c93f]" />
-                        <span className="ml-2 font-sans text-[10px] font-medium text-[#858585]">
+                        <span className="ms-2 font-sans text-[10px] font-medium text-[#858585]">
                             App.tsx
                         </span>
                     </div>
@@ -49,7 +49,7 @@ export const DxShowcase = () => {
                     {/* Line Numbers & Code */}
                     <div className="flex gap-2">
                         {/* Line Numbers */}
-                        <div className="w-3 pr-1 text-right font-sans text-[#5c6370]/60 select-none">
+                        <div className="w-3 pe-1 text-end font-sans text-[#5c6370]/60 select-none">
                             <div>1</div>
                             <div>2</div>
                             <div>3</div>
@@ -93,7 +93,7 @@ export const DxShowcase = () => {
                                 initial={{ opacity: 0, x: -5 }}
                                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                                 transition={{ delay: 0.35, duration: 0.3 }}
-                                className="pl-4">
+                                className="ps-4">
                                 <span className="text-[#56b6c2]">&lt;</span>
                                 <span className="text-[#e06c75]">StarIcon</span>{' '}
                                 <span className="text-[#d19a66]">size</span>
@@ -107,8 +107,8 @@ export const DxShowcase = () => {
                                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                                 transition={{ delay: 0.45, duration: 0.3 }}
                                 className="
-                                  -ml-1 flex items-center gap-1 rounded-sm border-l-2 border-primary
-                                  bg-[#2c313c]/35 px-1 pl-8
+                                  -ml-1 flex items-center gap-1 rounded-sm border-s-2 border-primary
+                                  bg-[#2c313c]/35 px-1 ps-8
                                 ">
                                 <span className="text-[#d19a66]">weight</span>
                                 <span className="text-[#56b6c2]">=</span>
@@ -205,7 +205,7 @@ export const DxShowcase = () => {
                                 </div>
                             </div>
                             <div className="my-0.5 border-t border-[#454545]" />
-                            <div className="flex flex-col gap-1 pl-1">
+                            <div className="flex flex-col gap-1 ps-1">
                                 <div className="flex items-center gap-2">
                                     <StarIcon size={13} weight="Bold" className="text-white" />
                                     <span className="font-mono text-[8.5px]">Bold</span>

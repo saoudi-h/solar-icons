@@ -50,7 +50,7 @@ export function ExtendedFilterToggle({ className }: { className?: string }) {
                     onClick={() => setOrigin(active ? 'all' : 'extended')}
                     className={cn(
                         `
-                          flex h-8 items-center gap-2 rounded-md px-2.5 text-left text-sm
+                          flex h-8 items-center gap-2 rounded-md px-2.5 text-start text-sm
                           transition-colors
                           focus-visible:ring-2 focus-visible:ring-primary/70
                           focus-visible:outline-hidden

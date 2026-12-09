@@ -56,7 +56,7 @@ export const CommunitySection = () => {
         <SectionMotion
             variants={containerVariants}
             className="w-full max-w-384 self-center px-3 pb-16 md:px-0">
-            <div className={`relative w-full overflow-hidden p-8 text-left md:rounded-4xl md:p-14`}>
+            <div className={`relative w-full overflow-hidden p-8 text-start md:rounded-4xl md:p-14`}>
                 {/* Content Grid */}
                 <div
                     className={`
@@ -202,7 +202,7 @@ const CommunityIconGrid = ({ stars }: { stars: number }) => {
 
             <Link
                 href={projectLinks.requestIcon}
-                className="group absolute top-48 right-0 flex flex-col items-center gap-3 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring">
+                className="group absolute top-48 end-0 flex flex-col items-center gap-3 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring">
                 <span className="relative flex size-16 items-center justify-center rounded-2xl border border-dashed border-primary/60 bg-primary/5 text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary/10">
                     <span aria-hidden="true" className="flex size-8 items-center justify-center">
                         <svg viewBox="0 0 24 24" fill="none" className="size-8">

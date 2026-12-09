@@ -61,7 +61,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
                         className={cn(
                             `
                               flex h-8 shrink-0 items-center justify-between gap-2 rounded-md
-                              px-2.5 text-left transition-colors
+                              px-2.5 text-start transition-colors
                               focus-visible:ring-2 focus-visible:ring-primary/70
                               focus-visible:outline-hidden
                             `,
