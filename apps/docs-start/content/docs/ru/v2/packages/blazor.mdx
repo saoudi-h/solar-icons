@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider, SolarContext, переменные CSS, дуотон и толщина обводки для Blazor в .NET 8 и новее.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Добавьте пространство имён в `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## Паттерны импорта [#import-patterns]
+
+Каждая иконка — это компонент в пространстве имён `SolarIcons.Blazor`. Одного импорта достаточно для всего каталога.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Если другая библиотека иконок определяет то же имя, уточняйте компонент и перечисление полным именем:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Базовое использование [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Каждая иконка доступна в вариантах `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` и `Outline`. Статические компоненты сохраняют только используемые иконки, потому что тримминг в .NET удаляет остальные.
+
+## Дуотон
+
+Стили `BoldDuotone` и `LineDuotone` рендерят вторичный акцентный контур. Управляйте им через `SecondaryColor` и `SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` принимает значения от 0 до 1, включая 0.
+
+## Толщина обводки [#stroke-width]
+
+Иконки `Linear`, `Broken` и `LineDuotone` принимают `StrokeWidth`. По умолчанию — `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Оберните часть приложения в `SolarProvider`, чтобы задать значения по умолчанию. Иконки наследуют их через каскад CSS.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+Провайдер задаёт пользовательские свойства CSS на `<div>` с `display: contents`. Обёртка не добавляет блок в разметку. Дополнительные атрибуты, например `class` и `style`, указываются на этом `<div>`.
+
+### Параметры провайдера [#provider-parameters]
+
+| Параметр           | Переменная CSS              | Запасное значение |
+| ------------------ | --------------------------- | ----------------- |
+| `Color`            | `--solar-color`             | `currentColor`    |
+| `Size`             | `--solar-size`              | `24px`            |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`             |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`    |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`             |
+
+Провайдер задаёт только переданные вами значения. Если ни провайдер, ни параметр не задают значение, иконки используют значения по умолчанию из таблицы. Числовой `Size` превращается в пиксели.
+
+У каждого параметра есть соответствующий обратный вызов `Changed`, поэтому работают `@bind-Color`, `@bind-Size` и остальные привязки.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Любой компонент внутри провайдера может читать и изменять значения провайдера. В Blazor нет хуков, поэтому контекст приходит как каскадный параметр.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` предоставляет `Size`, `Color`, `StrokeWidth`, `SecondaryColor` и `SecondaryOpacity`; они равны `null`, когда провайдер ничего не задаёт. Также доступны `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` и `SetSecondaryOpacityAsync`. Передайте `null`, чтобы сбросить значение. Сеттер обновляет обёртку, вызывает соответствующий обратный вызов `Changed` и перерендеривает компоненты ниже провайдера.
+
+Вложенный провайдер заменяет значения родителя. Иконки с `Isolated="true"` игнорируют все провайдеры.
+
+### Режимы рендеринга [#render-modes]
+
+Переменные CSS работают в каждом режиме рендеринга. Контекст и его сеттеры требуют интерактивного компонента.
+
+| Режим рендеринга       | Переменные | Значения контекста | Сеттеры |
+| ---------------------- | ---------- | ------------------ | ------- |
+| Static SSR             | Да         | Да                 | Нет     |
+| Interactive Server     | Да         | Да                 | Да      |
+| Interactive WebAssembly | Да         | Да                 | Да      |
+| Interactive Auto       | Да         | Да                 | Да      |
+
+Каскадное значение не пересекает границу между статическим и интерактивным компонентами. Помещайте провайдер внутрь интерактивного компонента, который использует контекст, или в интерактивный макет. Провайдер в статическом макете всё равно задаёт переменные CSS для всего, что находится ниже.
+
+## Параметры иконки [#icon-parameters]
+
+Каждая иконка принимает эти параметры и любые атрибуты SVG; Blazor передаёт их элементу `<svg>`.
+
+| Параметр           | Тип       | Описание                                                                                 |
+| ------------------ | --------- | ---------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | Цвет иконки. Переопределяет провайдер.                                                    |
+| `Size`             | `string`  | Ширина и высота. Числа превращаются в пиксели; работают длины CSS, например `2rem`.     |
+| `StrokeWidth`      | `string`  | Толщина обводки для Linear, Broken и LineDuotone.                                         |
+| `SecondaryColor`   | `string`  | Акцентный цвет дуотона.                                                                   |
+| `SecondaryOpacity` | `double?` | Непрозрачность акцента дуотона (от 0 до 1).                                               |
+| `Isolated`         | `bool`    | Игнорирует провайдер. Используются `24px`, `currentColor` и `1.5`.                      |
+| `Title`            | `string`  | Метка доступности. Рендерит `<title>` в SVG.                                              |
+| `Class`            | `string`  | Классы CSS, объединяются с классами Solar.                                                |
+| `Style`            | `string`  | Инлайн-CSS. Применяется после CSS, который генерируют остальные параметры.                |
+
+## Динамические иконки [#dynamic-icons]
+
+Динамический компонент поддерживает все шесть стилей одной иконки через `Weight`; по умолчанию используется `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+У `IconWeight` есть значения `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` и `Outline`. Динамическая иконка сохраняет все шесть стилей этой иконки в собранном приложении, поэтому предпочитайте статические компоненты, когда стиль не меняется.
+
+## Переменные CSS [#css-variables]
+
+Иконки определяют оформление через пользовательские свойства CSS. Задавайте их на любом родителе.
+
+| Переменная                  | Роль                                             |
+| --------------------------- | ------------------------------------------------ |
+| `--solar-color`             | Цвет заливки и обводки                           |
+| `--solar-size`              | Ширина и высота                                  |
+| `--solar-stroke-width`      | Толщина обводки для Linear/Broken/LineDuotone    |
+| `--solar-secondary-color`   | Второй цвет для стилей дуотон                    |
+| `--solar-secondary-opacity` | Непрозрачность второго цвета для стилей дуотон   |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## Классы CSS [#css-classes]
+
+Каждая иконка рендерится с двумя классами:
+
+| Класс                  | Описание                                                        |
+| ---------------------- | --------------------------------------------------------------- |
+| `solar`                | Есть у каждой иконки. Используйте для глобального оформления.   |
+| `solar-{name}-{style}` | Зависит от иконки и стиля (например, `solar-heart-bold`).       |
+
+Динамические иконки используют `solar-{name}` без суффикса стиля.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Доступность [#accessibility]
+
+Иконки без метки декоративны: они рендерятся с `aria-hidden="true"`. Передавайте `Title`, `aria-label` или `aria-labelledby`, чтобы сделать иконку доступной для вспомогательных технологий.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+Библиотека экранирует текст заголовка и сохраняет установленные вами атрибуты `aria-hidden` и `role`. У устаревших имён иконок есть атрибут C# `[Obsolete]` с именем замены.
+
+## Хостинг [#hosting]
+
+Библиотека рендерит инлайн-SVG без взаимодействия с JavaScript. Она работает в Static SSR, Interactive Server, Interactive WebAssembly и Interactive Auto, а режим рендеринга выбирает приложение. Библиотека нацелена на .NET 8; рендеринг и обрезанная сборка WebAssembly проверены на приложениях .NET 8 и .NET 10.
+
+Вкладка **Blazor** в [обозревателе иконок](/icons) показывает код Razor для выбранной иконки и стиля. Песочница в `apps/blazor-app` запускает настоящие компоненты в каждом режиме рендеринга:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Лицензия [#license]
+
+Код распространяется по лицензии MIT. Иконки — CC BY 4.0, автор — [480 Design](https://www.figma.com/community/file/1166831539721848736); указание авторства обязательно. Пакет NuGet включает лицензию на код и уведомление об атрибуции сторонних материалов.

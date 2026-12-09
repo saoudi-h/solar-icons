@@ -1,0 +1,81 @@
+---
+title: Доступность
+description: Атрибуты ARIA, альтернативный текст и то, как Solar Icons обрабатывает доступность по умолчанию.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons рендерит элементы `<svg>` с разумными значениями по умолчанию и предоставляет свойства для полного контроля.
+
+## Поведение по умолчанию [#default-behavior]
+
+Каждая иконка является **декоративной по умолчанию**. Если вы не передаёте метку доступности, SVG рендерится с `aria-hidden="true"`. Программы чтения с экрана его пропускают.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+Это соответствует [рекомендации WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) для декоративных изображений.
+
+## Указание метки [#providing-a-label]
+
+Передайте `alt`, чтобы иконка стала значимым элементом. SVG получает дочерний элемент `<title>`, а `aria-hidden` удаляется.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+Программы чтения с экрана объявляют «Add to favorites, image».
+
+### Дополнительные атрибуты [#additional-attributes]
+
+Используйте `aria-label` или `title` для более тонкой настройки. Оба предотвращают `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## Контраст цвета [#color-contrast]
+
+Иконки наследуют свой цвет из каскада CSS. По умолчанию используется `currentColor`, то есть иконка совпадает с цветом окружающего текста. Используйте стандартные приёмы контраста цвета CSS для текста — и иконки последуют за ним.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Добавить в избранное
+</p>
+```
+
+Когда вы задаёте явные цвета с помощью свойства `color`, проверяйте коэффициент контраста относительно фона:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## Фокус и взаимодействие [#focus-and-interaction]
+
+Иконки по умолчанию не получают фокус. Они пропускают все обработчики событий, которые вы к ним подключаете:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+Для иконок, которые действуют как интерактивные элементы, оборачивайте их в семантическую кнопку:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## Атрибуты SVG [#svg-attributes]
+
+Каждая иконка принимает стандартные атрибуты SVG (`className`, `style`, `onClick`, `onFocus` и т. д.). Они передаются элементу `<svg>`. Используйте их для любых дополнительных потребностей в ARIA или стилизации.

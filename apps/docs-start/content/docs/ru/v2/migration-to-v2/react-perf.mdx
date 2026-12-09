@@ -1,0 +1,75 @@
+---
+title: Миграция React-Perf
+description: Миграция с @solar-icons/react-perf на @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` был пакетом для производительности до v2: один стиль на компонент, tree-shaking, без динамического переключения и без провайдера. В v2 эта модель становится поведением по умолчанию. Удалите `react-perf` и установите `react`.
+
+## Попробуйте сначала codemod [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) может переписать распространённые шаблоны импорта React-Perf в импорты v2 из `@solar-icons/react`. Проверьте его диагностики перед удалением `@solar-icons/react-perf`: необычные шаблоны по категориям и namespace по-прежнему требуют ручного решения.
+
+## Пакет [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Именование компонентов [#component-naming]
+
+Добавьте суффикс `Icon`. Суффикс стиля зависит от пути импорта.
+
+**До (верхний уровень, суффикс стиля в имени):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**После:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**До (для конкретного стиля, без суффикса стиля в имени):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**После:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Пути импорта [#import-paths]
+
+Каталоги стилей используют kebab-case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` удалён [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Значение по умолчанию для `size` изменено [#size-default-changed]
+
+Раньше было `1em`, теперь — `24px`. Явно заданные размеры работают как раньше.
+
+## Новые возможности [#new-features]
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` для duotone и `strokeWidth` теперь доступны. См. [страницу пакета React](/docs/v2/packages/react).

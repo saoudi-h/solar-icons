@@ -1,0 +1,176 @@
+---
+title: Vue
+description: SolarProvider, useSolar, CSS-переменные, duotone и толщина штриха для Vue 3.0+.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/vue
+```
+
+## Шаблоны импорта [#import-patterns]
+
+```js
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/vue/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/vue/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/vue'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+```
+
+## Базовое использование [#basic-usage]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+</template>
+```
+
+## Duotone
+
+```vue
+<template>
+    <HeartIcon color="#3b82f6" secondary-color="#f59e0b" :secondary-opacity="0.4" :size="48" />
+</template>
+
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold-duotone'
+</script>
+```
+
+## Толщина штриха [#stroke-width]
+
+```vue
+<template>
+    <SettingsIcon :stroke-width="2" :size="24" />
+</template>
+
+<script setup>
+import { SettingsIcon } from '@solar-icons/vue/linear'
+</script>
+```
+
+## SolarProvider
+
+```vue
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+        <HeartIcon />
+    </SolarProvider>
+</template>
+```
+
+| Prop                | CSS-переменная              | Значение по умолчанию |
+| ------------------- | --------------------------- | --------------------- |
+| `color`             | `--solar-color`             | `currentColor`        |
+| `size`              | `--solar-size`              | `24px`                |
+| `stroke-width`      | `--solar-stroke-width`      | `1.5`                 |
+| `secondary-color`   | `--solar-secondary-color`   | `currentColor`        |
+| `secondary-opacity` | `--solar-secondary-opacity` | `0.5`                 |
+
+Провайдер не задаёт значения по умолчанию. Иконки возвращаются к этим значениям через CSS, когда провайдер или проп не указан.
+
+## useSolar
+
+Возвращает реактивные `Ref`. Нужно вызывать внутри `<SolarProvider>` или после установки `SolarIconsPlugin`.
+
+```vue
+<script setup>
+import { useSolar } from '@solar-icons/vue'
+
+const solar = useSolar()
+</script>
+
+<template>
+    <button @click="solar.setColor('#ef4444')">Текущий: {{ solar.color }}</button>
+</template>
+```
+
+Сохраняйте `solar` как единый объект. Vue автоматически разворачивает `Ref` при чтении через `solar.color` в шаблоне. Деструктуризация (`const { color } = useSolar()`) теряет реактивность в шаблоне.
+
+## Плагин Vue [#vue-plugin]
+
+Плагин задаёт глобальные значения по умолчанию для каждой иконки в приложении без обёртки `<SolarProvider>`. Он записывает пять CSS-переменных на `document.body` и делает `useSolar()` доступным в каждом компоненте.
+
+```ts
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue/lib'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: '#ef4444',
+    size: 24,
+    strokeWidth: 1.5,
+    secondaryColor: '#f59e0b',
+    secondaryOpacity: 0.5,
+})
+app.mount('#app')
+```
+
+Вызов `useSolar().setColor(...)` в любом месте приложения обновляет переменные на `document.body` и перестилизует каждую иконку.
+
+<Callout type="info">
+    Переменные записываются на клиенте. В приложениях с серверным рендерингом первая отрисовка
+    использует значения по умолчанию CSS, а значения применяются после гидратации. Для точной первой
+    отрисовки вместо этого оберните приложение в глобальный `<SolarProvider>` или задайте переменные
+    в своём глобальном CSS.
+</Callout>
+
+`<SolarProvider>` — это локальная альтернатива: его переменные применяются к его поддереву и выигрывают у переменных плагина для этого поддерева. Плагин и провайдер можно использовать вместе.
+
+## Динамические иконки [#dynamic-icons]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="BoldDuotone" color="#3b82f6" :size="32" />
+</template>
+```
+
+## Пропсы иконки [#icon-props]
+
+| Prop               | Type               | Описание            |
+| ------------------ | ------------------ | ------------------- |
+| `color`            | `string`           | Цвет иконки         |
+| `size`             | `string \| number` | Ширина и высота     |
+| `strokeWidth`      | `string \| number` | Толщина штриха      |
+| `secondaryColor`   | `string`           | Акцентный цвет duotone |
+| `secondaryOpacity` | `number`           | Непрозрачность акцента duotone |
+| `isolated`         | `boolean`          | Игнорирует провайдер |
+| `alt`              | `string`           | Метка доступности   |
+
+В шаблонах Vue имена атрибутов в kebab-case отображаются на пропсы в camelCase (например, `:stroke-width="2"` адресует `strokeWidth`). Обе формы работают в шаблонах. Используйте kebab-case в `<template>`, camelCase в `<script setup>`.
+
+## CSS-переменные [#css-variables]
+
+Те же пять переменных, что и для [React](/docs/v2/packages/react#css-variables).
+
+## Классы CSS [#css-classes]
+
+Каждая иконка отрисовывается с классом `solar` плюс `solar-{name}-{style}` (например, `solar-heart-bold`). См. [страницу React](/docs/v2/packages/react#css-classes) для примеров.
+
+## Только ESM [#esm-only]
+
+`@solar-icons/vue` — только ESM. `require()` не работает.

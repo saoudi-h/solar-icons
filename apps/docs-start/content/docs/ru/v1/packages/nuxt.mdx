@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Модуль Nuxt для Solar Icons. Поддерживает автоматический импорт и глобальную конфигурацию.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Используйте `@solar-icons/nuxt`, чтобы интегрировать иконки Solar в приложения Nuxt 3+. Модуль оборачивает `@solar-icons/vue`, чтобы обеспечить автоматический импорт, глобальную конфигурацию и оптимизацию SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Возможности [#features]
+
+- **Автоматический импорт**: иконки регистрируются как глобальные компоненты Vue с необязательным префиксом.
+- **Глобальные стили**: задавайте значения свойств по умолчанию прямо в `nuxt.config.ts`.
+- **Оптимизация SSR**: предварительно настроен для серверного рендеринга в Nuxt 3.
+
+## Конфигурация [#configuration]
+
+Настройте параметры в `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Использование [#usage]
+
+### Компоненты с автоматическим импортом [#auto-imported-components]
+
+Когда автоматический импорт включён, рендерьте иконки напрямую по их именам с префиксом (по умолчанию: `Solar` + категория + имя иконки):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Ручной импорт [#manual-imports]
+
+Вы также можете импортировать вручную с помощью алиасов путей:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Доступные алиасы:
+
+- `#solar-icons` — экспортирует компоненты Vue.
+- `#solar-icons/lib` — экспортирует утилиты (например, `SolarProvider`, `useSolar`).
+- `#solar-icons/category` — экспортирует наборы иконок по категориям.
+
+### Composition API [#composition-api]
+
+Динамически читайте или обновляйте настройки по умолчанию:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Изменить размер</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Компоненты иконок принимают стандартные атрибуты SVG наряду со следующими свойствами:
+
+| Prop       | Тип                                                                             | По умолчанию   | Описание                                  |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Задаёт цвет иконки.                       |
+| `size`     | `string \| number`                                                              | `24`           | Задаёт ширину и высоту.                   |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Задаёт стиль иконки.                      |
+| `mirrored` | `boolean`                                                                       | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Заголовок для доступности.                |

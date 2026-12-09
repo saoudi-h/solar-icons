@@ -1,0 +1,154 @@
+---
+title: JS
+description: Обычная JavaScript-библиотека для динамической вставки иконок Solar в DOM с лёгкими AST.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## Использование через CDN (без сборщика) [#using-a-cdn-no-bundler]
+
+Поскольку Solar Icons содержит ровно 10 152 иконки в разных стилях, обычный глобальный скрипт (UMD) был бы огромным. Поэтому пакет распространяется в нативном виде как модули ES (ESM).
+
+Вы можете использовать его прямо в браузере через современный CDN, например [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+Мы настоятельно рекомендуем использовать `https://esm.sh/@solar-icons/js@<version>`, а не `@latest`, чтобы избежать неожиданных ломающих изменений в рабочей среде.
+</Callout>
+
+**Что вы можете делать:**
+
+- Динамически заменять заглушки DOM иконками Solar во время выполнения
+- Динамически передавать свойства CSS, толщину штриха и цвета
+- Создавать приложения без сложной настройки фреймворков и накладных расходов VDOM
+
+Этот пакет использует высокопроизводительный подход в стиле Lucide с AST для нативного создания элементов DOM через `document.createElementNS()`, без медленных вставок с `DOMParser` или `innerHTML`.
+
+## Базовое использование [#basic-usage]
+
+Добавьте заглушки в свой HTML. Используйте атрибут `data-solar` с kebab-case именем иконки и её стилем:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+Затем инициализируйте их в JavaScript, передав импортированные иконки в `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## Стили и атрибуты [#styling-and-attributes]
+
+Вы можете стилизовать иконки напрямую, передав атрибуты элементу-заглушке.
+
+### Пользовательские атрибуты (рекомендуется) [#custom-attributes-recommended]
+
+Как и в наших пакетах React и Vue, вы можете передавать пользовательские атрибуты напрямую элементу-заглушке. Они автоматически отображаются в инлайн-стили внедрённого SVG:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### Классы CSS и глобальное оформление [#css-classes-and-global-styling]
+
+Любые классы на элементе-заглушке сохраняются и объединяются. Кроме того, внедрённый SVG автоматически получает общий класс \`solar\` и конкретный класс, например \`solar-heart-bold\`.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+Это создаёт:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+Вы можете обращаться к классу \`solar\` в своём глобальном CSS, чтобы задать размер по умолчанию или толщину штриха:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## Справочник API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): отображение PascalCase-имён иконок на их импортированные AST-структуры. **Обязательно**.
+- `nameAttr` (string): HTML-атрибут, используемый для поиска заглушек. По умолчанию — `'data-solar'`.
+- `attrs` (Object): дополнительные атрибуты, применяемые к _каждому_ внедрённому SVG. Полностью типизированы и поддерживают пользовательские свойства Solar. **Примечание: классы CSS, заданные здесь, объединяются, а не перезаписываются. Классы `solar` по умолчанию сохраняются.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    Поскольку этот пакет динамически создаёт узлы DOM, tree-shaking поддерживается полностью. В
+    итоговый бандл попадут только те иконки, которые вы явно импортируете и передадите в `createIcons`.
+</Callout>

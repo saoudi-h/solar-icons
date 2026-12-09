@@ -1,0 +1,55 @@
+---
+title: Серверный рендеринг (SSR)
+description: Используйте Solar Icons в окружениях SSR, таких как Next.js или Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Пакет `@solar-icons/react` поддерживает рендеринг на стороне клиента и на стороне сервера.
+
+<Callout title="Примечание">
+    Это руководство относится к `@solar-icons/react`. Пакет `@solar-icons/react-perf` работает с SSR
+    по умолчанию без дополнительной настройки.
+</Callout>
+
+## Стандартная и SSR-точки входа [#standard-vs-ssr-entry-points]
+
+Пакет `@solar-icons/react` предоставляет две точки входа:
+
+1. **`@solar-icons/react`**: стандартная точка входа. Использует React Context API (`SolarProvider` и `useSolar`) для управления стилями по умолчанию. Эти компоненты используют директиву `"use client"` для совместимости с Next.js App Router.
+2. **`@solar-icons/react/ssr`**: специальная точка входа для SSR. Компоненты не используют React Context API и остаются серверными компонентами (без директивы `"use client"`).
+
+### В чём разница? [#why-the-difference]
+
+React Server Components не могут использовать Context API. Точка входа `/ssr` экспортирует компоненты без состояния, которые читают свойства напрямую. Благодаря этому серверная сборка остаётся лёгкой и предсказуемой.
+
+---
+
+## Использование с Next.js App Router [#nextjs-app-router-usage]
+
+Если вы используете `SolarProvider`, рендерьте его в клиентском компоненте. Для отдельных иконок используйте стандартные импорты.
+
+Чтобы рендерить иконки как чистые серверные компоненты без клиентского JavaScript, импортируйте их из `/ssr`:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Панель управления</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### Когда использовать `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- Вы рендерите иконки на сервере и не используете `SolarProvider` для глобального задания стиля.
+- Вы хотите минимизировать объём клиентского JavaScript.

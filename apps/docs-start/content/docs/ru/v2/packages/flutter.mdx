@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Solar Icons в виде виджетов Flutter, сгенерированных из статического каталога.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Статические виджеты [#static-widgets]
+
+Каждая иконка поставляется в виде одного виджета на стиль. Стиль указан в пути импорта и в имени виджета, а встраивается только SVG этого стиля:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+Barrel-файлы стилей (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) и корень пакета экспортируют одни и те же виджеты под теми же именами.
+
+## Динамические виджеты [#dynamic-widgets]
+
+Один виджет покрывает все иконки и стили для случаев, когда имя или стиль известны только во время выполнения. Он встраивает все шесть SVG, поэтому предпочитайте статические виджеты, если стиль известен заранее:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Каждый динамический виджет также предоставляет свои шесть полезных нагрузок. Передайте одну из них в `SolarIcon`, если нужны данные напрямую:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Тема [#theme]
+
+`SolarProvider` задаёт значения по умолчанию для иконок ниже него. Сначала побеждают аргументы иконки, затем провайдер, затем окружающая тема `IconTheme`. Толщина обводки по умолчанию равна `1.5`. `style` также берётся из провайдера, поэтому одна обёртка может задать стиль для каждого динамического виджета внутри; статические виджеты всегда рисуют свой стиль:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+Установите `isolated: true`, чтобы игнорировать `SolarProvider` и окружающую `IconTheme` и использовать значения пакета по умолчанию: 24 px, `#1C274C` и толщину обводки 1,5.
+
+## Дуотон
+
+`boldDuotone` и `lineDuotone` рисуют второй цвет на акцентном слое. `secondaryColor` по умолчанию равен основному цвету, `secondaryOpacity` по умолчанию равен `0.5`:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Устаревшие имена [#deprecated-names]
+
+Переименованные иконки продолжают работать через typedef с `@Deprecated`, указывающие на канонический виджет:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## Доступность [#accessibility]
+
+Передавайте `semanticLabel`, чтобы скринридер озвучивал иконку. Иконки без метки исключаются из семантики:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

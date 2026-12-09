@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Компоненты Svelte 5 для Solar Icons.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Используйте `@solar-icons/svelte` в проектах Svelte 5. Компоненты построены на runes для оптимальной производительности и минимального размера бандла.
+
+```package-install
+@solar-icons/svelte
+```
+
+## Возможности [#features]
+
+- **Готовность к Svelte 5**: написано с использованием runes.
+- **Поддержка tree-shaking**: в бандл попадают только импортированные иконки.
+- **Готовность к TypeScript**: включены полные определения типов.
+
+## Использование [#usage]
+
+Импортируйте иконки стиля и используйте их как компоненты Svelte:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+Компоненты иконок принимают стандартные атрибуты SVG наряду со следующими свойствами:
+
+| Prop       | Тип                | По умолчанию   | Описание                                  |
+| ---------- | ------------------ | -------------- | ----------------------------------------- |
+| `color`    | `string`           | `currentColor` | Задаёт цвет иконки.                       |
+| `size`     | `string \| number` | `1em`          | Задаёт ширину и высоту.                   |
+| `mirrored` | `boolean`          | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`           | `undefined`    | Заголовок для доступности.                |
+
+---
+
+## Способы импорта [#import-patterns]
+
+### Импорт по стилю [#import-by-style]
+
+Импортируйте все иконки стиля:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+Доступные стили: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Импорт по категории [#import-by-category]
+
+Импортируйте иконки категории:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### Прямой импорт компонента [#direct-component-import]
+
+Импортируйте отдельные компоненты напрямую:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## Компонент IconBase [#iconbase-component]
+
+Используйте `IconBase`, чтобы создавать собственные иконки:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

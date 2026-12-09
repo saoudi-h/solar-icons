@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons для React с оптимизацией для минимального размера бандла.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Используйте `@solar-icons/react-perf` для продакшн-сборок, где критичен размер бандла. Каждый компонент включает только один стиль иконки.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Возможности [#features]
+
+- **Ориентация на производительность**: каждый вариант стиля — отдельный компонент (например, `HomeBold`).
+- **Минимальный размер бандла**: tree-shaking удаляет из сборки все неиспользуемые стили.
+- **Готовность к TypeScript**: включены полные определения типов.
+
+## Использование [#usage]
+
+Импортируйте компоненты, используя объединённое имя иконки и стиля:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Импорт по пути стиля [#import-by-style-path]
+
+Для более чистых имён компонентов импортируйте из точки входа конкретного стиля:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Компоненты иконок принимают все стандартные атрибуты HTML SVG наряду со следующими свойствами:
+
+| Prop       | Тип                | По умолчанию   | Описание                                  |
+| ---------- | ------------------ | -------------- | ----------------------------------------- |
+| `color`    | `string`           | `currentColor` | Задаёт цвет иконки.                       |
+| `size`     | `string \| number` | `1em`          | Задаёт ширину и высоту.                   |
+| `mirrored` | `boolean`          | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`           | `undefined`    | Заголовок для доступности.                |

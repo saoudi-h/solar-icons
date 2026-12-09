@@ -1,0 +1,26 @@
+---
+title: MCP
+description: MCP-сервер Solar Icons, предоставляющий инструменты поиска, получения, списка, информации и обзора клиентам, совместимым с MCP.
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## Инструменты [#tools]
+
+Сервер предоставляет инструменты `solar_*` для поиска, получения, списка, информации и обзора через Model Context Protocol. Все инструменты используют `@solar-icons/static` в качестве источника истины, поэтому сеть не требуется, кроме установки через `npx`.
+
+См. [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp) для полного справочника инструментов.

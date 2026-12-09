@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons для React. Поддерживает динамические стили и глобальную конфигурацию.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Используйте `@solar-icons/react` для стандартных приложений React. Пакет поддерживает динамические стили, глобальный контекст конфигурации, а также клиентский и серверный рендеринг.
+
+```package-install
+@solar-icons/react
+```
+
+## Возможности [#features]
+
+- **Смена стиля во время выполнения**: меняйте стиль с помощью свойства `weight`.
+- **Глобальные стили**: задавайте стили по умолчанию с помощью `SolarProvider`.
+- **Поддержка tree-shaking**: в бандл попадают только импортированные иконки.
+- **Готовность к RSC и SSR**: работает с серверным рендерингом (SSR) и серверными компонентами (Server Components).
+
+## Использование [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+Компоненты иконок принимают все стандартные атрибуты HTML SVG наряду со следующими свойствами:
+
+| Prop       | Тип                                                                             | По умолчанию   | Описание                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Задаёт цвет иконки. Наследуется от провайдера.     |
+| `size`     | `string \| number`                                                              | `1em`          | Задаёт ширину и высоту. Наследуется от провайдера. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Задаёт стиль иконки. Наследуется от провайдера.    |
+| `mirrored` | `boolean`                                                                       | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Заголовок для доступности.                         |
+
+---
+
+## Импорт по категориям [#category-imports]
+
+Импортируйте все иконки категории как единый объект:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

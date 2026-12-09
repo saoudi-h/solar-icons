@@ -317,26 +317,26 @@ export const siteSeo: Record<Locale, SiteSeo> = {
     },
     ru: {
         home: {
-            title: 'Solar Icons: 앱과 Figma를 위한 SVG 아이콘',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ru)}개의 오픈 소스 SVG 아이콘을 ${styles}가지 스타일로 제공하며, 앱과 Figma 디자인에 사용할 수 있습니다.`,
+            title: 'Solar Icons: SVG-иконки для приложений и Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ru)} открытых SVG-иконок в ${styles} стилях (Bold, Duotone, Broken, Linear, Outline) для React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI и MCP.`,
         },
         icons: {
-            title: 'SVG 아이콘 탐색',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ru)}개의 SVG 아이콘을 ${styles}가지 스타일로 탐색하고 필터링해 복사할 수 있습니다. 앱과 Figma용 아이콘입니다.`,
+            title: 'Каталог SVG-иконок',
+            description: `Просматривайте, фильтруйте и копируйте ${catalogStats.iconCount.toLocaleString(numberLocales.ru)} SVG-иконок в ${styles} стилях для React, Vue, Svelte, Flutter, Blade, Rails, Blazor и Figma.`,
         },
         blog: {
-            title: '블로그',
-            titlePrefix: 'Solar Icons 블로그',
+            title: 'Блог',
+            titlePrefix: 'Блог Solar Icons',
             description:
-                '웹, 모바일, 서버 프레임워크, Figma, AI 코딩 도구를 위한 Solar Icons의 기술 노트, 가이드, 릴리스 정보입니다.',
+                'Инженерные заметки, руководства и новости Solar Icons для веба, мобильных приложений, серверных фреймворков, Figma и ИИ-инструментов для кода.',
         },
         notFound: {
-            title: '페이지를 찾을 수 없음',
-            description: '이 페이지는 존재하지 않습니다.',
+            title: 'Страница не найдена',
+            description: 'Эта страница не существует.',
         },
         rss: {
-            title: 'Solar Icons 블로그',
-            description: 'Solar Icons의 이야기, 가이드, 제품 노트입니다.',
+            title: 'Блог Solar Icons',
+            description: 'Истории, руководства и заметки о продукте от Solar Icons.',
         },
     },
     zh: {

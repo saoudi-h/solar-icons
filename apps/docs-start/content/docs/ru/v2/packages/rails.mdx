@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons для представлений Ruby on Rails через хелпер solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Требуется Ruby 3.1+ и Rails 7+. Railtie включает хелпер в каждый шаблон представления и почтового шаблона, поэтому инициализатор не нужен.
+
+## Использование [#usage]
+
+Хелпер встраивает SVG без сети и без JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Параметры:
+
+- `weight:` одно из значений `linear` (по умолчанию), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` задаёт `width` и `height` вместе
+- `stroke_width:` переопределяет штрих для иконок Linear, Broken и LineDuotone
+- `secondary_color:` и `secondary_opacity:` (от 0 до 1) стилизуют акцентный слой двух стилей duotone
+- `alt:` добавляет доступный элемент `<title>` и убирает `aria-hidden` по умолчанию
+- любой дополнительный ключевой аргумент становится атрибутом SVG (`style:`, `class:`, ...); `class:` объединяется со значениями по умолчанию из конфигурации
+
+Неизвестные имена или веса вызывают исключение вместо отрисовки с ошибкой.
+
+## Константы для поиска [#lookup-constants]
+
+Сгенерированные константы делают каталог и шесть весов доступными для поиска в редакторах, а опечатки проявляются как `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+Хелпер `solar_icon` принимает эти константы везде, где принимает строки имени или веса. Константы иконок автозагружаются, поэтому приложения, передающие только строки, их никогда не загружают; для перечисления во время выполнения используйте `SolarIcons.icon_names(style)`.
+
+## Конфигурация
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+См. [`solar_icons`](https://rubygems.org/gems/solar_icons) для истории релизов.
