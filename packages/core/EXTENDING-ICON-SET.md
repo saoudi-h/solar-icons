@@ -69,6 +69,34 @@ visual app before changing `state` to `stable`.
 The metadata gate compares the working tree with Git `HEAD`. If new SVGs are present without an
 explicit origin, it fails instead of silently treating them as part of the upstream 480 Design set.
 
+## 4b. Carry the new icon into every locale of the docs site
+
+The docs site is published in thirteen locales, and the icon explorer searches by localized words.
+A new icon is therefore not finished when its SVGs and metadata land: run
+
+```sh
+pnpm --filter @solar-icons/docs-start run check:i18n -- --strict
+```
+
+from the repository root. The check names every gap it finds, and CI runs the same command, so a
+gap left in the pull request fails there instead of reaching readers.
+
+- **New words in the name or tags.** Every word of the icon name, and every tag, must exist in the
+  French glossary (`apps/docs-start/src/lib/glossaries/fr.ts`) — the check reports the exact words
+  that do not. Write the French word readers would type; when French uses the English word
+  unchanged, the entry repeats it.
+- **Every other locale.** Each French glossary key must also exist in every other glossary under
+  `apps/docs-start/src/lib/glossaries/`. Add the localized word, or the English word itself when
+  the language uses it unchanged.
+- **A new category** also needs its label in every locale:
+  `apps/docs-start/src/components/icons-page/copy/categories.ts`. The check compares the labels
+  against the catalogue, so a category nobody labelled fails even in French.
+
+Pre-existing gaps are frozen by exact word in
+`apps/docs-start/scripts/i18n-coverage-baseline.json`. That file is a waiver list, not a place to
+park new debt: do not add entries for a new icon. If a change fills a listed gap, delete the entry
+in the same commit; the check reports entries that no longer describe a gap.
+
 ## 5. Update the roadmap
 
 Only after the icon is committed and visually validated, set its roadmap item to `created` and add

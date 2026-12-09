@@ -44,7 +44,14 @@ pnpm --filter @solar-icons/core check:svgs
 pnpm --filter @solar-icons/core check:metadata
 pnpm --filter @solar-icons/core check:descriptions
 pnpm --filter @solar-icons/core check:icons-metadata
+pnpm --filter @solar-icons/docs-start run check:i18n -- --strict
 ```
+
+The last command carries the new icons into the thirteen docs locales: every new word in an icon
+name or tag needs a French glossary entry and an entry in every other glossary under
+`apps/docs-start/src/lib/glossaries/`, and a new category needs its label in every locale in
+`apps/docs-start/src/components/icons-page/copy/categories.ts`. It fails by naming each missing
+word; see step 4b in `packages/core/EXTENDING-ICON-SET.md`.
 
 `scripts/check-icon-inventory.ts` prints the current count. The six-style invariant means the SVG total must be
 six times the logical-icon total. Generated `metadata.json` may be reformatted by the generator;

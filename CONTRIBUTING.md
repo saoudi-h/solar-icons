@@ -91,6 +91,25 @@ A framework package is accepted when it meets all of these:
 
 We may accept a package into an integration branch first and finish repo-side alignment (CI, docs, generated output) there. Authorship always stays with the contributor.
 
+## Translations
+
+The docs site is published in thirteen locales. Anything a reader sees must exist in every one of them, and the pull request that introduces the English is the one that carries the translations — CI fails by name on what is missing:
+
+```sh
+pnpm --filter @solar-icons/docs-start run check:i18n -- --strict
+```
+
+In practice:
+
+- **New or edited documentation pages** need their page in every locale under `apps/docs-start/content/docs/<locale>/`. Editing an English page marks its translations stale until they are updated. Release-note bodies are the exception: the changelog page chrome is translated per locale, but the notes themselves stay in English and are regenerated from the package changelogs at build time, so never hand-translate them. Blog posts follow the same rule as docs pages.
+- **New icons** bring new words. Every word in the icon's name and tags needs an entry in the French search glossary (`apps/docs-start/src/lib/glossaries/fr.ts`) and then in every other glossary — the localized word, or the English word itself when the language uses it unchanged. See step 4b in [`packages/core/EXTENDING-ICON-SET.md`](./packages/core/EXTENDING-ICON-SET.md).
+- **New categories** need their label in every locale in `apps/docs-start/src/components/icons-page/copy/categories.ts`.
+- **New interface text** goes through the per-locale copy modules (`src/lib/site-copy/`, `src/components/home-page/copy/`, `src/components/icons-page/copy/`); the types require every locale, so the build fails until each one is filled.
+
+Gaps that already existed when the check was tightened are waived by exact word in `apps/docs-start/scripts/i18n-coverage-baseline.json`. That list may only shrink: filling a gap means deleting its line in the same change, and new gaps are never added to it.
+
+Machine translation is acceptable for a first version; mark it `reviewed: false` in the page frontmatter so a speaker review stays visible as follow-up work.
+
 ## Contact
 
 If you have questions about contributing, ask us in a GitHub issue.
