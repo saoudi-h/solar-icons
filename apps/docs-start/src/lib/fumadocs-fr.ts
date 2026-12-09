@@ -10,6 +10,7 @@ import { fumadocsArabic } from './fumadocs-ar'
 import { fumadocsKorean } from './fumadocs-ko'
 import { fumadocsRussian } from './fumadocs-ru'
 import { fumadocsHindi } from './fumadocs-hi'
+import { fumadocsTurkish } from './fumadocs-tr'
 import { fumadocsIndonesian } from './fumadocs-id'
 import { fumadocsItalian } from './fumadocs-it'
 import { fumadocsPortuguese } from './fumadocs-pt-br'
@@ -93,4 +94,5 @@ export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefi
     ko: fumadocsKorean,
     ru: fumadocsRussian,
     hi: fumadocsHindi,
+    tr: fumadocsTurkish,
 }
