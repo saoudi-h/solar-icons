@@ -11,6 +11,7 @@ import { StarIcon } from '@solar-icons/react/dynamic/star'
 import { WidgetIcon } from '@solar-icons/react/dynamic/widget'
 import { motion, useReducedMotion } from 'motion/react'
 import React from 'react'
+import { localeDirection } from '~/lib/i18n'
 import { catalogStats } from '~generated/utils'
 
 import { SectionMotion } from '~/components/ui-blocks/animations/SectionMotion'
@@ -178,7 +179,9 @@ const communityIcons = [
 ]
 
 const CommunityIconGrid = ({ stars }: { stars: number }) => {
-    const copy = useHomeCopy(useSiteLocale()).community
+    const locale = useSiteLocale()
+    const copy = useHomeCopy(locale).community
+    const isRtl = localeDirection(locale) === 'rtl'
     const reduceMotion = useReducedMotion()
 
     return (
@@ -188,7 +191,7 @@ const CommunityIconGrid = ({ stars }: { stars: number }) => {
                     <motion.div
                         key={index}
                         className={`absolute ${color}`}
-                        style={{ left: x, top: y, rotate }}
+                        style={{ ...(isRtl ? { right: x } : { left: x }), top: y, rotate }}
                         animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
                         transition={{
                             duration: 5 + index * 0.3,

@@ -11,6 +11,7 @@ export const DxShowcase = () => {
             {/* Editor Window Mockup */}
             <motion.div
                 ref={containerRef}
+                dir="ltr"
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{
                     opacity: 1,

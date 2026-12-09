@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ sections, bottomText, showSurfac
                           relative my-14 mt-16 flex flex-col gap-12 px-12
                           lg:flex-row lg:gap-2
                         `}>
-                        <div className={`space-y-4 md:pe-8`}>
+                        <div className={`space-y-4 md:pe-8 lg:w-64 lg:shrink-0`}>
                             <div className="flex items-center justify-start">
                                 <Logo />
                             </div>
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ sections, bottomText, showSurfac
                         <div
                             className={`
                               container mx-auto grid grid-cols-1 gap-8 px-4
-                              md:grid-cols-4
+                              sm:grid-cols-2 xl:grid-cols-4
                             `}>
                             {sections.map((section, index) => {
                                 return (
@@ -84,9 +84,12 @@ export const Footer: React.FC<FooterProps> = ({ sections, bottomText, showSurfac
                                                           duration-100 ease-linear
                                                           hover:border-primary hover:from-primary/30
                                                           hover:text-primary
+                                                          rtl:bg-linear-to-l [&>svg]:shrink-0
                                                         `}>
                                                         {link.icon}
-                                                        {link.label}
+                                                        <span className={`min-w-0 break-words`}>
+                                                            {link.label}
+                                                        </span>
                                                         {link.external && (
                                                             <ArrowRightUpIcon size={16} />
                                                         )}
