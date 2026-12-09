@@ -151,6 +151,22 @@ const TEXT: Record<
         empty: 'Tidak ada catatan tersedia.',
         typeLabel: { major: 'Perubahan besar', minor: 'Fitur', patch: 'Perbaikan', other: 'Lainnya' },
     },
+    de: {
+        title: 'Versionshinweise',
+        description: 'Vollständige Versionshistorie aller Solar-Icons-Pakete.',
+        onGitHub: 'auf GitHub →',
+        releaseOnGitHub: 'Version auf GitHub →',
+        empty: 'Kein Änderungsprotokoll verfügbar.',
+        typeLabel: { major: 'Breaking', minor: 'Feature', patch: 'Fix', other: 'Sonstiges' },
+    },
+    nl: {
+        title: 'Releasenotes',
+        description: 'Volledige releasegeschiedenis van alle Solar Icons-pakketten.',
+        onGitHub: 'op GitHub →',
+        releaseOnGitHub: 'Versie op GitHub →',
+        empty: 'Geen changelog beschikbaar.',
+        typeLabel: { major: 'Breaking', minor: 'Functie', patch: 'Fix', other: 'Overige' },
+    },
 }
 
 function render(locale: Locale): string {

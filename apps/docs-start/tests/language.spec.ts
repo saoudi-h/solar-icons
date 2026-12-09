@@ -135,13 +135,15 @@ test('the Spanish site prerenders its pages and searches Spanish documentation',
     await expect(page).toHaveURL(/\/es\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
 
-test('the pt-BR, Italian and Indonesian sites prerender and are in the sitemap', async ({
+test('the pt-BR, Italian, Indonesian, German and Dutch sites prerender and are in the sitemap', async ({
     request,
 }) => {
     const cases = [
         ['pt-br', 'Como criar'],
         ['it', 'Come costruire'],
         ['id', 'Cara Membangun'],
+        ['de', 'Ein konsistentes Icon-System'],
+        ['nl', 'Zo bouw je'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 
@@ -178,4 +180,21 @@ test('the Brazilian Portuguese documentation searches in Portuguese', async ({ p
     await expect(result).toBeVisible()
     await result.click()
     await expect(page).toHaveURL(/\/pt-br\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the German documentation searches in German', async ({ page }) => {
+    await page.goto('/de/docs/v2')
+    const search = page.getByRole('combobox', { name: 'Suchen' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /Suchen/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('Barrierefreiheit')
+    const result = page.getByRole('option', { name: /Barrierefreiheit/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/de\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
