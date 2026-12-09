@@ -2,7 +2,9 @@ import type { SiteCopy } from './types'
 
 const copy: SiteCopy = {
     nav: {
+        documentation: 'Dokumentation',
         exploreIcons: 'Symbole entdecken',
+        blog: 'Blog',
     },
     header: {
         navigationMenu: 'Navigationsmenü',
@@ -45,6 +47,7 @@ const copy: SiteCopy = {
         bottomText: year =>
             `© ${year} Solar Icons. Code unter MIT-Lizenz. Symbole von 480 Design (CC BY 4.0).`,
         labels: {
+            Documentation: 'Dokumentation',
             Community: 'Community',
             Resources: 'Ressourcen',
             'Other projects': 'Andere Projekte',

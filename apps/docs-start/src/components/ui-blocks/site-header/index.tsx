@@ -23,7 +23,6 @@ import { GitHubStarCountButton } from '~/components/ui/GitHubStarCountButton'
 import { Link } from '~/components/ui/link'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { localizePath } from '~/lib/i18n'
-import { linkLabel } from '~/lib/link-label'
 import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
@@ -32,11 +31,15 @@ import { SITE_HEADER_HEIGHT, SITE_HEADER_OFFSET, SITE_HEADER_RESERVED_HEIGHT } f
 import { LanguageMenu } from './language-menu'
 
 const NAV_LINKS = [
-    { href: '/docs/v2', label: 'Documentation' },
-    { href: '/icons', label: 'Explore Icons', fr: 'Icônes' },
-    { href: '/docs/v2/figma-library', label: 'Figma' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/docs/v2', navKey: 'documentation' },
+    { href: '/icons', navKey: 'exploreIcons' },
+    { href: '/docs/v2/figma-library', navKey: null },
+    { href: '/blog', navKey: 'blog' },
 ] as const
+
+function navLabel(link: (typeof NAV_LINKS)[number], nav: { documentation: string; exploreIcons: string; blog: string }) {
+    return link.navKey ? nav[link.navKey] : 'Figma'
+}
 
 const MOBILE_MENU_CLOSED_CLIP_PATH = 'inset(0 0 100% 0 round 0 0 24px 24px)'
 const MOTION_EASE = [0.23, 1, 0.32, 1] as const
@@ -371,7 +374,7 @@ function MobileNavigationPanel({
                                 <DialogClose asChild>
                                     <SiteNavLink
                                         {...link}
-                                        label={linkLabel(link, locale)}
+                                        label={navLabel(link, copy.nav)}
                                         mobile
                                         pathname={pathname}
                                     />
@@ -492,7 +495,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                         <SiteNavLink
                                             key={link.href}
                                             {...link}
-                                            label={linkLabel(link, locale)}
+                                            label={navLabel(link, copy.nav)}
                                             pathname={pathname}
                                         />
                                     ))}
@@ -502,7 +505,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                     <div className="hidden items-center gap-0.5 lg:flex">
                                         <SiteSearchTrigger />
                                         <SiteThemeToggle />
-                                        <GitHubStarCountButton className="-mr-3" />
+                                        <GitHubStarCountButton className="-me-3" />
                                     </div>
                                     <div className="flex items-center gap-0.5 lg:hidden">
                                         <SiteSearchTrigger />

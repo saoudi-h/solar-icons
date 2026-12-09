@@ -107,7 +107,7 @@ export const DxShowcase = () => {
                                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                                 transition={{ delay: 0.45, duration: 0.3 }}
                                 className="
-                                  -ml-1 flex items-center gap-1 rounded-sm border-s-2 border-primary
+                                  -ms-1 flex items-center gap-1 rounded-sm border-s-2 border-primary
                                   bg-[#2c313c]/35 px-1 ps-8
                                 ">
                                 <span className="text-[#d19a66]">weight</span>

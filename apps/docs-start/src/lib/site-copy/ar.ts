@@ -2,7 +2,9 @@ import type { SiteCopy } from './types'
 
 const copy: SiteCopy = {
     nav: {
+        documentation: 'الوثائق',
         exploreIcons: 'استكشاف الأيقونات',
+        blog: 'المدونة',
     },
     header: {
         navigationMenu: 'قائمة التنقل',

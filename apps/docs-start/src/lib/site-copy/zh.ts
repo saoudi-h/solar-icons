@@ -2,7 +2,9 @@ import type { SiteCopy } from './types'
 
 const copy: SiteCopy = {
     nav: {
+        documentation: '文档',
         exploreIcons: '浏览图标',
+        blog: '博客',
     },
     header: {
         navigationMenu: '导航菜单',
@@ -44,6 +46,7 @@ const copy: SiteCopy = {
     footer: {
         bottomText: year => `© ${year} Solar Icons。代码采用 MIT 许可。图标出自 480 Design（CC BY 4.0）。`,
         labels: {
+            Documentation: '文档',
             Community: '社区',
             Resources: '资源',
             'Other projects': '其他项目',
