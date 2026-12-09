@@ -1,0 +1,40 @@
+---
+title: Paket Seçimi
+description: Standart paketlerle performansa göre optimize edilmiş Solar Icons paketlerini karşılaştırın.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Bazı framework paketleri iki varyantta sunulur: **Standard** ve **Performance** (`-perf`).
+
+---
+
+## Karşılaştırma [#comparison]
+
+| Özellik                   | Standart Paket             | Performans Paketi (`-perf`)          |
+| ------------------------- | -------------------------- | ------------------------------------ |
+| **Dinamik Stiller**       | ✅ Evet                    | ❌ Hayır                             |
+| **Paket Boyutu**          | Daha büyük                 | ✅ Daha küçük                        |
+| **Genel Yapılandırma**    | ✅ Evet                    | ❌ Hayır                             |
+| **Temel Kullanım Alanı**  | Geliştirme, dinamik stil   | Üretim, performans açısından kritik uygulamalar |
+
+---
+
+## Nasıl çalışırlar [#how-they-work]
+
+- **Standart paketler** her bileşenin içine altı stilin tamamını paketler. Stilleri çalışma zamanında `weight` prop'u ile değiştirebilir veya varsayılanları bir context provider ile genel olarak yapılandırabilirsiniz.
+- **Performans paketleri** bileşen başına yalnızca tek bir stili paketler (örn. `HomeBold`). Kullanılmayan stiller tree-shaking ile elenir ve derlemeye dahil edilmez.
+
+---
+
+## React Örneği [#react-example]
+
+- `@solar-icons/react`: Standart paket. Tüm stiller her simgede kullanılabilir. Genel yapılandırmayı destekler.
+- `@solar-icons/react-perf`: Performans paketi. Her simgede yalnızca tek bir stil bulunur, bu da paket boyutunu en aza indirir.
+
+[**`@solar-icons/react` Belgeleri →**](/docs/v1/packages/react)  
+[**`@solar-icons/react-perf` Belgeleri →**](/docs/v1/packages/react)

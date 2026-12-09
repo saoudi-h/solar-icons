@@ -1,0 +1,129 @@
+---
+title: Vue geçişi
+description: '@solar-icons/vue paketinden v2''ye geçin. Varsayılan olarak stile özgü içe aktarma yolunu, çalışma zamanında stil değiştirmek için dinamik yolu seçin.'
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 paketi iki içe aktarma yoluna böler. Kullanımınıza uygun olanı seçin.
+
+- **Stile özgü yol** (varsayılan): bileşen başına bir stil, içe aktarma düzeyinde tree-shaking'e uygun. Çoğu uygulama için bunu kullanın.
+- **Dinamik yol**: altı stilin tamamını içeren ve `weight` prop'u üzerinden geçiş yapan tek bir bileşen. Yalnızca stilleri çalışma zamanında değiştirirken kullanın.
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod), deterministik Vue içe aktarmalarını ve şablonlarını önizleme modunda taşıyabilir. Önerilen stile özgü çıktı için `--vue-v1-mode static` değerini, bir bileşen stili çalışma zamanında değişiyorsa `dynamic` değerini kullanın. Sağlayıcıyı ve bildirilen elle yapılan değişiklikleri bu kılavuzla çözün.
+
+## İçe aktarma yolları [#import-paths]
+
+Kebab-case stil dizinleri.
+
+**Önce (v2 öncesi):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Sonra (önerilen — stile özgü):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Sonra (yalnızca çalışma zamanında geçiş için — dinamik):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+Üst düzey barrel, belirsizliği giderilmiş adları dışa aktarır:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Bileşen adlandırma [#component-naming]
+
+Stil içe aktarma yolunda olduğunda ad, stil ekini bırakır ve `Icon` ekini alır (`Home` → `HomeIcon`). Adlandırma kurallarının tamamı için [React geçişine](/docs/v2/migration-to-v2/react#component-naming) bakın. Ayrı ikon adları da v2'de yeniden adlandırıldı. [İkonların yeniden adlandırılması sayfasına](/docs/v2/migration-to-v2/icon-renames) bakın.
+
+## Kategori içe aktarmaları kaldırıldı [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Sonra (önerilen — stile özgü):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Sonra (yalnızca çalışma zamanında geçiş için — dinamik):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## `weight` prop'u kaldırıldı [#weight-prop-removed]
+
+v2 öncesindeki tek paket, bileşen başına altı stili bir araya getiriyordu ve `weight` prop'u üzerinden geçiş yapıyordu. v2, stile özgü yoldan `weight` prop'unu kaldırır. Dinamik yol bu prop'u korur.
+
+**Önce:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Sonra (önerilen — stile özgü, `weight` prop'u yok):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Sonra (yalnızca çalışma zamanında geçiş için — dinamik, `weight` prop'u korunur):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## `mirrored` prop'u kaldırıldı [#mirrored-prop-removed]
+
+Bunun yerine CSS `scaleX(-1)` kullanın.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue şablon prop'ları kebab-case kullanır: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone ve çizgi kalınlığı [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

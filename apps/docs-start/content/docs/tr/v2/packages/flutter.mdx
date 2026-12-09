@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Statik katalogdan oluşturulan Flutter widget'ları biçiminde Solar Icons.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Statik widget'lar [#static-widgets]
+
+Her ikon, stil başına bir widget ile birlikte gelir. Stil, içe aktarma yolunda ve widget adında yer alır ve yalnızca o stilin SVG'si gömülür:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+Stil barrel dosyaları (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) ve paket kökü, aynı widget'ları aynı adlar altında dışa aktarır.
+
+## Dinamik widget'lar [#dynamic-widgets]
+
+Tek bir widget, adı veya stili yalnızca çalışma zamanında bilinen her ikonu ve stili kapsar. Altı SVG'nin tümünü gömer; bu nedenle stil önceden bilindiğinde statik widget'ları tercih edin:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Her dinamik widget, altı yükünün de her birini sunar. Veriye doğrudan ulaşmak istediğinizde birini `SolarIcon` öğesine iletin:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Tema [#theme]
+
+`SolarProvider`, altındaki ikonlar için varsayılanları ayarlar. İkon üzerindeki bağımsız değişkenler kazanır, ardından sağlayıcı ve ardından ortamdaki `IconTheme` gelir. Çizgi kalınlığı `1.5` değerine döner. `style` da sağlayıcıya döner; böylece tek bir sarmalayıcı, içindeki her dinamik widget için stili ayarlayabilir. Statik widget'lar her zaman kendi stillerini çizer:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+`SolarProvider` ve ortamdaki `IconTheme` öğesini yoksayıp paket varsayılanlarını kullanmak için `isolated: true` ayarlayın: 24 px, `#1C274C` ve 1,5 çizgi kalınlığı.
+
+## Duotone
+
+`boldDuotone` ve `lineDuotone`, vurgu katmanına ikinci bir renk boyar. `secondaryColor` varsayılan olarak birincil renge döner, `secondaryOpacity` varsayılan olarak `0.5` değerini alır:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Kullanımdan kaldırılan adlar [#deprecated-names]
+
+Yeniden adlandırılan ikonlar, kanonik widget'ı gösteren `@Deprecated` typedef'leri sayesinde çalışmaya devam eder:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## Erişilebilirlik [#accessibility]
+
+İkonu ekran okuyuculara duyurmak için `semanticLabel` iletin. Etiketi olmayan ikonlar semantik ağacın dışında tutulur:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

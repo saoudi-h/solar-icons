@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: Solar Icons için sinyal tabanlı bileşenler. Angular 17+ için yerel tree-shaking ile optimize edilmiştir.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/angular` ile Solar simgelerini Angular 17+ uygulamalarına entegre edin. Signals ve Standalone Components kullanılarak geliştirilmiştir.
+
+## Kurulum [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## Kullanım [#usage]
+
+### Bileşenler [#components]
+
+Simge bileşenlerini tek tek içe aktarın:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## Dinamik oluşturma [#dynamic-rendering]
+
+Çalışma zamanında arama yapmak veya adı dinamik olarak değiştirmek için `SolarIcon` direktifini kullanın.
+
+### 1. Simgeleri kaydetme [#1-register-icons]
+
+Simgeleri dinamik aramaya açmak için kaydedin:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. Dinamik simgeleri oluşturma [#2-render-dynamic-icons]
+
+`SolarIcon` bileşenini içe aktarın ve adı ya da bileşen sınıfını `solarIcon`a iletin:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE Uyarıları">
+    Angular, sınıflara doğrudan başvurulduğunda bileşenin kullanılmadığına dair (`NG8113`) uyarı verebilir.
+    Bu uyarıyı güvenle yok sayabilirsiniz.
+</Callout>
+
+## Inputlar ve props [#inputs--props]
+
+Simge bileşenleri şu inputları destekler:
+
+| Input      | Tür                | Varsayılan       | Açıklama                                         |
+| ---------- | ------------------ | ---------------- | ------------------------------------------------ |
+| `size`     | `string \| number` | `'1em'`          | `32` veya `'2rem'` gibi piksel ya da CSS birimleri. |
+| `color`    | `string`           | `'currentColor'` | CSS renk değeri.                                 |
+| `alt`      | `string`           | `undefined`      | `<title>` öğesini ve erişilebilirlik etiketini ekler. |
+| `mirrored` | `boolean`          | `false`          | Simgeyi yatay olarak çevirir.                    |
+
+`alt` ayarlandığında bileşen, ekran okuyucular için bir `<title>` etiketi oluşturur. Aksi takdirde varsayılan olarak `aria-hidden="true"` uygulanır.
+
+## Öznitelik seçicileri [#attribute-selectors]
+
+Bu paket, özel sarıcı etiketler yerine öznitelik seçicileriyle (ör. `<svg>` üzerinde `solarHeartBold`) SVG'leri hedefler.
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+Böylece DOM ağacı temiz kalır, CSS ile doğrudan hedefleme yapılabilir ve sarıcı öğe yükü oluşmaz.

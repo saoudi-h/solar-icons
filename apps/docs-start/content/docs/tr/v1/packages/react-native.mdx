@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: React Native için Solar Icons.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-native` ile Solar simgelerini React Native ve Expo uygulamalarına entegre edin. `react-native-svg` gereklidir.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Özellikler [#features]
+
+- **7.476 simge**: Her stil varyantı React Native için derlenmiştir.
+- **Expo uyumlu**: Expo ortamlarında kutudan çıktığı gibi çalışır.
+- **TypeScript hazır**: Tam tip tanımları dahildir.
+
+---
+
+## İçe aktarma yöntemleri [#import-methods]
+
+Bu paket üç içe aktarma stratejisi sunar. Yöntemlerin tümü tree-shaking destekler.
+
+### 1. Stile göre içe aktarma [#1-import-by-style]
+
+Aynı stile ait birden fazla simgeyi içe aktarın:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Ada göre genel içe aktarma [#2-import-globally-by-name]
+
+Stil ekleriyle birlikte simgeleri kökten içe aktarın:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Kategoriye göre içe aktarma [#3-import-by-category]
+
+Belirli kategori ve stil yolundan içe aktarın:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+Tüm bileşenler, `react-native-svg` içindeki `SvgProps` öğesini genişleten standart propları kabul eder (`width` ve `height` hariç):
+
+| Prop       | Tür                | Varsayılan       | Açıklama                        |
+| :--------- | :----------------- | :--------------- | :------------------------------ |
+| `size`     | `number \| string` | `24`             | Simgenin genişliği ve yüksekliği. |
+| `color`    | `string`           | `'currentColor'` | Simgenin dolgu ya da kontur rengi. |
+| `mirrored` | `boolean`          | `false`          | Simgeyi yatay olarak çevirir.   |
+
+---
+
+## Teknik ayrıntılar [#technical-details]
+
+### Paket giriş noktaları [#package-entry-points]
+
+| Giriş noktası  | İçerik                                              |
+| :------------- | :-------------------------------------------------- |
+| `.`            | Genel dışa aktarmalar ve tipler.                    |
+| `./[Style]`    | Stile özgü paketler (ör. `Bold`, `Linear`).         |
+| `./category/*` | Tek tek simgeler için doğrudan içe aktarmalar.      |
+| `./lib/*`      | Çekirdek mantık, `IconBase` ve TypeScript tipleri.  |

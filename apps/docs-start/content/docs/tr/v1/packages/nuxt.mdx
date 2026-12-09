@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Solar Icons Nuxt modülü. Otomatik içe aktarmayı ve genel yapılandırmayı destekler.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/nuxt` ile Solar simgelerini Nuxt 3+ uygulamalarına entegre edin. Otomatik içe aktarma, genel yapılandırma ve SSR optimizasyonu sağlamak için `@solar-icons/vue` paketi üzerine kuruludur.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Özellikler [#features]
+
+- **Otomatik içe aktarma**: Simgeler, isteğe bağlı bir önekle genel Vue bileşenleri olarak kaydedilir.
+- **Genel stil**: Varsayılan propları doğrudan `nuxt.config.ts` içinde ayarlayın.
+- **SSR optimizasyonu**: Nuxt 3 sunucu tarafı oluşturma için önceden yapılandırılmıştır.
+
+## Yapılandırma [#configuration]
+
+Seçenekleri `nuxt.config.ts` içinde yapılandırın:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Kullanım [#usage]
+
+### Otomatik içe aktarılan bileşenler [#auto-imported-components]
+
+Otomatik içe aktarma etkinken simgeleri önekli adlarıyla doğrudan oluşturun (varsayılan: `Solar` + Kategori + Simge adı):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Manuel içe aktarmalar [#manual-imports]
+
+Yol takma adlarıyla manuel olarak da içe aktarma yapabilirsiniz:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Kullanılabilir takma adlar:
+
+- `#solar-icons` - Vue bileşenlerini dışa aktarır.
+- `#solar-icons/lib` - Yardımcıları dışa aktarır (ör. `SolarProvider`, `useSolar`).
+- `#solar-icons/category` - Kategorilere göre simge kümelerini dışa aktarır.
+
+### Composition API [#composition-api]
+
+Varsayılan ayarları dinamik olarak okuyun veya güncelleyin:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Yeniden boyutlandır</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Simge bileşenleri, bu proplara ek olarak standart SVG özniteliklerini de kabul eder:
+
+| Prop       | Tür                                                                             | Varsayılan     | Açıklama                              |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Simgenin rengini ayarlar.             |
+| `size`     | `string \| number`                                                              | `24`           | Genişliği ve yüksekliği ayarlar.      |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Simge stilini ayarlar.                |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` ise simgeyi yatay olarak çevirir. |
+| `alt`      | `string`                                                                        | `undefined`    | Erişilebilirlik başlığı.              |

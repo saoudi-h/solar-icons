@@ -1,0 +1,107 @@
+---
+title: Yapay Zeka Araçları
+description: Terminalden, MCP istemcilerinden ve kodlama ajanlarından Solar Icons'u arayın, inceleyin ve kullanın.
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons hem geliştiriciler hem de kodlama ajanları için yerel araçlar sunar. CLI ve MCP sunucusu aynı statik kataloğu kullanır; böylece simge adları, stiller ve framework kod parçacıkları paketlerle uyumlu kalır.
+
+## CLI
+
+Kataloğu aramak, bir simgeyi incelemek, içe aktarma veya SVG üretmek ve kullanılabilir kategorileri ve stilleri listelemek için `@solar-icons/cli` aracını kullanın.
+
+Geliştirme bağımlılığı olarak kurun:
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+Veya projenize eklemeden çalıştırın:
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+Yararlı komutlar:
+
+|| Komut          | Amaç                                                              |
+|| ---------------- | ----------------------------------------------------------------- |
+|| `search <query>` | Simgeleri ada, etikete veya kategoriye göre bulun.                |
+|| `get <name>`     | Bir simgenin içe aktarma kod parçacığını ve SVG çıktısını alın.   |
+|| `list`           | Simgeleri kategori veya stile göre isteğe bağlı filtreleyerek listeleyin. |
+|| `info <name>`    | Bir simgenin meta verilerini ve içe aktarma yollarını gösterin.   |
+|| `categories`     | Katalogdaki tüm kategorileri listeleyin.                          |
+|| `styles`         | Kullanılabilir altı stili ve provider belirteçlerini listeleyin.  |
+|| `overview`       | Katalog, paket, Figma ve dokümantasyon bilgilerini gösterin.      |
+
+Framework'e özgü bir kod parçacığı için `--framework`, makine tarafından okunabilir çıktı için `--json` geçin:
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+Katalog `@solar-icons/static` paketinden yerel olarak okunur. Paket kurulduktan sonra aramalar için API anahtarı veya ağ isteği gerekmez.
+
+## MCP
+
+Yapay zeka istemciniz Model Context Protocol'ü destekliyorsa `@solar-icons/mcp` aracını kullanın. Sunucu standart girdi ve çıktı üzerinden iletişim kurar ve bir web hizmeti çalıştırmadan kataloğu sunar.
+
+Bu sunucuyu MCP istemci yapılandırmanıza ekleyin:
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+Sunucu şu araçları sunar:
+
+|| Araç                    | Amaç                                                              |
+|| ----------------------- | ----------------------------------------------------------------- |
+|| `solar_search_icons`    | Ada, etikete veya kategoriye göre arayın.                         |
+|| `solar_get_icon`        | Tek bir simge için içe aktarma kod parçacığı, CDN URL'si ve SVG döndürür. |
+|| `solar_list_icons`      | Simgeleri kategoriye göre isteğe bağlı filtreleyerek listeleyin. |
+|| `solar_info_icon`       | Meta verileri ve tüm framework içe aktarma yollarını gösterin.   |
+|| `solar_overview`        | Katalog, paket, Figma ve dokümantasyon bilgilerini döndürür.     |
+|| `solar_list_categories` | Katalogdaki 37 kategoriyi listeleyin.                            |
+|| `solar_list_styles`     | Altı stili ve provider belirteçlerini listeleyin.                |
+
+Yerel bir MCP kurulumunu test ederken sunucuyu doğrudan çalıştırın:
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+Süreç, MCP iletileri dışında standart çıktıda kasıtlı olarak sessizdir. Araçları çağırmak için bir MCP denetleyicisi veya istemcinizi kullanın.
+
+## Skills [#skills]
+
+Solar Icons skill'ini bir kodlama ajanı ortamına kurun:
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+Skill, bir ajana şunları öğretir:
+
+- framework'ü algılamak ve eşleşen Solar Icons paketini seçmek;
+- simge adlarını tahmin etmek yerine `npx @solar-icons/cli` ile katalogda arama yapmak;
+- statik veya dinamik bir stil içe aktarması seçmek;
+- CSS değişkenlerini, `SolarProvider`'ı, duotone proplarını ve stroke genişliğini doğru kullanmak;
+- bir içe aktarma veya geçişin daha fazla ayrıntı gerektirdiği durumlarda framework'e özgü başvuru kaynaklarını yüklemek.
+
+Kaynak ve kurulum ayrıntıları [skills.sh](https://skills.sh/saoudi-h/solar-icons) adresinde bulunur.
+
+## v2'ye geçiş [#migrate-to-v2]
+
+Mevcut bir v1 projesi için framework geçiş kılavuzundan önce [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod) aracını kullanın. Araç, deterministik değişiklikleri önizler, etkileşimli ve JSON modlarını destekler ve hâlâ manuel karar gerektiren durumları bildirir.

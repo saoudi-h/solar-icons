@@ -1,0 +1,202 @@
+---
+title: Angular
+description: Angular 17+ için SolarProvider, useSolar, CSS değişkenleri, duotone ve çizgi kalınlığı.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+Sinyal tabanlı girdilere sahip standalone bileşenler. `<svg>` üzerinde öznitelik seçicileri bulunan, `Solar` önekli PascalCase bileşen adları.
+
+## İçe aktarma kalıpları [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## Statik bileşenler [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## Çizgi kalınlığı [#stroke-width]
+
+Linear, LineDuotone ve Broken stilleri `strokeWidth` özelliğini destekler:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+İkon biçimlendirmesini CSS özel özellikleriyle paylaşmak için bir alt ağacı sarın:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| Girdi              | CSS değişkeni              | Yedek değer    |
+| ------------------ | -------------------------- | -------------- |
+| `color`            | `--solar-color`            | `currentColor` |
+| `size`             | `--solar-size`             | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`     | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`  | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Sağlayıcı varsayılanları belirlemez. Sağlayıcı veya girdi belirtilmediğinde ikonlar bu değerlere CSS üzerinden döner.
+
+## useSolar
+
+`<solar-provider>` içindeki bir bileşenin **alt öğesi** olarak `useSolar()` çağırarak sağlayıcı durumuna erişin. Sağlayıcı, şablonda bir çocuk değil, bir üst öğe olmalıdır.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+`useSolar()` kullanan bileşen, `<solar-provider>` içine yansıtılmalıdır (sağlayıcı onu sarar):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+Varsayılanları `<solar-provider>` özellikleriyle ayarlayın. Alt bileşenlerde `useSolar()` değerlerini okuyun ve bunlara **yalnızca** kullanıcı olaylarına yanıt olarak yazın. Alt bileşenin kurucusundaki ilk yazımlar sağlayıcının girdileri tarafından geçersiz kılınır. Bunlardan kaçının.
+</Callout>
+
+## Dinamik ikonlar [#dynamic-icons]
+
+İki tamamlayıcı özellik bu adı paylaşır ancak farklı sorunları çözer.
+
+### Çok stilli bileşenler [#multi-style-components]
+
+6 stilin tümünü paketleyip `weight` ile geçiş yapan bir bileşeni içe aktarın. Onu doğrudan şablonunuzda kullanın. Yönergeye gerek yoktur.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+`@solar-icons/angular/dynamic` (barrel) veya `@solar-icons/angular/dynamic/home` (tekli) üzerinden kullanılabilir.
+
+### `SolarIcon` ile dinamik oluşturma [#dynamic-rendering-with-solaricon]
+
+`SolarIcon` yönergesi, bir bileşen sınıfından veya kayıtlı addan çalışma zamanında ikonlar oluşturur. Oluşturulacak ikon yalnızca çalışma zamanında biliniyorsa (veri odaklı, CMS, kullanıcı yapılandırması) bunu kullanın.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| Kullanım                       | İçe aktarma     | Kayıt defteri gerekir   |
+| ------------------------------ | --------------- | ----------------------- |
+| `[solarIcon]="SomeClass"`      | Sınıf başvurusu | Hayır                   |
+| `solarIcon="'RegisterName'"`   | Dize adı        | `provideSolarIcons`     |
+
+`SolarIcon`; `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel` ve `titleAttr` özelliklerini kabul eder. Bunların tümü oluşturulan ikona iletilir. Bir girdiyi temizlemek (onu `undefined` olarak ayarlamak), ikonu varsayılanlarına sıfırlar.
+
+## İkon özellikleri [#icon-props]
+
+| Girdi              | Tür                | Açıklama                                              |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | İkon rengi                                            |
+| `size`             | `string \| number` | Genişlik ve yükseklik                                 |
+| `strokeWidth`      | `string \| number` | Çizgi kalınlığı                                       |
+| `secondaryColor`   | `string`           | Duotone vurgu rengi                                   |
+| `secondaryOpacity` | `number`           | Duotone vurgu opaklığı                                |
+| `isolated`         | `boolean`          | Sağlayıcıyı yoksayar                                  |
+| `alt`              | `string`           | Erişilebilirlik etiketi. SVG içinde `<title>` oluşturur. |
+| `ariaLabel`        | `string`           | `aria-label` özniteliği                               |
+| `titleAttr`        | `string`           | Açık `<title>` metni                                  |
+
+Angular girdileri camelCase biçimindedir. Bunları şablonlarda `[stroke-width]` yerine `[strokeWidth]="2"` ile bağlayın.
+
+## CSS değişkenleri [#css-variables]
+
+Açık girdiler atlandığında ikonlar CSS özel özelliklerinden okur:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## CSS sınıfları [#css-classes]
+
+Her ikon, `solar` sınıfıyla birlikte `solar-{kebab-name}-{style}` sınıfıyla oluşturulur. Örneğin `SolarHeartBold`, `solar solar-heart-bold` ile oluşturulur.
+
+## Yalnızca ESM [#esm-only]
+
+`@solar-icons/angular` yalnızca ESM destekler.
+

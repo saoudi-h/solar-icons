@@ -1,0 +1,130 @@
+---
+title: React Native
+description: React Native 0.72+ için React Context tabanlı SolarProvider, duotone ve çizgi kalınlığı. react-native-svg gerektirir.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` bir eş bağımlılıktır. Projenizde zaten kullanılmıyorsa el ile kurun.
+
+`react-native-svg` içinden `<Svg>` bileşenini oluşturur. CSS değişkeni kullanılmaz. Değerler JavaScript'te çözülür.
+
+## İçe aktarma kalıpları [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## Temel kullanım [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` her zaman bir sayıdır (piksel cinsinden).
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Çizgi kalınlığı [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+React Context kullanır.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | Yedek değer      | Açıklama                  |
+| ------------------ | ---------------- | ------------------------- |
+| `color`            | `'currentColor'` | İkon rengi                |
+| `size`             | `24`             | Piksel cinsinden boyut (sayı) |
+| `strokeWidth`      | `1.5`            | Çizgi kalınlığı           |
+| `secondaryColor`   | `'currentColor'` | Duotone vurgu rengi       |
+| `secondaryOpacity` | `0.5`            | Duotone vurgu opaklığı    |
+
+Sağlayıcı varsayılan değer belirlemez. Sağlayıcı veya prop belirtilmezse ikonlar bu yedek değerlere döner.
+
+## useSolar
+
+`<SolarProvider>` içinde çağrılmalıdır.
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## İkon özellikleri [#icon-props]
+
+| Prop               | Tür                | Yedek değer    | Açıklama                                                                             |
+| ------------------ | ------------------ | -------------- | ------------------------------------------------------------------------------------ |
+| `color`            | `string`           | `currentColor` | İkon rengi                                                                           |
+| `size`             | `number`           | `24`           | Piksel cinsinden boyut (yalnızca sayı)                                               |
+| `strokeWidth`      | `number \| string` | `1.5`          | Çizgi kalınlığı                                                                      |
+| `secondaryColor`   | `string`           | `currentColor` | Duotone vurgu rengi                                                                  |
+| `secondaryOpacity` | `number`           | `0.5`          | Duotone vurgu opaklığı                                                               |
+| `isolated`         | `boolean`          | `false`        | Sağlayıcıyı yoksayar                                                                 |
+| `alt`              | `string`           | —              | Erişilebilirlik etiketi. SVG üzerinde `accessible` + `accessibilityLabel` ile eşlenir |
+
+Bir prop'u atlarsanız `SolarProvider` değerine, ardından yukarıdaki yedek değere dönülür.
+
+## Web React'ten farklar [#differences-from-web-react]
+
+- CSS değişkeni kullanılmaz. Çözümleme sırası: `prop → context → default`.
+- `size` yalnızca `number` türündedir (piksel).
+- `react-native-svg` içinden `<Svg>` bileşenini oluşturur.
+
+## CSS sınıfları [#css-classes]
+
+React Native, CSS sınıflarını kullanmaz. Biçimlendirme prop'lar (`color`, `size`, `strokeWidth`) ve `SolarProvider` bağlamı üzerinden yapılır.
+
+## Yalnızca ESM [#esm-only]
+
+`@solar-icons/react-native` yalnızca ESM ile kullanılabilir.

@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: Svelte 5 için SolarProvider, useSolar, CSS değişkenleri, duotone ve çizgi kalınlığı.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Svelte 5.0+ gerektirir. Rune'ları (`$props`, `$derived`, `$bindable`) kullanır.
+
+## İçe aktarma kalıpları [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## Temel kullanım [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## Çizgi kalınlığı [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Sağlayıcı prop'ları iki yönlü bağlamayı destekler (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | CSS değişkeni               | Yedek değer    |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Sağlayıcı varsayılan değer belirlemez. Sağlayıcı veya prop belirtilmezse ikonlar CSS aracılığıyla bu yedek değerlere döner.
+
+## Dinamik ikonlar [#dynamic-icons]
+
+`@solar-icons/svelte/dynamic` yolu, çalışma zamanında değiştirilebilen ikonları dışa aktarır (mantıksal ikon başına tek bileşen; `weight` prop'u ile):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+Kullanılabilir ağırlıklar: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
+
+## useSolar
+
+`<SolarProvider>` içinde çağrılmalıdır.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Güncel: {solar.color}
+</button>
+```
+
+`solar` değişkenini tek bir nesne olarak tutun. `solar.color` okuması tepkiseldir; çünkü sağlayıcının getter'ı prop'u her erişimde yeniden değerlendirir. Değeri parçalara ayırmak (`const { color } = useSolar()`) ilk değeri sabitler ve tepkiselliği kaybettirir.
+
+## İkon özellikleri [#icon-props]
+
+| Prop               | Tür                | Açıklama              |
+| ------------------ | ------------------ | --------------------- |
+| `color`            | `string`           | İkon rengi            |
+| `size`             | `string \| number` | Genişlik ve yükseklik |
+| `strokeWidth`      | `string \| number` | Çizgi kalınlığı       |
+| `secondaryColor`   | `string`           | Duotone vurgu rengi   |
+| `secondaryOpacity` | `number`           | Duotone vurgu opaklığı |
+| `isolated`         | `boolean`          | Sağlayıcıyı yoksayar  |
+| `alt`              | `string`           | Erişilebilirlik etiketi |
+
+Tüm standart SVG öznitelikleri `<svg>` öğesine iletilir (`class`, `style`, `data-*`, `role`, `aria-*` vb.).
+
+## CSS değişkenleri [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) ile aynıdır.
+
+## CSS sınıfları [#css-classes]
+
+Her ikon, `solar` sınıfına ek olarak `solar-{name}-{style}` sınıfıyla oluşturulur. [React sayfasına](/docs/v2/packages/react#css-classes) bakın.
+
+## Yalnızca ESM [#esm-only]
+
+`@solar-icons/svelte` yalnızca ESM destekler. `require()` çalışmaz.

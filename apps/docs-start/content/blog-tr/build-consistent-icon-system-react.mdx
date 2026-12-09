@@ -1,6 +1,6 @@
 ---
-title: How to Build a Consistent Icon System in React with Solar Icons
-description: Use style-specific imports, shared defaults, and accessible SVG labels to keep icons predictable across a React interface.
+title: Solar Icons ile React'te Tutarlı Bir İkon Sistemi Nasıl Kurulur
+description: Stile özgü içe aktarmalar, paylaşılan varsayılan değerler ve erişilebilir SVG etiketleriyle ikonları React arayüzünde öngörülebilir tutun.
 author: saoudi-h
 date: 2026-08-25
 tags:
@@ -10,25 +10,28 @@ tags:
     - Solar Icons
 featured: true
 status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
 ---
 
-An icon system starts to drift when each component makes its own decisions. One button renders a 16px icon, another uses 20px. A third picks a different style because the import was convenient. Colors come from a mix of CSS, hardcoded props, and inherited text styles.
+Bir ikon sistemi, her bileşen kendi kararlarını vermeye başladığında sapmaya başlar. Bir düğme 16px bir ikon gösterir, bir başkası 20px kullanır. Üçüncüsü, içe aktarma kolay olduğu için farklı bir stil seçer. Renkler CSS, sabit kodlanmış prop'lar ve miras alınan metin stillerinin karışımından gelir.
 
-Solar Icons gives React applications a small set of boundaries for those decisions: choose the visual style in the import path, set shared defaults with `SolarProvider`, and override an individual icon only when the component needs a different value.
+Solar Icons, React uygulamalarına bu kararlar için küçük bir sınırlar seti sunar: görsel stili içe aktarma yolunda seçin, paylaşılan varsayılanları `SolarProvider` ile belirleyin ve tek tek ikonları yalnızca bileşenin farklı bir değere ihtiyacı olduğunda geçersiz kılın.
 
-This article walks through that setup with the current `@solar-icons/react` API.
+Bu yazı, mevcut `@solar-icons/react` API'si ile bu kurulumu adım adım anlatıyor.
 
-## Install the React package
+## React paketini kurun [#install-the-react-package]
 
 ```bash
 pnpm add @solar-icons/react
 ```
 
-The package includes 1,692 distinct icons in six styles. Each style has its own import path, so the import tells you which visual treatment the component uses.
+Paket, altı stilde 1.692 farklı ikon içerir. Her stilin kendi içe aktarma yolu vardır; böylece içe aktarma, bileşenin kullandığı görsel işlemi gösterir.
 
-## Choose the style in the import path
+## Stili içe aktarma yolunda seçin [#choose-the-style-in-the-import-path]
 
-Start with a style-specific import:
+Stile özgü bir içe aktarmayla başlayın:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear'
@@ -38,26 +41,26 @@ export function FavoriteButton() {
 }
 ```
 
-The same icon name exists in the other style paths:
+Aynı ikon adı diğer stil yollarında da bulunur:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/bold'
 import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
 ```
 
-This import convention keeps style selection visible at the call site. It also lets the package expose tree-shakeable, style-specific entry points.
+Bu içe aktarma kuralı, stil seçimini çağrı noktasında görünür tutar. Ayrıca paketin tree-shaking uyumlu, stile özgü giriş noktaları sunmasına olanak tanır.
 
-When you want to import one icon through a narrower module path, use the icon name in kebab case:
+Bir ikonu daha dar bir modül yolundan içe aktarmak istediğinizde, ikon adını kebab-case olarak kullanın:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear/heart'
 ```
 
-The component keeps the `Icon` suffix in both forms. The style lives in the path, not in the component name.
+Bileşen her iki biçimde de `Icon` ekini korur. Stil, bileşen adında değil yolda bulunur.
 
-## Set application-wide defaults once
+## Uygulama genelindeki varsayılanları bir kez belirleyin [#set-application-wide-defaults-once]
 
-Once the application has chosen its default visual language, set the common values at the boundary of the icon system:
+Uygulama varsayılan görsel dilini seçtiğinde, ortak değerleri ikon sisteminin sınırında belirleyin:
 
 ```tsx
 import { SolarProvider } from '@solar-icons/react'
@@ -72,9 +75,9 @@ export function App() {
 }
 ```
 
-`SolarProvider` writes CSS custom properties to a wrapper with `display: contents`. Icons below it read those values through the normal CSS cascade. The provider controls color, size, stroke width, and the secondary color and opacity used by duotone styles.
+`SolarProvider`, `display: contents` değerine sahip bir sarmalayıcıya CSS özel özelliklerini yazar. Altındaki ikonlar bu değerleri normal CSS basamağı (cascade) üzerinden okur. Sağlayıcı; rengi, boyutu, kontur kalınlığını ve duotone stillerince kullanılan ikincil rengi ve opaklığı denetler.
 
-The provider sets defaults. An explicit prop on an icon takes priority:
+Sağlayıcı varsayılanları belirler. İkona açıkça verilen bir prop öncelik taşır:
 
 ```tsx
 <SolarProvider color="#64748b" size={24}>
@@ -83,18 +86,18 @@ The provider sets defaults. An explicit prop on an icon takes priority:
 </SolarProvider>
 ```
 
-The first icon reads the provider values. The second icon uses its own color and size without changing the defaults for the rest of the tree.
+İlk ikon sağlayıcının değerlerini okur. İkinci ikon, ağacın kalanı için varsayılanları değiştirmeden kendi rengini ve boyutunu kullanır.
 
-## Pick a stroke strategy that matches the style
+## Stille uyumlu bir kontur stratejisi seçin [#pick-a-stroke-strategy-that-matches-the-style]
 
-Solar Icons exposes `strokeWidth` for the styles that use configurable strokes:
+Solar Icons, ayarlanabilir kontur kullanan stiller için `strokeWidth` sunar:
 
-| Styles                            | Stroke width                           | Duotone controls                                                   |
-| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
-| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, with a default of `1.5` | `LineDuotone` also accepts `secondaryColor` and `secondaryOpacity` |
-| `Bold`, `Outline`, `BoldDuotone`  | Use the style's own geometry           | `BoldDuotone` accepts `secondaryColor` and `secondaryOpacity`      |
+| Stiller                           | Kontur kalınlığı                           | Duotone denetimleri                                                   |
+| --------------------------------- | ------------------------------------------ | --------------------------------------------------------------------- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, varsayılan değeri `1.5`     | `LineDuotone` ayrıca `secondaryColor` ve `secondaryOpacity` kabul eder |
+| `Bold`, `Outline`, `BoldDuotone`  | Stilin kendi geometrisini kullanın         | `BoldDuotone`, `secondaryColor` ve `secondaryOpacity` kabul eder      |
 
-That distinction matters when a design system changes density. A thicker linear icon can use a different stroke width, while switching from `Linear` to `Bold` changes the asset's geometry instead of applying the same stroke setting.
+Bu ayrım, bir tasarım sistemi yoğunluğu değiştirdiğinde önem kazanır. Daha kalın bir lineer ikon farklı bir kontur kalınlığı kullanabilir; `Linear`'dan `Bold`'a geçmek ise aynı kontur ayarını uygulamak yerine varlığın geometrisini değiştirir.
 
 ```tsx
 import { SettingsIcon } from '@solar-icons/react/linear'
@@ -110,11 +113,11 @@ export function IconExamples() {
 }
 ```
 
-Use a provider when the value belongs to the whole interface. Use an icon prop when the value belongs to one component. That split keeps exceptions easy to find during a design review.
+Değer tüm arayüze ait olduğunda bir sağlayıcı kullanın. Değer tek bir bileşene ait olduğunda bir ikon prop'u kullanın. Bu ayrım, istisnaların tasarım incelemesinde kolayca bulunmasını sağlar.
 
-## Make CSS inheritance work for the component
+## CSS kalıtımının bileşen için çalışmasını sağlayın [#make-css-inheritance-work-for-the-component]
 
-Solar icons default to `currentColor` when no color prop or provider value exists. That makes them fit naturally inside text, links, and controls that already define a color:
+Solar ikonları, renk prop'u veya sağlayıcı değeri yoksa varsayılan olarak `currentColor` kullanır. Böylece zaten bir renk tanımlayan metinlerin, bağlantıların ve kontrollerin içinde doğal biçimde uyum sağlarlar:
 
 ```tsx
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
@@ -129,15 +132,15 @@ export function BackLink() {
 }
 ```
 
-An explicit `size` keeps the icon tied to the surrounding text size through `1em`. You can use any CSS length, such as `"1rem"` or `"20px"`, and a number becomes a pixel value.
+Açık bir `size`, ikonu `1em` ile çevreleyen metin boyutuna bağlı tutar. `"1rem"` veya `"20px"` gibi herhangi bir CSS uzunluğunu kullanabilirsiniz; bir sayı ise piksel değerine dönüşür.
 
-If one icon must ignore the values from an ancestor `SolarProvider`, pass `isolated`. The component then uses `currentColor` for its color and hardcoded defaults of `24px` and `1.5` for size and stroke width. Use this for a deliberate escape from a shared icon theme, not as a replacement for normal component-level props.
+Bir ikonun, üst öğedeki bir `SolarProvider`'ın değerlerini yok sayması gerekiyorsa `isolated` geçirin. Bileşen daha sonra rengi için `currentColor`, boyutu ve kontur kalınlığı için sabit kodlanmış `24px` ve `1.5` varsayılanlarını kullanır. Bunu normal bileşen düzeyindeki prop'ların yerine değil, paylaşılan bir ikon temasından bilinçli bir çıkış için kullanın.
 
-## Handle accessibility at the right layer
+## Erişilebilirliği doğru katmanda ele alın [#handle-accessibility-at-the-right-layer]
 
-Solar icon components are decorative by default. When you omit `alt`, `aria-label`, and `title`, the component adds `aria-hidden="true"` to the SVG.
+Solar ikon bileşenleri varsayılan olarak dekoratiftir. `alt`, `aria-label` ve `title` prop'larını bıraktığınızda bileşen SVG'ye `aria-hidden="true"` ekler.
 
-That is the right behavior for an icon inside a labelled button:
+Bu, etiketli bir düğmenin içindeki ikon için doğru davranıştır:
 
 ```tsx
 export function FavoriteButton() {
@@ -149,22 +152,22 @@ export function FavoriteButton() {
 }
 ```
 
-When the icon itself carries meaning, give it a label:
+İkonun kendisi anlam taşıyorsa ona bir etiket verin:
 
 ```tsx
 <HeartIcon alt="Favorite" size={24} />
 ```
 
-The `alt` prop adds a `<title>` element inside the SVG and prevents the decorative `aria-hidden` attribute. For interactive behavior, keep the action on a semantic element such as `button` or `a`; the icon should support that control rather than replace it.
+`alt` prop'u SVG'nin içine bir `<title>` öğesi ekler ve dekoratif `aria-hidden` özniteliğini engeller. Etkileşimli davranış için eylemi `button` veya `a` gibi anlamsal bir öğede tutun; ikon bu kontrolü değiştirmek yerine desteklemelidir.
 
-## A small set of rules scales further than a large set of exceptions
+## Küçük bir kurallar seti, büyük istisnalar setinden daha ileri gider [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
 
-You can keep a React icon system predictable with three rules:
+React ikon sistemini üç kuralla öngörülebilir tutabilirsiniz:
 
-1. Import the visual style from a style-specific path.
-2. Set shared color, size, and stroke defaults at the application boundary.
-3. Add a local prop only when a component has a real reason to differ.
+1. Görsel stili stile özgü bir yoldan içe aktarın.
+2. Paylaşılan renk, boyut ve kontur varsayılanlarını uygulama sınırında belirleyin.
+3. Bir bileşenin farklılaşması için gerçek bir nedeni olduğunda yerel bir prop ekleyin.
 
-Solar Icons provides 1,692 icons across six styles, plus packages for other frameworks and framework-free use. The same separation between style choice and shared defaults gives the team a stable starting point as the interface grows.
+Solar Icons, altı stilde 1.692 ikon ve diğer çerçeveler ile çerçevesiz kullanım için paketler sunar. Stil seçimi ile paylaşılan varsayılanlar arasındaki aynı ayrım, arayüz büyüdükçe ekibe istikrarlı bir başlangıç noktası verir.
 
-Read the [React package guide](/docs/v2/packages/react) for the full API, or [browse the icon catalog](/icons) to compare styles before you choose an import.
+Tam API için [React paketi kılavuzunu](/docs/v2/packages/react) okuyun veya içe aktarma seçmeden önce stilleri karşılaştırmak için [ikon kataloğuna](/icons) göz atın.

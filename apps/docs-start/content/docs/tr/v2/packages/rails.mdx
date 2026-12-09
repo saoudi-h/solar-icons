@@ -1,0 +1,58 @@
+---
+title: Rails
+description: solar_icon yardımcısı aracılığıyla Ruby on Rails görünümleri için Solar Icons.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Ruby 3.1+ ve Rails 7+ gerekir. Railtie, yardımcıyı her görünüm ve mailer şablonuna ekler; bu nedenle bir başlatıcı gerekmez.
+
+## Kullanım [#usage]
+
+Yardımcı, SVG'yi ağ olmadan ve JavaScript olmadan gömer:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Seçenekler:
+
+- `weight:` `linear` (varsayılan), `broken`, `line-duotone`, `outline`, `bold` ya da `bold-duotone` değerlerinden biri
+- `size:` `width` ve `height` değerlerini birlikte ayarlar
+- `stroke_width:` Linear, Broken ve Line Duotone ikonlarının çizgi kalınlığını geçersiz kılar
+- `secondary_color:` ve `secondary_opacity:` (0 ile 1 arası), iki duotone stilinin vurgu katmanını biçimlendirir
+- `alt:` erişilebilir bir `<title>` oluşturur ve varsayılan `aria-hidden` özniteliğini kaldırır
+- Diğer her anahtar sözcük bir SVG özniteliği olur (`style:`, `class:`, ...); `class:` yapılandırılmış varsayılanlarla birleştirilir
+
+Bilinmeyen adlar ya da ağırlıklar, bozuk çıktı üretmek yerine bir istisna fırlatır.
+
+## Arama sabitleri [#lookup-constants]
+
+Üretilmiş sabitler kataloğu ve altı ağırlığı düzenleyicide keşfedilebilir tutar; yazım hataları `NameError` olarak ortaya çıkar:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon`, ad ya da ağırlık dizelerini kabul ettiği her yerde bu sabitleri de kabul eder. İkon sabitleri otomatik yüklenir; yalnızca dize geçiren uygulamalar bunları asla yüklemez. Çalışma zamanında numaralandırmak için `SolarIcons.icon_names(style)` kullanın.
+
+## Yapılandırma
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Yayın geçmişi için [`solar_icons`](https://rubygems.org/gems/solar_icons) sayfasına bakın.

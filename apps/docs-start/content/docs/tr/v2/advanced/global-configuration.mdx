@@ -1,0 +1,155 @@
+---
+title: Genel Yapılandırma
+description: SolarProvider ve useSolar ile varsayılan simge stillerini yapılandırın.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` içinde bulunduğu her simgeye yayılan CSS özel özelliklerini ayarlar. Simgeler varsayılanları yeniden render olmadan devralır.
+
+## Provider kaskadı [#provider-cascade]
+
+`SolarProvider`'ı köke yakın yerleştirin. Alt ağaçları geçersiz kılmak için provider'ları iç içe geçirin.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## CSS değişkenleri [#css-variables]
+
+|| Provider propu    | CSS Değişkeni               | Rol                                           |
+|| ------------------ | --------------------------- | --------------------------------------------- |
+|| `color`            | `--solar-color`             | Dolgu ve stroke rengi                         |
+|| `size`             | `--solar-size`              | Genişlik ve yükseklik                         |
+|| `strokeWidth`      | `--solar-stroke-width`      | Linear/Broken/LineDuotone için stroke genişliği |
+|| `secondaryColor`   | `--solar-secondary-color`   | Duotone vurgu rengi                           |
+|| `secondaryOpacity` | `--solar-secondary-opacity` | Duotone vurgu opaklığı                        |
+
+Tek bir simgede bir değişkeni geçersiz kılmak, provider'dan önceliklidir.
+
+## Dinamik renk temaları [#dynamic-color-themes]
+
+`useSolar` ile bir tema değiştirici oluşturun.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Açık
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Koyu
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Framework desenleri [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+Provider propları `$bindable()`'dır:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+CSS değişkenleri yerine React Context kullanır.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## Yalıtılmış simgeler [#isolated-icons]
+
+Simgeyi `SolarProvider`'dan ayırmak için `isolated` ayarlayın. Simge daha sonra CSS üst öğesinden `currentColor` okur ve boyut ile stroke için sabit varsayılanları kullanır.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+`isolated` öğesinin ayarladığı değerlerin tam listesi için [Genel Styling sayfasına](/docs/v2/advanced/global-styling#isolated-mode) bakın.

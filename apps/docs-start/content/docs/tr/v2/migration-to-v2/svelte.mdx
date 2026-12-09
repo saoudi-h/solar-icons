@@ -1,0 +1,128 @@
+---
+title: Svelte geçişi
+description: '@solar-icons/svelte paketini v2''ye yükseltin.'
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod), yaygın Svelte içe aktarmalarını yeniden yazabilir ve elle geçiş için eski kategori söz dizimini bildirir. Svelte 5 ve aşağıdaki API değişikliklerini uygulamadan önce önizlemesini çalıştırın.
+
+## Gereksinimler [#requirements]
+
+v2, Svelte 5.0+ (runes) gerektirir. Svelte 4 kullanıyorsanız önce Svelte'i yükseltin.
+
+## İçe aktarma yolları [#import-paths]
+
+Kebab-case dizinler, tek ikon içe aktarmalarında `.svelte` uzantısı:
+
+**Önce:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**Sonra (tek ikon):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**Sonra (stile özgü barrel):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**Sonra (üst düzey):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## Bileşen adlandırma [#component-naming]
+
+Tüm bileşenler artık `Icon` eki kullanır (ör. `HomeIcon`, `HeartBoldIcon`). Stile özgü barrel içe aktarmaları (`@solar-icons/svelte/bold`) kısa adı (`HomeIcon`), üst düzey içe aktarmalar belirsizliği giderilmiş adı (`HomeBoldIcon`) kullanır.
+
+Tek dosyalık içe aktarmalar varsayılan dışa aktarımı kullanır (Svelte geleneği). PascalCase'i kebab-case ile değiştirin: `@solar-icons/svelte/bold/home` (`.svelte` uzantısı otomatik olarak çözülür).
+
+## Kategori içe aktarmaları kaldırıldı [#category-imports-removed]
+
+**Önce:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**Sonra:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## Kullanımdan kaldırıldı: `mirrored` prop'u kaldırıldı [#deprecated-mirrored-prop-removed]
+
+`mirrored` prop'u v2'de kaldırıldı. Bunun yerine CSS `transform: scaleX(-1)` kullanın.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Kırmızı</button>
+```
+
+`<SolarProvider>` içinde çağrılmalıdır. `solar` nesnesini tek bir nesne olarak koruyun; `solar.color` değerini okumak tepkiseldir. Yapı sökümü değeri sabitler ve tepkiselliği kaybetmenize yol açar.
+
+## Dinamik içe aktarmalar [#dynamic-imports]
+
+`@solar-icons/svelte/dynamic` üzerinden çalışma zamanında değiştirilebilir ikonlar. Bunu yalnızca stilleri çalışma zamanında değiştirirken kullanın. Çoğu uygulama için önceki satırlardaki stile özgü yol doğru seçimdir.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+Dinamik bileşen altı stilin tamamını içerir. Birini de gösterseniz altısını da gösterseniz paket aynıdır.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Sağlayıcı prop'ları, iki yönlü bağlama olanak tanıyan `$bindable()` işaretini kullanır.
+
+## CSS değişken basamağı [#css-variable-cascade]
+
+`SolarProvider`, bir sarmalayıcı `<div style="display: contents">` öğesine CSS özel özelliklerini atar. İkonlar bu değerleri `var()` yedekleri üzerinden okur. Herhangi bir değeri bir üst öğede geçersiz kılabilirsiniz:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## Duotone ve çizgi kalınlığı [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

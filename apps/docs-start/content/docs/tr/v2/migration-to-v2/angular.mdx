@@ -1,0 +1,149 @@
+---
+title: Angular geçişi
+description: '@solar-icons/angular paketini v2''ye yükseltin.'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod), satır içi ya da çözümlenebilir dış şablonlardaki deterministik Angular içe aktarmalarını ve seçicilerini yeniden adlandırabilir. Güvenle çıkaramadığı şablonları ve API değişikliklerini bildirir; bunları bu kılavuzla tamamlamalısınız.
+
+## Bağımsız bileşenler [#standalone-components]
+
+v2 bileşenleri bağımsızdır. v2 öncesinde de zaten bağımsızdılar. Modül kaldırmanıza gerek yoktur.
+
+## Bileşen adları [#component-names]
+
+v2, stil eki içeren ve `Solar` öneki taşıyan PascalCase içe aktarmalar kullanır. v2 öncesinde ikon adlarında stil eki vardı ancak önek yoktu.
+
+**Önce (v2 öncesi):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**Sonra (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2, CSS özel özellikleri üzerinden stil paylaşımı için `<solar-provider>` ekler:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+`<solar-provider>` içindeki bileşenler için alt bileşen odaklı API:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+Varsayılanları `<solar-provider>` prop'larıyla ayarlayın. Alt bileşenlerde `useSolar()` değerini
+okuyun ve bu değere **yalnızca** kullanıcı olaylarına yanıt olarak yazın. Bir alt bileşen
+kurucusundaki ilk yazımlar, sağlayıcının girdileri tarafından geçersiz kılınır. Bunlardan kaçının.
+</Callout>
+
+## Duotone ve çizgi kalınlığı [#duotone-and-stroke-width]
+
+v2, doğrusal stiller için duotone desteği ve çizgi kalınlığı denetimi ekler:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## Ek girdiler [#additional-inputs]
+
+v2 ikonları ek girdileri kabul eder:
+
+| Girdi              | Tür                | Açıklama                                    |
+| ------------------ | ------------------ | ------------------------------------------- |
+| `strokeWidth`      | `string \| number` | Çizgi kalınlığı (yalnızca doğrusal stiller) |
+| `secondaryColor`   | `string`           | Duotone vurgu rengi                         |
+| `secondaryOpacity` | `number`           | Duotone vurgu opaklığı                      |
+| `isolated`         | `boolean`          | Sağlayıcı CSS değişkenlerini yoksayar       |
+| `alt`              | `string`           | Erişilebilirlik etiketi                     |
+| `ariaLabel`        | `string`           | `aria-label` özniteliği                     |
+| `titleAttr`        | `string`           | Açık `<title>` metni                        |
+
+v2 öncesinde yalnızca `size`, `color`, `alt` ve `mirrored` kullanılabiliyordu.
+
+## Dinamik oluşturma (v2 öncesi) [#dynamic-rendering-pre-v2]
+
+Eski `SolarDynamicIcon` yönergesi ve `provideSolarIcons` kaydı hâlâ kullanılabilir; adı `SolarIcon` olarak değiştirildi. Aynı şekilde çalışır. İkonları adına göre kaydedin, ardından dize ya da sınıf başvurusu ile oluşturun.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## Çok stilli dinamik bileşenler [#multi-style-dynamic-components]
+
+v2, 6 stilin tamamını tek bir bileşende toplayan ve `weight` girdisiyle geçiş yapan çok stilli bileşenler ekler.
+
+Bunları yeni `@solar-icons/angular/dynamic` giriş noktasından içe aktarın:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+Bunları doğrudan şablonda kullanın:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+Bu bileşenler `SolarIcon` bileşeninden bağımsızdır. Yönergeye, kayda ve sağlayıcıya gerek yoktur.
+
+### Hangisini seçmelisiniz [#which-to-choose]
+
+| İhtiyaç                                                  | Çözüm                                                      |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| Tek stil, tek dosya, en küçük paket                      | Statik bileşen (`SolarHomeBold`)                           |
+| Bilinen bir ikonda çalışma zamanında stil değiştirme      | Çok stilli bileşen (`./dynamic` içinden `SolarHome`)       |
+| API, CMS ya da kullanıcı yapılandırmasından gelen ikonlar | `SolarIcon` yönergesi + `provideSolarIcons`                |
+
+## CSS sınıfları [#css-classes]
+
+v2, her ikona temel bir CSS sınıfı olan `solar` sınıfını ve ikona özgü bir çeşit olan `solar-{kebab}-{style}` sınıfını ekler:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+v2 öncesinde ikonların CSS sınıfları yoktu.

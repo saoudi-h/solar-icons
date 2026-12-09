@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Solar Icons için Svelte 5 bileşenleri.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Svelte 5 projelerinde `@solar-icons/svelte` paketini kullanın. Optimal performans ve minimal paket boyutu için runes kullanılarak geliştirilmiştir.
+
+```package-install
+@solar-icons/svelte
+```
+
+## Özellikler [#features]
+
+- **Svelte 5 hazır**: Runes kullanılarak geliştirilmiştir.
+- **Tree-shaking desteği**: Pakete yalnızca içe aktardığınız simgeler dahil edilir.
+- **TypeScript hazır**: Tam tip tanımları dahildir.
+
+## Kullanım [#usage]
+
+Bir stildeki simgeleri içe aktarın ve Svelte bileşenleri olarak kullanın:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+Simge bileşenleri, bu proplara ek olarak standart SVG özniteliklerini kabul eder:
+
+| Prop       | Tür                | Varsayılan     | Açıklama                              |
+| ---------- | ------------------ | -------------- | ------------------------------------- |
+| `color`    | `string`           | `currentColor` | Simgenin rengini ayarlar.             |
+| `size`     | `string \| number` | `1em`          | Genişliği ve yüksekliği ayarlar.      |
+| `mirrored` | `boolean`          | `false`        | `true` ise simgeyi yatay olarak çevirir. |
+| `alt`      | `string`           | `undefined`    | Erişilebilirlik başlığı.              |
+
+---
+
+## İçe aktarma desenleri [#import-patterns]
+
+### Stile göre içe aktarma [#import-by-style]
+
+Bir stildeki tüm simgeleri içe aktarın:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+Kullanılabilir stiller: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Kategoriye göre içe aktarma [#import-by-category]
+
+Bir kategorideki simgeleri içe aktarın:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### Bileşeni doğrudan içe aktarma [#direct-component-import]
+
+Bileşenleri tek tek doğrudan içe aktarın:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## IconBase bileşeni [#iconbase-component]
+
+Özel simgeler oluşturmak için `IconBase` bileşenini kullanın:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

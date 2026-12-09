@@ -1,6 +1,6 @@
 ---
-title: 'Solar Icons: from Figma to web and mobile'
-description: Explore a maintained icon family across design files, web frameworks, server-rendered views and mobile applications.
+title: 'Solar Icons: Figma''dan web''e ve mobile'
+description: Bakımı yapılan bir ikon ailesini tasarım dosyalarında, web çerçevelerinde, sunucuda işlenen görünümlerde ve mobil uygulamalarda keşfedin.
 author: saoudi-h
 date: 2026-11-14
 tags:
@@ -13,70 +13,73 @@ imageWidth: 1600
 imageHeight: 900
 featured: true
 status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
 ---
 
-Choosing an icon library involves more than finding a few symbols for a toolbar.
-Designers need an editable source. Developers need a package that fits their
-application. Both need to find the same subjects and agree on their appearance.
+Bir ikon kitaplığı seçmek, bir araç çubuğu için birkaç sembol bulmaktan fazlasını gerektirir.
+Tasarımcıların düzenlenebilir bir kaynağa ihtiyacı vardır. Geliştiricilerin uygulamalarına
+uyan bir pakete ihtiyacı vardır. İkisinin de aynı konuları bulması ve görünümleri üzerinde
+anlaşması gerekir.
 
-Solar Icons brings the Solar artwork by 480 Design into a maintained library
-with six visual styles, an icon explorer, a Figma file and packages for web,
-server-rendered and mobile applications. This guide walks through those entry
-points so you can evaluate the library against a screen you need to build.
+Solar Icons, 480 Design'ın Solar çizimlerini bakımı yapılan bir kitaplığa taşır: altı görsel
+stil, bir ikon gezgini, bir Figma dosyası ve web, sunucuda işlenen ve mobil uygulamalar için
+paketler. Bu kılavuz, kitaplığı inşa etmeniz gereken bir ekrana karşı değerlendirebilmeniz için
+bu giriş noktalarını adım adım anlatır.
 
-## Compare the visual family
+## Görsel aileyi karşılaştırın [#compare-the-visual-family]
 
-Solar provides Linear, Outline, Broken, Bold, LineDuotone and BoldDuotone. The
-specimen below shows the same subject in each style, making the differences in
-geometry and visual weight visible together.
+Solar; Linear, Outline, Broken, Bold, LineDuotone ve BoldDuotone sunar. Aşağıdaki örnek, aynı
+konuyu her stilde gösterir ve geometri ile görsel ağırlıktaki farklılıkları birlikte görünür
+kılar.
 
 <img
     src="/images/blog/solar-icons-design-to-code/six-styles.png"
-    alt="The Solar planet icon in Linear, Outline, Broken, Bold, LineDuotone and BoldDuotone."
+    alt="Linear, Outline, Broken, Bold, LineDuotone ve BoldDuotone stillerinde Solar gezegen ikonu."
     width={1200}
     height={675}
     loading="lazy"
 />
 
-Linear uses open strokes. Bold fills more of the shape. The duotone treatments
-introduce a secondary opacity level. These choices let a team use the same icon
-family in interfaces with different visual needs.
+Linear açık konturlar kullanır. Bold şeklin daha fazlasını doldurur. Duotone uygulamaları
+ikincil bir opaklık düzeyi getirir. Bu seçimler, bir ekibin aynı ikon ailesini farklı görsel
+ihtiyaçları olan arayüzlerde kullanmasını sağlar.
 
-Choose a treatment against a small inventory from your own product. A settings
-screen might need `user-circle`, `bell`, `shield-check`, `wallet` and `monitor`.
-Look for those subjects together, then check them beside their labels at the
-sizes you intend to ship. For Appearance, a monitor suggests display preferences;
-a moon would suggest a narrower dark-mode control.
+Bir uygulamayı kendi ürününüzden küçük bir envantere karşı değerlendirin. Bir ayarlar ekranında
+`user-circle`, `bell`, `shield-check`, `wallet` ve `monitor` gerekebilir. Bu konuları birlikte
+arayın, ardından bunları etiketlerinin yanında, sunmayı planladığınız boyutlarda denetleyin.
+Appearance için bir monitör ekran tercihlerini düşündürür; bir ay ise daha dar kapsamlı bir koyu
+mod kontrolünü düşündürür.
 
-You do not need to use all six styles in one interface. Start with a default,
-and introduce another treatment when it serves a clear role. A specimen helps
-compare the drawings; the screen you are building is where you judge the fit.
+Bir arayüzde altı stilin hepsini kullanmanız gerekmez. Bir varsayılanla başlayın ve başka bir
+uygulamayı yalnızca açık bir rolü olduğunda devreye alın. Bir örnek çizimleri karşılaştırmaya
+yardımcı olur; uyumu ise inşa ettiğiniz ekranda değerlendirirsiniz.
 
-## Use the maintained Figma file
+## Bakımı yapılan Figma dosyasını kullanın [#use-the-maintained-figma-file]
 
-The [Solar Figma library](/docs/v2/figma-library) puts the
-styles beside one another and provides main components you can use through
-instances in your copy. Local variables control icon color, live stroke width
-and duotone opacity.
+[Solar Figma kitaplığı](/docs/v2/figma-library) stilleri yan yana koyar ve kopyanızda
+örnekler aracılığıyla kullanabileceğiniz ana bileşenler sunar. Yerel değişkenler ikon rengini,
+canlı kontur kalınlığını ve duotone opaklığını denetler.
 
-Linear, Broken and LineDuotone retain editable strokes. Outline, Bold and
-BoldDuotone use filled geometry, so increasing stroke width does not apply to
-those shapes in the same way. Choosing Bold means choosing a different drawing,
-rather than thickening the Linear version.
+Linear, Broken ve LineDuotone düzenlenebilir konturları korur. Outline, Bold ve BoldDuotone
+dolgulu geometri kullanır; bu yüzden kontur kalınlığını artırmak bu şekillerde aynı biçimde
+uygulanmaz. Bold seçmek, Linear sürümünü kalınlaştırmak yerine farklı bir çizimi seçmek
+demektir.
 
-Keep the icon's name and style in the handoff. For example, `shield-check` in
-BoldDuotone identifies both the subject and the treatment.
-The developer can then locate that combination in the package documentation.
+Teslimde ikonun adını ve stilini koruyun. Örneğin BoldDuotone içindeki `shield-check`, hem
+konuyu hem uygulamayı tanımlar. Geliştirici daha sonra bu birleşimi paket belgelerinde
+bulabilir.
 
-A Community copy is a snapshot: it does not receive updates automatically.
-Return to the published file when you need the current library.
+Bir Community kopyası bir anlık görüntüdür: güncellemeler otomatik olarak alınmaz. Güncel
+kitaplığa ihtiyacınız olduğunda yayımlanmış dosyaya dönün.
 
-## Pick the integration for your application
+## Uygulamanıza uygun entegrasyonu seçin [#pick-the-integration-for-your-application]
 
-Solar provides framework packages rather than requiring a React layer for every
-project. The right starting point depends on where the interface renders.
+Solar, her proje için bir React katmanı gerektirmek yerine çerçeve paketleri sunar. Doğru
+başlangıç noktası, arayüzün nerede işlendiğine bağlıdır.
 
-For a React application, styles have their own import paths:
+Bir React uygulaması için stillerin kendi içe aktarma yolları vardır:
 
 ```tsx
 import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
@@ -90,56 +93,51 @@ export function SecurityLabel() {
 }
 ```
 
-The [React guide](/docs/v2/packages/react) covers shared
-defaults, color, stroke controls and accessible labels. There are also dedicated
-guides for Vue, Nuxt, Svelte, Solid, Angular and React Native.
+[React kılavuzu](/docs/v2/packages/react) paylaşılan varsayılanları, rengi, kontur
+denetimlerini ve erişilebilir etiketleri kapsar. Vue, Nuxt, Svelte, Solid, Angular ve React
+Native için de özel kılavuzlar vardır.
 
-For a Laravel view, install `solar-icons/blade` through Composer. Blade Icons
-components render inline SVG:
+Bir Laravel görünümü için `solar-icons/blade` paketini Composer ile kurun. Blade Icons
+bileşenleri satır içi SVG işler:
 
 ```blade
 <x-solar-bold-duotone-shield-check />
 ```
 
-For a Rails view, the `solar_icons` gem provides a helper:
+Bir Rails görünümü için `solar_icons` gem'i bir yardımcı sunar:
 
 ```erb
 <%= solar_icon("shield-check", weight: "bold-duotone") %>
 ```
 
-These server-rendered integrations embed the artwork in the page; you do not
-need to introduce a JavaScript icon renderer for those views. Follow the
-[Blade](/docs/v2/packages/blade) or
-[Rails](/docs/v2/packages/rails) guide for installation,
-sizing and configuration.
+Bu sunucuda işlenen entegrasyonlar çizimi sayfaya gömer; bu görünümler için bir JavaScript
+ikon işleyicisi eklemeniz gerekmez. Kurulum, boyutlandırma ve yapılandırma için
+[Blade](/docs/v2/packages/blade) veya [Rails](/docs/v2/packages/rails) kılavuzunu izleyin.
 
-Flutter applications can use [`flutter_solar_icons`](/docs/v2/packages/flutter).
-Blazor applications can use [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
-For framework-free use, the [static package](/docs/v2/packages/static)
-provides SVG assets and a sprite.
+Flutter uygulamaları [`flutter_solar_icons`](/docs/v2/packages/flutter) kullanabilir.
+Blazor uygulamaları [`SolarIcons.Blazor`](/docs/v2/packages/blazor) kullanabilir.
+Çerçeve kullanılmayan kullanım için [static paketi](/docs/v2/packages/static) SVG varlıkları
+ve bir sprite sunar.
 
-The artwork belongs to the same family across these integrations. The APIs
-follow their respective ecosystems: a React prop, a Rails helper option and a
-Flutter widget argument are not interchangeable. Check the target guide instead
-of translating an example by guesswork.
+Çizim bu entegrasyonların hepsinde aynı aileye aittir. API'ler ise ilgili ekosistemlerini
+izler: bir React prop'u, bir Rails yardımcı seçeneği ve bir Flutter widget bağımsız değişkeni
+birbirinin yerine geçemez. Bir örneği tahminle çevirmek yerine hedef kılavuzu denetleyin.
 
-## Check the fit before adopting it
+## Benimsemeden önce uyumu denetleyin [#check-the-fit-before-adopting-it]
 
-Use a small inventory from your own product. Include navigation, a few actions
-and the domain-specific subjects you cannot replace with a generic symbol.
-Compare them together at the sizes you plan to ship. Keep visible labels where
-the meaning of a symbol could be ambiguous.
+Kendi ürününüzden küçük bir envanter kullanın. Gezinmeyi, birkaç eylemi ve genel bir sembolle
+değiştiremeyeceğiniz alana özgü konuları ekleyin. Bunları sunmayı planladığınız boyutlarda
+birlikte karşılaştırın. Bir sembolün anlamı belirsiz olabileceğinde görünür etiketleri
+koruyun.
 
-Then check the integration you will use. Confirm the icon name, the style and
-any customization the design requires. An adjustable stroke is relevant to the
-stroke-based styles; duotone introduces its own color and opacity choices.
-Testing that small set gives you a more concrete basis for adoption than a
-catalogue count alone.
+Ardından kullanacağınız entegrasyonu denetleyin. İkon adını, stili ve tasarımın gerektirdiği
+özelleştirmeleri doğrulayın. Ayarlanabilir bir kontur, kontur tabanlı stiller için önemlidir;
+duotone kendi renk ve opaklık seçimlerini getirir. Bu küçük seti test etmek, yalnızca bir
+katalog sayısına göre benimsemekten daha somut bir temel sağlar.
 
-Solar credits [480 Design](https://www.figma.com/community/file/1166831539721848736)
-for the original artwork. Those icons and corrections retain CC BY 4.0; new
-original additions and package code use MIT. Read the
-[licensing guide](/docs/v2/community/license) when deciding
-how to use and credit the assets in your project.
+Solar, özgün çizimler için [480 Design](https://www.figma.com/community/file/1166831539721848736)'a
+teşekkür eder. Bu ikonlar ve düzeltmeler CC BY 4.0 altında kalır; yeni özgün eklemeler ve paket
+kodu MIT lisansını kullanır. Varlıkları projenizde nasıl kullanacağınıza ve nasıl kredi
+vereceğinize karar verirken [lisanslama kılavuzunu](/docs/v2/community/license) okuyun.
 
-[Explore Solar Icons and find the subjects for your interface.](/icons)
+[Solar Icons'ı keşfedin ve arayüzünüz için konuları bulun.](/icons)

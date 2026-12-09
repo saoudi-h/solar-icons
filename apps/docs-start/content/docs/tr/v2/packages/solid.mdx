@@ -1,0 +1,172 @@
+---
+title: SolidJS
+description: Solid 2 (@solar-icons/solid-v2) ve Solid 1 (@solar-icons/solid) için SolarProvider, useSolar, CSS değişkenleri, duotone ve çizgi kalınlığı.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+`solid-js` ve `@solidjs/web` `^2.0.0` gereklidir; ayrıca bir Solid 2 JSX derlemesi (`@solidjs/vite-plugin` 3 veya `tsconfig.json` içinde `"jsxImportSource": "@solidjs/web"` ayarıyla `unplugin-solid` 3) gerekir.
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+`solid-js` `^1.6.0` gereklidir.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `@solar-icons/solid-v2` içindeki `v2`, **Solid ana sürümünü** ifade eder; Solar Icons ana
+    sürümünü değil. `@solar-icons/solid-v2` ve `@solar-icons/solid` aynı Solar Icons v2 API'sini
+    paylaşır: içe aktarma yolları, bileşen adları, prop'lar, CSS değişkenleri ve CSS sınıfları aynıdır.
+</Callout>
+
+## İçe aktarma kalıpları [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## Temel kullanım [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Çizgi kalınlığı [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+İçsel olarak Solid sinyallerini kullanır.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Solid `Accessor`'larını döndürür. `<SolarProvider>` içinde çağrılmalıdır.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Güncel: {color()}</button>
+}
+```
+
+## İkon özellikleri [#icon-props]
+
+| Prop               | Tür                | Açıklama              |
+| ------------------ | ------------------ | --------------------- |
+| `color`            | `string`           | İkon rengi            |
+| `size`             | `string \| number` | Genişlik ve yükseklik |
+| `strokeWidth`      | `string \| number` | Çizgi kalınlığı       |
+| `secondaryColor`   | `string`           | Duotone vurgu rengi   |
+| `secondaryOpacity` | `number`           | Duotone vurgu opaklığı |
+| `isolated`         | `boolean`          | Sağlayıcıyı yoksayar  |
+| `alt`              | `string`           | Erişilebilirlik etiketi |
+
+Tüm standart SVG öznitelikleri aynen iletilir.
+
+## CSS değişkenleri [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) ile aynıdır.
+
+## CSS sınıfları [#css-classes]
+
+Her ikon, `solar` sınıfına ek olarak `solar-{name}-{style}` sınıfıyla oluşturulur. [React sayfasına](/docs/v2/packages/react#css-classes) bakın.
+
+## Yalnızca ESM [#esm-only]
+
+`@solar-icons/solid-v2` ve `@solar-icons/solid` paketlerinin ikisi de yalnızca ESM'dir. `require()` çalışmaz.
+
+## Solid 2 ve Solid 1 arasındaki fark [#solid-2-vs-solid-1]
+
+Solid 1 ile Solid 2; derleyici çıktıları, çalışma zamanları (`solid-js/web`, `@solidjs/web` oldu), tepkisellik kuralları ve JSX türleri bakımından farklılık gösterir. Tek bir derleme; sunucu tarafında oluşturma, hidratasyon ve tür denetiminde ödünler vermeden ikisine de hizmet edemez; bu nedenle iki paket yan yana bulunur. `@solar-icons/solid`, Solid 1 için etkin biçimde bakımı sürdürülen bir pakettir ve kullanımdan kaldırılmamıştır.
+
+| Konu                  | `@solar-icons/solid-v2` (Solid 2)                                                       | `@solar-icons/solid` (Solid 1) |
+| --------------------- | --------------------------------------------------------------------------------------- | ------------------------------ |
+| Eş bağımlılık         | `solid-js` ve `@solidjs/web`, `^2.0.0`                                                  | `solid-js` `^1.6.0`            |
+| JSX türleri           | `@solidjs/web` içinden `JSX`                                                            | `solid-js` içinden `JSX`       |
+| `class`               | Dize, dizi veya nesne (Solid 2 sınıf değerleri)                                         | Dize                           |
+| `useSolar` ayarlayıcıları | Her Solid 2 sinyal yazımında olduğu gibi toplu uygulanır: DOM bir sonraki yenilemede güncellenir | Hemen uygulanır           |
+| Sağlayıcı yoksa       | `useSolar()` Solid bağlam hatasını fırlatır                                             | `useSolar()` hata fırlatır     |
+
+Paket meta verilerinin tamamı için [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) ve [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) dosyalarına bakın.

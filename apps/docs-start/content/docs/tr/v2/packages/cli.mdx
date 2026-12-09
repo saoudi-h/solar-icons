@@ -1,0 +1,30 @@
+---
+title: CLI
+description: Terminalden ikon aramak, incelemek ve dışa aktarmak için Solar Icons komut satırı arayüzü.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## Arama [#search]
+
+CLI, bakımı yapılan kataloğu çevrimdışı arar ve `@solar-icons/static` paketini tek doğruluk kaynağı olarak kullanır:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## İncele ve dışa aktar [#inspect-and-export]
+
+Stilleri, kategorileri ve meta verileri listeleyin ve derlemenizin ihtiyaç duyduğu tam SVG gövdelerini dışa aktarın. Programatik kullanım için `--json` iletin:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+Komutların tam başvurusu için [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli) sayfasına bakın.

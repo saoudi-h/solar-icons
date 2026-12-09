@@ -1,0 +1,26 @@
+---
+title: MCP
+description: Arama, getirme, listeleme, bilgi ve genel bakış araçlarını MCP uyumlu istemcilere sunan Solar Icons MCP sunucusu.
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## Araçlar [#tools]
+
+Sunucu, Model Context Protocol üzerinden arama, getirme, listeleme, bilgi ve genel bakış için `solar_*` araçlarını sunar. Tüm araçlar kaynak gerçek olarak `@solar-icons/static` paketini kullanır; bu nedenle `npx` kurulumunun dışında ağ gerekmez.
+
+Tam araç başvurusu için [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp) sayfasına bakın.

@@ -1,0 +1,107 @@
+---
+title: Laravel Blade
+description: Blade Icons ile çalışan Laravel Blade görünümleri için Solar Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Kurulum
+
+Solar Icons Blade, arka planda [Blade Icons](https://github.com/driesvints/blade-icons) kullanır. Önbelleğe alma ve varsayılan öznitelikler gibi ek işlevler için Blade Icons readme dosyasına başvurun. 8.000'den fazla gönderilen SVG ile birlikte, [ikon önbelleğe almayı](https://github.com/driesvints/blade-icons#icon-caching) etkinleştirmenizi kesinlikle öneririz.
+
+## Statik ikonlar [#static-icons]
+
+İkonlar altı stilde (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) gelir ve satır içi SVG'ye derlenen, kendiliğinden kapanan Blade bileşenleri olarak sunulur:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Sınıfları ve satır içi stilleri, diğer Blade bileşenlerinde olduğu gibi iletin:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+İkonları `width`/`height` ile boyutlandırın ve çizgi kalınlığını `stroke-width` ile ayarlayın:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Duotone stilleri (`bold-duotone`, `line-duotone`), ikinci bir rengi tarayıcıda oluşturma zamanında çözümlenen CSS değişkenleriyle sunar:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Dinamik ikonlar [#dynamic-icons]
+
+Tek bir bileşen her ikonu ve stili kapsar. Stilleri sunucu tarafında değiştirin veya veritabanından gelen ikon adlarını oluşturun:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` varsayılan olarak `linear` değerini alır. Bilinmeyen adlar veya ağırlıklar, sessizce bozuk çıktı oluşturmak yerine bir istisnayla hızla hata verir.
+
+## PHP yardımcısı [#php-helper]
+
+Blade Icons, şablonların dışında (mailables, bildirimler, paketler) kullanışlı olan, PHP tarafında bir yardımcı da sunar:
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP enum'u [#php-enum]
+
+Her kanonik ikon, tipli bir enum durumu olarak kullanılabilir; bu, Filament ve PHP ile çalışan diğer arayüzlerde kullanışlıdır:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Ham SVG dosyaları [#raw-svg-assets]
+
+Ham SVG'leri statik dosyalar olarak kullanmak için yayımlayın:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Bu dosyalar çerçeve kullanımına uygun biçimde normalleştirilmiştir: bileşenlerde olduğu gibi, sabit bir `stroke-width` değeri içermeden gelirler; bu nedenle bağımsız bir `<img>`, SVG'nin varsayılan çizgi kalınlığıyla oluşturulur. Bileşenleri tercih edin ya da ham çizimi kendi varsayılanlarıyla birlikte kullanmak istediğinizde `@solar-icons/static` paketini tercih edin.
+
+## Yapılandırma
+
+Her ikona uygulanan varsayılan sınıfları veya öznitelikleri ayarlamak için yapılandırma dosyasını yayımlayın:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Gönderilen SVG'ler bilerek bir `class` özniteliği taşımaz; böylece iletilen bir sınıf onu asla çoğaltamaz. Tüm Solar ikonlarını bir kerede hedeflemek için buraya genel bir sınıf ayarlayın (ör. `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    PHP katmanında bir hata mı buldunuz? Bunu [blade
+    deposunda](https://github.com/solar-icons/blade) açın. Yeni ikon istekleri ve diğer her şey için tüm geri bildirimler tek yerde kalsın diye [ana depoyu](https://github.com/saoudi-h/solar-icons) kullanın.
+</Callout>

@@ -1,0 +1,54 @@
+---
+title: Sunucu Tarafında Oluşturma (SSR)
+description: Solar Icons'u Next.js veya Remix gibi SSR ortamlarında kullanın.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/react` paketi, istemci tarafında ve sunucu tarafında oluşturmayı destekler.
+
+<Callout title="Not">
+    Bu kılavuz `@solar-icons/react` için geçerlidir. `@solar-icons/react-perf` paketi, SSR ile ek yapılandırmaya gerek kalmadan çalışır.
+</Callout>
+
+## Standart ve SSR Giriş Noktaları [#standard-vs-ssr-entry-points]
+
+`@solar-icons/react` paketi iki giriş noktası sunar:
+
+1. **`@solar-icons/react`**: Standart giriş noktası. Varsayılan stilleri yönetmek için React Context API'sini (`SolarProvider` ve `useSolar`) kullanır. Bu bileşenler, Next.js App Router ile uyumluluk için `"use client"` direktifini kullanır.
+2. **`@solar-icons/react/ssr`**: Özel SSR giriş noktası. Bileşenler React Context API'sini kullanmaz ve Server Components olarak kalır (`"use client"` direktifi yoktur).
+
+### Fark neden kaynaklanıyor? [#why-the-difference]
+
+React Server Components, Context API'sini kullanamaz. `/ssr` giriş noktası, prop'ları doğrudan okuyan durumsuz bileşenler dışa aktarır. Böylece sunucu derlemesi hafif ve öngörülebilir kalır.
+
+---
+
+## Next.js App Router ile Kullanım [#nextjs-app-router-usage]
+
+`SolarProvider` kullanıyorsanız onu bir istemci bileşeninde oluşturun. Tek tek simgeler için standart içe aktarmaları kullanın.
+
+Simgeleri, istemci tarafı JavaScript'i olmadan saf Server Components olarak oluşturmak için `/ssr` yolundan içe aktarın:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Kontrol Paneli</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### `@solar-icons/react/ssr` Ne Zaman Kullanılmalı? [#when-to-use-solar-iconsreactssr]
+
+- Simgeleri sunucuda oluşturuyorsunuz ve genel stil için `SolarProvider` kullanmıyorsunuz.
+- İstemci tarafı JavaScript'i en aza indirmek istiyorsunuz.
