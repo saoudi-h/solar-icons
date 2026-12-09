@@ -199,6 +199,14 @@ const TEXT: Record<
         empty: '暂无更新记录。',
         typeLabel: { major: '破坏性变更', minor: '新功能', patch: '修复', other: '其他' },
     },
+    ru: {
+        title: 'Заметки о релизах',
+        description: 'Полная история релизов всех пакетов Solar Icons.',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'Релиз на GitHub →',
+        empty: 'Журнал изменений недоступен.',
+        typeLabel: { major: 'Критическое изменение', minor: 'Новая функция', patch: 'Исправление', other: 'Прочее' },
+    },
     ko: {
         title: '릴리스 노트',
         description: '모든 Solar Icons 패키지의 전체 릴리스 기록입니다.',

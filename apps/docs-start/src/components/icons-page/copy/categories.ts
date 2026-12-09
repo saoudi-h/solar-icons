@@ -413,6 +413,46 @@ const CATEGORY_LABELS_KO: Record<string, string> = {
     weather: '날씨',
 }
 
+const CATEGORY_LABELS_RU: Record<string, string> = {
+    arrows: '화살표',
+    'arrows-action': '액션 화살표',
+    astronomy: '천문학',
+    building: '건물',
+    business: '비즈니스',
+    call: '통화',
+    devices: '기기',
+    faces: '얼굴',
+    files: '파일',
+    folders: '폴더',
+    food: '음식',
+    hands: '손',
+    home: '홈',
+    it: '디지털',
+    like: '반응',
+    list: '목록',
+    map: '지도',
+    medicine: '의료',
+    messages: '메시지',
+    money: '돈',
+    nature: '자연',
+    notes: '메모',
+    notifications: '알림',
+    parts: '부품',
+    school: '학교',
+    search: '검색',
+    security: '보안',
+    settings: '설정',
+    shopping: '쇼핑',
+    sports: '스포츠',
+    'text-formatting': '텍스트 서식',
+    time: '시간',
+    tools: '도구',
+    ui: 'UI',
+    users: '사용자',
+    video: '비디오',
+    weather: '날씨',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -548,6 +588,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     zh: CATEGORY_LABELS_ZH,
     ar: CATEGORY_LABELS_AR,
     ko: CATEGORY_LABELS_KO,
+    ru: CATEGORY_LABELS_RU,
 }
 
 /** Label of a catalogue category, in the reader's language. */

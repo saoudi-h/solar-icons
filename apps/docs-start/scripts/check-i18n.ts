@@ -156,6 +156,7 @@ const CATEGORY_SUFFIX: Record<string, string> = {
     zh: 'ZH',
     ar: 'AR',
     ko: 'KO',
+    ru: 'RU',
 }
 
 async function categoryKeys(locale: string): Promise<string[]> {
