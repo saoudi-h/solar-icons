@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: 以 Flutter 小部件形式提供的 Solar Icons，由静态目录生成。
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## 静态小部件 [#static-widgets]
+
+每个图标在每种样式下都有一个小部件。样式包含在导入路径和小部件名称中，且仅嵌入该样式的 SVG：
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+样式桶文件（`linear.dart`、`bold.dart`、`bold_duotone.dart`、`broken.dart`、`line_duotone.dart`、`outline.dart`）和包根导出均导出同名小部件。
+
+## 动态小部件 [#dynamic-widgets]
+
+当名称或样式仅在运行时才确定时，一个小部件即可覆盖所有图标和样式。它会嵌入全部六种 SVG，因此如果样式事先已知，请优先使用静态小部件：
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+每个动态小部件还会公开其六个负载。需要直接获取数据时，可将其中一个传给 `SolarIcon`：
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## 主题 [#theme]
+
+`SolarProvider` 为其下方的图标设置默认值。图标自身的参数优先，其次是提供者，再其次是环境中的 `IconTheme`。描边宽度回退为 `1.5`。`style` 也会回退到提供者，因此一个包装器即可为内部所有动态小部件设置样式；静态小部件始终绘制自身样式：
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+设置 `isolated: true` 可忽略 `SolarProvider` 和环境中的 `IconTheme`，改用包默认值：24px、`#1C274C` 和 1.5 的描边宽度。
+
+## Duotone
+
+`boldDuotone` 和 `lineDuotone` 在强调层上绘制第二种颜色。`secondaryColor` 默认为主要颜色，`secondaryOpacity` 默认为 `0.5`：
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## 已弃用的名称 [#deprecated-names]
+
+已重命名的图标仍可通过指向规范小部件的 `@Deprecated` typedef 使用：
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## 无障碍 [#accessibility]
+
+传入 `semanticLabel` 可向屏幕阅读器播报图标。没有标签的图标会被排除在语义之外：
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

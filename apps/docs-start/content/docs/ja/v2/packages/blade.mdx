@@ -1,0 +1,107 @@
+---
+title: Laravel Blade
+description: Blade Icons を基盤とする、Laravel Blade ビュー向けの Solar Icons です。
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## インストール
+
+Solar Icons Blade は、内部で [Blade Icons](https://github.com/driesvints/blade-icons) を使用します。キャッシュや既定の属性などの追加機能については、Blade Icons の README を参照してください。出荷される SVG は 8,000 点を超えるため、[アイコンキャッシュ](https://github.com/driesvints/blade-icons#icon-caching) の有効化を強く推奨します。
+
+## 静的アイコン [#static-icons]
+
+アイコンは、`linear`、`bold`、`broken`、`outline`、`bold-duotone`、`line-duotone` の6スタイルで用意され、インライン SVG にコンパイルされる自己閉じ Blade コンポーネントとして提供されます。
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+他の Blade コンポーネントと同様に、クラスやインラインスタイルを渡せます。
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+サイズは `width` と `height` で調整し、Linear、Broken、LineDuotone アイコンの線幅は `stroke-width` で調整します。
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Duotone スタイル（`bold-duotone`、`line-duotone`）では、CSS 変数を通じて2色目を指定でき、レンダリング時にブラウザーが解決します。
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## 動的アイコン [#dynamic-icons]
+
+1つのコンポーネントが、すべてのアイコンとすべてのスタイルをカバーします。サーバー側でスタイルを切り替えることも、データベース由来のアイコン名をレンダリングすることもできます。
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` の既定値は `linear` です。不明な名前や重みを指定すると、壊れた出力を黙ってレンダリングするのではなく、例外で即座に失敗します。
+
+## PHP ヘルパー [#php-helper]
+
+Blade Icons は PHP 側のヘルパーも提供します。テンプレートの外（メーラー、通知、パッケージ）で使うと便利です。
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP enum [#php-enum]
+
+すべての正規アイコンは、型付き enum ケースとして利用できます。Filament やその他の PHP 駆動の UI と併用すると便利です。
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## 生の SVG アセット [#raw-svg-assets]
+
+生の SVG を静的アセットとして使うために公開します。
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+これらのファイルはフレームワークでの利用向けに正規化されています。コンポーネントと同様に、焼き付けられた `stroke-width` は含まれないため、単独の `<img>` は SVG の既定の線幅でレンダリングされます。コンポーネントを推奨します。生のアートワーク自体の既定値が必要な場合は `@solar-icons/static` を使用してください。
+
+## 設定
+
+すべてのアイコンに適用される既定のクラスや属性を設定するために、設定ファイルを公開します。
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    出荷される SVG は、意図的に `class` 属性を持ちません。渡されたクラスが重複することは決してありません。すべての Solar アイコンをまとめて対象とするには、ここでグローバルクラス（例: `'class' => 'solar'`）を設定してください。
+</Callout>
+
+<Callout type="info">
+    PHP レイヤーにバグが見つかりましたか？[blade
+    リポジトリ](https://github.com/solar-icons/blade) で報告してください。新しいアイコンのリクエストやその他のことは、すべてのフィードバックを1か所に集めるために[メインリポジトリ](https://github.com/saoudi-h/solar-icons)を使用してください。
+</Callout>

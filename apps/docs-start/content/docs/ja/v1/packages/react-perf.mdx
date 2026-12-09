@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: 最小のバンドルサイズに最適化された React 向け Solar Icons です。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+バンドルサイズが重要な本番ビルドには `@solar-icons/react-perf` を使用します。各コンポーネントには 1 つのアイコンスタイルのみがバンドルされます。
+
+```package-install
+@solar-icons/react-perf
+```
+
+## 機能 [#features]
+
+- **パフォーマンス重視**: 各スタイルバリアントは個別のコンポーネントです（例: `HomeBold`）。
+- **最小のバンドルサイズ**: tree-shaking により、未使用のスタイルすべてがビルドから除外されます。
+- **TypeScript 対応**: 完全な型定義が含まれています。
+
+## 使い方 [#usage]
+
+アイコン名とウェイトを組み合わせた名前でコンポーネントをインポートします。
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### スタイルパスでインポート [#import-by-style-path]
+
+よりシンプルなコンポーネント名にするには、スタイル固有のエントリーポイントからインポートします。
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Les composants d'icône acceptent les attributs SVG HTML habituels, en plus des props suivantes :
+
+| Prop       | Type               | デフォルト         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | アイコンの色を設定します。              |
+| `size`     | `string \| number` | `1em`          | 幅と高さを設定します。           |
+| `mirrored` | `boolean`          | `false`        | `true` の場合、アイコンを水平に反転します。 |
+| `alt`      | `string`           | `undefined`    | アクセシビリティ用タイトルです。                      |

@@ -1,0 +1,99 @@
+---
+title: SolidJS 移行
+description: "@solar-icons/solid を v2 にアップグレードします。"
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、決定的な Solid のインポートを書き換え、手動での選択が必要なカテゴリまたは名前空間のケースを報告します。このガイドに従う前に、プレビューを確認してください。
+
+## インポートパス [#import-paths]
+
+**変更前：**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**変更後（スタイルごと）：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## コンポーネント名 [#component-naming]
+
+すべてのコンポーネントで `Icon` サフィックスを使用するようになりました（例：`HomeIcon`、`HeartBoldIcon`）。スタイルごとのバレルインポート（`@solar-icons/solid/bold`）では短い名前（`HomeIcon`）を、トップレベルインポートでは曖昧さ回避済みの名前（`HomeBoldIcon`）を使用します。
+
+単一ファイルインポートでは名前付きエクスポートを使用します。`@solar-icons/solid/bold/home` は `HomeIcon` をエクスポートします。
+
+## 非推奨：`mirrored` プロパティの削除 [#deprecated-mirrored-prop-removed]
+
+v2 では `mirrored` プロパティが削除されます。代わりに CSS の `transform: scaleX(-1)` を使用してください。
+
+## カテゴリインポートの削除 [#category-imports-removed]
+
+**変更前：**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// 使用例：
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**変更後：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// 使用例：
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## 新規：SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+Solid の `Accessor` を返します。`solar` は1つのオブジェクトとして保持してください。`solar.color()` を呼び出すとシグナルが再評価されます。分割代入（`const { color } = useSolar()`）をすると値がスナップショットされ、リアクティビティが失われます。
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>現在：{solar.color()}</button>
+}
+```
+
+## 新規：Duotone とストローク幅 [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## 動的インポート（オプション） [#dynamic-imports-optional]
+
+ランタイムでスタイルを入れ替える場合にのみ `@solar-icons/solid/dynamic` を使用してください。ほとんどのアプリでは、前の行にあるスタイルごとのパスが適切な選択です。
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+動的コンポーネントは6つのスタイルすべてを同梱します。1つを表示しても6つを表示しても、バンドルは同じです。

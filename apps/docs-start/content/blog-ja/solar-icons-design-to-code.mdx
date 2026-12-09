@@ -1,0 +1,99 @@
+---
+title: 'Solar Icons：Figma から Web へ、モバイルへ'
+description: デザインファイル、Web フレームワーク、サーバーでレンダリングされたビュー、モバイルアプリケーションにわたる、保守されたアイコンファミリーを探ります。
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+アイコンライブラリを選ぶことは、ツールバー用のシンボルをいくつか見つけること以上のことです。デザイナーには編集可能なソースが必要です。開発者には、自分のアプリケーションに合うパッケージが必要です。両者は同じ題材を見つけ、その外観に合意しなければなりません。
+
+Solar Icons は、480 Design による Solar のアートワークを、6つの視覚スタイル、アイコンエクスプローラー、Figma ファイル、そして Web、サーバーでレンダリングされるアプリケーション、モバイルアプリケーション向けのパッケージを備えた、保守されたライブラリとしてまとめたものです。このガイドではこれらの入口を順に説明し、構築しなければならない画面に対してライブラリを評価できるようにします。
+
+## 視覚ファミリーを比較する [#compare-the-visual-family]
+
+Solar は Linear、Outline、Broken、Bold、LineDuotone、BoldDuotone を提供します。以下のサンプルでは、同じ題材を各スタイルで示しており、ジオメトリと視覚的な重みの違いをまとめて確認できます。
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Linear、Outline、Broken、Bold、LineDuotone、BoldDuotone における Solar の惑星アイコン。"
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear は開いたストロークを使用します。Bold は形状のより多くを塗りつぶします。デュオトーンの処理は、2つ目の不透明度レベルを導入します。これらの選択により、チームは視覚的なニーズの異なるインターフェイスでも同じアイコンファミリーを使用できます。
+
+自分の製品からの小さな棚卸しに照らして処理を選択してください。設定画面では、`user-circle`、`bell`、`shield-check`、`wallet`、`monitor` が必要かもしれません。これらの題材をまとめて探し、次に出荷予定のサイズでラベルの隣に置いて確認します。外観については、`monitor` はディスプレイ設定を示唆します。一方、`moon` はより狭いダークモードコントロールを示唆するでしょう。
+
+1つのインターフェイスで6つのスタイルすべてを使用する必要はありません。まずデフォルトを決め、明確な役割を果たすときに別の処理を導入します。サンプルは図案を比較する助けになりますが、適合具合を判断するのは、構築中の画面です。
+
+## 保守された Figma ファイルを使用する [#use-the-maintained-figma-file]
+
+[Solar Figma ライブラリ](/docs/v2/figma-library) は、スタイルを並べて表示し、コピーしたファイル内のインスタンスを通じて使用できるメインコンポーネントを提供します。ローカル変数で、アイコンの色、ライブのストローク幅、デュオトーンの不透明度を制御します。
+
+Linear、Broken、LineDuotone は編集可能なストロークを保持します。Outline、Bold、BoldDuotone は塗りつぶされたジオメトリを使用するため、ストローク幅を増やしてもそれらの形状には同じようには適用されません。Bold を選ぶことは、Linear 版を太くすることではなく、異なる図案を選ぶことです。
+
+引き継ぎでは、アイコンの名前とスタイルを保持してください。たとえば、`shield-check` の BoldDuotone は、題材と処理の両方を示します。開発者はその組み合わせをパッケージのドキュメントで見つけることができます。
+
+Community のコピーはスナップショットです。自動更新はされません。最新のライブラリが必要なときは、公開済みのファイルに戻ってください。
+
+## アプリケーションに合う統合を選択する [#pick-the-integration-for-your-application]
+
+Solar は、すべてのプロジェクトに React レイヤーを要求するのではなく、フレームワークパッケージを提供します。適切な出発点は、インターフェイスがどこでレンダリングされるかによって異なります。
+
+React アプリケーションでは、各スタイルに独自のインポートパスがあります。
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[React ガイド](/docs/v2/packages/react) では、共有のデフォルト、色、ストローク制御、アクセシブルなラベルについて説明しています。Vue、Nuxt、Svelte、Solid、Angular、React Native 向けの専用ガイドもあります。
+
+Laravel ビューの場合は、Composer を通じて `solar-icons/blade` をインストールします。Blade Icons コンポーネントはインライン SVG をレンダリングします。
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Rails ビューの場合は、`solar_icons` gem がヘルパーを提供します。
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+これらのサーバーでレンダリングされる統合では、アートワークがページに埋め込まれるため、それらのビューに JavaScript のアイコンレンダラーを導入する必要はありません。インストール、サイズ設定、構成については、[Blade](/docs/v2/packages/blade) または [Rails](/docs/v2/packages/rails) ガイドに従ってください。
+
+Flutter アプリケーションでは [`flutter_solar_icons`](/docs/v2/packages/flutter) を使用できます。Blazor アプリケーションでは [`SolarIcons.Blazor`](/docs/v2/packages/blazor) を使用できます。フレームワークなしの使用については、[静的パッケージ](/docs/v2/packages/static) が SVG アセットとスプライトを提供します。
+
+これらの統合全体で、アートワークは同じファミリーに属します。API はそれぞれのエコシステムに従います。React の prop と Rails のヘルパーオプションと Flutter のウィジェット引数は互換性がありません。推測で例を変換するのではなく、対象のガイドを確認してください。
+
+## 採用前に適合具合を確認する [#check-the-fit-before-adopting-it]
+
+自分の製品から小さな棚卸しを作成します。ナビゲーション、いくつかのアクション、そして汎用シンボルでは置き換えられないドメイン固有の題材を含めます。出荷予定のサイズでまとめて比較し、シンボルの意味が曖昧になり得る場所では目に見えるラベルを残してください。
+
+次に、使用する統合を確認します。アイコン名、スタイル、そしてデザインで必要なカスタマイズを確認します。調整可能なストロークが関係するのはストロークベースのスタイルであり、デュオトーンは独自の色と不透明度の選択肢を導入します。その小さなセットをテストすることで、カタログの件数だけに頼るよりも、採用に対する具体的な根拠が得られます。
+
+Solar は、オリジナルのアートワークについて [480 Design](https://www.figma.com/community/file/1166831539721848736) にクレジットを付けています。それらのアイコンと修正は CC BY 4.0 を保持し、新規のオリジナル追加とパッケージコードは MIT を使用します。プロジェクトでアセットをどのように使用し、クレジットを付けるかを決める際は、[ライセンスガイド](/docs/v2/community/license) を読んでください。
+
+[Solar Icons を探索し、あなたのインターフェイスに必要な題材を見つけましょう。](/icons)

@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: Svelte 5 向けの SolarProvider、useSolar、CSS 変数、デュオトーン、線幅。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Svelte 5.0 以上が必要です。runes（`$props`、`$derived`、`$bindable`）を使います。
+
+## インポートパターン [#import-patterns]
+
+```ts
+// スタイルごと（名前付き、スタイル接尾辞なし。スタイルはパスで指定）
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// 単一アイコン（デフォルトエクスポート、開発サーバーが軽量）
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// トップレベル（名前付き、名前にはスタイル接尾辞あり）
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## 基本的な使い方 [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<Heartアイコンの色="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## 線幅 [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+プロバイダーの props は双方向バインディング（`$bindable`）に対応します。
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop | CSS 変数 | フォールバック |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+プロバイダーはデフォルトを設定しません。プロバイダーも prop も指定されていない場合、アイコンは CSS を通してこれらの値にフォールバックします。
+
+## 動的アイコン [#dynamic-icons]
+
+`@solar-icons/svelte/dynamic` パスは実行時に切り替え可能なアイコンをエクスポートします（論理アイコンごとに `weight` prop を持つ単一コンポーネント）。
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+利用可能な重み：`Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone`、`Outline`。
+
+## useSolar
+
+`<SolarProvider>` の内部で呼び出す必要があります。
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  現在：{solar.color}
+</button>
+```
+
+`solar` は単一のオブジェクトとして保持してください。プロバイダーの getter がアクセスごとに prop を再評価するため、`solar.color` を読むとリアクティブになります。分割代入（`const { color } = useSolar()`）は初期値をスナップショットし、リアクティビティを失います。
+
+## アイコンの props [#icon-props]
+
+| Prop | 型 | 説明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | アイコンの色             |
+| `size`             | `string \| number` | 幅と高さ       |
+| `strokeWidth`      | `string \| number` | 線幅           |
+| `secondaryColor`   | `string`           | デュオトーンのアクセント色   |
+| `secondaryOpacity` | `number`           | デュオトーンのアクセント不透明度 |
+| `isolated`         | `boolean`          | プロバイダーを無視します       |
+| `alt`              | `string`           | アクセシビリティラベル    |
+
+すべての標準 SVG 属性が `<svg>` 要素に渡されます（`class`、`style`、`data-*`、`role`、`aria-*` など）。
+
+## CSS 変数 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) と同じです。
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは `solar` クラスと `solar-{name}-{style}` 付きで描画されます。[React のページ](/docs/v2/packages/react#css-classes) を参照してください。
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/svelte` は ESM のみに対応します。`require()` は使えません。

@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: 静的カタログから生成された、Flutter ウィジェットとしての Solar Icons です。
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## 静的ウィジェット [#static-widgets]
+
+各アイコンにはスタイルごとにウィジェットが用意されています。スタイルはインポートパスとウィジェット名に含まれ、そのスタイルの SVG だけが埋め込まれます。
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+スタイルバレル（`linear.dart`、`bold.dart`、`bold_duotone.dart`、`broken.dart`、`line_duotone.dart`、`outline.dart`）とパッケージのルートは、同じウィジェットを同じ名前でエクスポートします。
+
+## 動的ウィジェット [#dynamic-widgets]
+
+名前やスタイルが実行時にはじめて分かる場合のために、すべてのアイコンとすべてのスタイルをカバーするウィジェットが1つあります。6つの SVG すべてを埋め込むため、スタイルが事前に分かる場合は静的ウィジェットを推奨します。
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+各動的ウィジェットは、6つのペイロードも公開します。データを直接使う場合は、1つを `SolarIcon` に渡します。
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## テーマ [#theme]
+
+`SolarProvider` は、その下にあるアイコンの既定値を設定します。アイコンの引数が最優先され、次にプロバイダー、最後に周囲の `IconTheme` が使われます。線幅のフォールバックは `1.5` です。`style` もプロバイダーにフォールバックするため、1つのラッパーで、内部にあるすべての動的ウィジェットのスタイルを設定できます。静的ウィジェットは常に自分のスタイルで描画します。
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+`isolated: true` を指定すると、`SolarProvider` と周囲の `IconTheme` を無視し、パッケージの既定値（24px、`#1C274C`、線幅 1.5）を使用します。
+
+## Duotone
+
+`boldDuotone` と `lineDuotone` は、アクセントレイヤーに2色目を描画します。`secondaryColor` の既定値はメインカラーで、`secondaryOpacity` の既定値は `0.5` です。
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## 非推奨の名前 [#deprecated-names]
+
+名前を変更したアイコンは、正規のウィジェットを指す `@Deprecated` typedef を通じて引き続き動作します。
+
+```dart
+// 非推奨: 代わりに ChatSquareUnreadLinearIcon を使用してください。
+ChatUnreadLinearIcon()
+```
+
+## アクセシビリティ [#accessibility]
+
+スクリーンリーダーにアイコンを読み上げさせるには、`semanticLabel` を渡します。ラベルがないアイコンはセマンティクスから除外されます。
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

@@ -1,0 +1,129 @@
+---
+title: Vue 迁移
+description: 从 @solar-icons/vue 迁移到 v2。默认选择按样式划分的导入路径，运行时切换样式时选择动态路径。
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 将该包拆分为两种导入路径，请选择符合你用法的那一种。
+
+- **按样式划分的路径**（默认）：每个组件对应一种样式，可在导入层进行 tree-shaking。绝大多数应用都应使用这种方式。
+- **动态路径**：一个组件打包全部六种样式，并通过 `weight` 切换。仅当你在运行时交换样式时才使用。
+
+## 先试用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以在预览模式下迁移确定性的 Vue 导入和模板。对于推荐的按样式输出，请使用 `--vue-v1-mode static`；当某个组件的样式在运行时变化时，请使用 `dynamic`。请参照本指南处理 provider 以及报告中提到的手动变更。
+
+## 导入路径 [#import-paths]
+
+样式目录使用 kebab-case。
+
+**之前（v2 之前）：**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**之后（推荐——按样式划分）：**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**之后（仅用于运行时切换时——动态）：**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+顶层 barrel 导出已消歧义的名称：
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## 组件命名 [#component-naming]
+
+当样式已包含在导入路径中时，名称会去掉样式后缀，并获得 `Icon` 后缀（`Home` → `HomeIcon`）。完整命名规则请参阅 [React 迁移](/docs/v2/migration-to-v2/react#component-naming)。部分图标名称也在 v2 中重命名，请参阅[图标重命名页面](/docs/v2/migration-to-v2/icon-renames)。
+
+## 已删除类别导入 [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**之后（推荐——按样式划分）：**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**之后（仅用于运行时切换时——动态）：**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## 已删除 `weight` 属性 [#weight-prop-removed]
+
+v2 之前的单一包为每个组件打包六种样式，并通过 `weight` 切换。v2 的按样式路径删除了 `weight`。动态路径仍然保留它。
+
+**之前：**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**之后（推荐——按样式划分，无 `weight`）：**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**之后（仅用于运行时切换时——动态，保留 `weight`）：**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## 已删除 `mirrored` 属性 [#mirrored-prop-removed]
+
+请改用 CSS `scaleX(-1)`。
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue 模板 props 使用 kebab-case：`stroke-width`、`secondary-color`、`secondary-opacity`。
+
+## 双色与描边宽度 [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

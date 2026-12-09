@@ -1,0 +1,62 @@
+---
+title: 迁移到 v2
+description: 针对每个受支持框架，从 v1 升级到 v2 的分步指南。
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 为所有框架引入了统一的 API、CSS 变量层叠、双色调支持和 kebab-case 导入路径。请在下方选择你的框架，查看详细的迁移指南。
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="V2 Codemod"
+        description="预览自动更改，并审查手动迁移的诊断信息。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+，Icon 后缀，默认使用 classic 模式。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+，命名导入，Symbol 注入。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5，runes，$bindable provider。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+，基于 signal 的 useSolar。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+，standalone，signal 输入。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+，react-native-svg。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+，自动导入模块。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="将 react-perf 合并到主包中。"
+    />
+</Cards>
+
+另请参阅[图标重命名](/docs/v2/migration-to-v2/icon-renames)参考，了解 v2 之前与 v2 之间每个图标名称的更改。

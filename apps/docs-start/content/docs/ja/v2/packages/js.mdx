@@ -1,0 +1,153 @@
+---
+title: JS
+description: 軽量な AST を使って Solar Icons を DOM に動的に注入するバニラ JavaScript ライブラリ。
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## CDN を使う（バンドラーなし） [#using-a-cdn-no-bundler]
+
+Solar Icons にはさまざまなスタイルにわたって正確に 10,152 個のアイコンがあるため、従来のグローバルスクリプト（UMD）では巨大になります。そのため、このパッケージは ES モジュール（ESM）としてネイティブに配布されます。
+
+モダンな CDN（[esm.sh](https://esm.sh/) など）を使えば、ブラウザーから直接使うこともできます。
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // 必要なアイコンだけを CDN から直接インポートします！
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+本番環境で予期しない破壊的変更を避けるため、`@latest` ではなく `https://esm.sh/@solar-icons/js@<version>` を使うことを強く推奨します。
+</Callout>
+
+**このパッケージでできること：**
+
+- 実行時に DOM のプレースホルダーを Solar Icons に動的に置き換える
+- CSS プロパティ、線幅、色を動的に渡す
+- 複雑なフレームワーク設定や仮想 DOM のオーバーヘッドなしにアプリケーションを構築する
+
+このパッケージはパフォーマンスの高い Lucide 形式の AST 方式を使い、`document.createElementNS()` で DOM 要素をネイティブに構築します。低速な `DOMParser` や `innerHTML` への注入を避けます。
+
+## 基本的な使い方 [#basic-usage]
+
+HTML にプレースホルダーを含めます。アイコンのケバブケース名とスタイルを指定する `data-solar` 属性を使います。
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+次に、インポートしたアイコンを `createIcons` に渡して JavaScript で初期化します。
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// <i> と <span> タグを、完全な <svg> 要素に置き換えます
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## スタイリングと属性 [#styling-and-attributes]
+
+プレースホルダー要素に属性を渡すことで、アイコンを直接スタイリングできます。
+
+### カスタム属性（推奨） [#custom-attributes-recommended]
+
+React や Vue のパッケージと同様に、カスタム属性をプレースホルダーに直接渡すことができます。これらは注入される SVG のインラインスタイルに自動的にマッピングされます。
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS クラスとグローバルスタイリング [#css-classes-and-global-styling]
+
+プレースホルダー要素に指定したクラスは保持され、結合されます。さらに、注入される SVG には汎用の \`solar\` クラスと、\`solar-heart-bold\` のような固有のクラスの両方が自動的に付きます。
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+これにより、次のようになります。
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+グローバル CSS で \`solar\` クラスを指定し、デフォルトのサイズや線幅を定義できます。
+
+```css
+.solar {
+    /* すべての Solar Icons のデフォルトスタイル */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API リファレンス [#api-reference]
+
+### `createIcons(options)`
+
+- `icons`（Object）：PascalCase のアイコン名と、インポートした AST 構造のマップです。**必須**です。
+- `nameAttr`（string）：プレースホルダーを識別するために使う HTML 属性です。デフォルトは `'data-solar'` です。
+- `attrs`（Object）：注入される*すべての* SVG に適用する追加属性です。完全な型付けがあり、カスタムの Solar プロパティに対応します。**注：ここで指定した CSS クラスは上書きされず結合されます。デフォルトの `solar` クラスは保持されます。**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // 任意
+    attrs: {
+        // クラスは "solar solar-heart-bold" と安全に結合されます
+        class: 'my-custom-icon-class',
+
+        // SVG のインラインスタイルに直接マッピングされる、完全な型付けのプロパティ
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    このパッケージは DOM ノードを動的に構築するため、tree-shaking に完全に対応しています。明示的にインポートして `createIcons` に渡したアイコンだけが最終バンドルに含まれます。
+</Callout>

@@ -1,0 +1,155 @@
+---
+title: グローバル設定
+description: SolarProvider と useSolar でデフォルトのアイコン スタイルを設定します。
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` は CSS カスタム プロパティを設定し、それが内側のすべてのアイコンにカスケードします。アイコンは再レンダリングなしにデフォルト値を引き継ぎます。
+
+## プロバイダーのカスケード [#provider-cascade]
+
+`SolarProvider` はルート近くに配置します。サブツリーでオーバーライドしたい場合はプロバイダーをネストします。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## CSS変数 [#css-variables]
+
+| プロバイダーのプロップ      | CSS変数                | 役割                                       |
+| ------------------ | --------------------------- | ------------------------------------------ |
+| `color`            | `--solar-color`             | 塗りとストロークの色                      |
+| `size`             | `--solar-size`              | 幅と高さ                           |
+| `strokeWidth`      | `--solar-stroke-width`      | Linear/Broken/LineDuotone の線幅 |
+| `secondaryColor`   | `--solar-secondary-color`   | デュオトーンのアクセント色                       |
+| `secondaryOpacity` | `--solar-secondary-opacity` | デュオトーンのアクセント不透明度                     |
+
+個別のアイコンで変数をオーバーライドすると、プロバイダーより優先されます。
+
+## 動的なカラー テーマ [#dynamic-color-themes]
+
+`useSolar` でテーマ切り替えを作成します。
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## フレームワーク別パターン [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+プロバイダーのプロップは `$bindable()` です。
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+CSS変数の代わりに React Context を使います。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## 単独アイコン [#isolated-icons]
+
+`isolated` を設定するとアイコンは `SolarProvider` から切り離されます。アイコンは CSS 親要素から `currentColor` を読み、サイズと線幅にはハードコードされたデフォルトを使います。
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+`isolated` が設定する値の完全な一覧は、[グローバル スタイリングのページ](/docs/v2/advanced/global-styling#isolated-mode) をご覧ください。

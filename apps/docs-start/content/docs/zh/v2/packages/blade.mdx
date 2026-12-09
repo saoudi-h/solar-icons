@@ -1,0 +1,107 @@
+---
+title: Laravel Blade
+description: 面向 Laravel Blade 视图的 Solar Icons，由 Blade Icons 提供支持。
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## 安装
+
+Solar Icons Blade 在底层使用 [Blade Icons](https://github.com/driesvints/blade-icons)。缓存和默认属性等更多功能，请参阅 Blade Icons 的说明文档。随附 8,000 多个 SVG，因此我们强烈建议启用[图标缓存](https://github.com/driesvints/blade-icons#icon-caching)。
+
+## 静态图标 [#static-icons]
+
+图标以六种样式（`linear`、`bold`、`broken`、`outline`、`bold-duotone`、`line-duotone`）提供，是可编译为内联 SVG 的自闭合 Blade 组件：
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+像其他 Blade 组件一样传递类名和内联样式：
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+用 `width` 和 `height` 设置图标尺寸，用 `stroke-width` 调整描边宽度：
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Duotone 样式（`bold-duotone`、`line-duotone`）通过 CSS 变量公开第二种颜色，由浏览器在渲染时解析：
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## 动态图标 [#dynamic-icons]
+
+一个组件即可覆盖所有图标和样式。可在服务端切换样式，或渲染来自数据库的图标名称：
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` 默认为 `linear`。未知名称或权重会立即抛出异常，而不会静默输出损坏的内容。
+
+## PHP 辅助函数 [#php-helper]
+
+Blade Icons 还公开了一个 PHP 侧辅助函数，适合在模板之外使用（邮件、通知、包等）：
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP 枚举 [#php-enum]
+
+每个规范图标都有带类型的枚举用例，适合与 Filament 和其他 PHP 驱动的界面一起使用：
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## 原始 SVG 资源 [#raw-svg-assets]
+
+发布原始 SVG，将其用作静态资源：
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+这些文件已针对框架使用做规范化处理：与组件一样，它们不带内置的 `stroke-width`，因此独立 `<img>` 会以 SVG 默认描边宽度渲染。请优先使用组件，或在需要带自身默认值的原始图稿时使用 `@solar-icons/static`。
+
+## 配置
+
+发布配置文件，为每个图标设置默认类名或属性：
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    随附的 SVG 故意不带 `class` 属性，以免传入的类名发生重复。要一次性定位所有 Solar 图标，请在此处设置一个全局类名（例如 `'class' => 'solar'`）。
+</Callout>
+
+<Callout type="info">
+    发现 PHP 层中的错误？请在 [blade
+    仓库](https://github.com/solar-icons/blade)中报告。新增图标请求及其他所有问题，请使用[主仓库](https://github.com/saoudi-h/solar-icons)，以便所有反馈集中在一处。
+</Callout>

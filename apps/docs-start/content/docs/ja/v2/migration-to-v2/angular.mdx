@@ -1,0 +1,147 @@
+---
+title: Angular 移行
+description: "@solar-icons/angular を v2 にアップグレードします。"
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、インラインテンプレートまたは解決可能な外部テンプレート内の決定的な Angular のインポートとセレクタの名前を変更できます。安全に推測できないテンプレートと API の変更は報告されるので、このガイドで補完してください。
+
+## スタンドアロンコンポーネント [#standalone-components]
+
+v2 コンポーネントはスタンドアロンです。v2 より前からスタンドアロンでした。モジュールの削除は必要ありません。
+
+## コンポーネント名 [#component-names]
+
+v2 では `Solar` プレフィックス付きの PascalCase インポートとスタイルサフィックスを使用します。v2 より前は、プレフィックスなしでスタイルサフィックス付きの名前を使用していました。
+
+**変更前（v2 より前）：**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**変更後（v2）：**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 では CSS カスタムプロパティでスタイルを共有するための `<solar-provider>` が追加されます：
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+`<solar-provider>` 内のコンポーネント向けの子駆動 API：
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+デフォルトは `<solar-provider>` のプロップで設定してください。子コンポーネントでは `useSolar()` から読み取り、**ユーザーイベントに応じてのみ**書き込んでください。子コンストラクタでの初期書き込みはプロバイダの入力で上書きされます。避けてください。
+</Callout>
+
+## Duotone とストローク幅 [#duotone-and-stroke-width]
+
+v2 では Duotone サポートと、Linear スタイル向けのストローク幅コントロールが追加されます：
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## 追加の入力 [#additional-inputs]
+
+v2 アイコンは追加の入力を受け付けます：
+
+| 入力               | 型                 | 説明                       |
+| ------------------ | ------------------ | --------------------------------- |
+| `strokeWidth`      | `string \| number` | ストローク幅（Linear スタイルのみ） |
+| `secondaryColor`   | `string`           | Duotone アクセントカラー              |
+| `secondaryOpacity` | `number`           | Duotone アクセントの不透明度            |
+| `isolated`         | `boolean`          | プロバイダの CSS 変数を無視 |
+| `alt`              | `string`           | アクセシビリティラベル               |
+| `ariaLabel`        | `string`           | `aria-label` 属性            |
+| `titleAttr`        | `string`           | 明示的な `<title>` テキスト           |
+
+v2 より前は `size`、`color`、`alt`、`mirrored` のみが利用可能でした。
+
+## 動的レンダリング（v2 より前） [#dynamic-rendering-pre-v2]
+
+旧 `SolarDynamicIcon` ディレクティブと `provideSolarIcons` レジストリは引き続き利用でき、`SolarIcon` に名前変更されています。動作は同一です。名前でアイコンを登録し、文字列またはクラス参照でレンダリングします。
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## マルチスタイル動的コンポーネント [#multi-style-dynamic-components]
+
+v2 では、6 つのスタイルすべてを 1 つのコンポーネントにまとめ、`weight` 入力で切り替えられるマルチスタイルコンポーネントが追加されます。
+
+新しい `@solar-icons/angular/dynamic` エントリポイントからインポートします：
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+テンプレートで直接使用します：
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+これらのコンポーネントは `SolarIcon` から独立しています。ディレクティブも、レジストリも、プロバイダも不要です。
+
+### どれを選ぶか [#which-to-choose]
+
+| 必要なこと                                     | 解決策                                             |
+| ---------------------------------------- | ---------------------------------------------------- |
+| 1 スタイル、1 ファイル、最小バンドル      | 静的コンポーネント（`SolarHomeBold`）                   |
+| 既知のアイコンのスタイルをランタイムで切り替え | マルチスタイルコンポーネント（`./dynamic` の `SolarHome`） |
+| API / CMS / ユーザー設定からのアイコン       | `SolarIcon` ディレクティブ + `provideSolarIcons`          |
+
+## CSS クラス [#css-classes]
+
+v2 では、すべてのアイコンにベース CSS クラス `solar` と、アイコンごとのバリアント `solar-{kebab}-{style}` が追加されます：
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+v2 より前はアイコンに CSS クラスがありませんでした。

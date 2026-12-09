@@ -1,0 +1,185 @@
+---
+title: グローバル スタイリング
+description: Solar Icons がスタイル設定、CSS変数のカスケード、優先順位ルール、プロバイダーのネスト、単独モードを処理する方法。
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 は、デフォルト値を渡すために React Context やランタイム プロップの代わりに CSS カスタム プロパティを使います。ラッパー要素はプロップが変更されても更新されません。伝播はブラウザのネイティブ CSS カスケードが担います。
+
+## CSS変数のカスケード [#css-variable-cascade]
+
+`SolarProvider` は `display: contents` を持つ `<div>` に CSS カスタム プロパティを設定します。内側のすべてのアイコンは通常の CSS 継承によってこれらの変数を読み取ります。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+プロバイダーはラッパーに `--solar-color: #3b82f6` を設定します。アイコンは塗りとストロークに `var(--solar-color, currentColor)` を読み取ります。
+
+## 優先順位ルール [#priority-rules]
+
+複数のソースが同じプロパティを設定する場合、勝者は下記のルールに従います。
+
+1. **アイコン上の明示的プロップ**（最優先）。SVG にインライン スタイルを設定します。
+2. **SolarProvider**（CSS変数）。アイコンは `var(--solar-color, currentColor)` を読み取ります。プロバイダーが変数を設定していれば定義済みとなり、アイコンはそれを使います。
+3. **直上の CSS 親要素**（アイコンが `isolated` の場合、またはプロバイダーが存在しない場合のみ）。`isolated` プロップはアイコンに `currentColor` を強制し、これは最も近い CSS 祖先要素の `color` プロパティに解決されます。
+4. **システム デフォルト**（`24px`、`currentColor`、`1.5`）。
+
+### 例 [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → 赤（プロバイダー） */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → 青（単独化で変数をリセットし、ボタンから currentColor を継承） */}
+        <ArrowLeftIcon color="yellow" /> {/* → 黄（プロップがすべてに勝つ） */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` は `var(--solar-color, currentColor)` を読み取ります。プロバイダーは `--solar-color: red` を設定します。変数は定義済みなので、アイコンは **赤** を使います。
+- `ArrowDownIcon isolated` はプロバイダーの CSS 変数を完全にスキップします。SVG の `color` 属性は `currentColor` に設定され、ボタンの `color: blue` に解決されます。アイコンは **青** を使います。
+- `ArrowLeftIcon color="yellow"` は SVG にインラインの `color: yellow` を設定します。インライン スタイルがすべてに勝ちます。アイコンは **黄** を使います。
+
+## 単独モード [#isolated-mode]
+
+アイコンに `isolated` を設定すると `SolarProvider` から切り離されます。アイコンは CSS 親要素から値（色については `currentColor` 経由）を読み取り、サイズと線幅にはハードコードされたデフォルトを使います。
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+`isolated` が `true` の場合、次のようになります。
+
+- 色: `currentColor`。最も近い CSS 祖先要素の `color` プロパティに解決されます。
+- サイズ: `24px`（ハードコード）
+- 線幅: `1.5`（ハードコード）
+- デュオトーン CSS変数: `initial`（ブラウザのデフォルトに再初期化）
+
+次のようなときに `isolated` を使います。
+
+- アイコンがスタイル設定された親要素（ボタン、リンク、カード）の中にあり、その親要素の色に合わせたい場合
+- CSS変数の継承が壊れるポータルやシャドウ DOM 内でアイコンをレンダリングする場合
+- アイコンのサブツリーをグローバル テーマから分岐させたい場合
+
+## プロバイダーのネスト [#provider-nesting]
+
+`SolarProvider` コンポーネントをネストして、サブツリー向けに値をオーバーライドします。
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* ここのアイコン: 青、24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* ここのアイコン: 赤、16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* ここのアイコン: 青、24px — 外側のプロバイダーに戻ります */}
+</SolarProvider>
+```
+
+ネストは CSS変数のカスケードが処理します。内側のプロバイダーのラッパー `<div>` は DOM ツリー上でより近くにあるため、その内側のアイコンに対して外側のプロバイダーより高い特異性を持ちます。
+
+## プロバイダーは任意です [#provider-is-optional]
+
+`SolarProvider` は必須ではありません。すべてのアイコンはまずプロップから、次に CSS変数から、最後にシステム デフォルトからスタイルを解決します。プロバイダーを省略して、プロップを直接渡せます。
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR とサーバー コンポーネント [#ssr-and-server-components]
+
+プロバイダーは CSS変数を使うため、マウント後にラッパー `<div>` は変わりません。プロバイダーとそのアイコンはサーバー上でプレーンな HTML としてレンダリングされます。プロバイダー状態を読み書きするフックである `useSolar` だけがクライアント コンポーネントを必要とします。
+
+```tsx
+// サーバー コンポーネント: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// クライアント コンポーネント（useSolar が必要な場合のみ）:
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## デュオトーンのデフォルト [#duotone-defaults]
+
+デュオトーン アイコン（`BoldDuotone`、`LineDuotone`）にはセカンダリ アクセント パスがあります。このアクセント用の CSS変数には組み込みフォールバックがあります。
+
+- `--solar-secondary-color` のデフォルトは `currentColor` です。プロバイダーがなければ、アクセントはアイコンのプライマリ色を引き継ぎます。
+- `--solar-secondary-opacity` のデフォルトは `0.5` です。これが標準の Solar デュオトーンの見た目です。
+
+オーバーライドするには、プロバイダーか個別のアイコンに `secondaryColor` と `secondaryOpacity` を設定します。
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは2つのクラス付きでレンダリングされます。
+
+| クラス                  | 適用対象                     |
+| ---------------------- | ------------------------------ |
+| `solar`                | すべてのアイコン                     |
+| `solar-{name}-{style}` | すべてのアイコン（静的か動的かによらない） |
+
+**静的アイコン** はインポート パスからスタイルを引き継ぎます。`@solar-icons/react/bold` は `solar solar-heart-bold` を生成します。
+
+**動的アイコン**（`@solar-icons/react/dynamic`）は独自のクラスを追加しません。内部では、アクティブなウェイトに対応するクラスを持つ静的コンポーネントをレンダリングします。そのため `<HeartIcon weight="Linear" />` は `solar solar-heart-linear` を生成し、`weight="Bold"` に切り替えると `solar solar-heart-bold` に変わります。
+
+グローバルなアイコン スタイリングには `.solar` を、特定スタイルの特定のアイコンを対象にするには `.solar-heart-bold` を使います。
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## フレームワーク別ノート [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` は `display: contents` を持つ `<div>` をレンダリングし、CSS変数をインライン `style` 値として設定します。`useSolar()` はこれらの変数を更新するセッターを返します。
+
+### Svelte
+
+プロバイダーのプロップは `$bindable()` です。双方向バインディングにより外部状態からプロバイダーを駆動できます。
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` はシグナルベース入力を持つスタンドアロン コンポーネントです。値を Angular の `signal` として保持する `SolarService` を注入します。`useSolar()` 関数は同じ `SolarService` インスタンスを返します。
+
+### React Native
+
+React Native には CSS変数がありません。`SolarProvider` は React Context と `useState` を使います。値は `prop → context → default` の順に解決されます。カスケード モデルは適用されません。各アイコンは最も近い祖先プロバイダーから明示的に値を読み取ります。

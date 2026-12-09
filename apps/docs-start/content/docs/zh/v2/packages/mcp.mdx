@@ -1,0 +1,26 @@
+---
+title: MCP
+description: Solar Icons MCP 服务器，向兼容 MCP 的客户端提供搜索、获取、列表、信息和概览工具。
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## 工具
+
+该服务器通过模型上下文协议（Model Context Protocol）提供 `solar_*` 工具，用于搜索、获取、列表、信息和概览。所有工具都以 `@solar-icons/static` 为数据源，因此除了 `npx` 安装外无需网络。
+
+完整工具参考见 [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp)。

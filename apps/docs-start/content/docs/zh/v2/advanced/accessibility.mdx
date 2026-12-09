@@ -1,0 +1,81 @@
+---
+title: 无障碍
+description: ARIA 属性、替代文本，以及 Solar Icons 默认的无障碍处理方式。
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons 以合理默认值渲染 `<svg>` 元素，并提供属性以便完全控制。
+
+## 默认行为 [#default-behavior]
+
+每个图标**默认是装饰性的**。如果你不传入无障碍标签，SVG 会以 `aria-hidden="true"` 渲染。屏幕阅读器会跳过它。
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+这符合 [WAI-ARIA 建议](https://www.w3.org/WAI/tutorials/images/decorative/)关于装饰性图像的做法。
+
+## 提供标签 [#providing-a-label]
+
+传入 `alt` 可将图标变成有意义的元素。SVG 会获得 `<title>` 子元素并移除 `aria-hidden`。
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+屏幕阅读器会朗读 “Add to favorites, image”。
+
+### 附加属性 [#additional-attributes]
+
+使用 `aria-label` 或 `title` 进行更精细的控制。两者都会阻止 `aria-hidden`：
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## 颜色对比度 [#color-contrast]
+
+图标通过 CSS 级联继承颜色。默认使用 `currentColor`，即图标与周围文本颜色一致。对文本使用标准 CSS 颜色对比技术即可，图标会随之适配。
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+使用 `color` 属性设置显式颜色时，请检查相对于背景的对比度：
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## 焦点与交互 [#focus-and-interaction]
+
+图标默认不可聚焦。它们会透传你附加的任何事件处理程序：
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+对于充当交互元素的图标，请用语义化按钮包裹：
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG 属性 [#svg-attributes]
+
+每个图标都接受标准 SVG 属性（`className`、`style`、`onClick`、`onFocus` 等）。这些属性透传到 `<svg>` 元素。需要额外的 ARIA 或样式时可使用它们。

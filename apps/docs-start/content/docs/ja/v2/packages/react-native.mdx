@@ -1,0 +1,130 @@
+---
+title: React Native
+description: React Native 0.72+ 向けの React Context ベースの SolarProvider、デュオトーン、線幅。react-native-svg が必要です。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` は peer 依存関係です。プロジェクトでまだ使っていない場合は手動でインストールしてください。
+
+`react-native-svg` の `<Svg>` を描画します。CSS 変数はありません。値は JavaScript で解決されます。
+
+## インポートパターン [#import-patterns]
+
+```jsx
+// スタイルごと（名前にはスタイル接尾辞なし）
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// 単一アイコン
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// トップレベル（名前にはスタイル接尾辞あり）
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## 基本的な使い方 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <Heartアイコンの色="#ef4444" size={32} />
+}
+```
+
+`size` は常に数値です（ピクセル単位）。
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <Heartアイコンの色="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 線幅 [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+React Context を使います。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop | フォールバック | 説明 |
+| ------------------ | ---------------- | ----------------------- |
+| `color`            | `'currentColor'` | アイコンの色              |
+| `size`             | `24`             | ピクセル単位のサイズ（数値） |
+| `strokeWidth`      | `1.5`            | 線幅            |
+| `secondaryColor`   | `'currentColor'` | デュオトーンのアクセント色    |
+| `secondaryOpacity` | `0.5`            | デュオトーンのアクセント不透明度  |
+
+プロバイダーはデフォルトを設定しません。プロバイダーも prop も指定されていない場合、アイコンはこれらの値にフォールバックします。
+
+## useSolar
+
+`<SolarProvider>` の内部で呼び出す必要があります。
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## アイコンの props [#icon-props]
+
+| Prop | 型 | フォールバック | 説明 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------------- |
+| `color`            | `string`           | `currentColor` | アイコンの色                                                                  |
+| `size`             | `number`           | `24`           | ピクセル単位のサイズ（数値のみ）                                                |
+| `strokeWidth`      | `number \| string` | `1.5`          | 線幅                                                                |
+| `secondaryColor`   | `string`           | `currentColor` | デュオトーンのアクセント色                                                        |
+| `secondaryOpacity` | `number`           | `0.5`          | デュオトーンのアクセント不透明度                                                      |
+| `isolated`         | `boolean`          | `false`        | プロバイダーを無視します                                                            |
+| `alt`              | `string`           | —              | アクセシビリティラベルです。SVG の `accessible` と `accessibilityLabel` にマッピングされます |
+
+prop を省略すると `SolarProvider` の値にフォールバックし、次に上記のフォールバック値にフォールバックします。
+
+## Web 版 React との違い [#differences-from-web-react]
+
+- CSS 変数はありません。解決順序は `prop → context → default` です。
+- `size` は数値のみです（ピクセル単位）。
+- `react-native-svg` の `<Svg>` を描画します。
+
+## CSS クラス [#css-classes]
+
+React Native は CSS クラスを使いません。スタイリングは props（`color`、`size`、`strokeWidth`）と `SolarProvider` のコンテキストで行います。
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/react-native` は ESM のみに対応します。

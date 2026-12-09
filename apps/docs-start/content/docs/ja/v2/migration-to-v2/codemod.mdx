@@ -1,0 +1,117 @@
+---
+title: V2 Codemod
+description: Solar Icons v1 から v2 への保守的なソース移行をプレビューして適用します。
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod` はプロジェクトを v1 から v2 へ移行するのに役立ちます。決定的なインポートとコンポーネント名を書き換え、手動の判断が必要なパターンを報告します。これは移行を助けるものであり、すべてのアプリケーションが完全に移行できることを保証するものではありません。
+
+<Callout type="warn" title="移行の差分を確認">
+    codemod はアプリケーションが正しく動作することを証明できません。クリーンなワーキングツリーから実行し、差分を確認した後で、型チェック、テスト、本番ビルドを実行してください。
+</Callout>
+
+## プロジェクトを移行する [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### 移行をプレビューする
+
+        プロジェクトのルートから codemod を実行します。初回は読み取り専用で、変更対象のファイルとすべての診断を出力します。
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### 確認した変更を適用する
+
+        プレビューを確認した後でのみ `--write` を追加します。先に作業をコミットまたはスタッシュしておくと、生成された差分を確認しやすくなります。
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### v2 をインストールして検証する
+
+        v2 の依存関係をインストールし、`@solar-icons/react-perf` のように v2 に存在しないパッケージを削除して、プロジェクトのチェックを実行します。
+    </Step>
+
+</Steps>
+
+このコマンドはアプリケーションのソースファイルをスキャンし、`node_modules`、`dist`、`.git` などの生成フォルダと依存関係を無視します。
+
+## インタラクティブアシスタントを使用する [#use-the-interactive-assistant]
+
+手動で移行する場合は、アシスタントにプロジェクトを検出させ、選択を案内させます。そのフレームワークが存在する場合にのみ React または Vue の戦略を尋ね、ファイルへの書き込み前に確認を求めます。
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+スクリプトと CI では代わりに引数を使用します。位置ディレクトリは任意で、既存スクリプト向けに `--cwd` が引き続き利用でき、`--json` は機械可読レポートを書き込みます。
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## 移行モードを選ぶ [#choose-the-migration-mode]
+
+React と Vue の v1 コンポーネントは、スタイルごとの v2 インポートにも、動的な v2 インポートにもできます。
+
+- `--react-v1-mode static` がデフォルトです。リテラルの `weight` 値がスタイルごとのインポートになり、そのスタイルのみがバンドルに残ります。
+- `--react-v1-mode dynamic` は動的アイコンコンポーネントとその `weight` プロップを保持します。スタイルが実際にランタイムで変わる場合にこれを選んでください。
+- `--vue-v1-mode static` と `--vue-v1-mode dynamic` は Vue 向けの同じ選択肢を提供します。
+
+たとえば、静的な React 移行では次が：
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+次のようになります：
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## 移行できるもの [#what-it-can-migrate]
+
+codemod には React、React-Perf、React Native、Vue、Nuxt、Svelte、Solid、Angular 向けのアダプタがあります。既知のアイコン名変更、一般的な v1 インポートパス、React-Perf パッケージの統合、Nuxt の `namePrefix` 設定、インラインテンプレートと解決可能な外部テンプレート内の決定的な Angular セレクタを処理します。
+
+`package.json` 内の対応する v1 パッケージ範囲も更新します。その後 v2 パッケージをインストールし、`@solar-icons/react-perf` のように v2 に存在しないパッケージを削除してください。
+
+## すべての診断を確認する [#review-every-diagnostic]
+
+一部の v1 パターンには安全な v2 の等価物が 1 つだけではありません。codemod はそれらの判断をユーザーに委ね、ファイル、行、列とともに警告を出力します。特に次の点に注意してください：
+
+- 意図したよりはるかに多くのアイコンを含む可能性があるカテゴリインポートと名前空間インポート；
+- v2 の設計が v1 と異なるプロバイダとコンテキスト API；
+- 静的モード使用時のランタイム依存スタイル；
+- 削除された `mirrored` プロップ；
+- コンポーネントソースから解決できない Angular テンプレート。
+
+それらのケースを手動で補完するにはフレームワーク移行ガイドを使用してください。codemod は推測してアプリケーションの動作を静かに変えるより、明確な警告を出すことを意図しています。
+
+## 結果を検証する [#verify-the-result]
+
+codemod が成功してもアプリケーション全体の検証の代わりにはなりません。使用しているプロジェクトでテンプレート、プロバイダ、動的コンポーネントの使用、バンドルサイズを確認してください。
+
+## フレームワークガイド [#framework-guides]
+
+自動処理の後、対応する[移行ガイド](/docs/v2/migration-to-v2)に従ってください。各フレームワークの API 変更と手動手順が記載されています。

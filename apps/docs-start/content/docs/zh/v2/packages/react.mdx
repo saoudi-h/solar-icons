@@ -1,0 +1,168 @@
+---
+title: React
+description: 适用于 React 18+ 的 SolarProvider、useSolar、CSS 变量、双色调和描边宽度。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## 导入方式
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## 基本用法
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## 双色调
+
+BoldDuotone 和 LineDuotone 样式会渲染一条次要强调路径。使用 `secondaryColor` 和 `secondaryOpacity` 控制它。
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 描边宽度
+
+Linear、Broken 和 LineDuotone 图标接受 `strokeWidth`。默认值为 `1.5`。
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+用 `SolarProvider` 包裹你的应用即可设置默认值。图标通过 CSS 级联继承这些值，无需重新渲染。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Provider 会在带有 `display: contents` 的 `<div>` 上设置 CSS 自定义属性。修改值只会更新该包裹元素，图标不会重新渲染。
+
+### Provider 属性
+
+| 属性 | CSS 变量 | 回退值 |
+| ------------------ | --------------------------- | -------------- |
+| `color` | `--solar-color` | `currentColor` |
+| `size` | `--solar-size` | `24px` |
+| `strokeWidth` | `--solar-stroke-width` | `1.5` |
+| `secondaryColor` | `--solar-secondary-color` | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5` |
+
+Provider 本身不设置默认值。当未指定 Provider 或属性时，图标通过 CSS 回退到这些值。
+
+## useSolar
+
+从任意后代组件访问和修改 Provider 的值。必须在 `<SolarProvider>` 内调用。
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color}</button>
+}
+```
+
+## 图标属性
+
+每个图标都接受这些属性以及标准 SVG 属性（`ref`、`className`、`style` 等）。
+
+| 属性 | 类型 | 说明 |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color` | `string` | 图标颜色。覆盖 Provider 的值。 |
+| `size` | `string \| number` | 宽度和高度。数字会被转换为 `{n}px`。 |
+| `strokeWidth` | `string \| number` | Linear/Broken/LineDuotone 的描边宽度。 |
+| `secondaryColor` | `string` | 双色调强调色。 |
+| `secondaryOpacity` | `number` | 双色调强调色不透明度（0–1）。 |
+| `isolated` | `boolean` | 忽略 Provider。使用 `24px`、`currentColor`、`1.5`。 |
+| `alt` | `string` | 无障碍标签。在 SVG 中渲染 `<title>`。 |
+
+## 动态图标
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+`weight` 属性接受 `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`。
+
+## CSS 变量
+
+图标通过 CSS 自定义属性解析样式。
+
+| 变量 | 作用 |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color` | 填充和描边颜色 |
+| `--solar-size` | 宽度和高度 |
+| `--solar-stroke-width` | Linear/Broken/LineDuotone 的描边宽度 |
+| `--solar-secondary-color` | 双色调样式的次要颜色 |
+| `--solar-secondary-opacity` | 双色调样式的次要不透明度 |
+
+## CSS 类
+
+每个图标都会渲染两个类：
+
+| 类 | 说明 |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar` | 出现在每个图标上。用于全局样式。 |
+| `solar-{name}-{style}` | 特定于图标和样式（例如 `solar-heart-bold`）。 |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## 仅支持 ESM
+
+`@solar-icons/react` 仅支持 ESM。`require()` 无法使用。请使用 `import` 语法或 `await import()`。所有 V2 包都遵循此约定。

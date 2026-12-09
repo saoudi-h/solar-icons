@@ -1,0 +1,58 @@
+---
+title: Rails
+description: solar_icon ヘルパーで Ruby on Rails のビューから使う Solar Icons。
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Ruby 3.1 以上と Rails 7 以上が必要です。railtie がすべてのビューとメールテンプレートにヘルパーを含むため、初期化処理は不要です。
+
+## 使い方 [#usage]
+
+ヘルパーはネットワークも JavaScript も使わずに SVG を埋め込みます。
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+オプション：
+
+- `weight:` `linear`（デフォルト）、`broken`、`line-duotone`、`outline`、`bold`、`bold-duotone` のいずれか
+- `size:` `width` と `height` を同時に設定します
+- `stroke_width:` Linear、Broken、LineDuotone アイコンの線幅を上書きします
+- `secondary_color:` と `secondary_opacity:`（0 から 1）は、2 つのデュオトーンスタイルのアクセントレイヤーを設定します
+- `alt:` アクセシブルな `<title>` を描画し、デフォルトの `aria-hidden` を取り除きます
+- 追加のキーワードは SVG 属性になります（`style:`、`class:` など）。`class:` は設定済みのデフォルトと結合されます
+
+不明な名前や重みは、壊れた出力を描画せずに例外を発生させます。
+
+## 検索用定数 [#lookup-constants]
+
+生成された定数により、カタログと 6 つの重みをエディターで見つけやすくなり、タイプミスは `NameError` として現れます。
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` は、名前文字列や重み文字列を受け付ける場所ならどこでもこれらの定数を受け付けます。アイコン定数は自動読み込みされるため、文字列だけを渡すアプリがそれらを読み込むことはありません。実行時に列挙するには `SolarIcons.icon_names(style)` を使います。
+
+## 設定
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+リリース履歴は [`solar_icons`](https://rubygems.org/gems/solar_icons) を参照してください。

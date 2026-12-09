@@ -1,0 +1,172 @@
+---
+title: SolidJS
+description: 适用于 Solid 2（@solar-icons/solid-v2）和 Solid 1（@solar-icons/solid）的 SolarProvider、useSolar、CSS 变量、双色调和描边宽度。
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+需要 `solid-js` 和 `@solidjs/web` `^2.0.0`，以及 Solid 2 JSX 构建（`@solidjs/vite-plugin` 3 或 `unplugin-solid` 3，并在 `tsconfig.json` 中设置 `"jsxImportSource": "@solidjs/web"`）。
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+需要 `solid-js` `^1.6.0`。
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `@solar-icons/solid-v2` 中的 `v2` 指的是 **Solid 主版本**，而不是 Solar Icons
+    主版本。`@solar-icons/solid-v2` 和 `@solar-icons/solid` 共享相同的 Solar Icons
+    v2 API：导入路径、组件名称、属性、CSS 变量和 CSS 类完全相同。
+</Callout>
+
+## 导入方式
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## 基本用法
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## 双色调
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 描边宽度
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+内部使用 Solid signals。
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+返回 Solid 的 `Accessor`。必须在 `<SolarProvider>` 内调用。
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color()}</button>
+}
+```
+
+## 图标属性
+
+| 属性 | 类型 | 说明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 图标颜色             |
+| `size`             | `string \| number` | 宽度和高度       |
+| `strokeWidth`      | `string \| number` | 描边宽度           |
+| `secondaryColor`   | `string`           | 双色调强调色   |
+| `secondaryOpacity` | `number`           | 双色调强调色不透明度 |
+| `isolated`         | `boolean`          | 忽略 Provider       |
+| `alt`              | `string`           | 无障碍标签    |
+
+所有标准 SVG 属性都会透传。
+
+## CSS 变量
+
+与 [React](/docs/v2/packages/react#css-variables) 相同。
+
+## CSS 类
+
+每个图标都会渲染类 `solar` 和 `solar-{name}-{style}`。见 [React 页面](/docs/v2/packages/react#css-classes)。
+
+## 仅支持 ESM
+
+`@solar-icons/solid-v2` 和 `@solar-icons/solid` 均仅支持 ESM。`require()` 无法使用。
+
+## Solid 2 与 Solid 1 对比
+
+Solid 1 和 Solid 2 在编译器输出、运行时（`solid-js/web` 变为 `@solidjs/web`）、响应式规则和 JSX 类型上有所不同。单一构建无法兼顾两者的服务器渲染、注水和类型，因此两个包并存。`@solar-icons/solid` 仍在为 Solid 1 积极维护，未被弃用。
+
+| 主题 | `@solar-icons/solid-v2`（Solid 2） | `@solar-icons/solid`（Solid 1） |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------ |
+| 对等依赖 | `solid-js` and `@solidjs/web`, `^2.0.0`                                  | `solid-js` `^1.6.0`            |
+| JSX 类型 | `@solidjs/web` 的 `JSX` | `solid-js` 的 `JSX` |
+| `class` | 字符串、数组或对象（Solid 2 类值） | 字符串 |
+| `useSolar` setters | 与任意 Solid 2 signal 写入一样批量处理：DOM 在下一次刷新时更新 | 立即应用 |
+| 无 Provider | `useSolar()` 抛出 Solid 的上下文错误 | `useSolar()` 抛出错误 |
+
+完整包元数据见 [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) 和 [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid)。

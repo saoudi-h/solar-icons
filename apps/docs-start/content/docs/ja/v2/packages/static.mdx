@@ -1,0 +1,212 @@
+---
+title: Static
+description: JavaScript フレームワークを使わずに Solar Icons を使うための静的 SVG ファイル、SVG スプライト、Node.js ユーティリティ。
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/static
+```
+
+**このパッケージでできること：**
+
+- 生の SVG や SVG スプライトを HTML に直接埋め込む
+- Node.js アプリケーションやサーバーサイドレンダリングで SVG 文字列をインポートする
+- JavaScript フレームワークの依存関係なしに静的サイトやアプリケーションを構築する
+
+このパッケージには Solar Icons の次の実装が含まれます。
+
+- 個別の SVG ファイル
+- SVG スプライト
+- SVG 文字列をエクスポートする JavaScript ライブラリ
+- JSON メタデータ
+
+## SVG スプライト [#svg-sprite]
+
+このパッケージには、すべてのアイコンを含むあらかじめ構築されたスプライトが含まれます。シンボルの名前は `{kebab-name}-{style}` です（例：`heart-bold`）。スプライトは外部シンボルファイルです。ページにインラインで配置し、`<use>` でシンボルを参照します。
+
+#### スプライトの基本的な使い方： [#basic-sprite-usage]
+
+```html
+<!-- スプライトをページのどこかにインライン配置し、シンボルを参照します -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script>
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### CDN を使う [#using-a-cdn]
+
+`@solar-icons/static` は npm で公開されているため、jsDelivr や unpkg のような CDN から個別の SVG やスプライトを直接読み込めます。
+
+```html
+<!-- <img> で個別の SVG を読み込む -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- <figure> で個別の SVG を読み込む -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Solar のハートアイコン</figcaption>
+</figure>
+```
+
+`<img>` は外部スプライト内のシンボルを参照できません。シンボルには上記のインラインの `<svg><use>` パターンを使ってください。
+
+#### CSS ヘルパークラスでインライン配置 [#inline-with-css-helper-class]
+
+必要であれば、基本の SVG プロパティを CSS で保持することもできます。標準の SVG プロパティとは異なり、Solar Icons は特にデュオトーンスタイルにおいて、描画を制御するために特定の CSS 変数に依存します。
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* デフォルト変数 */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* Linear、Broken、LineDuotone 向け */
+        --solar-stroke-width: 1.5;
+
+        /* デュオトーンスタイル向け */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- CSS ヘルパークラスとアイコン固有のクラスを併用します -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- ここにスプライトを注入します -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // Vite のようなバンドラーでは、生の SVG 文字列をインポートします
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## 文字列としての SVG ファイル [#svg-file-as-string]
+
+SVG を文字列としてインポートします（テンプレート化など）。Node.js や Vite、Webpack のようなバンドラーで使えます。
+
+```js
+// アイコンごとのインポート：スタイルはパスで指定し、エクスポートはスタイル接尾辞を保持します
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// トップレベルのインポート：エクスポート名は同じです
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+生の `.svg` ファイル自体はパッケージからインポートできません（エクスポートされたサブパスのみ解決されます）。SVG ファイルを直接埋め込むには、上記のように `<img>` で CDN URL を使ってください。
+
+## Node.js
+
+Node.js プロジェクトでは Solar Icons を SVG 文字列として直接インポートできます。`@solar-icons/static` は ESM のみに対応するパッケージです。
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// 解決を軽くするためのアイコンごとのインポート
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    すべてのアイコンのエクスポート名は PascalCase で、スタイル接尾辞を含みます（例：`HeartBoldIcon`、`HeartLinearIcon`）。トップレベルからインポートしても、スタイルのサブパスからインポートしても同じです。
+</Callout>
+
+#### Node.js の例 [#example-with-nodejs]
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>こちらが Solar アイコンです：</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## メタデータとコレクション [#metadata--collections]
+
+アイコンのピッカーを構築する場合や検索可能な一覧が必要な場合は、メタデータの JSON ファイルをインポートできます。
+
+```ts
+// タグとカテゴリを含む完全なメタデータ
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// アイコン名とスタイルの一覧のみ
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

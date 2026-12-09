@@ -1,0 +1,99 @@
+---
+title: 'Solar Icons：从 Figma 到网页和移动端'
+description: 探索一个持续维护的图标家族，覆盖设计文件、网页框架、服务端渲染视图和移动应用。
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+选择图标库不只是为工具栏找几个符号。设计师需要可编辑的源文件。开发者需要适合其应用的包。双方都需要找到相同的主题，并就外观达成一致。
+
+Solar Icons 将 480 Design 的 Solar 图稿带入一个持续维护的库，包含 6 种视觉样式、图标浏览器、一个 Figma 文件，以及面向网页、服务端渲染和移动应用的包。本指南介绍这些入口，以便你根据自己要构建的界面来评估这个库。
+
+## 对比整个视觉家族
+
+Solar 提供 Linear、Outline、Broken、Bold、LineDuotone 和 BoldDuotone。下面的样本以每种样式展示同一主题，让几何形状和视觉重量的差异一目了然。
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Linear、Outline、Broken、Bold、LineDuotone 和 BoldDuotone 中的 Solar 行星图标。"
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear 使用开放描边。Bold 填充更多形状。双色调处理引入了次级不透明度层级。这些选择让团队可以在视觉需求不同的界面中使用同一图标家族。
+
+请根据你自己产品中的一小份清单来选择处理方式。设置界面可能需要 `user-circle`、`bell`、`shield-check`、`wallet` 和 `monitor`。把这些主题放在一起查找，然后在你打算发布的尺寸下，放在标签旁检查。对于“外观”，显示器暗示显示偏好；而月亮则暗示更狭窄的深色模式控件。
+
+你不需要在同一个界面中使用全部 6 种样式。先选一个默认样式，当另一种处理能承担明确角色时再引入。样本有助于对比图形；最终判断是否合适的地方，是你正在构建的界面。
+
+## 使用持续维护的 Figma 文件
+
+[Solar Figma 库](/docs/v2/figma-library)将各样式并排放置，并提供可通过实例在你的副本中使用的主组件。局部变量控制图标颜色、实时描边宽度和双色调不透明度。
+
+Linear、Broken 和 LineDuotone 保留可编辑描边。Outline、Bold 和 BoldDuotone 使用填充几何形状，因此增大描边宽度对这些形状的作用方式不同。选择 Bold 意味着选择另一种图形，而不是把 Linear 版本加粗。
+
+交接时保留图标名称和样式。例如，BoldDuotone 中的 `shield-check` 同时标识了主题和处理方式。开发者随后可以在包文档中找到该组合。
+
+Community 副本是一份快照：它不会自动接收更新。需要当前库时，请回到已发布文件。
+
+## 为你的应用选择集成方式
+
+Solar 提供各框架的包，而不是要求每个项目都使用 React 层。正确的起点取决于界面在哪里渲染。
+
+对于 React 应用，各样式有自己的导入路径：
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[React 指南](/docs/v2/packages/react)涵盖共享默认值、颜色、描边控制和可访问标签。还有 Vue、Nuxt、Svelte、Solid、Angular 和 React Native 的专门指南。
+
+对于 Laravel 视图，通过 Composer 安装 `solar-icons/blade`。Blade Icons 组件会渲染内联 SVG：
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+对于 Rails 视图，`solar_icons` gem 提供了一个辅助方法：
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+这些服务端渲染集成将图稿嵌入页面中；你不需要为这些视图引入 JavaScript 图标渲染器。安装、尺寸和配置请遵循 [Blade](/docs/v2/packages/blade) 或 [Rails](/docs/v2/packages/rails) 指南。
+
+Flutter 应用可以使用 [`flutter_solar_icons`](/docs/v2/packages/flutter)。Blazor 应用可以使用 [`SolarIcons.Blazor`](/docs/v2/packages/blazor)。无框架用法可使用[静态包](/docs/v2/packages/static)，它提供 SVG 资源和精灵图。
+
+这些集成中的图稿同属一个家族。API 则遵循各自的生态系统：React 属性、Rails 辅助选项和 Flutter 组件参数不可互换。请查阅目标平台指南，不要靠猜测翻译示例。
+
+## 采用前先检查是否合适
+
+使用你自己产品中的一小份清单。包含导航、几个操作，以及无法用通用符号替代的领域特定主题。在计划发布的尺寸下把它们放在一起比较。符号含义可能有歧义时，保留可见标签。
+
+然后检查你将使用的集成。确认图标名称、样式，以及设计需要的任何定制。可调描边与基于描边的样式相关；双色调则引入自己的颜色和不透明度选择。测试这一小份集合，比单看目录数量更能为采用该库提供具体依据。
+
+Solar 对原始图稿致谢 [480 Design](https://www.figma.com/community/file/1166831539721848736)。这些图标和修正保留 CC BY 4.0；新增的原创内容和包代码使用 MIT。决定如何在项目中使用和署名这些资源时，请阅读[许可指南](/docs/v2/community/license)。
+
+[探索 Solar Icons，为你的界面找到所需主题。](/icons)

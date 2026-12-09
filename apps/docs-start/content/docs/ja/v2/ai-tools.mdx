@@ -1,0 +1,107 @@
+---
+title: AI ツール
+description: ターミナル、MCPクライアント、コーディング エージェントから Solar Icons を検索、確認、利用します。
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons は、開発者とコーディング エージェントの両方にローカル ツールを提供します。CLI と MCP サーバーは同じ静的カタログを使っているため、アイコン名、スタイル、フレームワーク別のスニペットがパッケージと一致した状態に保たれます。
+
+## CLI
+
+`@solar-icons/cli` を使うと、カタログの検索、アイコンの確認、インポートや SVG の生成、利用可能なカテゴリとスタイルの一覧表示ができます。
+
+開発用依存関係としてインストールします。
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+プロジェクトに追加せずに実行することもできます。
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+便利なコマンドは次のとおりです。
+
+| コマンド          | 目的                                                      |
+| ---------------- | ------------------------------------------------------------ |
+| `search <query>` | 名前、タグ、カテゴリでアイコンを探します。                       |
+| `get <name>`     | アイコンのインポート スニペットと SVG 出力を取得します。                   |
+| `list`           | アイコンを一覧表示します。カテゴリやスタイルで絞り込むこともできます。        |
+| `info <name>`    | アイコンのメタデータとインポート パスを表示します。                  |
+| `categories`     | カタログのすべてのカテゴリを一覧表示します。                                 |
+| `styles`         | 利用可能な6つのスタイルとプロバイダー トークンを一覧表示します。           |
+| `overview`       | カタログ、パッケージ、Figma、ドキュメントの情報を表示します。 |
+
+`--framework` を渡すとフレームワーク別のスニペットを取得でき、`--json` を付けると機械可読な出力を得られます。
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+カタログは `@solar-icons/static` からローカルに読み込まれます。パッケージがインストールされていれば、検索に API キーやネットワーク リクエストは不要です。
+
+## MCP
+
+AI クライアントが Model Context Protocol に対応している場合は `@solar-icons/mcp` を使います。サーバーは標準入出力で通信し、Web サービスを起動せずにカタログを公開します。
+
+このサーバーを MCP クライアントの設定に追加します。
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+サーバーが公開するツールは次のとおりです。
+
+| ツール                    | 目的                                                        |
+| ----------------------- | -------------------------------------------------------------- |
+| `solar_search_icons`    | 名前、タグ、カテゴリで検索します。                             |
+| `solar_get_icon`        | 1つのアイコンについてインポート スニペット、CDN URL、SVG を返します。       |
+| `solar_list_icons`      | アイコンを一覧表示します。カテゴリで絞り込むこともできます。                   |
+| `solar_info_icon`       | メタデータとすべてのフレームワークのインポート パスを表示します。                  |
+| `solar_overview`        | カタログ、パッケージ、Figma、ドキュメントの情報を返します。 |
+| `solar_list_categories` | カタログの37カテゴリを一覧表示します。                                |
+| `solar_list_styles`     | 6つのスタイルとプロバイダー トークンを一覧表示します。                       |
+
+ローカルの MCP 環境をテストするときは、サーバーを直接実行します。
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+プロセスは MCP メッセージ以外では標準出力に何も出力しません。ツールを呼び出すには MCP インスペクターかクライアントを使います。
+
+## スキル [#skills]
+
+コーディング エージェント環境に Solar Icons スキルをインストールします。
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+このスキルはエージェントに次のことを教えます。
+
+- フレームワークを検出し、対応する Solar Icons パッケージを選ぶこと。
+- アイコン名を推測せず、`npx @solar-icons/cli` でカタログを検索すること。
+- 静的スタイル インポートと動的スタイル インポートのどちらかを選択すること。
+- CSS変数、`SolarProvider`、デュオトーン プロップ、線幅を正しく使うこと。
+- インポートや移行で詳しい情報が必要なときに、フレームワーク別のリファレンスを読み込むこと。
+
+ソースとインストールの詳細は [skills.sh](https://skills.sh/saoudi-h/solar-icons) で確認できます。
+
+## v2 への移行 [#migrate-to-v2]
+
+既存の v1 プロジェクトでは、フレームワーク移行ガイドの前に [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod) を使います。決定的な変更をプレビューでき、対話モードと JSON モードに対応し、手動判断がまだ必要なケースをレポートします。

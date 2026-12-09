@@ -1,0 +1,173 @@
+---
+title: Solar Icons で React の一貫したアイコンシステムを構築する方法
+description: スタイル固有のインポート、共有のデフォルト、アクセシブルな SVG ラベルを使って、React インターフェイス全体でアイコンの動作を予測可能に保ちます。
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+アイコンシステムは、各コンポーネントが独自に判断を下し始めると、ずれていきます。あるボタンは 16px のアイコンを表示し、別のボタンは 20px を使います。3つ目は、インポートが便利だったという理由で別のスタイルを選ぶかもしれません。色は CSS、ハードコードされた props、継承されたテキストスタイルの混在から来ます。
+
+Solar Icons は、React アプリケーションに、これらの判断のための小さな境界セットを提供します。インポートパスで視覚スタイルを選択し、`SolarProvider` で共有のデフォルトを設定し、コンポーネントで異なる値が必要な場合にのみ個別のアイコンを上書きします。
+
+この記事では、現在の `@solar-icons/react` API でそのセットアップを順に説明します。
+
+## React パッケージをインストールする [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+このパッケージには、6つのスタイルで 1,692 個の異なるアイコンが含まれています。各スタイルには独自のインポートパスがあるため、インポートから、コンポーネントがどの視覚処理を使用しているかが分かります。
+
+## インポートパスでスタイルを選択する [#choose-the-style-in-the-import-path]
+
+スタイル固有のインポートから始めます。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+同じアイコン名は、他のスタイルパスにも存在します。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+このインポート規則により、スタイル選択が呼び出し側で目に見える形に保たれます。また、パッケージがツリーシェイク可能なスタイル固有のエントリポイントを公開できるようになります。
+
+1つのアイコンをより狭いモジュールパス経由でインポートしたい場合は、アイコン名をケバブケースで使用します。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+コンポーネント名はどちらの形式でも `Icon` サフィックスを保持します。スタイルはコンポーネント名ではなくパスに置かれます。
+
+## アプリケーション全体のデフォルトを一度だけ設定する [#set-application-wide-defaults-once]
+
+アプリケーションの既定の視覚言語が決まったら、一般的な値をアイコンシステムの境界で設定します。
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` は `display: contents` を持つラッパーに CSS カスタムプロパティを書き込みます。その下にあるアイコンは、通常の CSS カスケードを通じてこれらの値を読み取ります。プロバイダーは、色、サイズ、ストローク幅、およびデュオトーンスタイルで使用される第2の色と不透明度を制御します。
+
+プロバイダーはデフォルトを設定します。アイコン上の明示的な prop が優先されます。
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+1つ目のアイコンはプロバイダーの値を読み取ります。2つ目のアイコンは、ツリー全体のデフォルトを変更することなく、独自の色とサイズを使用します。
+
+## スタイルに合うストローク戦略を選ぶ [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons は、設定可能なストロークを使用するスタイルに対して `strokeWidth` を公開しています。
+
+| スタイル | ストローク幅 | デュオトーンの制御 |
+| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`、`Broken`、`LineDuotone` | `strokeWidth`（デフォルトは `1.5`） | `LineDuotone` は `secondaryColor` と `secondaryOpacity` も受け付けます |
+| `Bold`、`Outline`、`BoldDuotone` | スタイル固有のジオメトリを使用 | `BoldDuotone` は `secondaryColor` と `secondaryOpacity` を受け付けます |
+
+この区別は、デザインシステムが密度を変更するときに重要です。より太い線形アイコンは異なるストローク幅を使用できますが、`Linear` から `Bold` への切り替えは、同じストローク設定を適用するのではなく、アセットのジオメトリを変更します。
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+値がインターフェイス全体に属するときはプロバイダーを使用してください。値が1つのコンポーネントに属するときはアイコンの prop を使用してください。この使い分けにより、例外はデザインレビュー時に見つけやすくなります。
+
+## コンポーネントで CSS 継承を活用する [#make-css-inheritance-work-for-the-component]
+
+Solar アイコンは、色の prop もプロバイダーの値も存在しない場合、`currentColor` をデフォルトとします。これにより、テキスト、リンク、すでに色が定義されたコントロールの中に自然に溶け込みます。
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+明示的な `size` により、アイコンは `1em` を通じて周囲のテキストサイズに結び付いたままになります。`"1rem"` や `"20px"` のような任意の CSS 長さを使用でき、数値はピクセル値になります。
+
+1つのアイコンが祖先の `SolarProvider` の値を無視しなければならない場合は、`isolated` を渡します。その場合、コンポーネントは色に `currentColor` を使用し、サイズとストローク幅には `24px` と `1.5` のハードコードされたデフォルトを使用します。これは、共有のアイコンテーマからの意図的な脱出に使用し、通常のコンポーネントレベルの props の代替としては使用しないでください。
+
+## アクセシビリティを適切なレイヤーで処理する [#handle-accessibility-at-the-right-layer]
+
+Solar アイコンコンポーネントは、デフォルトで装飾用です。`alt`、`aria-label`、`title` を省略すると、コンポーネントは SVG に `aria-hidden="true"` を追加します。
+
+これは、ラベル付きボタンの中のアイコンに適した動作です。
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+アイコン自体が意味を持つ場合は、ラベルを付けます。
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+`alt` prop は SVG の内側に `<title>` 要素を追加し、装飾用の `aria-hidden` 属性を防ぎます。インタラクティブな動作については、アクションを `button` や `a` のような意味的な要素に置いてください。アイコンはそのコントロールを置き換えるのではなく、サポートすべきです。
+
+## 少数のルールは多数の例外より遠くまでスケールする [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+React のアイコンシステムは、3つのルールで予測可能に保てます。
+
+1. スタイル固有のパスから視覚スタイルをインポートします。
+2. 共有の色、サイズ、ストロークのデフォルトをアプリケーションの境界で設定します。
+3. コンポーネントが実際に異なる理由を持つ場合にのみ、ローカルな prop を追加します。
+
+Solar Icons は6つのスタイルで 1,692 個のアイコンを提供し、他のフレームワークやフレームワークなしでの使用向けのパッケージも提供します。スタイル選択と共有デフォルトの分離により、インターフェイスが成長しても、チームは安定した出発点を得られます。
+
+完全な API については [React パッケージガイド](/docs/v2/packages/react) を読み、インポートを選択する前にスタイルを比較するには [アイコンカタログを閲覧](/icons) してください。

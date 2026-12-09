@@ -1,0 +1,129 @@
+---
+title: Vue 移行
+description: "@solar-icons/vue から v2 への移行。デフォルトではスタイル別のインポートパス、ランタイムでスタイルを切り替える場合は動的パスを選択してください。"
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 ではパッケージが 2 つのインポートパスに分割されます。用途に合った方を選択してください。
+
+- **スタイル別パス**（デフォルト）：1 コンポーネントに 1 スタイルで、インポートレベルで tree-shaking できます。ほとんどのアプリではこちらを使用してください。
+- **動的パス**：6 スタイルすべてをまとめ、`weight` で切り替える単一のコンポーネントです。ランタイムでスタイルを切り替えるときだけ使用してください。
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、プレビューモードで決定的な Vue のインポートとテンプレートを移行できます。推奨されるスタイル別の出力には `--vue-v1-mode static` を、コンポーネントのスタイルがランタイムで変わる場合は `dynamic` を使用してください。プロバイダや報告された手動変更への対応はこのガイドで行ってください。
+
+## インポートパス [#import-paths]
+
+スタイル用ディレクトリは kebab-case です。
+
+**変更前（v2 より前）：**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**変更後（推奨 — スタイル別）：**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**変更後（ランタイム切り替え専用 — 動的）：**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+トップレベルの barrel からは曖昧さのない名前がエクスポートされます：
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## コンポーネントの命名 [#component-naming]
+
+スタイルがインポートパスに含まれている場合、名前からスタイルサフィックスが外れ、`Icon` サフィックスが付きます（`Home` → `HomeIcon`）。命名ルールの詳細は [React 移行](/docs/v2/migration-to-v2/react#component-naming) を参照してください。個別のアイコン名も v2 で変更されています。[アイコン名の変更ページ](/docs/v2/migration-to-v2/icon-renames) を参照してください。
+
+## カテゴリインポートの削除 [#category-imports-removed]
+
+```js
+// 変更前 — カテゴリ全体をインポート
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**変更後（推奨 — スタイル別）：**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**変更後（ランタイム切り替え専用 — 動的）：**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## `weight` プロップの削除 [#weight-prop-removed]
+
+v2 より前の単一パッケージでは、1 コンポーネントに 6 スタイルがまとめられ、`weight` で切り替えていました。v2 ではスタイル別パスから `weight` が削除されます。動的パスでは維持されます。
+
+**変更前：**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**変更後（推奨 — スタイル別、`weight` なし）：**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**変更後（ランタイム切り替え専用 — 動的、`weight` を維持）：**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## `mirrored` プロップの削除 [#mirrored-prop-removed]
+
+代わりに CSS の `scaleX(-1)` を使用してください。
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue テンプレートのプロップは kebab-case を使用します：`stroke-width`、`secondary-color`、`secondary-opacity`。
+
+## Duotone とストローク幅 [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

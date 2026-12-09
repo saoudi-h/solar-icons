@@ -1,0 +1,40 @@
+---
+title: 选择包
+description: 比较标准版与性能优化版的 Solar 图标包。
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+某些框架包有两种变体：**标准版**和**性能版**（`-perf`）。
+
+---
+
+## 对比 [#comparison]
+
+| 功能                    | 标准包                              | 性能包（`-perf`）                  |
+| ------------------------- | ----------------------------------- | ---------------------------------- |
+| **动态样式**              | ✅ 支持                             | ❌ 不支持                          |
+| **包体积**                | 更大                                | ✅ 更小                            |
+| **全局配置**              | ✅ 支持                             | ❌ 不支持                          |
+| **主要使用场景**          | 开发、动态样式                      | 生产环境、性能关键型应用           |
+
+---
+
+## 它们如何工作 [#how-they-work]
+
+- **标准包**在每个组件中捆绑全部六种样式。你可以通过 `weight` prop 在运行时切换样式，或使用上下文 provider 全局配置默认值。
+- **性能包**每个组件只包含一种样式（例如 `HomeBold`）。未使用的样式会被 tree-shaking 并从构建中排除。
+
+---
+
+## React 示例 [#react-example]
+
+- `@solar-icons/react`：标准包。每个图标都包含全部样式。支持全局配置。
+- `@solar-icons/react-perf`：性能包。每个图标只包含一种样式，从而减小包体积。
+
+[**@solar-icons/react 文档 →**](/docs/v1/packages/react)  
+[**@solar-icons/react-perf 文档 →**](/docs/v1/packages/react)

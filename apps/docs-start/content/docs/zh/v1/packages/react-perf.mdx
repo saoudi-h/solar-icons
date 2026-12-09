@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: 面向 React 的 Solar 图标，针对最小包体积优化。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+在包体积至关重要的生产构建中使用 `@solar-icons/react-perf`。每个组件只捆绑一种图标样式。
+
+```package-install
+@solar-icons/react-perf
+```
+
+## 功能 [#features]
+
+- **以性能为核心**：每种样式变体都是独立组件（例如 `HomeBold`）。
+- **最小包体积**：tree-shaking 会将所有未使用的样式从构建中移除。
+- **支持 TypeScript**：包含完整的类型定义。
+
+## 用法 [#usage]
+
+使用图标名与粗细组合后的名称导入组件：
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### 按样式路径导入 [#import-by-style-path]
+
+如需更简洁的组件名，请从特定样式的入口导入：
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+除了标准 HTML SVG 属性外，图标组件还接受以下 props：
+
+| Prop       | Type               | 默认值         | 说明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | 设置图标颜色。              |
+| `size`     | `string \| number` | `1em`          | 设置宽度和高度。           |
+| `mirrored` | `boolean`          | `false`        | 当为 `true` 时，水平翻转图标。 |
+| `alt`      | `string`           | `undefined`    | 无障碍标题。                      |

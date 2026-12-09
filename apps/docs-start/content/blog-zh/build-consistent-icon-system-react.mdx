@@ -1,0 +1,173 @@
+---
+title: 如何用 Solar Icons 在 React 中构建一致的图标系统
+description: 使用按样式区分的导入、共享默认值和可访问的 SVG 标签，让 React 界面中的图标表现可预测。
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+当每个组件都自己做决定时，图标系统就会开始偏离。一个按钮渲染 16px 的图标，另一个用 20px。第三个因为导入方便就选了不同的样式。颜色则来自 CSS、硬编码属性和继承的文本样式的混合。
+
+Solar Icons 为 React 应用提供了对这些决定的一组小而明确的边界：在导入路径中选择视觉样式，用 `SolarProvider` 设置共享默认值，只在组件确实需要不同取值时覆盖单个图标。
+
+本文使用当前 `@solar-icons/react` API 讲解这套配置。
+
+## 安装 React 包
+
+```bash
+pnpm add @solar-icons/react
+```
+
+该包包含 6 种样式共 1692 个不同图标。每种样式都有自己的导入路径，因此导入本身就说明了组件使用哪种视觉处理。
+
+## 在导入路径中选择样式
+
+从按样式区分的导入开始：
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+同样的图标名称也存在于其他样式路径中：
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+这种导入约定让样式选择在调用处可见。它还让包可以提供可摇树优化的、按样式区分的入口点。
+
+当你想通过更窄的模块路径导入单个图标时，使用连字符命名的图标名称：
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+两种形式中组件都保留 `Icon` 后缀。样式位于路径中，而不是组件名称中。
+
+## 一次设置全应用的默认值
+
+应用选定默认视觉语言后，在图标系统的边界处设置公共取值：
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` 向一个带有 `display: contents` 的包裹元素写入 CSS 自定义属性。其下方的图标通过正常的 CSS 级联读取这些取值。提供者控制颜色、尺寸、描边宽度，以及双色调样式使用的次色和不透明度。
+
+提供者设置默认值。图标上显式的属性优先：
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+第一个图标读取提供者的取值。第二个图标使用自己的颜色和尺寸，不改变其余组件树的默认值。
+
+## 选择与样式匹配的描边策略
+
+Solar Icons 为使用可配置描边的样式提供了 `strokeWidth`：
+
+| Styles                            | Stroke width                           | Duotone controls                                                   |
+| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`，默认值为 `1.5`           | `LineDuotone` 还接受 `secondaryColor` 和 `secondaryOpacity`        |
+| `Bold`, `Outline`, `BoldDuotone`  | 使用样式自身的几何形状                  | `BoldDuotone` 接受 `secondaryColor` 和 `secondaryOpacity`          |
+
+当设计系统改变密度时，这种区别就很重要。较粗的线性图标可以使用不同的描边宽度，而从 `Linear` 切换到 `Bold` 则改变的是资源几何形状，而不是套用同一个描边设置。
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+当取值属于整个界面时，在提供者中设置。当取值属于单个组件时，使用图标属性。这种划分让例外在设计审查时很容易找到。
+
+## 让 CSS 继承为组件工作
+
+没有颜色属性或提供者取值时，Solar 图标默认使用 `currentColor`。因此它们能自然地融入已经定义了颜色的文本、链接和控件中：
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+显式设置 `size` 后，图标通过 `1em` 与周围文本尺寸保持关联。你可以使用任意 CSS 长度，例如 `"1rem"` 或 `"20px"`，数字则会成为像素值。
+
+如果某个图标必须忽略祖先 `SolarProvider` 的取值，请传入 `isolated`。该组件随后会用 `currentColor` 作为颜色，并用硬编码默认值 `24px` 和 `1.5` 作为尺寸和描边宽度。请将其用于有意脱离共享图标主题，而不要用它代替正常的组件级属性。
+
+## 在正确的层面处理无障碍
+
+Solar 图标组件默认为装饰性。当你省略 `alt`、`aria-label` 和 `title` 时，组件会向 SVG 添加 `aria-hidden="true"`。
+
+对于带标签按钮内的图标，这是正确的行为：
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+当图标本身承载含义时，为它提供标签：
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+`alt` 属性会在 SVG 内部添加一个 `<title>` 元素，并阻止装饰性的 `aria-hidden` 属性。对于交互行为，请将操作放在 `button` 或 `a` 等语义元素上；图标应当支撑该控件，而不是取而代之。
+
+## 一组小规则比大量例外更能扩展
+
+你可以用三条规则让 React 图标系统保持可预测：
+
+1. 从按样式区分的路径导入视觉样式。
+2. 在应用边界设置共享的颜色、尺寸和描边默认值。
+3. 只在组件确有理由不同时添加局部属性。
+
+Solar Icons 在 6 种样式中共提供 1692 个图标，还有面向其他框架和无框架用法的包。随着界面增长，样式选择与共享默认值之间同样的分离能为团队提供稳定的起点。
+
+阅读 [React 包指南](/docs/v2/packages/react) 了解完整 API，或在选择导入前通过[浏览图标目录](/icons)对比样式。

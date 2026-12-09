@@ -1,0 +1,201 @@
+---
+title: Angular
+description: 面向 Angular 17+ 的 SolarProvider、useSolar、CSS 变量、duotone 和描边宽度。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+具有基于信号的输入的独立组件。使用以 `Solar` 为前缀的 PascalCase 组件名称，并在 `<svg>` 上应用属性选择器。
+
+## 导入模式 [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## 静态组件 [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## 描边宽度 [#stroke-width]
+
+Linear、LineDuotone 和 Broken 样式支持 `strokeWidth`：
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+包裹一个子树，通过 CSS 自定义属性共享图标样式：
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| 输入               | CSS 变量                    | 回退值         |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+提供者不设置默认值。未指定提供者或输入时，图标会通过 CSS 回退到这些值。
+
+## useSolar
+
+在 `<solar-provider>` 的**后代**组件中调用 `useSolar()`，即可访问提供者状态。提供者必须是模板中的祖先，而不是子级。
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+使用 `useSolar()` 的组件必须被投影到 `<solar-provider>` 中（由提供者包裹它）：
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+通过 `<solar-provider>` 的属性设置默认值。在子组件中，从 `useSolar()` 读取，并且**仅**在响应用户事件时写入。子组件构造函数中的初始写入会被提供者的输入覆盖，请避免这样做。
+</Callout>
+
+## 动态图标 [#dynamic-icons]
+
+两个互补的功能共用这个名称，但解决的问题不同。
+
+### 多样式组件 [#multi-style-components]
+
+导入一个打包了全部 6 种样式并通过 `weight` 切换的组件。直接在模板中使用它，无需指令。
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+可从 `@solar-icons/angular/dynamic`（桶文件）或 `@solar-icons/angular/dynamic/home`（单个图标）导入。
+
+### 使用 `SolarIcon` 动态渲染 [#dynamic-rendering-with-solaricon]
+
+`SolarIcon` 指令可在运行时根据组件类或已注册名称创建图标。当要渲染的图标仅在运行时才确定时（数据驱动、CMS、用户配置），请使用它。
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| 用法                         | 导入      | 需要注册表          |
+| ---------------------------- | --------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | 类引用    | 否                  |
+| `solarIcon="'RegisterName'"` | 字符串名称 | `provideSolarIcons` |
+
+`SolarIcon` 接受 `size`、`color`、`strokeWidth`、`weight`、`secondaryColor`、`secondaryOpacity`、`alt`、`ariaLabel` 和 `titleAttr`。这些都会传递给创建的图标。清空某个输入（将其设为 `undefined`）会将图标重置为默认值。
+
+## 图标属性 [#icon-props]
+
+| 输入               | 类型               | 说明                                       |
+| ------------------ | ------------------ | ------------------------------------------ |
+| `color`            | `string`           | 图标颜色                                  |
+| `size`             | `string \| number` | 宽度和高度                                 |
+| `strokeWidth`      | `string \| number` | 描边宽度                                  |
+| `secondaryColor`   | `string`           | Duotone 强调色                            |
+| `secondaryOpacity` | `number`           | Duotone 强调色不透明度                    |
+| `isolated`         | `boolean`          | 忽略提供者                                |
+| `alt`              | `string`           | 无障碍标签。会在 SVG 中渲染 `<title>`。   |
+| `ariaLabel`        | `string`           | `aria-label` 属性                         |
+| `titleAttr`        | `string`           | 显式的 `<title>` 文本                     |
+
+Angular 输入为 camelCase。在模板中请用 `[strokeWidth]="2"` 绑定，而不是 `[stroke-width]`。
+
+## CSS 变量 [#css-variables]
+
+未提供显式输入时，图标从 CSS 自定义属性读取：
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## CSS 类 [#css-classes]
+
+每个图标都会以类名 `solar` 以及 `solar-{kebab-name}-{style}` 渲染。例如，`SolarHeartBold` 会渲染为 `solar solar-heart-bold`。
+
+## 仅 ESM [#esm-only]
+
+`@solar-icons/angular` 仅提供 ESM。

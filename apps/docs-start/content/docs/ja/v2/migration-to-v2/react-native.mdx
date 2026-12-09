@@ -1,0 +1,59 @@
+---
+title: React Native 移行
+description: "@solar-icons/react-native を v2 にアップグレードします。"
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、一般的な React Native のインポートを書き換え、未対応のカテゴリ、名前空間、プロパティのパターンを報告できます。以下のパッケージと API の変更を適用する前に、プレビューを確認してください。
+
+## インポートパス [#import-paths]
+
+**変更後：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` は常に数値です [#size-is-always-number]
+
+**変更前：** `size="32"`  
+**変更後：** `size={32}`
+
+## カテゴリインポートの削除 [#category-imports-removed]
+
+**変更前：**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**変更後：**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## CSS 変数はありません [#no-css-variables]
+
+値はプロパティまたは SolarProvider（React Context）を通じて解決されます。
+
+## 新規：SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## 新規：Duotone とストローク幅 [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

@@ -1,0 +1,103 @@
+---
+title: アイコン名変更
+description: v2 で名前変更されたアイコン。旧名はエクスポートされなくなりました。
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+V2 では非推奨エイリアスを保持せずに 37 個のアイコン名が削除されました。旧名のいずれかをインポートするコードはコンパイルに失敗します。
+
+## issue #493 からの名前変更 [#renames-from-issue-493]
+
+これらは Figma ソースのタイプミスと不整合な命名で、V2 で修正されました。
+
+| 旧名 | 新名 |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`               |
+| `magic-stick-3`             | `magic-wand-3`               |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## V2 後方互換シムからの名前変更 [#renames-from-the-v2-backward-compat-shim]
+
+これらは V2 の非推奨エイリアス（正しい名前を指す `@deprecated` エクスポート）でした。V2 ではエイリアスが削除されます。
+
+| 旧名 | 新名 |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## バレル衝突の名前変更 [#barrel-collision-renames]
+
+これらのアイコンはスタイルワード（`bold`、`broken`）で終わる名前を持ち、Nuxt 自動インポートでメインのバレルと動的バレルの間に命名衝突を引き起こしていました。曖昧さをなくすために名前変更されました。
+
+| 旧名 | 新名 |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## 現在のカタログの正規化 [#current-catalogue-normalizations]
+
+カタログでは後にいくつかのファミリー名が標準化されましたが、旧エクスポートはすぐには削除されませんでした。現在のパッケージリリースではこれらの旧名を非推奨エイリアスとして保持し、codemod はアプリケーションコードを移行する際にこれらを正規化します：
+
+| 非推奨名 | 正式名 |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## 移行
+
+コードベースでは、各旧名をインポートパスとコンポーネント名の両方で新名に置き換えてください。
+
+```jsx
+// 変更前
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// 変更後
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// 変更前
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// 変更後
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

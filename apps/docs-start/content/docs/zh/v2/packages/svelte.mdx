@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: 适用于 Svelte 5 的 SolarProvider、useSolar、CSS 变量、双色调和描边宽度。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+需要 Svelte 5.0+。使用 runes（`$props`、`$derived`、`$bindable`）。
+
+## 导入方式
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## 基本用法
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## 双色调
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## 描边宽度
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Provider 属性支持双向绑定（`$bindable`）。
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| 属性 | CSS 变量 | 回退值 |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider 本身不设置默认值。当未指定 Provider 或属性时，图标通过 CSS 回退到这些值。
+
+## 动态图标
+
+`@solar-icons/svelte/dynamic` 路径导出可在运行时切换的图标（每个逻辑图标一个组件，带 `weight` 属性）：
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+可用权重：`Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone`、`Outline`。
+
+## useSolar
+
+必须在 `<SolarProvider>` 内调用。
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Current: {solar.color}
+</button>
+```
+
+请将 `solar` 保持为单个对象。读取 `solar.color` 是响应式的，因为 Provider 的 getter 会在每次访问时重新求值该属性。解构（`const { color } = useSolar()`）会快照初始值并失去响应式。
+
+## 图标属性
+
+| 属性 | 类型 | 说明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 图标颜色             |
+| `size`             | `string \| number` | 宽度和高度       |
+| `strokeWidth`      | `string \| number` | 描边宽度           |
+| `secondaryColor`   | `string`           | 双色调强调色   |
+| `secondaryOpacity` | `number`           | 双色调强调色不透明度 |
+| `isolated`         | `boolean`          | 忽略 Provider       |
+| `alt`              | `string`           | 无障碍标签    |
+
+所有标准 SVG 属性都会透传到 `<svg>` 元素（`class`、`style`、`data-*`、`role`、`aria-*` 等）。
+
+## CSS 变量
+
+与 [React](/docs/v2/packages/react#css-variables) 相同。
+
+## CSS 类
+
+每个图标都会渲染类 `solar` 和 `solar-{name}-{style}`。见 [React 页面](/docs/v2/packages/react#css-classes)。
+
+## 仅支持 ESM
+
+`@solar-icons/svelte` 仅支持 ESM。`require()` 无法使用。

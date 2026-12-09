@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Solar Icons の Nuxt モジュールです。自動インポートとグローバル設定に対応しています。
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/nuxt` を使用して、Solar アイコンを Nuxt 3+ アプリケーションに統合します。自動インポート、グローバル設定、SSR 最適化を有効化するために `@solar-icons/vue` をラップしています。
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## 機能 [#features]
+
+- **自動インポート**: アイコンはオプションのプレフィックス付きで、グローバルな Vue コンポーネントとして登録されます。
+- **グローバルスタイリング**: `nuxt.config.ts` でデフォルトの prop を直接設定します。
+- **SSR 最適化**: Nuxt 3 のサーバーサイドレンダリング向けに事前設定されています。
+
+## 設定 [#configuration]
+
+`nuxt.config.ts` でオプションを設定します。
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## 使い方 [#usage]
+
+### 自動インポートされたコンポーネント [#auto-imported-components]
+
+自動インポートが有効な場合、プレフィックス付きの名前でアイコンを直接表示します（デフォルト: `Solar` + カテゴリ + アイコン名）。
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### 手動インポート [#manual-imports]
+
+パスエイリアスを使用して手動でインポートすることもできます。
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+利用可能なエイリアス:
+
+- `#solar-icons` : Vue コンポーネントをエクスポートします。
+- `#solar-icons/lib` : ユーティリティをエクスポートします（例: `SolarProvider`、`useSolar`）。
+- `#solar-icons/category` : カテゴリ別アイコンセットをエクスポートします。
+
+### Composition API [#composition-api]
+
+デフォルト設定を動的に読み取ったり更新したりします。
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+アイコンコンポーネントは、通常の SVG 属性に加えて次の prop を受け付けます。
+
+| Prop       | Type                                                                            | デフォルト         | Description                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | アイコンの色を設定します。              |
+| `size`     | `string \| number`                                                              | `24`           | 幅と高さを設定します。           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | アイコンのスタイルを設定します。                |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` の場合、アイコンを水平に反転します。 |
+| `alt`      | `string`                                                                        | `undefined`    | アクセシビリティ用タイトルです。                      |
