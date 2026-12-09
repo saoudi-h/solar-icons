@@ -22,8 +22,11 @@ test('the header language menu keeps the current page and explorer query', async
     await expect(localizedTrigger).toHaveText('')
     await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeInViewport({ ratio: 1 })
 
-    await localizedTrigger.click()
     const activeLanguage = page.getByRole('link', { name: 'Français', exact: true })
+    await expect(async () => {
+        await localizedTrigger.click()
+        await expect(activeLanguage).toBeVisible({ timeout: 1_000 })
+    }).toPass()
     await expect(activeLanguage).toHaveAttribute('aria-current', 'page')
     await expect(activeLanguage).toHaveText('Français')
     await expect(activeLanguage).toHaveCSS('font-weight', '600')
@@ -145,6 +148,8 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['de', 'Ein konsistentes Icon-System'],
         ['nl', 'Zo bouw je'],
         ['pl', 'Jak zbudować'],
+        ['ja', 'Solar Icons で React'],
+        ['zh', '如何用 Solar Icons'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 
@@ -198,4 +203,38 @@ test('the German documentation searches in German', async ({ page }) => {
     await expect(result).toBeVisible()
     await result.click()
     await expect(page).toHaveURL(/\/de\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the Japanese documentation searches in Japanese', async ({ page }) => {
+    await page.goto('/ja/docs/v2')
+    const search = page.getByRole('combobox', { name: '検索' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /検索/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('アクセシビリティ')
+    const result = page.getByRole('option', { name: /アクセシビリティ/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/ja\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the Chinese documentation searches in Chinese', async ({ page }) => {
+    await page.goto('/zh/docs/v2')
+    const search = page.getByRole('combobox', { name: '搜索' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /搜索/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('无障碍')
+    const result = page.getByRole('option', { name: /无障碍/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/zh\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
