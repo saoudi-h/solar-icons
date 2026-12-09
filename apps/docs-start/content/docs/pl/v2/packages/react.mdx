@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, zmienne CSS, duotone i grubość kreski dla React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Wzorce importu [#import-patterns]
+
+```jsx
+// Per-style (brak sufiksu stylu w nazwie - styl jest w ścieżce)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Pojedyncza ikona (lżejsza na serwerze deweloperskim — unika rozwiązywania ok. 8 tys. modułów)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Poziom główny (sufiks stylu w nazwie - ścieżka nie określa stylu)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamiczne (zmiana stylu w czasie działania)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Podstawowe użycie [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Style BoldDuotone i LineDuotone renderują drugorzędną ścieżkę akcentu. Steruj nią przez `secondaryColor` i `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Grubość kreski [#stroke-width]
+
+Ikony Linear, Broken i LineDuotone przyjmują `strokeWidth`. Wartość domyślna to `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Otocz aplikację elementem `SolarProvider`, aby ustawić wartości domyślne. Ikony dziedziczą je przez kaskadę CSS, bez ponownego renderowania.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Provider ustawia własne właściwości CSS na elemencie `<div>` z `display: contents`. Zmiana wartości aktualizuje tylko wrapper. Ikony nie są renderowane ponownie.
+
+### Props providera [#provider-props]
+
+| Prop               | Zmienna CSS                 | Wartość zapasowa |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+Provider nie ustawia wartości domyślnych. Gdy nie podano providera ani propa, ikony wracają do tych wartości poprzez CSS.
+
+## useSolar
+
+Odczytuj i zmieniaj wartości providera z dowolnego komponentu potomnego. Hook musi być wywoływany wewnątrz `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Aktualny: {color}</button>
+}
+```
+
+## Props ikon [#icon-props]
+
+Każda ikona przyjmuje te propsy oraz standardowe atrybuty SVG (`ref`, `className`, `style` itd.).
+
+| Prop               | Typ                | Opis                                                         |
+| ------------------ | ------------------ | ---------------------------------------------------------- |
+| `color`            | `string`           | Kolor ikony. Nadpisuje provider.           |
+| `size`             | `string \| number` | Szerokość i wysokość. Liczby stają się `{n}px`.  |
+| `strokeWidth`      | `string \| number` | Grubość kreski dla Linear/Broken/LineDuotone.           |
+| `secondaryColor`   | `string`           | Kolor akcentu duotone.                               |
+| `secondaryOpacity` | `number`           | Nieprzezroczystość akcentu duotone (0–1).                         |
+| `isolated`         | `boolean`          | Ignoruje provider. Używa `24px`, `currentColor`, `1.5`. |
+| `alt`              | `string`           | Etykieta dostępności. Renderuje `<title>` w SVG.    |
+
+## Ikony dynamiczne [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+Prop `weight` przyjmuje `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## Zmienne CSS [#css-variables]
+
+Ikony rozwiązują stylowanie poprzez własne właściwości CSS.
+
+| Zmienna                     | Rola                                            |
+| --------------------------- | ----------------------------------------------- |
+| `--solar-color`             | Kolor wypełnienia i kreski              |
+| `--solar-size`              | Szerokość i wysokość                              |
+| `--solar-stroke-width`      | Grubość kreski dla Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Kolor drugorzędny stylów duotone           |
+| `--solar-secondary-opacity` | Nieprzezroczystość drugorzędna stylów duotone           |
+
+## Klasy CSS [#css-classes]
+
+Każda ikona jest renderowana z dwiema klasami:
+
+| Klasa                  | Opis                                                             |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | Występuje na każdej ikonie. Użyj jej do stylowania globalnego. |
+| `solar-{name}-{style}` | Specyficzna dla ikony i stylu (np. `solar-heart-bold`).   |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Tylko ESM [#esm-only]
+
+`@solar-icons/react` jest dostępny tylko jako ESM. `require()` nie działa. Użyj składni `import` lub `await import()`. Wszystkie pakiety V2 stosują tę konwencję.

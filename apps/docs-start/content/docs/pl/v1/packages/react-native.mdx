@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons dla React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Użyj `@solar-icons/react-native`, aby zintegrować ikony Solar z aplikacjami React Native i Expo. Wymaga `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Funkcje [#features]
+
+- **7 476 ikon**: każdy wariant stylu skompilowany dla React Native.
+- **Zgodne z Expo**: działa od razu w środowiskach Expo.
+- **Gotowe na TypeScript**: dołączone pełne definicje typów.
+
+---
+
+## Metody importowania [#import-methods]
+
+Ten pakiet oferuje trzy strategie importowania. Wszystkie metody obsługują tree-shaking.
+
+### 1. Importowanie według stylu [#1-import-by-style]
+
+Importuj wiele ikon w tym samym stylu:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Globalne importowanie według nazwy [#2-import-globally-by-name]
+
+Importuj ikony z sufiksami styli z katalogu głównego:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Importowanie według kategorii [#3-import-by-category]
+
+Importuj z określonej ścieżki kategorii i stylu:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Propsy [#props]
+
+Wszystkie komponenty akceptują standardowe propsy rozszerzające `SvgProps` z `react-native-svg` (z wyjątkiem `width` i `height`):
+
+| Prop       | Typ                | Domyślnie       | Opis                                           |
+| :--------- | :----------------- | :-------------- | :--------------------------------------------- |
+| `size`     | `number \| string` | `24`            | Szerokość i wysokość ikony.                    |
+| `color`    | `string`           | `'currentColor'` | Kolor wypełnienia lub obrysu ikony.           |
+| `mirrored` | `boolean`          | `false`         | Odwraca ikonę w poziomie.                      |
+
+---
+
+## Szczegóły techniczne [#technical-details]
+
+### Punkty wejścia pakietu [#package-entry-points]
+
+| Punkt wejścia  | Zawartość                                               |
+| :------------- | :------------------------------------------------------ |
+| `.`            | Eksporty globalne i typy.                               |
+| `./[Style]`    | Pakiety dla poszczególnych styli (np. `Bold`, `Linear`). |
+| `./category/*` | Bezpośrednie importy pojedynczych ikon.                 |
+| `./lib/*`      | Logika rdzenia, `IconBase` i typy TypeScript.           |
