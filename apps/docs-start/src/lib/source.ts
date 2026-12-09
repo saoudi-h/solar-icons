@@ -127,6 +127,17 @@ const dutchBlog = defineCollections({
     },
 })
 
+const polishBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-pl',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -184,6 +195,11 @@ const dutchBlogSource = loader({
     source: dutchBlog.toFumadocsSource(),
 })
 
+const polishBlogSource = loader({
+    baseUrl: '/pl/blog',
+    source: polishBlog.toFumadocsSource(),
+})
+
 /**
  * Blog source of a locale.
  *
@@ -199,6 +215,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     id: indonesianBlogSource,
     de: germanBlogSource,
     nl: dutchBlogSource,
+    pl: polishBlogSource,
 }
 
 export function blogSourceFor(locale: Locale) {

@@ -167,6 +167,14 @@ const TEXT: Record<
         empty: 'Geen changelog beschikbaar.',
         typeLabel: { major: 'Breaking', minor: 'Functie', patch: 'Fix', other: 'Overige' },
     },
+    pl: {
+        title: 'Informacje o wersjach',
+        description: 'Pełna historia wydań wszystkich pakietów Solar Icons.',
+        onGitHub: 'na GitHub →',
+        releaseOnGitHub: 'Wersja na GitHub →',
+        empty: 'Brak dziennika zmian.',
+        typeLabel: { major: 'Złamana', minor: 'Nowa funkcja', patch: 'Poprawka', other: 'Inne' },
+    },
 }
 
 function render(locale: Locale): string {

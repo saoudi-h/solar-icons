@@ -17,6 +17,7 @@ const languageFlags = {
     id: 'circle-flags:id',
     de: 'circle-flags:de',
     nl: 'circle-flags:nl',
+    pl: 'circle-flags:pl',
 } satisfies Record<Locale, string>
 
 function LanguageFlag({ language, className }: { language: Locale; className: string }) {
