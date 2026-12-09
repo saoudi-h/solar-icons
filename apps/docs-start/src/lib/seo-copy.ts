@@ -291,6 +291,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Solar Iconsのストーリー、ガイド、製品ノート。',
         },
     },
+    ko: {
+        home: {
+            title: 'Solar Icons：アプリとFigma向けのSVGアイコン',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)} 個のオープンソースSVGアイコンを${styles}スタイルで、アプリとFigmaデザイン向けに提供します。`,
+        },
+        icons: {
+            title: 'SVGアイコンを探索',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ko)} 個のSVGアイコンを${styles}スタイルで閲覧、絞り込み、コピーできます。アプリとFigma向け。`,
+        },
+        blog: {
+            title: 'ブログ',
+            titlePrefix: 'Solar Iconsブログ',
+            description:
+                'Web、モバイル、サーバーフレームワーク、Figma、AIコーディングツール向けのSolar Iconsの技術ノート、ガイド、新機能情報。',
+        },
+        notFound: {
+            title: 'ページが見つかりません',
+            description: 'このページは存在しません。',
+        },
+        rss: {
+            title: 'Solar Iconsブログ',
+            description: 'Solar Iconsのストーリー、ガイド、製品ノート。',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',

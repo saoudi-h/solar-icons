@@ -199,6 +199,14 @@ const TEXT: Record<
         empty: '暂无更新记录。',
         typeLabel: { major: '破坏性变更', minor: '新功能', patch: '修复', other: '其他' },
     },
+    ko: {
+        title: '릴리스 노트',
+        description: '모든 Solar Icons 패키지의 전체 릴리스 기록입니다.',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'GitHub에서 릴리스 보기 →',
+        empty: '변경 기록이 없습니다.',
+        typeLabel: { major: '호환성 파괴', minor: '새 기능', patch: '수정', other: '기타' },
+    },
     ar: {
         title: 'ملاحظات الإصدار',
         description: 'السجل الكامل لإصدارات جميع حزم Solar Icons.',

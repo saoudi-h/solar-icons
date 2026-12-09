@@ -373,6 +373,46 @@ const CATEGORY_LABELS_JA: Record<string, string> = {
     weather: '天気',
 }
 
+const CATEGORY_LABELS_KO: Record<string, string> = {
+    arrows: '矢印',
+    'arrows-action': 'アクション矢印',
+    astronomy: '天文学',
+    building: '建物',
+    business: 'ビジネス',
+    call: '通話',
+    devices: 'デバイス',
+    faces: '顔',
+    files: 'ファイル',
+    folders: 'フォルダ',
+    food: '食べ物',
+    hands: '手',
+    home: 'ホーム',
+    it: 'デジタル',
+    like: 'リアクション',
+    list: 'リスト',
+    map: 'マップ',
+    medicine: '医療',
+    messages: 'メッセージ',
+    money: 'お金',
+    nature: '自然',
+    notes: 'メモ',
+    notifications: '通知',
+    parts: 'パーツ',
+    school: '学校',
+    search: '検索',
+    security: 'セキュリティ',
+    settings: '設定',
+    shopping: 'ショッピング',
+    sports: 'スポーツ',
+    'text-formatting': 'テキスト書式',
+    time: '時間',
+    tools: 'ツール',
+    ui: 'UI',
+    users: 'ユーザー',
+    video: 'ビデオ',
+    weather: '天気',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -507,6 +547,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     ja: CATEGORY_LABELS_JA,
     zh: CATEGORY_LABELS_ZH,
     ar: CATEGORY_LABELS_AR,
+    ko: CATEGORY_LABELS_KO,
 }
 
 /** Label of a catalogue category, in the reader's language. */
