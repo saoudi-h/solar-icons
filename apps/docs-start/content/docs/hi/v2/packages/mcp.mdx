@@ -1,0 +1,26 @@
+---
+title: MCP
+description: MCP-संगत क्लाइंट के लिए खोज, प्राप्त करना, सूची, जानकारी और अवलोकन टूल दिखाने वाला Solar आइकन MCP सर्वर।
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## टूल [#tools]
+
+सर्वर Model Context Protocol के माध्यम से खोज, प्राप्त करना, सूची, जानकारी और अवलोकन के लिए `solar_*` टूल दिखाता है। सभी टूल `@solar-icons/static` को अपने सत्य के स्रोत के रूप में उपयोग करते हैं, इसलिए `npx` इंस्टॉल के अलावा किसी नेटवर्क की आवश्यकता नहीं होती।
+
+पूरे टूल संदर्भ के लिए [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp) देखें।

@@ -341,26 +341,26 @@ export const siteSeo: Record<Locale, SiteSeo> = {
     },
     hi: {
         home: {
-            title: 'Solar Icons: SVG-иконки для приложений и Figma',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.hi)} открытых SVG-иконок в ${styles} стилях (Bold, Duotone, Broken, Linear, Outline) для React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI и MCP.`,
+            title: 'Solar Icons: आपके ऐप और Figma के लिए SVG आइकन',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.hi)} ओपन-सोर्स SVG आइकन ${styles} स्टाइल में (Bold, Duotone, Broken, Linear, Outline) — React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI और MCP के लिए।`,
         },
         icons: {
-            title: 'Каталог SVG-иконок',
-            description: `Просматривайте, фильтруйте и копируйте ${catalogStats.iconCount.toLocaleString(numberLocales.hi)} SVG-иконок в ${styles} стилях для React, Vue, Svelte, Flutter, Blade, Rails, Blazor и Figma.`,
+            title: 'SVG आइकन कैटलॉग',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.hi)} SVG आइकन ${styles} स्टाइल में देखें, फ़िल्टर करें और कॉपी करें — React, Vue, Svelte, Flutter, Blade, Rails, Blazor और Figma के लिए।`,
         },
         blog: {
-            title: 'Блог',
-            titlePrefix: 'Блог Solar Icons',
+            title: 'ब्लॉग',
+            titlePrefix: 'Solar Icons ब्लॉग',
             description:
-                'Инженерные заметки, руководства и новости Solar Icons для веба, мобильных приложений, серверных фреймворков, Figma и ИИ-инструментов для кода.',
+                'वेब, मोबाइल ऐप, सर्वर फ्रेमवर्क, Figma और AI कोडिंग टूल के लिए Solar Icons के इंजीनियरिंग नोट्स, गाइड और रिलीज़।',
         },
         notFound: {
-            title: 'Страница не найдена',
-            description: 'Эта страница не существует.',
+            title: 'पेज नहीं मिला',
+            description: 'यह पेज मौजूद नहीं है।',
         },
         rss: {
-            title: 'Блог Solar Icons',
-            description: 'Истории, руководства и заметки о продукте от Solar Icons.',
+            title: 'Solar Icons ब्लॉग',
+            description: 'Solar Icons की कहानियाँ, गाइड और प्रोडक्ट नोट्स।',
         },
     },
     zh: {

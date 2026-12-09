@@ -1,0 +1,62 @@
+---
+title: v2 में माइग्रेशन
+description: v1 से v2 में अपग्रेड करने के लिए हर समर्थित फ्रेमवर्क के लिए चरण-दर-चरण गाइड।
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 सभी फ्रेमवर्क के लिए एक समान API, CSS variable cascade, duotone समर्थन और kebab-case इंपोर्ट पथ लाता है। विस्तार से माइग्रेशन की जानकारी के लिए नीचे अपना फ्रेमवर्क चुनें।
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="V2 Codemod"
+        description="स्वचालित बदलावों का पूर्वावलोकन देखें और मैनुअल माइग्रेशन के निदानों की समीक्षा करें।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+, Icon प्रत्यय, डिफ़ॉल्ट रूप से क्लासिक मोड।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+, नामित इंपोर्ट, Symbol injection।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5, runes, $bindable प्रोवाइडर।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+, सिग्नल-आधारित useSolar।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+, standalone, सिग्नल इनपुट।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+, react-native-svg।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+, ऑटो-इंपोर्ट मॉड्यूल।"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="react-perf को मुख्य पैकेज में समेकित करना।"
+    />
+</Cards>
+
+v2 से पहले और v2 के बीच आइकन के नाम में हुए हर बदलाव के लिए [आइकन नाम परिवर्तन](/docs/v2/migration-to-v2/icon-renames) संदर्भ भी देखें।

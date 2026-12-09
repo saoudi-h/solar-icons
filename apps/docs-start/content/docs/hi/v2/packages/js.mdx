@@ -1,0 +1,154 @@
+---
+title: JS
+description: हल्के AST का उपयोग करके Solar आइकन को DOM में गतिशील रूप से इंजेक्ट करने के लिए Vanilla JavaScript लाइब्रेरी।
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## CDN का उपयोग करना (बंडलर के बिना) [#using-a-cdn-no-bundler]
+
+Solar आइकन में विभिन्न स्टाइल में ठीक 10,152 आइकन हैं, इसलिए पारंपरिक ग्लोबल स्क्रिप्ट (UMD) बहुत बड़ी होगी। इसके बजाय, पैकेज मूल रूप से ES Modules (ESM) के रूप में वितरित किया जाता है।
+
+आप [esm.sh](https://esm.sh/) जैसे आधुनिक CDN का उपयोग करके इसे सीधे ब्राउज़र में उपयोग कर सकते हैं:
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+हम दृढ़ता से `@latest` के बजाय `https://esm.sh/@solar-icons/js@<version>` का उपयोग करने की सलाह देते हैं, ताकि प्रोडक्शन में अप्रत्याशित ब्रेकिंग बदलावों से बचा जा सके।
+</Callout>
+
+**आप क्या कर सकते हैं:**
+
+- रनटाइम पर DOM प्लेसहोल्डर को Solar आइकन से गतिशील रूप से बदलें
+- CSS प्रॉपर्टी, स्ट्रोक चौड़ाई और रंग गतिशील रूप से पास करें
+- जटिल फ्रेमवर्क सेटअप या VDOM ओवरहेड के बिना एप्लिकेशन बनाएं
+
+यह पैकेज DOM एलिमेंट को मूल रूप से `document.createElementNS()` के माध्यम से बनाने के लिए Lucide-स्टाइल AST दृष्टिकोण का उपयोग करता है, जो अत्यधिक तेज़ है और किसी भी धीमी `DOMParser` या `innerHTML` इंजेक्शन से बचता है।
+
+## मूल उपयोग [#basic-usage]
+
+अपने HTML में प्लेसहोल्डर शामिल करें। आइकन के kebab-case नाम और स्टाइल के साथ `data-solar` एट्रिब्यूट का उपयोग करें:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+फिर, अपने JavaScript में इम्पोर्ट किए गए आइकन को `createIcons` में पास करके उन्हें इनिशियलाइज़ करें:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## स्टाइल और एट्रिब्यूट [#styling-and-attributes]
+
+आप प्लेसहोल्डर एलिमेंट में एट्रिब्यूट पास करके आइकन को सीधे स्टाइल कर सकते हैं।
+
+### कस्टम एट्रिब्यूट (अनुशंसित) [#custom-attributes-recommended]
+
+हमारे React या Vue पैकेज की तरह, आप कस्टम एट्रिब्यूट सीधे प्लेसहोल्डर में पास कर सकते हैं। ये स्वचालित रूप से इंजेक्ट किए गए SVG पर इनलाइन स्टाइल में मैप हो जाते हैं:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS क्लास और ग्लोबल स्टाइलिंग [#css-classes-and-global-styling]
+
+प्लेसहोल्डर एलिमेंट पर रखी गई कोई भी क्लास संरक्षित और मर्ज की जाएगी। इसके अलावा, इंजेक्ट किए गए SVG को स्वचालित रूप से एक सामान्य \`solar\` क्लास और \`solar-heart-bold\` जैसी एक विशिष्ट क्लास मिलती है।
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+इससे निम्नलिखित जनरेट होगा:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+आप डिफ़ॉल्ट आकार या स्ट्रोक चौड़ाई तय करने के लिए अपने ग्लोबल CSS में \`solar\` क्लास को टारगेट कर सकते हैं:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API संदर्भ [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): PascalCase आइकन नामों से उनके इम्पोर्ट किए गए AST ढाँचों का मैप। **आवश्यक**।
+- `nameAttr` (string): प्लेसहोल्डर की पहचान के लिए उपयोग किया जाने वाला HTML एट्रिब्यूट। डिफ़ॉल्ट रूप से `'data-solar'`।
+- `attrs` (Object): _प्रत्येक_ इंजेक्ट किए गए SVG पर लागू करने के लिए अतिरिक्त एट्रिब्यूट। यह पूरी तरह टाइप किया गया है और कस्टम Solar प्रॉपर्टी का समर्थन करता है। **नोट: यहाँ दी गई CSS क्लास मर्ज की जाती हैं, ओवरराइट नहीं। डिफ़ॉल्ट `solar` क्लास संरक्षित रहती हैं।**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    क्योंकि यह पैकेज DOM नोड को गतिशील रूप से बनाता है, ट्री-शेकिंग पूरी तरह समर्थित है। केवल वही
+    आइकन जो आप स्पष्ट रूप से इम्पोर्ट करते हैं और `createIcons` में पास करते हैं, आपके अंतिम बंडल में शामिल होंगे।
+</Callout>

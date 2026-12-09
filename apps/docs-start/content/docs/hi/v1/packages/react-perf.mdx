@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: 'React के लिए Solar Icons, न्यूनतम बंडल आकार के लिए अनुकूलित।'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+बंडल आकार महत्वपूर्ण होने वाले प्रोडक्शन बिल्ड के लिए `@solar-icons/react-perf` का उपयोग करें। प्रत्येक कंपोनेंट में केवल एक आइकन स्टाइल बंडल होता है।
+
+```package-install
+@solar-icons/react-perf
+```
+
+## विशेषताएँ [#features]
+
+- **प्रदर्शन-केंद्रित**: प्रत्येक स्टाइल वेरिएंट एक अलग कंपोनेंट है (जैसे, `HomeBold`)।
+- **न्यूनतम बंडल आकार**: Tree-shaking बिल्ड से सभी अप्रयुक्त स्टाइल हटा देता है।
+- **TypeScript के लिए तैयार**: पूर्ण टाइप परिभाषाएँ शामिल हैं।
+
+## उपयोग [#usage]
+
+कंपोनेंट को उनके संयुक्त नाम और वेट का उपयोग करके आयात करें:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### स्टाइल पाथ से आयात करें [#import-by-style-path]
+
+साफ़ कंपोनेंट नामों के लिए, स्टाइल-विशिष्ट एंट्री पॉइंट से आयात करें:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+आइकन कंपोनेंट इन प्रॉप्स के साथ-साथ मानक HTML SVG एट्रिब्यूट स्वीकार करते हैं:
+
+| Prop       | प्रकार             | डिफ़ॉल्ट        | विवरण                                |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | आइकन का रंग सेट करता है।               |
+| `size`     | `string \| number` | `1em`          | चौड़ाई और ऊँचाई सेट करता है।          |
+| `mirrored` | `boolean`          | `false`        | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है। |
+| `alt`      | `string`           | `undefined`    | पहुँचयोग्यता शीर्षक।                  |

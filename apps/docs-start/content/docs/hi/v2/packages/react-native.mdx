@@ -1,0 +1,130 @@
+---
+title: React Native
+description: React Native 0.72+ के लिए React Context-आधारित SolarProvider, duotone और स्ट्रोक चौड़ाई। react-native-svg आवश्यक है।
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` एक पीयर डिपेंडेंसी है। यदि आपका प्रोजेक्ट पहले से इसका उपयोग नहीं करता है, तो इसे मैन्युअल रूप से इंस्टॉल करें।
+
+`react-native-svg` से `<Svg>` रेंडर करता है। कोई CSS वेरिएबल नहीं। मान JavaScript में रिज़ॉल्व होते हैं।
+
+## इम्पोर्ट पैटर्न [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## मूल उपयोग [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` हमेशा एक संख्या (पिक्सेल) होती है।
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## स्ट्रोक चौड़ाई [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+React Context का उपयोग करता है।
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | फॉलबैक          | विवरण                     |
+| ------------------ | ---------------- | ------------------------- |
+| `color`            | `'currentColor'` | आइकन रंग                  |
+| `size`             | `24`             | पिक्सेल में आकार (संख्या) |
+| `strokeWidth`      | `1.5`            | स्ट्रोक चौड़ाई            |
+| `secondaryColor`   | `'currentColor'` | Duotone एक्सेंट रंग       |
+| `secondaryOpacity` | `0.5`            | Duotone एक्सेंट अपारदर्शिता |
+
+provider डिफ़ॉल्ट सेट नहीं करता। जब कोई provider या प्रॉप निर्दिष्ट न हो, तो आइकन इन मानों पर वापस आते हैं।
+
+## useSolar
+
+इसे `<SolarProvider>` के अंदर कॉल करना होगा।
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`रंग: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## आइकन प्रॉप [#icon-props]
+
+| Prop               | प्रकार             | फॉलबैक         | विवरण                                                                 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------- |
+| `color`            | `string`           | `currentColor` | आइकन रंग                                                               |
+| `size`             | `number`           | `24`           | पिक्सेल में आकार (केवल संख्या)                                         |
+| `strokeWidth`      | `number \| string` | `1.5`          | स्ट्रोक चौड़ाई                                                         |
+| `secondaryColor`   | `string`           | `currentColor` | Duotone एक्सेंट रंग                                                    |
+| `secondaryOpacity` | `number`           | `0.5`          | Duotone एक्सेंट अपारदर्शिता                                             |
+| `isolated`         | `boolean`          | `false`        | provider को नजरअंदाज करता है                                           |
+| `alt`              | `string`           | —              | सुलभता लेबल। SVG पर `accessible` + `accessibilityLabel` में मैप होता है |
+
+प्रॉप छोड़ने पर `SolarProvider` मान पर, फिर ऊपर सूचीबद्ध फॉलबैक पर वापस आ जाता है।
+
+## वेब React से अंतर [#differences-from-web-react]
+
+- कोई CSS वेरिएबल नहीं। रिज़ॉल्यूशन: `prop → context → default`।
+- `size` केवल `number` है (पिक्सेल)।
+- `react-native-svg` से `<Svg>` रेंडर करता है।
+
+## CSS क्लास [#css-classes]
+
+React Native CSS क्लास का उपयोग नहीं करता। स्टाइलिंग प्रॉप (`color`, `size`, `strokeWidth`) और `SolarProvider` संदर्भ के माध्यम से की जाती है।
+
+## केवल ESM [#esm-only]
+
+`@solar-icons/react-native` केवल ESM है।

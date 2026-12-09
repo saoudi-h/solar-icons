@@ -1,0 +1,58 @@
+---
+title: Rails
+description: solar_icon हेल्पर के माध्यम से Ruby on Rails व्यू के लिए Solar आइकन।
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Ruby 3.1+ और Rails 7+ आवश्यक है। railtie प्रत्येक व्यू और मेलर टेम्पलेट में हेल्पर शामिल करता है, इसलिए किसी इनिशियलाइज़र की आवश्यकता नहीं है।
+
+## उपयोग [#usage]
+
+हेल्पर बिना किसी नेटवर्क और बिना JavaScript के SVG एम्बेड करता है:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+विकल्प:
+
+- `weight:` `linear` (डिफ़ॉल्ट), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone` में से कोई एक
+- `size:` `width` और `height` को एक साथ सेट करता है
+- `stroke_width:` Linear, Broken और Line Duotone आइकन पर स्ट्रोक को ओवरराइड करता है
+- `secondary_color:` और `secondary_opacity:` (0 से 1) दो duotone स्टाइल की एक्सेंट लेयर को स्टाइल करते हैं
+- `alt:` एक सुलभ `<title>` रेंडर करता है और डिफ़ॉल्ट `aria-hidden` हटा देता है
+- कोई भी अतिरिक्त कीवर्ड SVG एट्रिब्यूट बन जाता है (`style:`, `class:`, ...); `class:` कॉन्फ़िगर किए गए डिफ़ॉल्ट के साथ मर्ज होता है
+
+अज्ञात नाम या वेट, टूटे हुए आउटपुट को रेंडर करने के बजाय अपवाद उत्पन्न करते हैं।
+
+## लुकअप कॉन्स्टेंट [#lookup-constants]
+
+जनरेट किए गए कॉन्स्टेंट कैटलॉग और छह वेट को एडिटर में खोज योग्य रखते हैं, और टाइपो `NameError` के रूप में सामने आते हैं:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` कॉन्स्टेंट को वहाँ भी स्वीकार करता है जहाँ वह नाम या वेट स्ट्रिंग स्वीकार करता है। आइकन कॉन्स्टेंट ऑटोलोड होते हैं, इसलिए जो ऐप केवल स्ट्रिंग पास करते हैं, वे उन्हें कभी लोड नहीं करते; रनटाइम एनुमरेशन के लिए `SolarIcons.icon_names(style)` का उपयोग करें।
+
+## कॉन्फ़िगरेशन
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+रिलीज़ इतिहास के लिए [`solar_icons`](https://rubygems.org/gems/solar_icons) देखें।

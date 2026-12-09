@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: 'Solar Icons के लिए SolidJS कंपोनेंट।'
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/solid` का उपयोग SolidJS अनुप्रयोगों में करें। इसमें न्यूनतम बंडल आकार के लिए अनुकूलित रिएक्टिव कंपोनेंट शामिल हैं।
+
+```package-install
+@solar-icons/solid
+```
+
+## विशेषताएँ [#features]
+
+- **SolidJS के लिए तैयार**: रिएक्टिविटी अनुकूलित है।
+- **Tree-shakeable**: केवल वे आइकन बंडल में शामिल होते हैं जिन्हें आप आयात करते हैं।
+- **TypeScript के लिए तैयार**: पूर्ण टाइप परिभाषाएँ शामिल हैं।
+
+## उपयोग [#usage]
+
+किसी स्टाइल से आइकन आयात करें और उन्हें Solid कंपोनेंट के रूप में उपयोग करें:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+आइकन कंपोनेंट इन प्रॉप्स के साथ-साथ मानक SVG एट्रिब्यूट स्वीकार करते हैं:
+
+| Prop       | प्रकार             | डिफ़ॉल्ट        | विवरण                                |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | आइकन का रंग सेट करता है।               |
+| `size`     | `string \| number` | `1em`          | चौड़ाई और ऊँचाई सेट करता है।          |
+| `mirrored` | `boolean`          | `false`        | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है। |
+| `alt`      | `string`           | `undefined`    | पहुँचयोग्यता शीर्षक।                  |
+
+---
+
+## आयात पैटर्न [#import-patterns]
+
+### स्टाइल के अनुसार आयात करें [#import-by-style]
+
+किसी स्टाइल के सभी आइकन आयात करें:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+उपलब्ध स्टाइल: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`।
+
+### श्रेणी के अनुसार आयात करें [#import-by-category]
+
+किसी श्रेणी के आइकन आयात करें:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### कंपोनेंट सीधे आयात करें [#direct-component-import]
+
+व्यक्तिगत कंपोनेंट सीधे आयात करें:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## IconBase कंपोनेंट [#iconbase-component]
+
+`IconBase` का उपयोग करके कस्टम आइकन बनाएँ:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

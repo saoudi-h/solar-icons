@@ -1,0 +1,168 @@
+---
+title: React
+description: React 18+ के लिए SolarProvider, useSolar, CSS वेरिएबल, duotone और स्ट्रोक चौड़ाई।
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## इम्पोर्ट पैटर्न [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## मूल उपयोग [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+BoldDuotone और LineDuotone स्टाइल एक द्वितीयक एक्सेंट पाथ रेंडर करते हैं। इसे `secondaryColor` और `secondaryOpacity` से नियंत्रित करें।
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## स्ट्रोक चौड़ाई [#stroke-width]
+
+Linear, Broken और LineDuotone आइकन `strokeWidth` स्वीकार करते हैं। डिफ़ॉल्ट `1.5` है।
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+डिफ़ॉल्ट सेट करने के लिए अपने ऐप को `SolarProvider` में रैप करें। आइकन बिना दोबारा रेंडर किए CSS कैस्केड के माध्यम से इनहेरिट करते हैं।
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+provider `display: contents` वाले `<div>` पर CSS कस्टम प्रॉपर्टी सेट करता है। मान बदलने से केवल रैपर अपडेट होता है। आइकन दोबारा रेंडर नहीं होते।
+
+### Provider प्रॉप [#provider-props]
+
+| Prop               | CSS वेरिएबल                  | फॉलबैक         |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider डिफ़ॉल्ट सेट नहीं करता। जब कोई provider या प्रॉप निर्दिष्ट न हो, तो आइकन CSS के माध्यम से इन मानों पर वापस आते हैं।
+
+## useSolar
+
+किसी भी वंशज कंपोनेंट से provider मान एक्सेस करें और बदलें। इसे `<SolarProvider>` के अंदर कॉल करना होगा।
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>वर्तमान: {color}</button>
+}
+```
+
+## आइकन प्रॉप [#icon-props]
+
+प्रत्येक आइकन इन प्रॉप के साथ-साथ स्टैंडर्ड SVG एट्रिब्यूट (`ref`, `className`, `style`, आदि) स्वीकार करता है।
+
+| Prop               | Type               | विवरण                                                        |
+| ------------------ | ------------------ | ------------------------------------------------------------ |
+| `color`            | `string`           | आइकन रंग। provider को ओवरराइड करता है।                       |
+| `size`             | `string \| number` | चौड़ाई और ऊँचाई। संख्याएँ `{n}px` बन जाती हैं।               |
+| `strokeWidth`      | `string \| number` | Linear/Broken/LineDuotone के लिए स्ट्रोक चौड़ाई।              |
+| `secondaryColor`   | `string`           | Duotone एक्सेंट रंग।                                         |
+| `secondaryOpacity` | `number`           | Duotone एक्सेंट अपारदर्शिता (0–1)।                           |
+| `isolated`         | `boolean`          | provider को नजरअंदाज करता है। `24px`, `currentColor`, `1.5` का उपयोग करता है। |
+| `alt`              | `string`           | सुलभता लेबल। SVG में `<title>` रेंडर करता है।                |
+
+## डायनामिक आइकन [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+`weight` प्रॉप `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` स्वीकार करता है।
+
+## CSS वेरिएबल [#css-variables]
+
+आइकन CSS कस्टम प्रॉपर्टी के माध्यम से स्टाइलिंग रिज़ॉल्व करते हैं।
+
+| Variable                    | भूमिका                                             |
+| --------------------------- | -------------------------------------------------- |
+| `--solar-color`             | भरण और स्ट्रोक रंग                                  |
+| `--solar-size`              | चौड़ाई और ऊँचाई                                    |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone के लिए स्ट्रोक चौड़ाई     |
+| `--solar-secondary-color`   | duotone स्टाइल के लिए द्वितीयक रंग                  |
+| `--solar-secondary-opacity` | duotone स्टाइल के लिए द्वितीयक अपारदर्शिता          |
+
+## CSS क्लास [#css-classes]
+
+प्रत्येक आइकन दो क्लास के साथ रेंडर होता है:
+
+| Class                  | विवरण                                                             |
+| ---------------------- | ----------------------------------------------------------------- |
+| `solar`                | प्रत्येक आइकन पर मौजूद। ग्लोबल स्टाइलिंग के लिए उपयोग करें।       |
+| `solar-{name}-{style}` | आइकन और स्टाइल के लिए विशिष्ट (जैसे, `solar-heart-bold`)।         |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## केवल ESM [#esm-only]
+
+`@solar-icons/react` केवल ESM है। `require()` काम नहीं करता। `import` सिंटैक्स या `await import()` का उपयोग करें। सभी V2 पैकेज इसी परंपरा का पालन करते हैं।

@@ -1,0 +1,98 @@
+---
+title: मूल उपयोग
+description: React में Solar Icons इम्पोर्ट करके उपयोग करें।
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## स्टैंडर्ड पैकेज (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+स्टैंडर्ड पैकेज के कंपोनेंट सभी छह स्टाइल बंडल करते हैं। `weight` प्रॉप का उपयोग करके स्टाइल बदलें।
+
+### आयात करें और उपयोग करें [#import-and-use]
+
+किसी भी आइकन को सीधे आयात करें:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### स्टाइल (`weight`) [#style-weight]
+
+`weight` प्रॉप से स्टाइल बदलें। विकल्प हैं: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, और `Broken` (डिफ़ॉल्ट: `Linear`)।
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+स्टैंडर्ड कंपोनेंट इन प्रॉप के साथ-साथ सभी मानक HTML SVG एट्रिब्यूट स्वीकार करते हैं:
+
+| Prop | प्रकार | डिफ़ॉल्ट | विवरण |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color` | `string` | `currentColor` | आइकन का रंग सेट करता है। |
+| `size` | `string \| number` | `1em` | चौड़ाई और ऊँचाई सेट करता है। |
+| `weight` | `IconWeight` | `Linear` | आइकन स्टाइल सेट करता है। |
+| `mirrored` | `boolean` | `false` | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है। |
+| `alt` | `string` | `undefined` | पहुँचयोग्यता लेबल। |
+
+---
+
+## परफ़ॉर्मेंस पैकेज (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+परफ़ॉर्मेंस पैकेज के कंपोनेंट केवल एक स्टाइल बंडल करते हैं।
+
+### आयात करें और उपयोग करें [#import-and-use-1]
+
+स्टाइल-विशिष्ट आइकन आयात करें। कंपोनेंट नाम आइकन नाम और स्टाइल को जोड़ता है (जैसे, `Home` + `Bold` = `HomeBold`)।
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+आप बेस आइकन नामों का उपयोग करने के लिए स्टाइल-विशिष्ट एंट्री पॉइंट से भी आयात कर सकते हैं:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+ये कंपोनेंट प्रॉप का सरल सेट स्वीकार करते हैं:
+
+| Prop | प्रकार | डिफ़ॉल्ट | विवरण |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color` | `string` | `currentColor` | आइकन का रंग सेट करता है। |
+| `size` | `string \| number` | `1em` | चौड़ाई और ऊँचाई सेट करता है। |
+| `mirrored` | `boolean` | `false` | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है। |
+| `alt` | `string` | `undefined` | पहुँचयोग्यता लेबल। |

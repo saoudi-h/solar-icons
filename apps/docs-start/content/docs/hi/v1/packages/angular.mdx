@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: 'Solar Icons के लिए सिग्नल-आधारित कंपोनेंट। नेटिव tree-shaking के साथ Angular 17+ के लिए अनुकूलित।'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Angular 17+ अनुप्रयोगों में Solar आइकन जोड़ने के लिए `@solar-icons/angular` का उपयोग करें। यह Signals और Standalone Components के साथ बनाया गया है।
+
+## स्थापना [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## उपयोग [#usage]
+
+### कंपोनेंट [#components]
+
+व्यक्तिगत आइकन कंपोनेंट आयात करें:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## गतिशील रेंडरिंग [#dynamic-rendering]
+
+रनटाइम लुकअप या नाम को गतिशील रूप से बदलने के लिए `SolarIcon` डायरेक्टिव का उपयोग करें।
+
+### 1. आइकन पंजीकृत करें [#1-register-icons]
+
+गतिशील लुकअप के लिए उपलब्ध कराने हेतु आइकन पंजीकृत करें:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. गतिशील आइकन रेंडर करें [#2-render-dynamic-icons]
+
+`SolarIcon` आयात करें और नाम या कंपोनेंट क्लास को `solarIcon` में भेजें:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE चेतावनियाँ">
+    जब क्लास सीधे संदर्भित की जाती हैं, तो Angular चेतावनी दे सकता है कि कंपोनेंट उपयोग नहीं हुआ है (`NG8113`)।
+    आप इसे सुरक्षित रूप से अनदेखा कर सकते हैं।
+</Callout>
+
+## इनपुट और Props [#inputs--props]
+
+आइकन कंपोनेंट इन इनपुट को सपोर्ट करते हैं:
+
+| Input      | प्रकार             | डिफ़ॉल्ट          | विवरण                                       |
+| ---------- | ------------------ | ---------------- | ------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | पिक्सेल या CSS इकाइयाँ (जैसे, `32`, `'2rem'`)। |
+| `color`    | `string`           | `'currentColor'` | CSS रंग मान।                                |
+| `alt`      | `string`           | `undefined`      | `<title>` और पहुँचयोग्यता लेबल जोड़ता है।    |
+| `mirrored` | `boolean`          | `false`          | आइकन को क्षैतिज रूप से पलट देता है।          |
+
+जब `alt` सेट होता है, तो कंपोनेंट स्क्रीन रीडर के लिए `<title>` टैग रेंडर करता है। अन्यथा, यह डिफ़ॉल्ट रूप से `aria-hidden="true"` रहता है।
+
+## एट्रिब्यूट सिलेक्टर [#attribute-selectors]
+
+यह पैकेज कस्टम रैपर टैग के बजाय एट्रिब्यूट सिलेक्टर (जैसे, `<svg>` पर `solarHeartBold`) का उपयोग करके SVG को टार्गेट करता है।
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+इससे DOM ट्री साफ़ रहता है, सीधे CSS से टार्गेट करना संभव होता है, और रैपर एलिमेंट का अतिरिक्त भार नहीं पड़ता है।

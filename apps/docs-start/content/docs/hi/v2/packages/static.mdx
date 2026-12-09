@@ -1,0 +1,213 @@
+---
+title: Static
+description: JavaScript फ्रेमवर्क के बिना Solar आइकन का उपयोग करने के लिए स्टैटिक SVG फ़ाइलें, SVG स्प्राइट और Node.js उपयोगिताएँ।
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/static
+```
+
+**आप क्या कर सकते हैं:**
+
+- कच्चे SVG या SVG स्प्राइट को सीधे HTML में एम्बेड करें
+- Node.js एप्लिकेशन और सर्वर-साइड रेंडरिंग में SVG स्ट्रिंग इम्पोर्ट करें
+- JavaScript फ्रेमवर्क निर्भरताओं के बिना स्टैटिक वेबसाइट और एप्लिकेशन बनाएं
+
+इस पैकेज में Solar आइकन के निम्नलिखित कार्यान्वयन शामिल हैं:
+
+- अलग-अलग SVG फ़ाइलें
+- SVG स्प्राइट
+- SVG स्ट्रिंग एक्सपोर्ट करने वाली JavaScript लाइब्रेरी
+- JSON मेटाडेटा
+
+## SVG स्प्राइट [#svg-sprite]
+
+पैकेज में सभी आइकन युक्त एक पहले से बना स्प्राइट शामिल है। सिंबल का नाम `{kebab-name}-{style}` होता है (जैसे `heart-bold`)। स्प्राइट एक बाहरी सिंबल फ़ाइल है: इसे पेज पर इनलाइन करें, फिर `<use>` से सिंबल को संदर्भित करें।
+
+#### स्प्राइट का मूल उपयोग: [#basic-sprite-usage]
+
+```html
+<!-- Inline the sprite somewhere in the page, then reference symbols -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script>
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### CDN का उपयोग करना [#using-a-cdn]
+
+चूँकि `@solar-icons/static` npm पर प्रकाशित है, आप jsDelivr या unpkg जैसे CDN से अलग-अलग SVG या स्प्राइट को सीधे लोड कर सकते हैं:
+
+```html
+<!-- Load an individual SVG in an <img> -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- Load an individual SVG in a <figure> -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Solar heart icon</figcaption>
+</figure>
+```
+
+`<img>` बाहरी स्प्राइट के अंदर किसी सिंबल तक नहीं जा सकता। सिंबल के लिए ऊपर दिए गए इनलाइन `<svg><use>` पैटर्न का उपयोग करें।
+
+#### CSS हेल्पर क्लास के साथ इनलाइन [#inline-with-css-helper-class]
+
+यदि आप चाहें, तो आप अपने आधार SVG गुणों को CSS में रख सकते हैं। स्टैंडर्ड SVG गुणों के विपरीत, Solar आइकन अपने रेंडरिंग को नियंत्रित करने के लिए विशिष्ट CSS वेरिएबल पर निर्भर करते हैं, खासकर duotone स्टाइल के लिए।
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* Default variables */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* For Linear, Broken and LineDuotone */
+        --solar-stroke-width: 1.5;
+
+        /* For duotone styles */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- Use the CSS helper class along with the icon-specific class -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- Inject the sprite here -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // With bundlers like Vite, import the raw SVG string
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## स्ट्रिंग के रूप में SVG फ़ाइल [#svg-file-as-string]
+
+SVG को स्ट्रिंग के रूप में इम्पोर्ट करने के लिए (जैसे टेम्पलेटिंग के लिए)। Node.js में और Vite व Webpack जैसे बंडलर में काम करता है:
+
+```js
+// Per-icon import: style is in the path, the export keeps the style suffix
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// Top-level import: same export name
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+कच्ची `.svg` फ़ाइलें स्वयं पैकेज से इम्पोर्ट करने योग्य नहीं हैं (केवल एक्सपोर्ट किए गए सबपाथ रिज़ॉल्व होते हैं)। SVG फ़ाइल को सीधे एम्बेड करने के लिए, ऊपर दिखाए अनुसार `<img>` में CDN URL का उपयोग करें।
+
+## Node.js
+
+आप Node.js प्रोजेक्ट में Solar आइकन को सीधे SVG स्ट्रिंग के रूप में इम्पोर्ट कर सकते हैं। `@solar-icons/static` एक केवल-ESM पैकेज है।
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// Per-icon import for lighter resolution
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    प्रत्येक आइकन एक्सपोर्ट नाम PascalCase है और इसमें स्टाइल प्रत्यय शामिल है (जैसे `HeartBoldIcon`,
+    `HeartLinearIcon`), चाहे वह टॉप लेवल से इम्पोर्ट किया गया हो या स्टाइल सबपाथ से।
+</Callout>
+
+#### Node.js के साथ उदाहरण [#example-with-nodejs]
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>This is a Solar icon:</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## मेटाडेटा और कलेक्शन [#metadata--collections]
+
+यदि आप आइकन पिकर बना रहे हैं या खोज योग्य सूची की आवश्यकता है, तो आप मेटाडेटा JSON फ़ाइलें इम्पोर्ट कर सकते हैं।
+
+```ts
+// Complete metadata with tags and categories
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// Just the list of icon names and styles
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

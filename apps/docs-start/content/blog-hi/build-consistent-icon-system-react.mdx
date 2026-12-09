@@ -1,6 +1,6 @@
 ---
-title: Construire un système d'icônes cohérent en React avec Solar Icons
-description: 'Imports par style, valeurs par défaut partagées et libellés SVG accessibles : de quoi garder des icônes prévisibles dans toute une interface React.'
+title: Solar Icons के साथ React में एक सुसंगत आइकन सिस्टम कैसे बनाएं
+description: पूरे React इंटरफ़ेस में आइकन को पूर्वानुमान योग्य बनाए रखने के लिए स्टाइल-विशिष्ट इंपोर्ट, साझा डिफ़ॉल्ट और पहुँच योग्य SVG लेबल का उपयोग करें।
 author: saoudi-h
 date: 2026-08-25
 tags:
@@ -15,23 +15,23 @@ translatedAt: 2026-12-08
 reviewed: false
 ---
 
-Un système d'icônes commence à dériver dès que chaque composant décide seul. Un bouton affiche une icône de 16 px, un autre de 20 px. Un troisième choisit un style différent parce que l'import était plus commode. Les couleurs viennent d'un mélange de CSS, de props codées en dur et de styles de texte hérités.
+जब हर कंपोनेंट अपने ही फ़ैसले लेने लगता है, तो आइकन सिस्टम भटकने लगता है। एक बटन 16px का आइकन रेंडर करता है, दूसरा 20px का उपयोग करता है। तीसरा बटन इंपोर्ट सुविधाजनक होने की वजह से अलग स्टाइल चुन लेता है। रंग CSS, हार्डकोड किए गए प्रॉप और इनहेरिट किए गए टेक्स्ट स्टाइल के मिश्रण से आते हैं।
 
-Solar Icons donne aux applications React un petit jeu de frontières pour ces décisions : choisir le style visuel dans le chemin d'import, poser des valeurs partagées avec `SolarProvider`, et ne surcharger une icône que lorsque le composant a une vraie raison de différer.
+Solar Icons React एप्लिकेशनों को इन फ़ैसलों के लिए सीमाओं का एक छोटा सेट देता है: इंपोर्ट पाथ में दृश्य स्टाइल चुनें, `SolarProvider` के साथ साझा डिफ़ॉल्ट सेट करें, और किसी एक आइकन को तभी ओवरराइड करें जब कंपोनेंट को अलग मान की आवश्यकता हो।
 
-Cet article déroule cette mise en place avec l'API actuelle de `@solar-icons/react`.
+यह लेख वर्तमान `@solar-icons/react` API के साथ इस सेटअप को चरणबद्ध ढंग से समझाता है।
 
-## Installer le paquet React [#install-the-react-package]
+## React पैकेज इंस्टॉल करें [#install-the-react-package]
 
 ```bash
 pnpm add @solar-icons/react
 ```
 
-Le paquet fournit 1 692 icônes distinctes en six styles. Chaque style a son propre chemin d'import : l'import dit donc quel traitement visuel le composant utilise.
+इस पैकेज में छह स्टाइलों में 1,692 अलग-अलग आइकन शामिल हैं। हर स्टाइल का अपना इंपोर्ट पाथ होता है, इसलिए इंपोर्ट से पता चलता है कि कंपोनेंट किस दृश्य उपचार का उपयोग कर रहा है।
 
-## Choisir le style dans le chemin d'import [#choose-the-style-in-the-import-path]
+## इंपोर्ट पाथ में स्टाइल चुनें [#choose-the-style-in-the-import-path]
 
-Commencez par un import propre à un style :
+स्टाइल-विशिष्ट इंपोर्ट से शुरुआत करें:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear'
@@ -41,26 +41,26 @@ export function FavoriteButton() {
 }
 ```
 
-Le même nom d'icône existe dans les autres chemins de style :
+वही आइकन नाम अन्य स्टाइल पाथों में भी मौजूद है:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/bold'
 import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
 ```
 
-Cette convention garde le choix du style visible au point d'appel. Elle permet aussi au paquet d'exposer des points d’entrée compatibles avec le tree shaking, propres à chaque style.
+यह इंपोर्ट परिपाटी कॉल साइट पर स्टाइल का चुनाव दृश्यमान रखती है। यह पैकेज को ट्री-शेक करने योग्य, स्टाइल-विशिष्ट एंट्री पॉइंट्स भी उपलब्ध कराने देती है।
 
-Pour importer une icône par un chemin de module plus étroit, employez son nom en kebab-case :
+जब आप किसी एक आइकन को अधिक सीमित मॉड्यूल पाथ से इंपोर्ट करना चाहें, तो आइकन नाम का उपयोग kebab-case में करें:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear/heart'
 ```
 
-Le composant garde le suffixe `Icon` dans les deux formes. Le style vit dans le chemin, pas dans le nom du composant.
+कंपोनेंट दोनों रूपों में `Icon` प्रत्यय बनाए रखता है। स्टाइल कंपोनेंट नाम में नहीं, पाथ में रहता है।
 
-## Poser une fois les valeurs par défaut de l'application [#set-application-wide-defaults-once]
+## एप्लिकेशन-व्यापी डिफ़ॉल्ट एक बार सेट करें [#set-application-wide-defaults-once]
 
-Une fois le langage visuel par défaut arrêté, placez les valeurs communes à la frontière du système d'icônes :
+एक बार एप्लिकेशन अपनी डिफ़ॉल्ट दृश्य भाषा चुन ले, तो सामान्य मानों को आइकन सिस्टम की सीमा पर सेट करें:
 
 ```tsx
 import { SolarProvider } from '@solar-icons/react'
@@ -75,9 +75,9 @@ export function App() {
 }
 ```
 
-`SolarProvider` écrit des propriétés CSS personnalisées sur un conteneur en `display: contents`. Les icônes placées en dessous lisent ces valeurs par la cascade CSS habituelle. Le provider contrôle la couleur, la taille, l'épaisseur de trait, ainsi que la couleur secondaire et l'opacité des styles duotone.
+`SolarProvider` `display: contents` वाले रैपर पर CSS कस्टम प्रॉपर्टीज़ लिखता है। उसके नीचे स्थित आइकन सामान्य CSS कैस्केड के माध्यम से उन मानों को पढ़ते हैं। प्रोवाइडर रंग, आकार, स्ट्रोक की चौड़ाई और duotone स्टाइलों द्वारा उपयोग किए जाने वाले द्वितीयक रंग व अपारदर्शिता को नियंत्रित करता है।
 
-Le provider fixe des valeurs par défaut. Une prop explicite sur une icône l'emporte :
+प्रोवाइडर डिफ़ॉल्ट सेट करता है। आइकन पर दिया गया स्पष्ट प्रॉप प्राथमिकता लेता है:
 
 ```tsx
 <SolarProvider color="#64748b" size={24}>
@@ -86,18 +86,18 @@ Le provider fixe des valeurs par défaut. Une prop explicite sur une icône l'em
 </SolarProvider>
 ```
 
-La première icône reprend les valeurs du provider. La seconde emploie sa propre couleur et sa propre taille sans toucher aux valeurs par défaut du reste de l'arbre.
+पहला आइकन प्रोवाइडर के मान पढ़ता है। दूसरा आइकन अपने स्वयं के रंग और आकार का उपयोग करता है, बिना ट्री के बाकी हिस्से के डिफ़ॉल्ट बदले।
 
-## Choisir une stratégie de trait accordée au style [#pick-a-stroke-strategy-that-matches-the-style]
+## स्टाइल से मेल खाने वाली स्ट्रोक रणनीति चुनें [#pick-a-stroke-strategy-that-matches-the-style]
 
-Solar Icons expose `strokeWidth` pour les styles dont le trait est réglable :
+Solar Icons उन स्टाइलों के लिए `strokeWidth` उपलब्ध कराता है जो कॉन्फ़िगर करने योग्य स्ट्रोक का उपयोग करते हैं:
 
-| Styles                            | Épaisseur de trait                                 | Réglages duotone                                                   |
-| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------ |
-| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, avec une valeur par défaut de `1.5` | `LineDuotone` accepte aussi `secondaryColor` et `secondaryOpacity` |
-| `Bold`, `Outline`, `BoldDuotone`  | Géométrie propre au style                          | `BoldDuotone` accepte `secondaryColor` et `secondaryOpacity`       |
+| स्टाइल | स्ट्रोक की चौड़ाई | Duotone नियंत्रण |
+| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, डिफ़ॉल्ट `1.5` के साथ | `LineDuotone` `secondaryColor` और `secondaryOpacity` भी स्वीकार करता है |
+| `Bold`, `Outline`, `BoldDuotone`  | स्टाइल की अपनी ज्यामिति का उपयोग करें | `BoldDuotone` `secondaryColor` और `secondaryOpacity` स्वीकार करता है |
 
-Cette distinction compte quand un design system change de densité. Une icône linéaire plus épaisse peut prendre une autre épaisseur de trait, tandis que passer de `Linear` à `Bold` change la géométrie du fichier au lieu d'appliquer le même réglage de trait.
+यह अंतर तब महत्वपूर्ण होता है जब कोई डिज़ाइन सिस्टम घनत्व बदलता है। अधिक मोटा linear आइकन अलग स्ट्रोक चौड़ाई का उपयोग कर सकता है, जबकि `Linear` से `Bold` पर जाने से वही स्ट्रोक सेटिंग लागू करने के बजाय एसेट की ज्यामिति बदल जाती है।
 
 ```tsx
 import { SettingsIcon } from '@solar-icons/react/linear'
@@ -113,11 +113,11 @@ export function IconExamples() {
 }
 ```
 
-Utilisez le provider quand la valeur vaut pour toute l'interface, et une prop d'icône quand elle ne concerne qu'un composant. Cette séparation rend les exceptions faciles à retrouver en revue de design.
+जब मान पूरे इंटरफ़ेस का हो तो प्रोवाइडर का उपयोग करें। जब मान किसी एक कंपोनेंट का हो तो आइकन प्रॉप का उपयोग करें। यह विभाजन डिज़ाइन समीक्षा के दौरान अपवादों को आसानी से खोजने योग्य बनाए रखता है।
 
-## Faire travailler l'héritage CSS pour le composant [#make-css-inheritance-work-for-the-component]
+## कंपोनेंट के लिए CSS इनहेरिटेंस को काम कराएँ [#make-css-inheritance-work-for-the-component]
 
-Les icônes Solar prennent `currentColor` par défaut, faute de prop de couleur ou de valeur de provider. Elles s'insèrent donc naturellement dans un texte, un lien ou un contrôle qui définit déjà une couleur :
+जब कोई रंग प्रॉप या प्रोवाइडर मान मौजूद न हो, तो Solar आइकन डिफ़ॉल्ट रूप से `currentColor` लेते हैं। इससे वे स्वाभाविक रूप से टेक्स्ट, लिंक और उन नियंत्रणों के अंदर फिट हो जाते हैं जिनमें पहले से कोई रंग परिभाषित होता है:
 
 ```tsx
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
@@ -126,48 +126,48 @@ export function BackLink() {
     return (
         <a className="text-slate-700 hover:text-slate-950" href="/settings">
             <ArrowLeftIcon size="1em" />
-            Back to settings
+            सेटिंग्स पर वापस
         </a>
     )
 }
 ```
 
-Une taille explicite en `1em` garde l'icône solidaire de la taille du texte environnant. Vous pouvez employer n'importe quelle longueur CSS, comme `"1rem"` ou `"20px"`, et un nombre devient une valeur en pixels.
+स्पष्ट `size` आइकन को `1em` के माध्यम से आस-पास के टेक्स्ट आकार से जुड़ा रखता है। आप कोई भी CSS लंबाई उपयोग कर सकते हैं, जैसे `"1rem"` या `"20px"`, और कोई संख्या पिक्सेल मान बन जाती है।
 
-Si une icône doit ignorer les valeurs d'un `SolarProvider` ancêtre, passez `isolated`. Le composant emploie alors `currentColor` pour la couleur, et des valeurs par défaut codées en dur pour la taille (`24px`) et l'épaisseur de trait (`1.5`). Réservez ce cas à une sortie volontaire d'un thème d'icônes partagé, pas au remplacement des props habituelles.
+यदि किसी एक आइकन को पूर्वज `SolarProvider` के मानों को अनदेखा करना हो, तो `isolated` पास करें। तब कंपोनेंट अपने रंग के लिए `currentColor` और आकार व स्ट्रोक चौड़ाई के लिए हार्डकोड किए गए डिफ़ॉल्ट `24px` और `1.5` का उपयोग करता है। इसका उपयोग साझा आइकन थीम से जानबूझकर बाहर निकलने के लिए करें, सामान्य कंपोनेंट-स्तरीय प्रॉप्स के विकल्प के रूप में नहीं।
 
-## Traiter l'accessibilité à la bonne couche [#handle-accessibility-at-the-right-layer]
+## पहुँच को सही परत पर संभालें [#handle-accessibility-at-the-right-layer]
 
-Les composants d'icône Solar sont décoratifs par défaut. Si vous omettez `alt`, `aria-label` et `title`, le composant ajoute `aria-hidden="true"` au SVG.
+Solar आइकन कंपोनेंट डिफ़ॉल्ट रूप से सजावटी होते हैं। जब आप `alt`, `aria-label` और `title` छोड़ देते हैं, तो कंपोनेंट SVG में `aria-hidden="true"` जोड़ देता है।
 
-C'est le comportement attendu pour une icône placée dans un bouton déjà étiqueté :
+लेबल किए गए बटन के अंदर स्थित आइकन के लिए यही सही व्यवहार है:
 
 ```tsx
 export function FavoriteButton() {
     return (
-        <button type="button" aria-label="Add to favorites">
+        <button type="button" aria-label="पसंदीदा में जोड़ें">
             <HeartIcon size={20} />
         </button>
     )
 }
 ```
 
-Quand l'icône porte elle-même du sens, donnez-lui un libellé :
+जब आइकन स्वयं कोई अर्थ रखता हो, तो उसे लेबल दें:
 
 ```tsx
-<HeartIcon alt="Favorite" size={24} />
+<HeartIcon alt="पसंदीदा" size={24} />
 ```
 
-La prop `alt` ajoute un élément `<title>` dans le SVG et retire l'attribut `aria-hidden` décoratif. Pour l'interaction, gardez l'action sur un élément sémantique comme `button` ou `a` : l'icône accompagne ce contrôle plutôt que de le remplacer.
+`alt` प्रॉप SVG के अंदर `<title>` तत्व जोड़ता है और सजावटी `aria-hidden` विशेषता को रोकता है। इंटरैक्टिव व्यवहार के लिए, क्रिया को `button` या `a` जैसे सिमेंटिक तत्व पर रखें; आइकन को उस नियंत्रण का समर्थन करना चाहिए, उसका स्थान नहीं लेना चाहिए।
 
-## Un petit jeu de règles va plus loin qu'un grand jeu d'exceptions [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+## नियमों का छोटा सेट अपवादों के बड़े सेट से आगे तक काम करता है [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
 
-Trois règles suffisent à garder un système d'icônes React prévisible :
+आप तीन नियमों से React आइकन सिस्टम को पूर्वानुमान योग्य बनाए रख सकते हैं:
 
-1. Importer le style visuel par un chemin propre à ce style.
-2. Poser les valeurs partagées de couleur, de taille et de trait à la frontière de l'application.
-3. N'ajouter une prop locale que lorsqu'un composant a une vraie raison de différer.
+1. दृश्य स्टाइल को स्टाइल-विशिष्ट पाथ से इंपोर्ट करें।
+2. साझा रंग, आकार और स्ट्रोक डिफ़ॉल्ट एप्लिकेशन की सीमा पर सेट करें।
+3. स्थानीय प्रॉप तभी जोड़ें जब कंपोनेंट के अलग होने का वास्तविक कारण हो।
 
-Solar Icons fournit 1 692 icônes en six styles, plus des paquets pour d'autres frameworks et pour un usage sans framework. La même séparation entre le choix du style et les valeurs partagées donne à l'équipe un point de départ stable à mesure que l'interface grandit.
+Solar Icons छह स्टाइलों में 1,692 आइकन उपलब्ध कराता है, साथ ही अन्य फ्रेमवर्कों और फ्रेमवर्क-मुक्त उपयोग के लिए पैकेज भी देता है। स्टाइल चुनाव और साझा डिफ़ॉल्ट के बीच वही अलगाव इंटरफ़ेस के बढ़ने के साथ टीम को एक स्थिर प्रारंभ बिंदु देता है।
 
-Lisez le [guide du paquet React](/docs/v2/packages/react) pour l'API complète, ou [parcourez le catalogue d'icônes](/icons) pour comparer les styles avant de choisir un import.
+पूरे API के लिए [React पैकेज गाइड](/docs/v2/packages/react) पढ़ें, या इंपोर्ट चुनने से पहले स्टाइलों की तुलना करने के लिए [आइकन कैटलॉग](/icons) देखें।

@@ -1,6 +1,6 @@
 ---
-title: 'Solar Icons : de Figma au web et au mobile'
-description: Parcourez une famille d'icônes maintenue, des fichiers de design aux frameworks web, aux vues rendues côté serveur et aux applications mobiles.
+title: 'Solar Icons: Figma से वेब और मोबाइल तक'
+description: डिज़ाइन फ़ाइलों, वेब फ्रेमवर्कों, सर्वर-रेंडर किए गए व्यू और मोबाइल एप्लिकेशनों में एक रखरखाव वाले आइकन परिवार का अन्वेषण करें।
 author: saoudi-h
 date: 2026-11-14
 tags:
@@ -18,75 +18,43 @@ translatedAt: 2026-12-08
 reviewed: false
 ---
 
-Choisir une bibliothèque d'icônes va au-delà de trouver quelques symboles pour une
-barre d'outils. Les designers ont besoin d'une source modifiable. Les développeurs
-ont besoin d'un paquet qui s'intègre à leur application. Les deux doivent trouver
-les mêmes sujets et s'accorder sur leur apparence.
+आइकन लाइब्रेरी चुनने का मतलब केवल टूलबार के लिए कुछ प्रतीक खोजना नहीं है। डिज़ाइनरों को एक संपादन योग्य स्रोत चाहिए। डेवलपर्स को एक ऐसा पैकेज चाहिए जो उनके एप्लिकेशन में फिट हो। दोनों को एक ही विषय खोजने और उनकी उपस्थिति पर सहमत होने की आवश्यकता होती है।
 
-Solar Icons rassemble les dessins Solar de 480 Design dans une bibliothèque
-maintenue : six styles visuels, un explorateur d'icônes, un fichier Figma et des
-paquets pour le web, les vues rendues côté serveur et le mobile. Ce guide parcourt
-ces points d'entrée pour vous permettre d'évaluer la bibliothèque sur un écran
-que vous devez réellement construire.
+Solar Icons 480 Design की Solar कलाकृति को एक रखरखाव वाली लाइब्रेरी में लाता है, जिसमें छह दृश्य स्टाइल, एक आइकन एक्सप्लोरर, एक Figma फ़ाइल और वेब, सर्वर-रेंडर किए गए व मोबाइल एप्लिकेशनों के लिए पैकेज शामिल हैं। यह गाइड इन प्रवेश बिंदुओं से गुज़रती है ताकि आप उस स्क्रीन के विरुद्ध लाइब्रेरी का मूल्यांकन कर सकें जिसे आपको बनाना है।
 
-## Comparer la famille visuelle [#compare-the-visual-family]
+## दृश्य परिवार की तुलना करें [#compare-the-visual-family]
 
-Solar propose Linear, Outline, Broken, Bold, LineDuotone et BoldDuotone. Le
-spécimen ci-dessous montre le même sujet dans chaque style, ce qui rend visibles
-d'un coup les écarts de géométrie et de poids visuel.
+Solar Linear, Outline, Broken, Bold, LineDuotone और BoldDuotone उपलब्ध कराता है। नीचे दिया गया नमूना हर स्टाइल में एक ही विषय दिखाता है, जिससे ज्यामिति और दृश्य भार के अंतर एक साथ स्पष्ट दिखाई देते हैं।
 
 <img
     src="/images/blog/solar-icons-design-to-code/six-styles.png"
-    alt="L'icône planète de Solar en Linear, Outline, Broken, Bold, LineDuotone et BoldDuotone."
+    alt="Solar ग्रह आइकन Linear, Outline, Broken, Bold, LineDuotone और BoldDuotone में।"
     width={1200}
     height={675}
     loading="lazy"
 />
 
-Linear travaille en traits ouverts. Bold remplit davantage la forme. Les
-traitements duotone ajoutent un second niveau d'opacité. Ces choix permettent à
-une équipe d'employer la même famille d'icônes dans des interfaces aux besoins
-visuels différents.
+Linear खुले स्ट्रोक का उपयोग करता है। Bold आकार का अधिक हिस्सा भरता है। Duotone उपचार एक द्वितीयक अपारदर्शिता स्तर प्रस्तुत करते हैं। ये चुनाव एक टीम को अलग-अलग दृश्य आवश्यकताओं वाले इंटरफ़ेसों में एक ही आइकन परिवार का उपयोग करने देते हैं।
 
-Jugez un traitement sur un petit inventaire tiré de votre propre produit. Un écran
-de réglages peut demander `user-circle`, `bell`, `shield-check`, `wallet` et
-`monitor`. Regardez ces sujets ensemble, puis vérifiez-les à côté de leurs
-libellés, aux tailles que vous comptez livrer. Pour Appearance, un écran suggère
-des préférences d'affichage ; une lune suggérerait un contrôle plus étroit, limité
-au mode sombre.
+उपचार को अपने ही प्रोडक्ट की छोटी सूची के विरुद्ध जांचें। सेटिंग्स स्क्रीन को `user-circle`, `bell`, `shield-check`, `wallet` और `monitor` की आवश्यकता हो सकती है। उन विषयों को एक साथ खोजें, फिर उन्हें उन आकारों पर उनके लेबल के बगल में जांचें जिनमें आप उन्हें भेजने का इरादा रखते हैं। Appearance के लिए, मॉनीटर डिस्प्ले प्राथमिकताओं का सुझाव देता है; चंद्रमा एक अधिक सीमित dark-mode नियंत्रण का सुझाव देगा।
 
-Vous n'avez pas besoin d'employer les six styles dans une même interface. Partez
-d'un style par défaut et n'introduisez un autre traitement que s'il remplit un
-rôle clair. Un spécimen aide à comparer les dessins ; c'est sur l'écran que vous
-construisez que vous jugez si l'ensemble tient.
+आपको एक ही इंटरफ़ेस में सभी छह स्टाइलों का उपयोग करने की आवश्यकता नहीं है। डिफ़ॉल्ट से शुरुआत करें, और जब कोई अन्य उपचार स्पष्ट भूमिका निभाए तभी उसे प्रस्तुत करें। नमूना ड्रॉइंग की तुलना करने में मदद करता है; जिस स्क्रीन को आप बना रहे हैं, वहीं आप उपयुक्तता का आकलन करते हैं।
 
-## Utiliser le fichier Figma maintenu [#use-the-maintained-figma-file]
+## रखरखाव की जाने वाली Figma फ़ाइल का उपयोग करें [#use-the-maintained-figma-file]
 
-La [bibliothèque Figma Solar](/docs/v2/figma-library) place les
-styles côte à côte et fournit des composants principaux que vous utilisez
-ensuite par instances dans votre copie. Les variables locales contrôlent la
-couleur de l'icône, l'épaisseur de trait active et l'opacité du duotone.
+[Solar Figma लाइब्रेरी](/docs/v2/figma-library) स्टाइलों को एक-दूसरे के बगल में रखती है और मुख्य कंपोनेंट उपलब्ध कराती है जिन्हें आप अपनी कॉपी में इंस्टेंस के माध्यम से उपयोग कर सकते हैं। स्थानीय वेरिएबल आइकन रंग, लाइव स्ट्रोक चौड़ाई और duotone अपारदर्शिता को नियंत्रित करते हैं।
 
-Linear, Broken et LineDuotone gardent des traits modifiables. Outline, Bold et
-BoldDuotone reposent sur une géométrie pleine : augmenter l'épaisseur de trait ne
-s'applique donc pas de la même façon à ces formes. Choisir Bold, c'est choisir un
-autre dessin, pas épaissir la version Linear.
+Linear, Broken और LineDuotone संपादन योग्य स्ट्रोक बनाए रखते हैं। Outline, Bold और BoldDuotone भरी हुई ज्यामिति का उपयोग करते हैं, इसलिए स्ट्रोक चौड़ाई बढ़ाना उन आकारों पर उसी तरह लागू नहीं होता। Bold चुनने का अर्थ है अलग ड्रॉइंग चुनना, Linear संस्करण को मोटा करना नहीं।
 
-Conservez le nom et le style de l'icône dans la passation. Par exemple,
-`shield-check` en BoldDuotone identifie à la fois le sujet et le traitement.
-Le développeur retrouve ensuite cette combinaison dans la documentation du paquet.
+हैंडऑफ़ में आइकन का नाम और स्टाइल बनाए रखें। उदाहरण के लिए, BoldDuotone में `shield-check` विषय और उपचार दोनों की पहचान करता है। फिर डेवलपर पैकेज के दस्तावेज़ में उस संयोजन को खोज सकता है।
 
-Une copie Community est un instantané : elle ne reçoit pas de mises à jour
-automatiquement. Revenez au fichier publié lorsque vous avez besoin de la
-bibliothèque à jour.
+Community कॉपी एक स्नैपशॉट है: इसे अपडेट स्वचालित रूप से नहीं मिलते। जब आपको वर्तमान लाइब्रेरी चाहिए हो तो प्रकाशित फ़ाइल पर वापस जाएं।
 
-## Choisir l'intégration adaptée à votre application [#pick-the-integration-for-your-application]
+## अपने एप्लिकेशन के लिए एकीकरण चुनें [#pick-the-integration-for-your-application]
 
-Solar fournit des paquets par framework plutôt que d'imposer une couche React à
-tous les projets. Le bon point de départ dépend de l'endroit où l'interface est
-rendue.
+Solar हर प्रोजेक्ट के लिए React परत की आवश्यकता के बजाय फ्रेमवर्क पैकेज उपलब्ध कराता है। सही प्रारंभ बिंदु इस पर निर्भर करता है कि इंटरफ़ेस कहाँ रेंडर होता है।
 
-Pour une application React, chaque style a son propre chemin d'import :
+React एप्लिकेशन के लिए, हर स्टाइल का अपना इंपोर्ट पाथ होता है:
 
 ```tsx
 import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
@@ -94,64 +62,38 @@ import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
 export function SecurityLabel() {
     return (
         <span>
-            <ShieldCheckIcon size={24} /> Security
+            <ShieldCheckIcon size={24} /> सुरक्षा
         </span>
     )
 }
 ```
 
-Le [guide React](/docs/v2/packages/react) traite des valeurs
-partagées, de la couleur, du contrôle du trait et des libellés accessibles. Des
-guides dédiés existent aussi pour Vue, Nuxt, Svelte, Solid, Angular et React
-Native.
+[React गाइड](/docs/v2/packages/react) साझा डिफ़ॉल्ट, रंग, स्ट्रोक नियंत्रण और पहुँच योग्य लेबल को कवर करती है। Vue, Nuxt, Svelte, Solid, Angular और React Native के लिए भी समर्पित गाइड उपलब्ध हैं।
 
-Pour une vue Laravel, installez `solar-icons/blade` avec Composer. Les composants
-Blade Icons rendent un SVG en ligne :
+Laravel व्यू के लिए, Composer के माध्यम से `solar-icons/blade` इंस्टॉल करें। Blade Icons कंपोनेंट इनलाइन SVG रेंडर करते हैं:
 
 ```blade
 <x-solar-bold-duotone-shield-check />
 ```
 
-Pour une vue Rails, la gem `solar_icons` fournit un helper :
+Rails व्यू के लिए, `solar_icons` gem एक हेल्पर उपलब्ध कराता है:
 
 ```erb
 <%= solar_icon("shield-check", weight: "bold-duotone") %>
 ```
 
-Ces intégrations rendues côté serveur insèrent le dessin dans la page : vous
-n'avez pas à ajouter de moteur d'icônes JavaScript pour ces vues. Suivez le guide
-[Blade](/docs/v2/packages/blade) ou
-[Rails](/docs/v2/packages/rails) pour l'installation,
-le dimensionnement et la configuration.
+ये सर्वर-रेंडर किए गए एकीकरण कलाकृति को पेज में एम्बेड करते हैं; उन व्यू के लिए आपको JavaScript आइकन रेंडरर लाने की आवश्यकता नहीं है। इंस्टॉलेशन, आकार और कॉन्फ़िगरेशन के लिए [Blade](/docs/v2/packages/blade) या [Rails](/docs/v2/packages/rails) गाइड का पालन करें।
 
-Les applications Flutter peuvent utiliser [`flutter_solar_icons`](/docs/v2/packages/flutter).
-Les applications Blazor peuvent utiliser [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
-Sans framework, le [paquet static](/docs/v2/packages/static)
-fournit des fichiers SVG et un sprite.
+Flutter एप्लिकेशन [`flutter_solar_icons`](/docs/v2/packages/flutter) का उपयोग कर सकते हैं। Blazor एप्लिकेशन [`SolarIcons.Blazor`](/docs/v2/packages/blazor) का उपयोग कर सकते हैं। फ्रेमवर्क-मुक्त उपयोग के लिए, [static पैकेज](/docs/v2/packages/static) SVG एसेट और एक स्प्राइट उपलब्ध कराता है।
 
-Le dessin appartient à la même famille dans toutes ces intégrations. Les API
-suivent en revanche leur écosystème : une prop React, une option de helper Rails
-et un argument de widget Flutter ne sont pas interchangeables. Consultez le guide
-de la cible plutôt que de traduire un exemple au hasard.
+कलाकृति इन सभी एकीकरणों में एक ही परिवार से संबंधित है। APIs अपने-अपने इकोसिस्टम का पालन करते हैं: React प्रॉप, Rails हेल्पर विकल्प और Flutter विजेट आर्गुमेंट एक-दूसरे के स्थान पर उपयोग नहीं किए जा सकते। अनुमान से उदाहरण का अनुवाद करने के बजाय लक्ष्य गाइड जांचें।
 
-## Vérifier l'adéquation avant d'adopter [#check-the-fit-before-adopting-it]
+## अपनाने से पहले उपयुक्तता जांचें [#check-the-fit-before-adopting-it]
 
-Partez d'un petit inventaire tiré de votre propre produit. Incluez la navigation,
-quelques actions et les sujets propres à votre domaine, ceux qu'un symbole
-générique ne peut pas remplacer. Comparez-les ensemble, aux tailles que vous
-prévoyez de livrer. Gardez des libellés visibles là où le sens d'un symbole peut
-rester ambigu.
+अपने ही प्रोडक्ट की छोटी सूची का उपयोग करें। नेविगेशन, कुछ क्रियाएँ और वे डोमेन-विशिष्ट विषय शामिल करें जिन्हें आप सामान्य प्रतीक से नहीं बदल सकते। उन्हें उन आकारों पर एक साथ तुलना करें जिनमें आप उन्हें भेजने की योजना रखते हैं। जहाँ प्रतीक का अर्थ अस्पष्ट हो सकता है, वहाँ दृश्यमान लेबल बनाए रखें।
 
-Vérifiez ensuite l'intégration que vous allez utiliser. Confirmez le nom de
-l'icône, le style et les personnalisations exigées par la maquette. Un trait
-réglable concerne les styles à base de trait ; le duotone apporte ses propres
-choix de couleur et d'opacité. Tester ce petit ensemble vous donne une base plus
-concrète qu'un simple comptage d'icônes.
+फिर उस एकीकरण की जांच करें जिसका आप उपयोग करेंगे। आइकन नाम, स्टाइल और डिज़ाइन द्वारा आवश्यक किसी भी कस्टमाइज़ेशन की पुष्टि करें। समायोज्य स्ट्रोक स्ट्रोक-आधारित स्टाइलों के लिए प्रासंगिक है; duotone अपने स्वयं के रंग और अपारदर्शिता चुनाव प्रस्तुत करता है। उस छोटे सेट का परीक्षण आपको केवल कैटलॉग गिनती की तुलना में अपनाने के लिए अधिक ठोस आधार देता है।
 
-Solar crédite [480 Design](https://www.figma.com/community/file/1166831539721848736)
-pour les dessins d'origine. Ces icônes et leurs corrections restent sous CC BY
-4.0 ; les ajouts inédits et le code des paquets sont sous MIT. Lisez le
-[guide des licences](/docs/v2/community/license) avant de décider
-comment utiliser et créditer les fichiers dans votre projet.
+Solar मूल कलाकृति के लिए [480 Design](https://www.figma.com/community/file/1166831539721848736) को श्रेय देता है। उन आइकनों और सुधारों पर CC BY 4.0 लागू रहता है; नई मूल रचनाएँ और पैकेज कोड MIT का उपयोग करते हैं। अपने प्रोजेक्ट में एसेट का उपयोग और श्रेय देने का फ़ैसला करते समय [लाइसेंसिंग गाइड](/docs/v2/community/license) पढ़ें।
 
-[Explorer Solar Icons et trouver les sujets de votre interface.](/icons)
+[Solar Icons एक्सप्लोर करें और अपने इंटरफ़ेस के लिए विषय खोजें।](/icons)

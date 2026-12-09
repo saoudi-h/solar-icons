@@ -1,0 +1,175 @@
+---
+title: Vue
+description: Vue 3.0+ के लिए SolarProvider, useSolar, CSS वेरिएबल, duotone और स्ट्रोक चौड़ाई।
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/vue
+```
+
+## इम्पोर्ट पैटर्न [#import-patterns]
+
+```js
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/vue/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/vue/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/vue'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+```
+
+## मूल उपयोग [#basic-usage]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+</template>
+```
+
+## Duotone
+
+```vue
+<template>
+    <HeartIcon color="#3b82f6" secondary-color="#f59e0b" :secondary-opacity="0.4" :size="48" />
+</template>
+
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold-duotone'
+</script>
+```
+
+## स्ट्रोक चौड़ाई [#stroke-width]
+
+```vue
+<template>
+    <SettingsIcon :stroke-width="2" :size="24" />
+</template>
+
+<script setup>
+import { SettingsIcon } from '@solar-icons/vue/linear'
+</script>
+```
+
+## SolarProvider
+
+```vue
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+        <HeartIcon />
+    </SolarProvider>
+</template>
+```
+
+| Prop                | CSS वेरिएबल                  | फॉलबैक         |
+| ------------------- | --------------------------- | -------------- |
+| `color`             | `--solar-color`             | `currentColor` |
+| `size`              | `--solar-size`              | `24px`         |
+| `stroke-width`      | `--solar-stroke-width`      | `1.5`          |
+| `secondary-color`   | `--solar-secondary-color`   | `currentColor` |
+| `secondary-opacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider डिफ़ॉल्ट सेट नहीं करता। जब कोई provider या प्रॉप निर्दिष्ट न हो, तो आइकन CSS के माध्यम से इन मानों पर वापस आते हैं।
+
+## useSolar
+
+रिएक्टिव `Ref` लौटाता है। इसे `<SolarProvider>` के अंदर या `SolarIconsPlugin` इंस्टॉल करने के बाद कॉल करना होगा।
+
+```vue
+<script setup>
+import { useSolar } from '@solar-icons/vue'
+
+const solar = useSolar()
+</script>
+
+<template>
+    <button @click="solar.setColor('#ef4444')">वर्तमान: {{ solar.color }}</button>
+</template>
+```
+
+`solar` को एक ही ऑब्जेक्ट के रूप में रखें। जब आप टेम्पलेट में `solar.color` के माध्यम से पढ़ते हैं, तो Vue `Ref` को स्वचालित रूप से अनरैप करता है। डिस्ट्रक्चरिंग (`const { color } = useSolar()`) टेम्पलेट में रिएक्टिविटी खो देती है।
+
+## Vue प्लगइन [#vue-plugin]
+
+प्लगइन `<SolarProvider>` रैपर के बिना ऐप के प्रत्येक आइकन के लिए ग्लोबल डिफ़ॉल्ट सेट करता है। यह पाँचों CSS वेरिएबल को `document.body` पर लिखता है और प्रत्येक कंपोनेंट में `useSolar()` उपलब्ध कराता है।
+
+```ts
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue/lib'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: '#ef4444',
+    size: 24,
+    strokeWidth: 1.5,
+    secondaryColor: '#f59e0b',
+    secondaryOpacity: 0.5,
+})
+app.mount('#app')
+```
+
+ऐप में कहीं भी `useSolar().setColor(...)` कॉल करने से `document.body` पर वेरिएबल अपडेट होते हैं और प्रत्येक आइकन दोबारा स्टाइल होता है।
+
+<Callout type="info">
+    वेरिएबल क्लाइंट-साइड लिखे जाते हैं। सर्वर-रेंडर किए गए ऐप में पहला पेंट CSS फॉलबैक का उपयोग करता है
+    और हाइड्रेशन के बाद मान लागू होते हैं। सटीक पहले पेंट के लिए, इसके बजाय अपने ऐप को ग्लोबल
+    `<SolarProvider>` में रैप करें, या वेरिएबल को अपने ग्लोबल CSS में सेट करें।
+</Callout>
+
+`<SolarProvider>` स्कोप्ड विकल्प है: इसके वेरिएबल उसके सबट्री पर लागू होते हैं और उस सबट्री के लिए प्लगइन के वेरिएबल पर जीतते हैं। प्लगइन और provider का एक साथ उपयोग किया जा सकता है।
+
+## डायनामिक आइकन [#dynamic-icons]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="BoldDuotone" color="#3b82f6" :size="32" />
+</template>
+```
+
+## आइकन प्रॉप [#icon-props]
+
+| Prop               | Type               | विवरण                 |
+| ------------------ | ------------------ | --------------------- |
+| `color`            | `string`           | आइकन रंग              |
+| `size`             | `string \| number` | चौड़ाई और ऊँचाई       |
+| `strokeWidth`      | `string \| number` | स्ट्रोक चौड़ाई        |
+| `secondaryColor`   | `string`           | Duotone एक्सेंट रंग   |
+| `secondaryOpacity` | `number`           | Duotone एक्सेंट अपारदर्शिता |
+| `isolated`         | `boolean`          | provider को नजरअंदाज करता है |
+| `alt`              | `string`           | सुलभता लेबल           |
+
+Vue टेम्पलेट में, kebab-case एट्रिब्यूट नाम camelCase प्रॉप में मैप होते हैं (जैसे `:stroke-width="2"` का लक्ष्य `strokeWidth` है)। टेम्पलेट में दोनों रूप काम करते हैं। `<template>` में kebab-case, `<script setup>` में camelCase का उपयोग करें।
+
+## CSS वेरिएबल [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) के समान पाँचों वेरिएबल।
+
+## CSS क्लास [#css-classes]
+
+प्रत्येक आइकन `solar` क्लास और `solar-{name}-{style}` (जैसे, `solar-heart-bold`) के साथ रेंडर होता है। उदाहरणों के लिए [React पेज](/docs/v2/packages/react#css-classes) देखें।
+
+## केवल ESM [#esm-only]
+
+`@solar-icons/vue` केवल ESM है। `require()` काम नहीं करता।

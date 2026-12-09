@@ -1,0 +1,185 @@
+---
+title: वैश्विक स्टाइलिंग
+description: Solar Icons स्टाइलिंग, CSS वेरिएबल कैस्केड, प्राथमिकता नियमों, प्रदाता नेस्टिंग और अलग-थलग मोड को कैसे संभालता है।
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 डिफ़ॉल्ट मान देने के लिए React Context या रनटाइम प्रॉप्स के बजाय CSS कस्टम प्रॉपर्टी का उपयोग करता है। प्रॉप बदलने पर रैपर एलिमेंट अपडेट नहीं होता। प्रसार को ब्राउज़र का नेटिव CSS कैस्केड संभालता है।
+
+## CSS वेरिएबल कैस्केड [#css-variable-cascade]
+
+`SolarProvider` `display: contents` वाले `<div>` पर CSS कस्टम प्रॉपर्टी सेट करता है। अंदर का हर आइकन सामान्य CSS इनहेरिटेंस से ये वेरिएबल पढ़ता है।
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+प्रदाता रैपर पर `--solar-color: #3b82f6` सेट करता है। आइकन अपने भराव और स्ट्रोक के लिए `var(--solar-color, currentColor)` पढ़ता है।
+
+## प्राथमिकता नियम [#priority-rules]
+
+जब कई स्रोत एक ही प्रॉपर्टी सेट करते हैं, तो विजेता नीचे दिए नियमों का पालन करता है।
+
+1. **आइकन पर स्पष्ट प्रॉप** (सर्वोच्च प्राथमिकता)। SVG पर इनलाइन स्टाइल सेट करता है।
+2. **SolarProvider** (CSS वेरिएबल)। आइकन `var(--solar-color, currentColor)` पढ़ता है। जब प्रदाता वेरिएबल सेट करता है, तो यह परिभाषित होता है और आइकन इसका उपयोग करता है।
+3. **सीधा CSS पैरेंट** (केवल तब जब आइकन `isolated` हो या कोई प्रदाता न हो)। `isolated` प्रॉप आइकन पर `currentColor` लागू करता है, जो निकटतम CSS पूर्वज की `color` प्रॉपर्टी में हल होता है।
+4. **सिस्टम डिफ़ॉल्ट** (`24px`, `currentColor`, `1.5`)।
+
+### उदाहरण [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` `var(--solar-color, currentColor)` पढ़ता है। प्रदाता `--solar-color: red` सेट करता है। वेरिएबल परिभाषित है, इसलिए आइकन **लाल** का उपयोग करता है।
+- `ArrowDownIcon isolated` प्रदाता के CSS वेरिएबल को पूरी तरह छोड़ देता है। SVG का `color` एट्रिब्यूट `currentColor` पर सेट होता है, जो बटन के `color: blue` में हल होता है। आइकन **नीले** का उपयोग करता है।
+- `ArrowLeftIcon color="yellow"` SVG पर इनलाइन `color: yellow` सेट करता है। इनलाइन स्टाइल हर चीज़ पर हावी होती है। आइकन **पीले** का उपयोग करता है।
+
+## अलग-थलग मोड [#isolated-mode]
+
+आइकन को `SolarProvider` से अलग करने के लिए आइकन पर `isolated` सेट करें। फिर आइकन अपने मान अपने CSS पैरेंट से (रंग के लिए `currentColor` के माध्यम से) पढ़ता है और आकार व स्ट्रोक के लिए हार्डकोडेड डिफ़ॉल्ट का उपयोग करता है।
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+जब `isolated` `true` हो:
+
+- रंग: `currentColor`। निकटतम CSS पूर्वज की `color` प्रॉपर्टी में हल होता है
+- आकार: `24px` (हार्डकोडेड)
+- स्ट्रोक चौड़ाई: `1.5` (हार्डकोडेड)
+- duotone CSS वेरिएबल: `initial` (ब्राउज़र डिफ़ॉल्ट पर फिर से आरंभ)
+
+इन स्थितियों में `isolated` का उपयोग करें:
+
+- कोई आइकन स्टाइल वाले पैरेंट (बटन, लिंक, कार्ड) के अंदर है और उसे उस पैरेंट के रंग से मेल खाना चाहिए
+- कोई आइकन पोर्टल या शैडो DOM में रेंडर होता है जहाँ CSS वेरिएबल इनहेरिटेंस टूट जाती है
+- आप चाहते हैं कि आइकन का कोई सबट्री वैश्विक थीम से अलग हो
+
+## प्रदाता नेस्टिंग [#provider-nesting]
+
+सबट्री के मान ओवरराइड करने के लिए `SolarProvider` कंपोनेंट नेस्ट करें।
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+CSS वेरिएबल कैस्केड नेस्टिंग को संभालता है। सबसे अंदर के प्रदाता का रैपर `<div>` उसके अंदर के आइकन के लिए बाहरी प्रदाता की तुलना में अधिक विशिष्टता रखता है, क्योंकि यह DOM ट्री में अधिक पास बैठता है।
+
+## प्रदाता वैकल्पिक है [#provider-is-optional]
+
+`SolarProvider` आवश्यक नहीं है। हर आइकन पहले प्रॉप्स से, फिर CSS वेरिएबल से, फिर सिस्टम डिफ़ॉल्ट से अपना स्टाइल हल करता है। प्रदाता छोड़ें और सीधे प्रॉप्स दें:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR और सर्वर कंपोनेंट [#ssr-and-server-components]
+
+क्योंकि प्रदाता CSS वेरिएबल का उपयोग करता है, माउंट के बाद रैपर `<div>` नहीं बदलता। प्रदाता और उसके आइकन सर्वर पर सादे HTML के रूप में रेंडर होते हैं। केवल `useSolar`, वह हुक जो प्रदाता स्थिति पढ़ता और लिखता है, को क्लाइंट कंपोनेंट चाहिए।
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>लाल</button>
+}
+```
+
+## duotone डिफ़ॉल्ट [#duotone-defaults]
+
+duotone आइकन (`BoldDuotone`, `LineDuotone`) का एक द्वितीयक एक्सेंट पाथ होता है। इस एक्सेंट के CSS वेरिएबल में अंतर्निहित फ़ॉलबैक होते हैं:
+
+- `--solar-secondary-color` `currentColor` पर डिफ़ॉल्ट होता है। प्रदाता के बिना, एक्सेंट आइकन के प्राथमिक रंग को प्राप्त करता है।
+- `--solar-secondary-opacity` `0.5` पर डिफ़ॉल्ट होता है। यह मानक Solar duotone लुक है।
+
+ओवरराइड करने के लिए प्रदाता या एक-एक आइकन पर `secondaryColor` और `secondaryOpacity` सेट करें।
+
+## CSS क्लास [#css-classes]
+
+हर आइकन दो क्लास के साथ रेंडर होता है:
+
+| क्लास | लागू होता है |
+| --- | --- |
+| `solar` | हर आइकन |
+| `solar-{name}-{style}` | हर आइकन (स्थैतिक या डायनामिक) |
+
+**स्थैतिक आइकन** इंपोर्ट पाथ से स्टाइल लेते हैं: `@solar-icons/react/bold` से `solar solar-heart-bold` बनता है।
+
+**डायनामिक आइकन** (`@solar-icons/react/dynamic`) अपनी कोई क्लास नहीं जोड़ते। अंदर से, वे एक स्थैतिक कंपोनेंट रेंडर करते हैं जो सक्रिय वज़न से मेल खाती क्लास लेता है। इसलिए `<HeartIcon weight="Linear" />` से `solar solar-heart-linear` बनता है, और `weight="Bold"` पर जाने से यह `solar solar-heart-bold` में बदल जाता है।
+
+वैश्विक आइकन स्टाइलिंग के लिए `.solar` का उपयोग करें। किसी विशिष्ट स्टाइल में किसी विशिष्ट आइकन को लक्षित करने के लिए `.solar-heart-bold` का उपयोग करें।
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## फ़्रेमवर्क नोट्स [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` `display: contents` वाला `<div>` रेंडर करता है और CSS वेरिएबल को इनलाइन `style` मानों के रूप में सेट करता है। `useSolar()` सेटर्स लौटाता है जो इन वेरिएबल को अपडेट करते हैं।
+
+### Svelte
+
+प्रदाता प्रॉप्स `$bindable()` हैं। टू-वे बाइंडिंग आपको बाहरी स्थिति से प्रदाता को चलाने देती है:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` signal-आधारित इनपुट वाला एक स्टैंडअलोन कंपोनेंट है। यह `SolarService` इंजेक्ट करता है जो मानों को Angular `signal` के रूप में रखता है। `useSolar()` फ़ंक्शन वही `SolarService` इंस्टेंस लौटाता है।
+
+### React Native
+
+React Native में CSS वेरिएबल नहीं होते। `SolarProvider` React Context और `useState` का उपयोग करता है। मान `prop → context → default` से हल होते हैं। कैस्केड मॉडल लागू नहीं होता। हर आइकन अपना मान स्पष्ट रूप से निकटतम पूर्वज प्रदाता से पढ़ता है।

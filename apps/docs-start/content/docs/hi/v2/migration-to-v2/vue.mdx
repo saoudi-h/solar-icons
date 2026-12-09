@@ -1,0 +1,129 @@
+---
+title: Vue माइग्रेशन
+description: '@solar-icons/vue से v2 में माइग्रेशन करें। डिफ़ॉल्ट रूप से प्रति-स्टाइल इंपोर्ट पथ चुनें, रनटाइम पर स्टाइल बदलने के लिए डायनामिक पथ चुनें।'
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 पैकेज को दो इंपोर्ट पथों में विभाजित करता है। वह पथ चुनें जो आपके उपयोग से मेल खाता हो।
+
+- **प्रति-स्टाइल पथ** (डिफ़ॉल्ट): हर कंपोनेंट के लिए एक स्टाइल, इंपोर्ट स्तर पर tree-shakable। ज़्यादातर ऐप्स के लिए यही उपयोग करें।
+- **डायनामिक पथ**: एक ही कंपोनेंट जो छहों स्टाइल को बंडल करता है और `weight` के ज़रिए बदलता है। इसका उपयोग केवल तभी करें जब आप रनटाइम पर स्टाइल बदलते हों।
+
+## पहले codemod आज़माएँ [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) प्रीव्यू मोड में निर्धारक Vue इंपोर्ट और टेम्पलेट्स का माइग्रेशन कर सकता है। अनुशंसित प्रति-स्टाइल आउटपुट के लिए `--vue-v1-mode static` उपयोग करें, या किसी कंपोनेंट का स्टाइल रनटाइम पर बदलता हो तो `dynamic` उपयोग करें। provider और रिपोर्ट किए गए मैनुअल बदलावों को इस गाइड की मदद से हल करें।
+
+## इंपोर्ट पथ [#import-paths]
+
+kebab-case स्टाइल डायरेक्टरी।
+
+**पहले (pre-v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**बाद में (अनुशंसित — प्रति-स्टाइल):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**बाद में (केवल रनटाइम स्विचिंग के लिए — डायनामिक):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+टॉप-लेवल barrel ये स्पष्ट नाम एक्सपोर्ट करता है:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## कंपोनेंट नामकरण [#component-naming]
+
+जब स्टाइल इंपोर्ट पथ में हो, तो नाम स्टाइल प्रत्यय खो देता है और `Icon` प्रत्यय प्राप्त करता है (`Home` → `HomeIcon`)। पूरी नामकरण नियमावली के लिए [React माइग्रेशन](/docs/v2/migration-to-v2/react#component-naming) देखें। अलग-अलग आइकन नामों का नाम भी v2 में बदला गया। [आइकन नाम बदलने का पृष्ठ](/docs/v2/migration-to-v2/icon-renames) देखें।
+
+## श्रेणी इंपोर्ट हटाए गए [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**बाद में (अनुशंसित — प्रति-स्टाइल):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**बाद में (केवल रनटाइम स्विचिंग के लिए — डायनामिक):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## `weight` prop हटाया गया [#weight-prop-removed]
+
+pre-v2 का एकल पैकेज हर कंपोनेंट के लिए छह स्टाइल बंडल करता था और `weight` के ज़रिए बदलता था। v2 प्रति-स्टाइल पथ से `weight` हटा देता है। डायनामिक पथ इसे बनाए रखता है।
+
+**पहले:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**बाद में (अनुशंसित — प्रति-स्टाइल, बिना `weight` के):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**बाद में (केवल रनटाइम स्विचिंग के लिए — डायनामिक, `weight` बनाए रखता है):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## `mirrored` prop हटाया गया [#mirrored-prop-removed]
+
+इसके बजाय CSS `scaleX(-1)` उपयोग करें।
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue टेम्पलेट props kebab-case में होते हैं: `stroke-width`, `secondary-color`, `secondary-opacity`।
+
+## Duotone और स्ट्रोक की चौड़ाई [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```
