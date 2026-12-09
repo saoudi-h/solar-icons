@@ -115,7 +115,7 @@ function pascal(locale: string): string {
 
 async function glossaryKeys(locale: string): Promise<string[]> {
     try {
-        const mod = (await import(`../src/lib/glossaries/${locale}.ts`)) as Record<
+        const mod = (await import(`../src/lib/glossaries/${locale}`)) as Record<
             string,
             unknown
         >
@@ -158,7 +158,7 @@ async function categoryKeys(locale: string): Promise<string[]> {
 
 async function chromeKeys(locale: string): Promise<string[]> {
     try {
-        const { fumadocsTranslations } = (await import('../src/lib/fumadocs-fr.ts')) as {
+        const { fumadocsTranslations } = (await import('../src/lib/fumadocs-fr')) as {
             fumadocsTranslations: Record<string, Record<string, string> | undefined>
         }
         return Object.keys(fumadocsTranslations[locale] ?? {})
