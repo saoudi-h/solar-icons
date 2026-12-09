@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons voor React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gebruik `@solar-icons/react-native` om Solar-iconen te integreren in React Native- en Expo-applicaties. Vereist `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Functies [#features]
+
+- **7.476 iconen**: elke stijlvariant is gecompileerd voor React Native.
+- **Expo-compatibel**: werkt kant-en-klaar in Expo-omgevingen.
+- **Klaar voor TypeScript**: volledige typdefinities inbegrepen.
+
+---
+
+## Importmethoden [#import-methods]
+
+Het pakket biedt drie importstrategieën. Allemaal laten ze de bundler ongebruikte iconen verwijderen.
+
+### 1. Importeren per stijl [#1-import-by-style]
+
+Importeer meerdere iconen van dezelfde stijl:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Globaal importeren op naam [#2-import-globally-by-name]
+
+Importeer iconen met stijlsuffix vanaf de root:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Importeren per categorie [#3-import-by-category]
+
+Importeer vanaf het pad van een specifieke categorie en stijl:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+Alle componenten accepteren de standaardprops uitgebreid met `SvgProps` van `react-native-svg` (behalve `width` en `height`):
+
+| Prop       | Type               | Défaut           | Description                         |
+| :--------- | :----------------- | :--------------- | :---------------------------------- |
+| `size`     | `number \| string` | `24`             | Breedte en hoogte van het icoon.      |
+| `color`    | `string`           | `'currentColor'` | Vul- of lijnkleur. |
+| `mirrored` | `boolean`          | `false`          | Spiegelt het icoon horizontaal.   |
+
+---
+
+## Technische details [#technical-details]
+
+### Entrypoints van het pakket [#package-entry-points]
+
+| Entrypoint     | Inhoud                                                     |
+| :------------- | :--------------------------------------------------------- |
+| `.`            | Globale exports en typen.                                  |
+| `./[Style]`    | Stijlspecifieke bundels (bijvoorbeeld `Bold`, `Linear`). |
+| `./category/*` | Directe imports van individuele iconen.                    |
+| `./lib/*`      | Interne logica, `IconBase` en TypeScript-typen.           |

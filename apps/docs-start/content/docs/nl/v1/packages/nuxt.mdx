@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Nuxt-module voor Solar Icons. Ondersteunt auto-import en globale configuratie.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gebruik `@solar-icons/nuxt` om Solar-iconen te integreren in Nuxt 3+-applicaties. De module bouwt voort op `@solar-icons/vue` en biedt auto-import, globale configuratie en SSR-optimalisatie.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Functies [#features]
+
+- **Auto-import**: iconen worden geregistreerd als globale Vue-componenten, met een optioneel voorvoegsel.
+- **Globale stijl**: stel standaardprops direct in `nuxt.config.ts` in.
+- **SSR-optimalisatie**: vooraf geconfigureerd voor server-side rendering in Nuxt 3.
+
+## Configuratie [#configuration]
+
+Configureer de opties in `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Componentvoorvoegsel (standaard: 'Solar')
+        autoImport: true, // Alle iconen automatisch importeren (standaard: true)
+        provider: true, // Globale providercontext inschakelen (standaard: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Gebruik [#usage]
+
+### Automatisch geïmporteerde componenten [#auto-imported-components]
+
+Met auto-import ingeschakeld render je iconen direct met hun geprefixede naam (standaard: `Solar` + Categorie + Icoonnaam):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Handmatige imports [#manual-imports]
+
+Je kunt ook handmatig importeren met padaliassen:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Beschikbare aliassen:
+
+- `#solar-icons`: exporteert de Vue-componenten.
+- `#solar-icons/lib`: exporteert hulpprogramma's (bijvoorbeeld `SolarProvider`, `useSolar`).
+- `#solar-icons/category`: exporteert iconensets per categorie.
+
+### Composition-API [#composition-api]
+
+Lees of werk standaardinstellingen dynamisch bij:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Icooncomponenten accepteren de gebruikelijke SVG-attributen, plus de volgende props:
+
+| Prop       | Type                                                                            | Standaard         | Beschrijving                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Stelt de kleur van het icoon in.              |
+| `size`     | `string \| number`                                                              | `24`           | Stelt de breedte en hoogte in.           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Stelt de stijl van het icoon in.                |
+| `mirrored` | `boolean`                                                                       | `false`        | Spiegelt het icoon horizontaal als `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Toegankelijkheidstitel.                      |

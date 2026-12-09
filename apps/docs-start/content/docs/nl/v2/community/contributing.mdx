@@ -1,0 +1,67 @@
+---
+title: Bijdragen
+description: Draag code bij, vraag een icoon aan of stel bewerkbaar icoonartwork voor.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Bijdragen aan de code, de documentatie en de iconencatalogus zijn welkom.
+
+## Vraag een icoon aan [#request-an-icon]
+
+Je hoeft niets te tekenen om een nuttige toevoeging voor te stellen. [Vraag een icoon aan](/docs/v2/community/request-an-icon) en leg uit waar je het zou gebruiken.
+
+## Draag bij aan code of documentatie [#contribute-code-or-documentation]
+
+1. Voor substantiële wijzigingen of een nieuw pakket: open een issue en stem eerst de scope af. Gerichte bugfixes en documentatiecorrecties hebben geen aparte scopediscussie nodig.
+2. Fork de repository en maak een branch vanaf `main`.
+3. Installeer dependencies met `pnpm install` en bouw daarna de pakketten die je wijziging nodig heeft. De [ontwikkelopzet](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) van de repository legt de volledige opzet uit.
+4. Bewerk bronbestanden in plaats van gegenereerde icooncomponenten. Voeg zinvolle tests toe voor gedragswijzigingen en voer de controles uit voor het betrokken pakket.
+5. Open een gerichte pull request die aan het relevante issue is gekoppeld en beschrijf het probleem, het resulterende gedrag en hoe je het hebt geverifieerd. Voeg screenshots toe bij visuele wijzigingen en een Changeset als het gepubliceerde pakketgedrag verandert.
+
+## Draag een icoon bij [#contribute-an-icon]
+
+1. Open een [icoonverzoek of ontwerpvoorstel](/docs/v2/community/request-an-icon) voordat je tekent of een pull request indient. Leg de behoefte uit, bestaande alternatieven en eventuele gerelateerde iconen die je wilt bijdragen.
+2. Wacht op akkoord over de scope.
+3. Teken eerst een bewerkbare **Linear**-versie, met de [onderhouden Figma-bibliotheek](/docs/v2/figma-library) als referentie.
+4. Deel je bewerkbare Linear-tekening en een preview in hetzelfde GitHub-issue, met een van de methoden hieronder.
+5. Nadat Linear is goedgekeurd, bereid je Broken, Line Duotone, Outline, Bold en Bold Duotone voor. Bekijk alle zes samen.
+6. Het geaccepteerde artwork wordt geïntegreerd in de onderhouden Figma-bron en daarna geëxporteerd en gevalideerd voor de pakketten. Een pull request met alleen SVG voltooide deze integratie niet.
+
+### Deel bewerkbaar artwork [#share-editable-artwork]
+
+GitHub is waar we de behoefte bespreken, de tekening beoordelen en beslissingen bijhouden. Figma is de bron van waarheid van onze catalogus; je hebt geen bewerktoegang of betaald Figma-abonnement nodig om bij te dragen.
+
+**Als je Figma gebruikt:**
+
+1. Werk in je eigen draft. Je mag relevante componenten en keylines kopiëren uit de [Figma-bibliotheek](/docs/v2/figma-library) als referentie.
+2. Houd het voorgestelde icoon in een duidelijk benoemd 24 × 24-frame of -component.
+3. Deel een link naar dat frame in het GitHub-issue, met kijken en kopiëren toegestaan. We hebben de vectormeetkunde nodig, niet alleen een prototype of screenshot.
+4. Voeg een preview toe aan het issue, zodat de tekening besproken kan worden zonder het bestand elke keer te openen. Werk hetzelfde voorstel bij terwijl we het beoordelen.
+
+**Als je een andere vectoreditor gebruikt:**
+
+Deel de SVG-bron in een `svg`-codeblok in het issue, naast een visuele preview. Houd levende lijnen bewerkbaar en benoem eventueel referentieartwork. We kunnen de vectoren importeren in Figma voor beoordeling; SVG's direct aan de repository toevoegen voltooit de catalogusintegratie niet.
+
+Begin in beide gevallen met Linear. Nadat we die hebben goedgekeurd, voeg je de resterende vijf stijlen toe aan hetzelfde voorstel. We integreren de geaccepteerde vectoren in het onderhouden Figma-bestand en exporteren en valideren daarna de pakketbestanden.
+
+### Minimale technische verwachtingen [#minimum-technical-expectations]
+
+- Een component van 24 × 24 met proporties en optisch evenwicht die passen bij de set.
+- Bewerkbare lijnen voor Linear, Broken en Line Duotone; 1,5 px is het standaardgewicht, inclusief stippen.
+- Ronde blootliggende eindpunten, met gezonde snijpunten. Gesloten paden hebben geen blootliggende uiteinden.
+- Gevulde meetkunde voor Outline, Bold en Bold Duotone.
+- Duotone-elementen gebruiken 100% en 50% dekking. Voeg geen verborgen meetkunde toe alleen om een controle te halen.
+- Duidelijke naamgeving, een passende categorie en geen duplicaat van een bestaand icoon.
+
+De keylines zijn nuttige referenties, geen universele uitloopeisen. Visuele beoordeling blijft nodig; alleen geautomatiseerde controles halen bewijst niet dat een icoon bij Solar past.
+
+### Originaliteit en naamsvermelding [#originality-and-attribution]
+
+We willen origineel werk dat past bij de visuele taal van Solar. Vermeld elke bestaande tekening die je hebt aangepast en benoem referentiebronnen. Niet-vermeld overnemen dat na acceptatie wordt ontdekt, kan ertoe leiden dat het icoon wordt verwijderd en vervangen door een origineel ontwerp.
+
+Origineel artwork van 480 Design, inclusief correcties, blijft CC BY 4.0. Nieuwe originele iconen vallen onder MIT en hun makers worden vermeld. Geaccepteerd werk mag onder zijn licentie worden onderhouden, gewijzigd, vervangen of verwijderd; een bijdrage verleent geen bestuursrol.
+
+Zie het [bijdragebeleid](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md), de [gedragscode](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) en de [licentiegids](/docs/v2/community/license) van de repository.

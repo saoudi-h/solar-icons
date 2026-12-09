@@ -1,0 +1,103 @@
+---
+title: Icoonhernoemingen
+description: Iconen hernoemd in v2. Oude namen worden niet meer geëxporteerd.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+V2 heeft 37 icoonnamen verwijderd zonder verouderde aliassen te behouden. Code die een van de oude namen importeert, compileert niet meer.
+
+## Hernoemingen uit issue #493 [#renames-from-issue-493]
+
+Dit waren typfouten en inconsistente naamgeving in de Figma-bron, gecorrigeerd in V2.
+
+| Old name                    | New name                   |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                    |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`               |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## Hernoemingen uit de backward-compat-shim van V2 [#renames-from-the-v2-backward-compat-shim]
+
+Dit waren verouderde aliassen in V2 (`@deprecated`-exports die naar de juiste naam wijzen). V2 schrapt de aliassen.
+
+| Old name      | New name       |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Hernoemingen voor barrelbotsingen [#barrel-collision-renames]
+
+Deze iconen hadden namen die eindigden op een stijlwoord (`bold`, `broken`). Dat veroorzaakte naamconflicten tussen de hoofd-barrel en de dynamische barrel bij auto-imports in Nuxt. Hernoemd om dubbelzinnigheid weg te nemen.
+
+| Old name                   | New name              |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## Normalisaties in de huidige catalogus [#current-catalogue-normalizations]
+
+De catalogus heeft later enkele familienamen gestandaardiseerd zonder de oude exports meteen te verwijderen. Huidige pakketreleases behouden deze oude namen als verouderde aliassen, terwijl de codemod ze normaliseert bij het migreren van applicatiecode:
+
+| Deprecated name | Canonical name       |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## Migratie
+
+Vervang in je codebase elke oude naam door de nieuwe, zowel in het importpad als in de componentnaam.
+
+```jsx
+// Voor
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// Na
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Voor
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// Na
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

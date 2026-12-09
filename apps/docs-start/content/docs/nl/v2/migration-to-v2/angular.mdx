@@ -1,0 +1,147 @@
+---
+title: Angular-migratie
+description: Upgrade @solar-icons/angular naar v2.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Probeer eerst de codemod [#try-the-codemod-first]
+
+De [V2-codemod](/docs/v2/migration-to-v2/codemod) kan deterministische Angular-imports en -selectors hernoemen in inline of oplosbare externe templates. Hij meldt templates en API-wijzigingen die hij niet veilig kan afleiden; werk die af met deze gids.
+
+## Standalone componenten [#standalone-components]
+
+v2-componenten zijn standalone. Dat waren ze al vóór v2. Je hoeft geen module te verwijderen.
+
+## Componentnamen [#component-names]
+
+v2 gebruikt imports in PascalCase met een `Solar`-prefix en stijlachtervoegsels. Vóór v2 hadden iconen stijlachtervoegsels in hun naam zonder prefix.
+
+**Voor (pre-v2):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**Na (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 voegt `<solar-provider>` toe om styling te delen via CSS-custom properties:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+Child-gedreven API voor componenten binnen `<solar-provider>`:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+Stel standaarden in met de props van `<solar-provider>`. Lees in childcomponenten uit `useSolar()` en schrijf er **alleen** naar als reactie op gebruikersgebeurtenissen. Initiële schrijfacties in een childconstructor worden overschreven door de inputs van de provider. Vermijd ze.
+</Callout>
+
+## Duotone en lijnbreedte [#duotone-and-stroke-width]
+
+v2 voegt duotone-ondersteuning en controle over de lijnbreedte toe voor lineaire stijlen:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## Extra inputs [#additional-inputs]
+
+v2-iconen accepteren extra inputs:
+
+| Input              | Type               | Beschrijving                       |
+| ------------------ | ------------------ | ---------------------------------- |
+| `strokeWidth`      | `string \| number` | Lijnbreedte (alleen lineaire stijlen) |
+| `secondaryColor`   | `string`           | Accentkleur voor duotone              |
+| `secondaryOpacity` | `number`           | Accentdekking voor duotone            |
+| `isolated`         | `boolean`          | Negeert CSS-variabelen van de provider    |
+| `alt`              | `string`           | Toegankelijkheidslabel               |
+| `ariaLabel`        | `string`           | `aria-label`-attribuut            |
+| `titleAttr`        | `string`           | Expliciete `<title>`-tekst           |
+
+Vóór v2 waren alleen `size`, `color`, `alt` en `mirrored` beschikbaar.
+
+## Dynamisch renderen (pre-v2) [#dynamic-rendering-pre-v2]
+
+De oude directive `SolarDynamicIcon` plus het register `provideSolarIcons` is nog steeds beschikbaar, hernoemd naar `SolarIcon`. Werkt identiek. Registreer iconen op naam en render ze daarna op string of klassereferentie.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## Dynamische componenten met meerdere stijlen [#multi-style-dynamic-components]
+
+v2 voegt componenten met meerdere stijlen toe die alle 6 stijlen in één component bundelen en wisselen via de input `weight`.
+
+Importeer ze vanaf het nieuwe entrypoint `@solar-icons/angular/dynamic`:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+Gebruik ze direct in de template:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+Deze componenten zijn onafhankelijk van `SolarIcon`. Geen directive, geen register en geen provider nodig.
+
+### Welke kies je [#which-to-choose]
+
+| Behoefte                                     | Oplossing                                             |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Eén stijl, één bestand, minimale bundel      | Statische component (`SolarHomeBold`)                   |
+| Stijlen wisselen tijdens runtime voor een bekend icoon | Component met meerdere stijlen (`SolarHome` uit `./dynamic`) |
+| Iconen uit API / CMS / gebruikersconfiguratie       | Directive `SolarIcon` + `provideSolarIcons`          |
+
+## CSS-klassen [#css-classes]
+
+v2 voegt een basis-CSS-klasse `solar` plus een variant per icoon `solar-{kebab}-{style}` toe aan elk icoon:
+
+```html
+<svg solarHomeBold></svg>
+<!-- rendert met: class="solar solar-home-bold" -->
+```
+
+Vóór v2 hadden iconen geen CSS-klassen.

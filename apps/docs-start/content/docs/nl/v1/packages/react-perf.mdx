@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons voor React, geoptimaliseerd voor een minimale bundelgrootte.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gebruik `@solar-icons/react-perf` voor productiebuilds waar de bundelgrootte kritisch is. Elk component bevat slechts één icoonstijl.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Functies [#features]
+
+- **Gericht op prestaties**: elke stijlvariant is een apart component (bijvoorbeeld `HomeBold`).
+- **Minimale bundel**: tree-shaking verwijdert alle ongebruikte stijlen uit de build.
+- **Klaar voor TypeScript**: volledige typdefinities inbegrepen.
+
+## Gebruik [#usage]
+
+Importeer componenten met hun naam die icoonnaam en stijl combineert:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Importeren via stijlpad [#import-by-style-path]
+
+Voor kortere componentnamen importeer je vanaf het stijlspecifieke entrypoint:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Les composants d'icône acceptent les attributs SVG HTML habituels, en plus des props suivantes :
+
+| Prop       | Type               | Standaard         | Beschrijving                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Stelt de kleur van het icoon in.              |
+| `size`     | `string \| number` | `1em`          | Stelt de breedte en hoogte in.           |
+| `mirrored` | `boolean`          | `false`        | Spiegelt het icoon horizontaal als `true`. |
+| `alt`      | `string`           | `undefined`    | Toegankelijkheidstitel.                      |

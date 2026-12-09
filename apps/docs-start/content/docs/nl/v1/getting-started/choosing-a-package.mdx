@@ -1,0 +1,40 @@
+---
+title: Een pakket kiezen
+description: Vergelijk de standaard Solar Icons-pakketten met de prestatiegeoptimaliseerde pakketten.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Sommige frameworkpakketten zijn er in twee varianten: **Standaard** en **Performance** (`-perf`).
+
+---
+
+## Vergelijking [#comparison]
+
+| Kenmerk                   | Standaardpakket                     | Prestatiepakket (`-perf`)          |
+| ------------------------- | ----------------------------------- | ---------------------------------- |
+| **Dynamische stijlen**    | ✅ Ja                               | ❌ Nee                             |
+| **Bundelgrootte**         | Groter                              | ✅ Kleiner                         |
+| **Globale configuratie**  | ✅ Ja                               | ❌ Nee                             |
+| **Belangrijkste gebruik** | Ontwikkeling, runtime-stijlen       | Productie, kritieke apps           |
+
+---
+
+## Hoe ze werken [#how-they-work]
+
+- **De standaardpakketten** bevatten alle zes stijlen in elk component. Je kunt tijdens runtime van stijl wisselen met de `weight`-prop, of standaardwaarden globaal instellen met een contextprovider.
+- **De prestatiepakketten** bevatten slechts één stijl per component (bijvoorbeeld `HomeBold`). Ongebruikte stijlen worden door tree-shaking verwijderd uit de build.
+
+---
+
+## React-voorbeeld [#react-example]
+
+- `@solar-icons/react`: standaardpakket. Alle stijlen zijn beschikbaar in elk icoon. Ondersteunt globale configuratie.
+- `@solar-icons/react-perf`: prestatiepakket. Elk icoon bevat slechts één stijl, wat de bundel kleiner maakt.
+
+[**Documentatie `@solar-icons/react` →**](/docs/v1/packages/react)  
+[**Documentatie `@solar-icons/react-perf` →**](/docs/v1/packages/react)
