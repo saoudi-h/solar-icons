@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 1.692 Symbole in 6 Stilen. Ein Paket pro Framework. CSS-Variablen, Duotone und Tree-Shaking-Imports.
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Solar Icons bietet 1.692 Symbole in sechs Stilen: **Bold**, **Linear**, **Outline**, **BoldDuotone**, **LineDuotone** und **Broken**. Insgesamt gibt es 10.152 Varianten.
+
+## Pakete [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="Native Blazor-Komponenten mit statischen Stilen, Laufzeit-Gewichten und CSS-Theming."
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="React 18+ mit SolarProvider, useSolar und CSS-Variablen."
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="Vue 3.0+ mit SolarProvider, useSolar und CSS-Variablen."
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="Svelte 5 mit Runes, $bindable Provider und benannten Exporten."
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="Solid 2 (@solar-icons/solid-v2) und Solid 1 (@solar-icons/solid) mit signalbasiertem useSolar."
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="Angular 17+ Standalone-Komponenten mit signalbasierten Eingaben."
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="React Native 0.72+ mit react-native-svg."
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+ Modul mit Auto-Import und konfigurierbarem Präfix."
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="Blade-Komponenten für alle sechs Stile, plus eine dynamische Komponente und ein PHP-Enum."
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="View-Helper für alle sechs Stile, mit Duotone-Steuerung und Konfigurationsstandards."
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="Widgets für alle sechs Stile, plus Theming und Duotone-Steuerung."
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="Framework-unabhängige SVGs, Sprites und String-Module. Kein JS erforderlich."
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="Vanilla-DOM-Injektion ohne VDOM-Overhead. Kein Framework erforderlich."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="Konservative Migrationen von Solar Icons v1 zu v2 in Vorschau anzeigen und anwenden."
+    />
+</Cards>
+
+## KI-Tools [#ai-tools]
+
+Solar Icons aus dem Terminal nutzen, mit einem MCP-Client verbinden oder einem Coding-Agent eine katalogbewusste Skill geben.
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI, MCP und Skills"
+        description="Symbole suchen, Framework-Snippets abrufen und den Katalog für KI-gestützte Workflows bereitstellen."
+    />
+</Cards>
+
+## Was sich in v2 geändert hat [#what-changed-in-v2]
+
+Die Version v2 vereinheitlicht die Bibliothek unter einer einzigen API in jedem Framework.
+
+- **Ein Paket pro Framework.** `@solar-icons/react`, `@solar-icons/vue`, `@solar-icons/svelte`, `@solar-icons/solid-v2` (Solid 2) und `@solar-icons/solid` (Solid 1), `@solar-icons/angular`, `@solar-icons/react-native` und `@solar-icons/nuxt`. Laravel Blade erscheint als `solar-icons/blade` auf Packagist. Rails erscheint als `solar_icons` auf RubyGems. Flutter erscheint als `flutter_solar_icons` auf pub.dev. Framework-freie Optionen: `@solar-icons/static` und `@solar-icons/js`. V2 führt `@solar-icons/react-perf` in `@solar-icons/react` zusammen.
+- **Klassischer Modus als Standard.** Jedes Symbol wird mit einem Stil pro Komponente ausgeliefert, Tree-Shaking auf Importebene ist möglich. Dynamischer Stilwechsel nutzt einen separaten Importpfad `dynamic`.
+- **Kaskade von CSS-Variablen.** `SolarProvider` setzt `--solar-color`, `--solar-size`, `--solar-stroke-width` und Duotone-Variablen auf einem Wrapper-Element. Symbole erben diese Werte über die normale CSS-Vererbung, ohne erneutes Rendern bei Änderungen.
+- **Duotone inklusive.** Die Props `secondaryColor` und `secondaryOpacity` steuern den Duotone-Akzentpfad.
+- **Steuerung der Strichstärke.** Symbole in Linear, Broken und LineDuotone akzeptieren `strokeWidth`. Standard ist `1.5`.
+- **Suffix `Icon` bei Komponentennamen.** `HomeBoldIcon`, nicht `Home`. Angular nutzt stattdessen ein `Solar`-Präfix (`SolarHomeBold`).
+- **Importpfade in Kebab-Case.** `@solar-icons/react/bold/heart`, nicht `@solar-icons/react/Bold/Heart`.
+
+## Seite mit Symbolen [#icons-page]
+
+Alle 1.692 Symbole mit Live-Stilvorschau, Farbsteuerung und Duotone-Konfiguration durchsuchen und suchen.
+
+[Symbole entdecken →](/icons)
+
+## Figma
+
+Die gepflegte Community-Datei mit bearbeitbaren Komponenten, allen sechs Stilen nebeneinander und lokalen Variablen nutzen. Mit dem Plugin Symbole in ein bestehendes Design suchen und einfügen.
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="Figma-Bibliothek"
+        description="Die vollständige Bibliothek kopieren und ihre bearbeitbaren Komponenten anpassen."
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="Figma-Plugin"
+        description="Symbole finden und einfügen, ohne die vollständige Datei zu kopieren."
+    />
+</Cards>
+
+[Figma-Bibliothek öffnen](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[Figma-Plugin abrufen](https://www.figma.com/community/plugin/1664759238792120976)
+
+## Anfragen und Beiträge [#requests-and-contributions]
+
+Symbol fehlt? [Eines anfordern](/docs/v2/community/request-an-icon) und den Anwendungsfall beschreiben. Zeichnung oder Code ist nicht erforderlich.
+
+Für Hilfe bei Code, Dokumentation oder Symbolgestaltung den [Beitragsanleitung](/docs/v2/community/contributing) lesen.
+
+## Migration
+
+Bei einem Upgrade von einer älteren Version der [Migrationsanleitung](/docs/v2/migration-to-v2) Schritt für Schritt durch jede Breaking Change folgen.
+
+## Danksagungen [#acknowledgements]
+
+Dieses Projekt umhüllt das **Solar Icon Set** von **480 Design**, lizenziert unter [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736).
+
+Designinspiration stammt von **Phosphor Icons** und **Lucide Icons**.

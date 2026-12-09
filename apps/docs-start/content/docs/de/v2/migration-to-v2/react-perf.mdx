@@ -1,0 +1,75 @@
+---
+title: React-Perf-Migration
+description: Migrieren Sie von @solar-icons/react-perf zu @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` war das Vor-v2-Performance-Paket: ein Stil pro Komponente, tree-shakable, kein dynamisches Wechseln, kein Provider. In v2 wird dieses Modell zum Standard. Deinstallieren Sie `react-perf` und installieren Sie `react`.
+
+## Zuerst den Codemod versuchen
+
+Der [V2-Codemod](/docs/v2/migration-to-v2/codemod) kann die gängigen React-Perf-Importmuster in `@solar-icons/react`-v2-Importe umschreiben. Prüfen Sie seine Diagnosen, bevor Sie `@solar-icons/react-perf` entfernen; ungewöhnliche Kategorie- und Namespace-Muster erfordern noch eine manuelle Entscheidung.
+
+## Paket
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Komponentennamen
+
+Fügen Sie das Suffix `Icon` hinzu. Das Stil-Suffix hängt vom Importpfad ab.
+
+**Vorher (oberste Ebene, Stil-Suffix im Namen):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Nachher:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Vorher (pro Stil, kein Stil-Suffix im Namen):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Nachher:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Importpfade
+
+Stilverzeichnisse verwenden Kebab-Case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` entfernt
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Standard von `size` geändert
+
+Der Standard war `1em`, jetzt ist er `24px`. Explizite Größen funktionieren wie bisher.
+
+## Neue Funktionen
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` für Duotone und `strokeWidth` sind jetzt verfügbar. Siehe die [React-Paketseite](/docs/v2/packages/react).

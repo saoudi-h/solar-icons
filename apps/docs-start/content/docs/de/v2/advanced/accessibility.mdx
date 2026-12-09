@@ -1,0 +1,81 @@
+---
+title: Barrierefreiheit
+description: ARIA-Attribute, Alternativtext und wie Solar Icons Barrierefreiheit standardmäßig behandelt.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons rendert `<svg>`-Elemente mit sinnvollen Standardwerten und bietet Props für die vollständige Steuerung.
+
+## Standardverhalten [#default-behavior]
+
+Jedes Symbol ist **standardmäßig dekorativ**. Ohne ein Barrierefreiheitslabel wird das SVG mit `aria-hidden="true"` gerendert. Screenreader überspringen es.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+Dies entspricht der [WAI-ARIA-Empfehlung](https://www.w3.org/WAI/tutorials/images/decorative/) für dekorative Bilder.
+
+## Ein Label angeben [#providing-a-label]
+
+`alt` übergeben, um das Symbol in ein aussagekräftiges Element zu verwandeln. Das SVG erhält ein `<title>`-Kind und entfernt `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+Screenreader kündigen „Add to favorites, image“ an.
+
+### Zusätzliche Attribute [#additional-attributes]
+
+`aria-label` oder `title` für feinere Steuerung nutzen. Beide verhindern `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## Farbkontrast [#color-contrast]
+
+Symbole erben ihre Farbe aus der CSS-Kaskade. Standard ist `currentColor`, was bedeutet, dass das Symbol zur umgebenden Textfarbe passt. Übliche CSS-Farbkontrasttechniken für Text anwenden, und die Symbole folgen.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+Bei expliziten Farben mit der `color`-Prop das Kontrastverhältnis zum Hintergrund prüfen:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## Fokus und Interaktion [#focus-and-interaction]
+
+Symbole sind standardmäßig nicht fokussierbar. Event-Handler, die angehängt werden, werden durchgereicht:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+Für Symbole, die als interaktive Elemente agieren, in eine semantische Schaltfläche hüllen:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG-Attribute [#svg-attributes]
+
+Jedes Symbol akzeptiert Standard-SVG-Attribute (`className`, `style`, `onClick`, `onFocus`, usw.). Diese werden an das `<svg>`-Element durchgereicht. Für zusätzlichen ARIA- oder Styling-Bedarf nutzen.

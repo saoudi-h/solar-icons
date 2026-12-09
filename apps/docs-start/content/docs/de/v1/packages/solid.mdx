@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: SolidJS-Komponenten für Solar Icons.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/solid` in SolidJS-Anwendungen verwenden. Die reaktiven Komponenten sind für minimale Bundle-Größe optimiert.
+
+```package-install
+@solar-icons/solid
+```
+
+## Funktionen [#features]
+
+- **Bereit für SolidJS**: Reaktivität optimiert.
+- **Tree-shakeable**: Nur die importierten Symbole landen im Bundle.
+- **Bereit für TypeScript**: Vollständige Typdefinitionen enthalten.
+
+## Verwendung [#usage]
+
+Symbole aus einem Stil importieren und als Solid-Komponenten verwenden:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+Symbolkomponenten akzeptieren neben den folgenden Props die üblichen SVG-Attribute:
+
+| Prop       | Typ                | Standard       | Beschreibung                                     |
+| ---------- | ------------------ | -------------- | ------------------------------------------------ |
+| `color`    | `string`           | `currentColor` | Legt die Farbe des Symbols fest.                 |
+| `size`     | `string \| number` | `1em`          | Legt Breite und Höhe fest.                       |
+| `mirrored` | `boolean`          | `false`        | Spiegelt das Symbol horizontal, wenn `true`.     |
+| `alt`      | `string`           | `undefined`    | Titel für Barrierefreiheit.                      |
+
+---
+
+## Importmuster [#import-patterns]
+
+### Import nach Stil [#import-by-style]
+
+Alle Symbole eines Stils importieren:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+Verfügbare Stile: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Import nach Kategorie [#import-by-category]
+
+Symbole einer Kategorie importieren:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### Direkter Komponentenimport [#direct-component-import]
+
+Einzelne Komponenten direkt importieren:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## Komponente IconBase [#iconbase-component]
+
+Mit `IconBase` eigene Symbole erstellen:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

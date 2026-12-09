@@ -1,0 +1,27 @@
+---
+title: Codemod
+description: Konservative, optionale Migrationen von Solar Icons v1 zu v2.
+icon: glyphs-poly:code
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+## Interaktiver Assistent [#interactive-assistant]
+
+Der interaktive Modus erkennt unterstützte Frameworks, fragt bei Bedarf nach der Strategie für React und Vue und verlangt eine Bestätigung, bevor er Dateien schreibt.
+
+## Skriptgesteuerte Migrationen [#scripted-migrations]
+
+Verwenden Sie Argumente für Skripte, CI oder wiederholbare Migrationen. Der Befehl zeigt Änderungen in der Vorschau an, sofern `--write` nicht übergeben wird:
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+Die vollständige Migrationsreferenz finden Sie unter [`@solar-icons/codemod`](https://www.npmjs.com/package/@solar-icons/codemod).
+

@@ -1,0 +1,56 @@
+---
+title: Nuxt-Migration
+description: Aktualisieren Sie @solar-icons/nuxt auf v2.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Zuerst den Codemod versuchen
+
+Der [V2-Codemod](/docs/v2/migration-to-v2/codemod) aktualisiert die deterministische Nuxt-Modulkonfiguration und meldet veraltete Importmuster, die manuelle Arbeit erfordern. Prüfen Sie seine Vorschau, bevor Sie die Änderungen unten vornehmen.
+
+## Modulkonfiguration
+
+**Vorher:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**Nachher:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## Namen für Auto-Import
+
+Auto-importierte Komponenten enthalten das Stil-Suffix:
+
+**Vorher:** `<SolarHome />`  
+**Nachher:** `<SolarHomeBoldIcon />`
+
+## Bereichskontext
+
+`useSolar()` muss innerhalb eines `<SolarProvider>`-Baums aufgerufen werden. Es gibt keinen globalen Kontext.
+
+## Kategorie- und Namespace-Importe entfernt
+
+**Vorher:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+`#solar-icons/category` und der Namespace `solar.*` existieren nicht mehr. Importieren Sie Symbole einzeln.
+
+## Vue-Migration
+
+Das Nuxt-Modul umschließt `@solar-icons/vue`. Siehe die [Vue-Migrationsanleitung](/docs/v2/migration-to-v2/vue) für Änderungen der Komponenten-API.

@@ -1,0 +1,62 @@
+---
+title: Migration zu v2
+description: Schritt-für-Schritt-Anleitungen für das Upgrade von v1 zu v2 für jedes unterstützte Framework.
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 führt eine einheitliche API für alle Frameworks, die Kaskade von CSS-Variablen, Duotone-Unterstützung und Importpfade in Kebab-Case ein. Wählen Sie unten Ihr Framework für eine ausführliche Migrationsanleitung.
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="V2 Codemod"
+        description="Automatisierte Änderungen in der Vorschau ansehen und Diagnosen für die manuelle Migration prüfen."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+, Icon-Suffix, standardmäßig klassischer Modus."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+, benannte Importe, Symbol-Injektion."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5, Runes, $bindable-Provider."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+, signalbasiertes useSolar."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+, eigenständig, Signal-Eingaben."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+, react-native-svg."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+, Modul mit Auto-Import."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="react-perf wird in das Hauptpaket überführt."
+    />
+</Cards>
+
+Siehe auch die Referenz zu den [Symbolumbenennungen](/docs/v2/migration-to-v2/icon-renames) für jede Änderung eines Symbolnamens zwischen Vor-v2 und v2.

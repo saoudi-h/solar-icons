@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: Solar Icons für Vue. Unterstützt dynamische Stile und globale Konfiguration.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/vue` in Vue-3-Anwendungen verwenden. Das Paket unterstützt dynamische Stile und globale Konfiguration und funktioniert mit Vue 3 und Nuxt.
+
+```package-install
+@solar-icons/vue
+```
+
+## Funktionen [#features]
+
+- **Dynamische Stile**: Den Stil zur Laufzeit über die Prop `weight` ändern.
+- **Globales Styling**: Standardstile über `SolarProvider` oder ein Plugin festlegen.
+- **Tree-shakeable**: Nur die importierten Symbole landen im Bundle.
+- **Bereit für TypeScript**: Vollständige Typdefinitionen enthalten.
+
+## Verwendung [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+Symbolkomponenten akzeptieren neben den folgenden Props die üblichen SVG-Attribute:
+
+| Prop       | Typ                                                                             | Standard       | Beschreibung                                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | Legt die Farbe des Symbols fest. Wird vom Provider übernommen. |
+| `size`     | `string \| number`                                                              | `24`           | Legt Breite und Höhe fest. Wird vom Provider übernommen.       |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Legt den Stil des Symbols fest. Wird vom Provider übernommen.  |
+| `mirrored` | `boolean`                                                                       | `false`        | Spiegelt das Symbol horizontal, wenn `true`.                   |
+| `alt`      | `string`                                                                        | `undefined`    | Titel für Barrierefreiheit.                                    |
+
+---
+
+## Erweiterte Verwendung [#advanced-usage]
+
+### Globale Konfiguration mit `SolarProvider` [#global-configuration-with-solarprovider]
+
+Komponenten in `SolarProvider` einschließen, um Standardeinstellungen anzuwenden:
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Vue-Plugin [#vue-plugin]
+
+Alternativ Standardwerte global über das Vue-Plugin konfigurieren:
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API [#composition-api]
+
+Einstellungen mit `useSolar` dynamisch lesen und ändern:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Increase Size</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### Kategorie-Importe [#category-imports]
+
+Kategorisierte Sammlungen als ein einzelnes Objekt importieren:
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## Nuxt-Integration [#nuxt-integration]
+
+Für Nuxt-3-Projekte das dedizierte Paket `@solar-icons/nuxt` für Auto-Import-Unterstützung verwenden.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

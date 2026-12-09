@@ -1,0 +1,67 @@
+---
+title: Beitragen
+description: Code beisteuern, ein Symbol anfordern oder bearbeitbares Symbol-Kunstwerk vorschlagen.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Wir freuen uns über Beiträge zum Code, zur Dokumentation und zum Symbolkatalog.
+
+## Ein Symbol anfordern
+
+Sie müssen nichts zeichnen, um eine nützliche Ergänzung vorzuschlagen. [Fordern Sie ein Symbol an](/docs/v2/community/request-an-icon) und erklären Sie, wo Sie es verwenden würden.
+
+## Code oder Dokumentation beisteuern
+
+1. Eröffnen Sie bei umfangreichen Änderungen oder einem neuen Paket zuerst eine Issue und stimmen Sie den Rahmen ab. Gezielte Fehlerbehebungen und Dokumentationskorrekturen brauchen keine separate Rahmen-Diskussion.
+2. Forken Sie das Repository und erstellen Sie einen Branch ab `main`.
+3. Installieren Sie Abhängigkeiten mit `pnpm install` und bauen Sie dann die für Ihre Änderung benötigten Pakete. Das [Entwicklungs-Setup](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) des Repositorys erklärt den vollständigen Aufbau.
+4. Bearbeiten Sie Quelldateien statt erzeugter Symbolkomponenten. Fügen Sie aussagekräftige Tests für Verhaltensänderungen hinzu und führen Sie die Prüfungen für das betroffene Paket aus.
+5. Eröffnen Sie einen gezielten Pull Request, der mit der relevanten Issue verknüpft ist, und beschreiben Sie das Problem, das resultierende Verhalten und wie Sie es geprüft haben. Fügen Sie Screenshots für visuelle Änderungen und ein Changeset hinzu, wenn sich das Verhalten veröffentlichter Pakete ändert.
+
+## Ein Symbol beisteuern
+
+1. Eröffnen Sie eine [Symbolanfrage oder einen Designvorschlag](/docs/v2/community/request-an-icon), bevor Sie zeichnen oder einen Pull Request einreichen. Erklären Sie den Bedarf, vorhandene Alternativen und alle verwandten Symbole, die Sie beisteuern möchten.
+2. Warten Sie auf die Abstimmung des Rahmens.
+3. Zeichnen Sie zuerst eine bearbeitbare **Linear**-Version, unter Verwendung der [gepflegten Figma-Bibliothek](/docs/v2/figma-library) als Referenz.
+4. Teilen Sie Ihre bearbeitbare Linear-Zeichnung und eine Vorschau in derselben GitHub-Issue, unter Verwendung einer der unten stehenden Methoden.
+5. Bereiten Sie nach der Freigabe von Linear Broken, Line Duotone, Outline, Bold und Bold Duotone vor. Prüfen Sie alle sechs zusammen.
+6. Das angenommene Kunstwerk wird in die gepflegte Figma-Quelle integriert und dann für die Pakete exportiert und validiert. Ein Pull Request nur mit SVG schließt diese Integration nicht ab.
+
+### Bearbeitbares Kunstwerk teilen
+
+GitHub ist der Ort, an dem wir den Bedarf diskutieren, die Zeichnung prüfen und Entscheidungen nachhalten. Figma ist die maßgebliche Quelle für unseren Katalog; Sie brauchen keinen Bearbeitungszugriff darauf oder einen kostenpflichtigen Figma-Plan zum Beitragen.
+
+**Wenn Sie Figma verwenden:**
+
+1. Arbeiten Sie in Ihrem eigenen Entwurf. Sie können relevante Komponenten und Keylines aus der [Figma-Bibliothek](/docs/v2/figma-library) als Referenzen kopieren.
+2. Halten Sie das vorgeschlagene Symbol in einem klar benannten 24 × 24-Rahmen oder einer Komponente.
+3. Teilen Sie einen Link zu diesem Rahmen in der GitHub-Issue, mit erlaubtem Ansehen und Kopieren. Wir brauchen die Vektorgeometrie, nicht nur einen Prototyp oder Screenshot.
+4. Fügen Sie eine Vorschau in der Issue bei, damit die Zeichnung besprochen werden kann, ohne die Datei jedes Mal zu öffnen. Aktualisieren Sie denselben Vorschlag, während wir ihn prüfen.
+
+**Wenn Sie einen anderen Vektoreditor verwenden:**
+
+Teilen Sie die SVG-Quelle in einem `svg`-Codeblock in der Issue, zusammen mit einer visuellen Vorschau. Halten Sie Live-Striche bearbeitbar und kennzeichnen Sie alle Referenzkunstwerke. Wir können die Vektoren zur Prüfung in Figma importieren; SVGs direkt zum Repository hinzuzufügen, schließt die Katalog-Integration nicht ab.
+
+Beginnen Sie in beiden Fällen mit Linear. Nachdem wir sie freigegeben haben, fügen Sie die übrigen fünf Stile zu demselben Vorschlag hinzu. Wir integrieren die angenommenen Vektoren in die gepflegte Figma-Datei und exportieren und validieren dann die Paket-Assets.
+
+### Technische Mindestanforderungen
+
+- Eine 24 × 24-Komponente mit Proportionen und optischer Balance, die zum Set passt.
+- Bearbeitbare Striche für Linear, Broken und Line Duotone; 1,5 px ist das Standardgewicht, einschließlich der Punkte.
+- Runde freiliegende Endpunkte, mit sauberen Schnittstellen. Geschlossene Pfade haben keine freiliegenden Kappen.
+- Gefüllte Geometrie für Outline, Bold und Bold Duotone.
+- Duotone-Elemente verwenden 100 % und 50 % Deckkraft. Fügen Sie keine verborgene Geometrie nur hinzu, um eine Prüfung zu bestehen.
+- Klare Benennung, eine passende Kategorie und kein Duplikat eines vorhandenen Symbols.
+
+Die Keylines sind nützliche Referenzen, keine universellen Anforderungen zum Einrasten. Die visuelle Prüfung bleibt notwendig; das Bestehen automatisierter Prüfungen allein begründet nicht, dass ein Symbol zu Solar passt.
+
+### Originalität und Namensnennung
+
+Wir möchten Originalarbeiten, die zur visuellen Sprache von Solar passen. Legen Sie jede vorhandene Zeichnung offen, die Sie angepasst haben, und kennzeichnen Sie Referenzquellen. Nicht offengelegtes Kopieren, das nach der Annahme entdeckt wird, kann zur Entfernung des Symbols und zum Ersatz durch einen Originalentwurf führen.
+
+Originales 480-Design-Kunstwerk, einschließlich Korrekturen, bleibt CC BY 4.0. Neue Originalsymbole sind MIT-lizenziert und ihre Autorinnen und Autoren werden genannt. Angenommene Arbeit darf unter ihrer Lizenz gepflegt, geändert, ersetzt oder entfernt werden; ein Beitrag gewährt keine Governance-Rolle.
+
+Siehe die [Beitragspolitik](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md) des Repositorys, den [Verhaltenskodex](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) und die [Lizenzanleitung](/docs/v2/community/license).

@@ -1,0 +1,70 @@
+---
+title: Globale Konfiguration
+description: Standardstile für Symbole anwendungsweit konfigurieren.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`SolarProvider` aus `@solar-icons/react` verwenden, um Standardstile für verschachtelte Symbole festzulegen.
+
+<Callout title="Hinweis">
+    `SolarProvider` und der Hook `useSolar` sind nur im Paket `@solar-icons/react` verfügbar. Sie werden in `@solar-icons/react-perf` nicht unterstützt.
+</Callout>
+
+## Verwendung [#usage]
+
+Den Komponentenbaum mit `SolarProvider` umschließen und die Standardwerte übergeben. Verschachtelte Symbole übernehmen diese Standardwerte, sofern keine Props an der Komponente selbst überschrieben werden.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### Akzeptierte Eigenschaften [#accepted-properties]
+
+`SolarProvider` akzeptiert die folgenden Konfigurationseigenschaften:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## Eigene Konfigurationen mit `useSolar` [#custom-configurations-with-usesolar]
+
+Den Hook `useSolar` verwenden, um den aktuellen Konfigurationskontext dynamisch zu lesen oder zu aktualisieren.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>Toggle Weight</span>
+        </button>
+    )
+}
+```

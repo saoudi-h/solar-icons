@@ -1,0 +1,94 @@
+---
+title: Flutter
+description: Solar Icons als Flutter-Widgets, generiert aus dem statischen Katalog.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Statische Widgets [#static-widgets]
+
+Jedes Symbol wird mit einem Widget pro Stil ausgeliefert. Der Stil steht im Importpfad und im Widget-Namen, und nur das SVG dieses Stils wird eingebettet:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+Stil-Barrels (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) und die Paketwurzel exportieren dieselben Widgets unter denselben Namen.
+
+## Dynamische Widgets [#dynamic-widgets]
+
+Ein Widget deckt jedes Symbol und jeden Stil für Namen oder Stile ab, die erst zur Laufzeit bekannt sind. Es bettet alle sechs SVGs ein, ziehen Sie daher die statischen Widgets vor, wenn der Stil von Anfang an bekannt ist:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Jedes dynamische Widget legt außerdem seine sechs Payloads offen. Übergibt man einen davon an `SolarIcon`, erhält man die Daten direkt:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Theme [#theme]
+
+`SolarProvider` legt Standardwerte für Symbole darunter fest. Argumente am Symbol haben Vorrang, danach der Provider, danach das umgebende `IconTheme`. Die Strichstärke fällt auf `1,5` zurück. Auch `style` fällt auf den Provider zurück, sodass eine Hülle den Stil für jedes dynamische Widget darin festlegen kann; statische Widgets zeichnen immer ihren eigenen Stil:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+Setzen Sie `isolated: true`, um `SolarProvider` und das umgebende `IconTheme` zu ignorieren und die Paketstandards zu verwenden: 24px, `#1C274C` und eine Strichstärke von 1,5.
+
+## Duotone
+
+`boldDuotone` und `lineDuotone` zeichnen eine zweite Farbe auf der Akzentschicht. `secondaryColor` fällt auf die Primärfarbe zurück, `secondaryOpacity` fällt auf `0,5` zurück:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Veraltete Namen [#deprecated-names]
+
+Umbenannte Symbole funktionieren weiterhin über `@Deprecated`-Typedefs, die auf das kanonische Widget verweisen:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## Barrierefreiheit [#accessibility]
+
+Übergeben Sie `semanticLabel`, damit das Symbol Screenreadern angekündigt wird. Symbole ohne Bezeichnung sind von der Semantik ausgeschlossen:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```
+
