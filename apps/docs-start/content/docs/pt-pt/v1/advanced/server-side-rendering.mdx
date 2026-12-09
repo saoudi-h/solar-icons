@@ -1,0 +1,55 @@
+---
+title: Renderização no servidor (SSR)
+description: Usa Solar Icons em ambientes SSR como Next.js ou Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+O pacote `@solar-icons/react` funciona na renderização no cliente e no servidor.
+
+<Callout title="Note">
+    Este guia se aplica a `@solar-icons/react`. O pacote `@solar-icons/react-perf` funciona com SSR
+    sem configuração especial.
+</Callout>
+
+## Pontos de entrada padrão e SSR [#standard-vs-ssr-entry-points]
+
+O pacote `@solar-icons/react` oferece dois pontos de entrada:
+
+1. **`@solar-icons/react`** : ponto de entrada padrão. Ele usa a API de contexto do React (`SolarProvider` e `useSolar`) para gerir os estilos padrão. Esses componentes usam a diretiva `"use client"` para serem compatíveis com o App Router do Next.js.
+2. **`@solar-icons/react/ssr`**: ponto de entrada dedicado ao SSR. Os componentes não usam a API de contexto do React e permanecem Server Components (sem diretiva `"use client"`).
+
+### Por que a diferença? [#why-the-difference]
+
+Os React Server Components não podem usar a API de contexto. O ponto de entrada `/ssr` exporta componentes sem estado que leem as props diretamente. Assim, o build do servidor fica leve e previsível.
+
+---
+
+## Uso com o App Router do Next.js [#nextjs-app-router-usage]
+
+Se usas `SolarProvider`, renderiza-o num componente cliente. Para ícones individuais, usa as importações padrão.
+
+Para renderizar ícones como Server Components puros, sem JavaScript no cliente, importe de `/ssr`:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### Quando usar `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- Renderizas os ícones no servidor e não usa `SolarProvider` para o estilo global.
+- Queres reduzir ao mínimo o JavaScript no cliente.

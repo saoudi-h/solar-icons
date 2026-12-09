@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Módulo Nuxt para Solar Icons. Suporta importação automática e configuração global.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/nuxt` para integrar os ícones Solar em aplicações Nuxt 3+. Ele envolve `@solar-icons/vue` para habilitar importação automática, configuração global e otimização para SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Recursos [#features]
+
+- **Importação automática**: os ícones são registados como componentes Vue globais, com um prefixo opcional.
+- **Estilo global**: defina as props padrão diretamente em `nuxt.config.ts`.
+- **Otimização para SSR**: pré-configurado para a renderização no servidor do Nuxt 3.
+
+## Configuração [#configuration]
+
+Configura as opções em `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Uso [#usage]
+
+### Componentes importados automaticamente [#auto-imported-components]
+
+Com a importação automática ativada, renderiza os ícones diretamente com os seus nomes prefixados (padrão: `Solar` + Categoria + NomeDoÍcone):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Importações manuais [#manual-imports]
+
+Também podes importar manualmente usando aliases de caminho:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Aliases disponíveis:
+
+- `#solar-icons`: exporta componentes Vue.
+- `#solar-icons/lib`: exporta utilitários (por exemplo, `SolarProvider`, `useSolar`).
+- `#solar-icons/category`: exporta conjuntos de ícones por categoria.
+
+### Composition API [#composition-api]
+
+Lê ou atualiza as configurações padrão dinamicamente:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Redimensionar</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Os componentes de ícone aceitam os atributos SVG padrão, além das seguintes props:
+
+| Prop       | Type                                                                            | Padrão         | Description                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Define a cor do ícone.              |
+| `size`     | `string \| number`                                                              | `24`           | Define a largura e a altura.           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Define o estilo do ícone.                |
+| `mirrored` | `boolean`                                                                       | `false`        | Espelha o ícone horizontalmente se `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Título de acessibilidade.                      |

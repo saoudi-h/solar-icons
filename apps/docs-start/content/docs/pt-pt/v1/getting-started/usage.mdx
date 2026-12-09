@@ -1,0 +1,98 @@
+---
+title: Uso básico
+description: Importa e usa Solar Icons no React.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Pacote standard (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+Os componentes do pacote standard incluem os seis estilos. Troca o estilo com a prop `weight`.
+
+### Importar e usar [#import-and-use]
+
+Importa qualquer ícone diretamente:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Estilo (`weight`) [#style-weight]
+
+Usa a prop `weight` para trocar o estilo. As opções são: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone` e `Broken` (padrão: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+Os componentes standard aceitam as seguintes props, além das propriedades SVG HTML padrão:
+
+| Prop       | Type               | Padrão         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Define a cor do ícone.              |
+| `size`     | `string \| number` | `1em`          | Define a largura e a altura.           |
+| `weight`   | `IconWeight`       | `Linear`       | Define o estilo do ícone.                |
+| `mirrored` | `boolean`          | `false`        | Espelha o ícone horizontalmente se `true`. |
+| `alt`      | `string`           | `undefined`    | Rótulo de acessibilidade.                    |
+
+---
+
+## Pacote de performance (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+Os componentes do pacote de performance incluem apenas um estilo.
+
+### Importar e usar [#import-and-use-1]
+
+Importa ícones específicos de um estilo. O nome do componente combina o nome do ícone e o estilo (por exemplo, `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Também podes importar dos pontos de entrada específicos de cada estilo para usar os nomes base dos ícones:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+Esses componentes aceitam um conjunto mais simples de props:
+
+| Prop       | Type               | Padrão         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Define a cor do ícone.              |
+| `size`     | `string \| number` | `1em`          | Define a largura e a altura.           |
+| `mirrored` | `boolean`          | `false`        | Espelha o ícone horizontalmente se `true`. |
+| `alt`      | `string`           | `undefined`    | Rótulo de acessibilidade.                    |

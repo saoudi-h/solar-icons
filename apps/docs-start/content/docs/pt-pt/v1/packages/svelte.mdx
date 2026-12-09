@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Componentes Svelte 5 para Solar Icons.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/svelte` em projetos Svelte 5. Construído com runes para performance ideal e bundle mínimo.
+
+```package-install
+@solar-icons/svelte
+```
+
+## Recursos [#features]
+
+- **Pronto para Svelte 5**: construído com runes.
+- **Compatível com tree-shaking**: inclui apenas os ícones que importas.
+- **Pronto para TypeScript**: definições completas de tipos incluídas.
+
+## Uso [#usage]
+
+Importa ícones de um estilo e usa-os como componentes Svelte:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+Os componentes de ícone aceitam os atributos SVG padrão, além das seguintes props:
+
+| Prop       | Type               | Padrão         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Define a cor do ícone.              |
+| `size`     | `string \| number` | `1em`          | Define a largura e a altura.           |
+| `mirrored` | `boolean`          | `false`        | Espelha o ícone horizontalmente se `true`. |
+| `alt`      | `string`           | `undefined`    | Título de acessibilidade.                      |
+
+---
+
+## Padrões de importação [#import-patterns]
+
+### Importar por estilo [#import-by-style]
+
+Importa todos os ícones de um estilo:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+Estilos disponíveis: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Importar por categoria [#import-by-category]
+
+Importa ícones de uma categoria:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### Importação direta de componente [#direct-component-import]
+
+Importa componentes individuais diretamente:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## Componente IconBase [#iconbase-component]
+
+Usa `IconBase` para criar ícones personalizados:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```
