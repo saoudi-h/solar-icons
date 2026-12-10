@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { languages, localizePath } from '~/lib/i18n'
+import { i18n, languages, localizePath } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
 import { blogSourceFor, source } from '~/lib/source'
 import { siteUrl } from '~/utils/site'
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/sitemap-xml')({
                             url: url(page.url),
                             lastModified: lastModifiedOf(page),
                             changeFrequency: 'weekly',
-                            priority: locale === 'en' ? 0.5 : 0.4,
+                            priority: locale === i18n.defaultLanguage ? 0.5 : 0.4,
                         }))
                 )
 

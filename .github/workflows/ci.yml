@@ -153,6 +153,10 @@ jobs:
         steps:
             - name: Checkout branch
               uses: actions/checkout@v7
+              with:
+                  # Full history: the translation freshness check compares
+                  # commits with `git log`, which a shallow clone truncates.
+                  fetch-depth: 0
 
             - name: Install dependencies
               uses: ./.github/actions/install
@@ -170,6 +174,11 @@ jobs:
 
             - name: Lint
               run: pnpm turbo lint --concurrency=1 --filter=@solar-icons/docs-start...
+
+            # A translated page whose English source moved on, or a page with
+            # no translation at all, fails here instead of rotting silently.
+            - name: Check translation freshness
+              run: pnpm --filter @solar-icons/docs-start run check:i18n -- --strict
 
             - name: Install the browser of the site tests
               timeout-minutes: 5

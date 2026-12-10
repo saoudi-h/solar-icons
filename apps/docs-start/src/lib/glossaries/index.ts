@@ -10,10 +10,13 @@ export type Glossary = Record<string, string | string[]>
  * a language they do not read, and adding a language must not change what an
  * existing reader downloads. Each entry below becomes its own chunk.
  *
- * English has no entry: the catalogue is authored in English, so there is
- * nothing to add to it.
+ * One loader per locale, English included: the catalogue is authored in
+ * English, so its entry resolves to no words rather than to a missing one.
+ * A `Record` makes a locale without an entry a compile error instead of a
+ * search that silently stays in English.
  */
-const loaders: Partial<Record<Locale, () => Promise<Glossary>>> = {
+const loaders: Record<Locale, () => Promise<Glossary>> = {
+    en: () => Promise.resolve({}),
     fr: () => import('./fr').then(module => module.tagGlossaryFr),
 }
 
@@ -25,7 +28,7 @@ const pending = new Map<Locale, Promise<Glossary>>()
 
 /** Whether the glossary of a locale is in memory, and therefore searchable. */
 export function hasGlossary(locale: Locale): boolean {
-    return locale === 'en' || fetched.has(locale)
+    return fetched.has(locale)
 }
 
 /**
@@ -39,17 +42,14 @@ export function glossaryFor(locale: Locale): Glossary | undefined {
 }
 
 /** Fetches the glossary of a locale, once. Resolves immediately for English. */
-export function loadGlossary(locale: Locale): Promise<Glossary | undefined> {
+export function loadGlossary(locale: Locale): Promise<Glossary> {
     const already = fetched.get(locale)
     if (already) return Promise.resolve(already)
 
     const inFlight = pending.get(locale)
     if (inFlight) return inFlight
 
-    const load = loaders[locale]
-    if (!load) return Promise.resolve(undefined)
-
-    const promise = load().then(glossary => {
+    const promise = loaders[locale]().then(glossary => {
         fetched.set(locale, glossary)
         pending.delete(locale)
         return glossary

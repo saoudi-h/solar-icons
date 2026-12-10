@@ -48,10 +48,19 @@ const CATEGORY_LABELS_FR: Record<string, string> = {
     weather: 'Météo',
 }
 
+/**
+ * Labels per locale. English is empty on purpose: it shows the slug as words,
+ * which is the fallback below. A `Record` makes a locale without a table a
+ * compile error instead of a silent fall back to English words.
+ */
+const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
+    en: {},
+    fr: CATEGORY_LABELS_FR,
+}
+
 /** Label of a catalogue category, in the reader's language. */
 export function categoryLabel(category: string, locale: Locale): string {
-    if (locale === 'fr') return CATEGORY_LABELS_FR[category] ?? words(category)
-    return words(category)
+    return CATEGORY_LABELS[locale][category] ?? words(category)
 }
 
 /** The slug as words: `arrows-action` reads `arrows action`. */
