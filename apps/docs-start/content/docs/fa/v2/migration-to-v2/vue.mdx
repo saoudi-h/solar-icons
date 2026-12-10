@@ -1,0 +1,129 @@
+---
+title: مهاجرت Vue
+description: از @solar-icons/vue به v2 مهاجرت کنید. مسیر وارد کردن مخصوص هر سبک را به‌صورت پیش‌فرض انتخاب کنید و مسیر پویا را برای تعویض سبک در زمان اجرا برگزینید.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+نسخهٔ v2 بسته را به دو مسیر وارد کردن تقسیم می‌کند. مسیری را انتخاب کنید که با کاربرد شما مطابقت دارد.
+
+- **مسیر مخصوص هر سبک** (پیش‌فرض): برای هر کامپوننت یک سبک، با قابلیت tree-shaking در سطح وارد کردن. برای بیشتر اپلیکیشن‌ها از این مسیر استفاده کنید.
+- **مسیر پویا**: یک کامپوننت منفرد که هر شش سبک را در خود جای می‌دهد و با `weight` بین آن‌ها جابه‌جا می‌شود. فقط وقتی از آن استفاده کنید که سبک‌ها را در زمان اجرا تعویض می‌کنید.
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) می‌تواند وارد کردن‌ها و templateهای قطعی Vue را در حالت preview مهاجرت دهد. برای خروجی مخصوص هر سبکِ توصیه‌شده از `--vue-v1-mode static` استفاده کنید، یا وقتی سبک یک کامپوننت در زمان اجرا تغییر می‌کند `dynamic` را به کار ببرید. تغییرات مربوط به provider و موارد دستیِ گزارش‌شده را با این راهنما برطرف کنید.
+
+## مسیرهای وارد کردن [#import-paths]
+
+دایرکتوری‌های سبک با kebab-case.
+
+**قبل (پیش از v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**بعد (توصیه‌شده — مخصوص هر سبک):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**بعد (فقط برای تعویض در زمان اجرا — پویا):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+خروجی سطح بالای barrel نام‌های بدون ابهام را صادر می‌کند:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## نام‌گذاری کامپوننت‌ها [#component-naming]
+
+وقتی سبک در مسیر وارد کردن قرار دارد، نام پسوند سبک را کنار می‌گذارد و پسوند `Icon` می‌گیرد (`Home` → `HomeIcon`). برای قواعد کامل نام‌گذاری، [مهاجرت React](/docs/v2/migration-to-v2/react#component-naming) را ببینید. نام‌های جداگانهٔ آیکون‌ها نیز در v2 تغییر نام داده‌اند. [صفحهٔ تغییر نام آیکون‌ها](/docs/v2/migration-to-v2/icon-renames) را ببینید.
+
+## حذف وارد کردن بر اساس دسته‌بندی [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**بعد (توصیه‌شده — مخصوص هر سبک):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**بعد (فقط برای تعویض در زمان اجرا — پویا):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## حذف پراپ `weight` [#weight-prop-removed]
+
+بستهٔ منفرد پیش از v2 به ازای هر کامپوننت شش سبک را در خود جای می‌داد و با `weight` بین آن‌ها جابه‌جا می‌شد. v2، `weight` را از مسیر مخصوص هر سبک حذف می‌کند. مسیر پویا آن را حفظ می‌کند.
+
+**قبل:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**بعد (توصیه‌شده — مخصوص هر سبک، بدون `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**بعد (فقط برای تعویض در زمان اجرا — پویا، با حفظ `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## حذف پراپ `mirrored` [#mirrored-prop-removed]
+
+به‌جای آن از CSS با `scaleX(-1)` استفاده کنید.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+پراپ‌های template در Vue با kebab-case نوشته می‌شوند: `stroke-width`، `secondary-color`، `secondary-opacity`.
+
+## دوتون و پهنای خط [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

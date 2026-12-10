@@ -1,0 +1,203 @@
+---
+title: Angular
+description: SolarProvider، useSolar، متغیرهای CSS، دوتونگ و ضخامت خط برای Angular 17+.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+کامپوننت‌های مستقل با ورودی‌های مبتنی بر سیگنال. نام کامپوننت‌ها PascalCase با پیشوند `Solar` هستند و سلکتورهای ویژگی روی `<svg>` قرار می‌گیرند.
+
+## الگوهای ایمپورت [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## کامپوننت‌های استاتیک [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## دوتونگ
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## ضخامت خط [#stroke-width]
+
+سبک‌های Linear، LineDuotone و Broken از `strokeWidth` پشتیبانی می‌کنند:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+یک زیردرخت را در بر بگیرید تا استایل آیکون‌ها از طریق ویژگی‌های سفارشی CSS به اشتراک گذاشته شود:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| ورودی              | متغیر CSS                   | مقدار جایگزین   |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+پرووایدر هیچ پیش‌فرضی تعیین نمی‌کند. وقتی هیچ پرووایدر یا ورودی مشخص نشده باشد، آیکون‌ها از طریق CSS به این مقادیر برمی‌گردند.
+
+## useSolar
+
+`useSolar()` را داخل کامپوننتی فراخوانی کنید که **زیرمجموعهٔ** `<solar-provider>` است تا به وضعیت پرووایدر دسترسی داشته باشید. پرووایدر باید در تمپلیت در مقام جد باشد، نه فرزند.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+کامپوننتی که از `useSolar()` استفاده می‌کند باید داخل `<solar-provider>` پروجکت شود (پرووایدر آن را در بر می‌گیرد):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+پیش‌فرض‌ها را با پراپ‌های `<solar-provider>` تعیین کنید. در کامپوننت‌های فرزند، از `useSolar()`
+بخوانید و **فقط** در واکنش به رویدادهای کاربر در آن بنویسید. نوشتن‌های اولیه در سازندهٔ فرزند
+با ورودی‌های پرووایدر بازنویسی می‌شوند؛ از آن‌ها دوری کنید.
+</Callout>
+
+## آیکون‌های پویا [#dynamic-icons]
+
+دو قابلیت مکمل این نام را دارند اما مشکلات متفاوتی را حل می‌کنند.
+
+### کامپوننت‌های چندسبکی [#multi-style-components]
+
+کامپوننتی را ایمپورت کنید که هر 6 سبک را در خود دارد و با `weight` جابه‌جا می‌شود. مستقیم در تمپلیت خود از آن استفاده کنید. نیازی به دایرکتیو نیست.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+از `@solar-icons/angular/dynamic` (barrel) یا `@solar-icons/angular/dynamic/home` (تک‌آیکون) در دسترس است.
+
+### رندر پویا با `SolarIcon` [#dynamic-rendering-with-solaricon]
+
+دایرکتیو `SolarIcon` هنگام اجرا، از یک کلاس کامپوننت یا نام ثبت‌شده آیکون می‌سازد. وقتی آیکون موردنظر برای رندر فقط هنگام اجرا مشخص است (داده‌محور، CMS، پیکربندی کاربر) از آن استفاده کنید.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| کاربرد                        | ایمپورت           | نیازمند رجیستری    |
+| ----------------------------- | ----------------- | ------------------- |
+| `[solarIcon]="SomeClass"`     | ارجاع به کلاس     | خیر                 |
+| `solarIcon="'RegisterName'"`  | نام رشته‌ای       | `provideSolarIcons` |
+
+`SolarIcon` ورودی‌های `size`، `color`، `strokeWidth`، `weight`، `secondaryColor`، `secondaryOpacity`، `alt`، `ariaLabel` و `titleAttr` را می‌پذیرد. همهٔ آن‌ها به آیکون ساخته‌شده منتقل می‌شوند. پاک کردن یک ورودی (تنظیم آن روی `undefined`) آیکون را به پیش‌فرض‌هایش برمی‌گرداند.
+
+## پراپ‌های آیکون [#icon-props]
+
+| ورودی              | نوع                 | توضیحات                                                  |
+| ------------------ | ------------------- | -------------------------------------------------------- |
+| `color`            | `string`            | رنگ آیکون                                                |
+| `size`             | `string \| number`  | عرض و ارتفاع                                             |
+| `strokeWidth`      | `string \| number`  | ضخامت خط                                                 |
+| `secondaryColor`   | `string`            | رنگ تأکیدی دوتونگ                                        |
+| `secondaryOpacity` | `number`            | شفافیت تأکیدی دوتونگ                                     |
+| `isolated`         | `boolean`           | پرووایدر را نادیده می‌گیرد                               |
+| `alt`              | `string`            | برچسب دسترس‌پذیری. در SVG یک `<title>` رندر می‌کند.     |
+| `ariaLabel`        | `string`            | ویژگی `aria-label`                                       |
+| `titleAttr`        | `string`            | متن صریح `<title>`                                       |
+
+ورودی‌های Angular به‌صورت camelCase هستند. آن‌ها را در تمپلیت‌ها با `[strokeWidth]="2"` بایند کنید، نه `[stroke-width]`.
+
+## متغیرهای CSS [#css-variables]
+
+وقتی ورودی‌های صریح حذف شده باشند، آیکون‌ها از ویژگی‌های سفارشی CSS می‌خوانند:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## کلاس‌های CSS [#css-classes]
+
+هر آیکون با کلاس `solar` به‌علاوهٔ `solar-{kebab-name}-{style}` رندر می‌شود. برای مثال، `SolarHeartBold` با `solar solar-heart-bold` رندر می‌شود.
+
+## فقط ESM [#esm-only]
+
+`@solar-icons/angular` فقط ESM است.

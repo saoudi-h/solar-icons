@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider، SolarContext، متغیرهای CSS، دوتونگ و ضخامت خط برای Blazor در .NET 8 و نسخه‌های بعدی.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+فضای نام را به `_Imports.razor` اضافه کنید:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## الگوهای ایمپورت [#import-patterns]
+
+هر آیکون یک کامپوننت در فضای نام `SolarIcons.Blazor` است. یک ایمپورت کل کاتالوگ را پوشش می‌دهد.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+وقتی یک کتابخانهٔ آیکون دیگر همان نام را تعریف می‌کند، کامپوننت و اینام را به‌طور کامل مشخص کنید:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## استفادهٔ پایه [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+هر آیکون شکل‌های `Bold`، `BoldDuotone`، `Broken`، `Linear`، `LineDuotone` و `Outline` را دارد. کامپوننت‌های استاتیک فقط آیکون‌هایی را نگه می‌دارند که استفاده می‌کنید، چون تریمینگ .NET بقیه را حذف می‌کند.
+
+## دوتونگ
+
+سبک‌های `BoldDuotone` و `LineDuotone` یک مسیر تأکیدی ثانویه رندر می‌کنند. آن را با `SecondaryColor` و `SecondaryOpacity` کنترل کنید.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` مقادیر 0 تا 1 را می‌پذیرد، از جمله 0.
+
+## ضخامت خط [#stroke-width]
+
+آیکون‌های `Linear`، `Broken` و `LineDuotone` مقدار `StrokeWidth` را می‌پذیرند. مقدار پیش‌فرض `1.5` است.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+بخشی از اپ خود را در `SolarProvider` در بر بگیرید تا پیش‌فرض‌ها تعیین شوند. آیکون‌ها آن‌ها را از طریق آبشار CSS به ارث می‌برند.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+پرووایدر ویژگی‌های سفارشی CSS را روی یک `<div>` با `display: contents` تعیین می‌کند. این رَپر هیچ جعبه‌ای به چیدمان شما اضافه نمی‌کند. ویژگی‌های اضافی مانند `class` و `style` روی همان `<div>` قرار می‌گیرند.
+
+### پارامترهای پرووایدر [#provider-parameters]
+
+| پارامتر          | متغیر CSS                   | مقدار جایگزین   |
+| ------------------ | --------------------------- | --------------- |
+| `Color`            | `--solar-color`             | `currentColor`  |
+| `Size`             | `--solar-size`              | `24px`          |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+پرووایدر فقط مقادیری را تعیین می‌کند که شما ارسال می‌کنید. وقتی هیچ پرووایدر یا پارامتری مقداری ارائه ندهد، آیکون‌ها از ستون مقادیر جایگزین استفاده می‌کنند. یک `Size` عددی به پیکسل تبدیل می‌شود.
+
+هر پارامتر یک کال‌بک `Changed` متناظر دارد؛ پس `@bind-Color`، `@bind-Size` و بقیهٔ بایندینگ‌ها کار می‌کنند.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+هر کامپوننتی داخل یک پرووایدر می‌تواند مقادیر پرووایدر را بخواند و تغییر دهد. Blazor هوک ندارد؛ پس کانتکست به‌صورت یک پارامتر آبشاری (cascading) می‌رسد.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` مقادیر `Size`، `Color`، `StrokeWidth`، `SecondaryColor` و `SecondaryOpacity` را در دسترس می‌گذارد که وقتی پرووایدر هیچ مقداری تعیین نکرده باشد `null` هستند. همچنین `SetSizeAsync`، `SetColorAsync`، `SetStrokeWidthAsync`، `SetSecondaryColorAsync` و `SetSecondaryOpacityAsync` را دارد. برای پاک کردن یک مقدار، `null` ارسال کنید. یک ستر، رَپر را به‌روزرسانی می‌کند، کال‌بک `Changed` متناظر را اجرا می‌کند و کامپوننت‌های زیر پرووایدر را دوباره رندر می‌کند.
+
+یک پرووایدر تو‌در‌تو مقادیر والد خود را جایگزین می‌کند. آیکون‌هایی با `Isolated="true"` همهٔ پرووایدرها را نادیده می‌گیرند.
+
+### حالت‌های رندر [#render-modes]
+
+متغیرهای CSS در همهٔ حالت‌های رندر کار می‌کنند. کانتکست و سترهای آن به یک کامپوننت تعاملی نیاز دارند.
+
+| حالت رندر               | متغیرها | مقادیر کانتکست | سترها |
+| ----------------------- | --------- | -------------- | ------- |
+| Static SSR              | بله       | بله            | خیر     |
+| Interactive Server      | بله       | بله            | بله     |
+| Interactive WebAssembly | بله       | بله            | بله     |
+| Interactive Auto        | بله       | بله            | بله     |
+
+یک مقدار آبشاری از مرز بین یک کامپوننت استاتیک و یک کامپوننت تعاملی عبور نمی‌کند. پرووایدر را داخل کامپوننت تعاملی‌ای قرار دهید که از کانتکست استفاده می‌کند، یا در یک لی‌اوت که خودش تعاملی است. یک پرووایدر در لی‌اوت استاتیک همچنان متغیرهای CSS را برای همهٔ چیزهای زیر خود تعیین می‌کند.
+
+## پارامترهای آیکون [#icon-parameters]
+
+هر آیکون این پارامترها را می‌پذیرد، به‌علاوهٔ هر ویژگی SVG که Blazor آن را به عنصر `<svg>` منتقل می‌کند.
+
+| پارامتر          | نوع       | توضیحات                                                                                    |
+| ------------------ | --------- | ------------------------------------------------------------------------------------------ |
+| `Color`            | `string`  | رنگ آیکون. بر پرووایدر اولویت دارد.                                                        |
+| `Size`             | `string`  | عرض و ارتفاع. اعداد به پیکسل تبدیل می‌شوند؛ طول‌های CSS مانند `2rem` کار می‌کنند.          |
+| `StrokeWidth`      | `string`  | ضخامت خط برای Linear، Broken و LineDuotone.                                                |
+| `SecondaryColor`   | `string`  | رنگ تأکیدی دوتونگ.                                                                         |
+| `SecondaryOpacity` | `double?` | شفافیت تأکیدی دوتونگ (0 تا 1).                                                             |
+| `Isolated`         | `bool`    | پرووایدر را نادیده می‌گیرد. از `24px`، `currentColor` و `1.5` استفاده می‌کند.             |
+| `Title`            | `string`  | برچسب دسترس‌پذیری. در SVG یک `<title>` رندر می‌کند.                                        |
+| `Class`            | `string`  | کلاس‌های CSS که با کلاس‌های Solar ادغام می‌شوند.                                           |
+| `Style`            | `string`  | CSS درون‌خطی. پس از CSS تولیدشده توسط بقیهٔ پارامترها اعمال می‌شود.                        |
+
+## آیکون‌های پویا [#dynamic-icons]
+
+یک کامپوننت پویا هر شش سبک یک آیکون را از طریق `Weight` پشتیبانی می‌کند که مقدار پیش‌فرض آن `Linear` است.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` مقادیر `Bold`، `BoldDuotone`، `Broken`، `Linear`، `LineDuotone` و `Outline` را دارد. یک آیکون پویا هر شش سبک آن آیکون را در اپ کامپایل‌شده نگه می‌دارد؛ پس وقتی سبک تغییر نمی‌کند، کامپوننت‌های استاتیک را ترجیح دهید.
+
+## متغیرهای CSS [#css-variables]
+
+آیکون‌ها استایل خود را از طریق ویژگی‌های سفارشی CSS تعیین می‌کنند. آن‌ها را روی هر عنصر والدی تنظیم کنید.
+
+| متغیر                     | نقش                                                          |
+| --------------------------- | ------------------------------------------------------------ |
+| `--solar-color`             | رنگ پر و خط                                                  |
+| `--solar-size`              | عرض و ارتفاع                                                 |
+| `--solar-stroke-width`      | ضخامت خط برای Linear، Broken و LineDuotone                  |
+| `--solar-secondary-color`   | رنگ ثانویه برای سبک‌های دوتونگ                               |
+| `--solar-secondary-opacity` | شفافیت ثانویه برای سبک‌های دوتونگ                            |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## کلاس‌های CSS [#css-classes]
+
+هر آیکون با دو کلاس رندر می‌شود:
+
+| کلاس                   | توضیحات                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
+| `solar`                | روی همهٔ آیکون‌ها وجود دارد. برای استایل سراسری استفاده کنید.      |
+| `solar-{name}-{style}` | مخصوص آیکون و سبک است (برای مثال `solar-heart-bold`).             |
+
+آیکون‌های پویا بدون پسوند سبک از `solar-{name}` استفاده می‌کنند.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## دسترس‌پذیری [#accessibility]
+
+آیکون‌های بدون برچسب تزئینی هستند: آن‌ها با `aria-hidden="true"` رندر می‌شوند. `Title`، `aria-label` یا `aria-labelledby` را ارسال کنید تا آیکون در دسترس فناوری‌های کمکی قرار گیرد.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+کتابخانه متن عنوان را کدگذاری می‌کند و هر ویژگی `aria-hidden` یا `role` که شما تعیین کنید را نگه می‌دارد. نام‌های آیکون منسوخ‌شده ویژگی `[Obsolete]` از نوع C# را با نام جایگزین به همراه دارند.
+
+## میزبانی [#hosting]
+
+این کتابخانه SVG درون‌خطی را بدون اینترآپ جاوااسکریپت رندر می‌کند. در Static SSR، Interactive Server، Interactive WebAssembly و Interactive Auto کار می‌کند و این اپ شما است که حالت رندر را انتخاب می‌کند. هدف آن .NET 8 است و رندر و خروجی WebAssembly تریم‌شدهٔ آن در برابر اپ‌های .NET 8 و .NET 10 بررسی شده‌اند.
+
+تب **Blazor** در [کاوشگر آیکون‌ها](/icons) کد Razor آیکون و سبک انتخاب‌شده را نشان می‌دهد. محیط آزمایشی در `apps/blazor-app` کامپوننت‌های واقعی را در همهٔ حالت‌های رندر اجرا می‌کند:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## مجوز [#license]
+
+کد تحت مجوز MIT است. آیکون‌ها تحت CC BY 4.0 از [480 Design](https://www.figma.com/community/file/1166831539721848736) هستند و ذکر منبع الزامی است. پکیج NuGet شامل مجوز کد و اعلامیهٔ انتساب شخص ثالث است.

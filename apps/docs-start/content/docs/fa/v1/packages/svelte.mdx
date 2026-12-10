@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: 'کامپوننت‌های Svelte 5 برای Solar Icons.'
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+از `@solar-icons/svelte` در پروژه‌های Svelte 5 استفاده کنید. کامپوننت‌ها با runes ساخته شده‌اند تا عملکرد بهینه و کمترین اندازهٔ باندل را داشته باشند.
+
+```package-install
+@solar-icons/svelte
+```
+
+## ویژگی‌ها [#features]
+
+- **آمادهٔ Svelte 5**: با runes ساخته شده است.
+- **قابل tree-shaking**: فقط آیکون‌هایی که ایمپورت می‌کنید وارد باندل می‌شوند.
+- **آمادهٔ TypeScript**: تعریف‌های کامل تایپ پیوست شده‌اند.
+
+## استفاده [#usage]
+
+آیکون‌ها را از یک استایل ایمپورت کنید و به‌عنوان کامپوننت‌های Svelte به کار ببرید:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+کامپوننت‌های آیکون در کنار این پراپ‌ها، اتریبیوت‌های استاندارد SVG را می‌پذیرند:
+
+| Prop       | Type               | پیش‌فرض         | توضیحات                                   |
+| ---------- | ------------------ | --------------- | ----------------------------------------- |
+| `color`    | `string`           | `currentColor`  | رنگ آیکون را تنظیم می‌کند.                |
+| `size`     | `string \| number` | `1em`           | عرض و ارتفاع را تنظیم می‌کند.             |
+| `mirrored` | `boolean`          | `false`         | اگر `true` باشد، آیکون را افقی برعکس می‌کند. |
+| `alt`      | `string`           | `undefined`     | عنوان دسترس‌پذیری.                        |
+
+---
+
+## الگوهای ایمپورت [#import-patterns]
+
+### ایمپورت بر اساس استایل [#import-by-style]
+
+همهٔ آیکون‌های یک استایل را ایمپورت کنید:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+استایل‌های موجود: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone`، `Broken`.
+
+### ایمپورت بر اساس دسته‌بندی [#import-by-category]
+
+آیکون‌های یک دسته‌بندی را ایمپورت کنید:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### ایمپورت مستقیم کامپوننت [#direct-component-import]
+
+کامپوننت‌های منفرد را به‌صورت مستقیم ایمپورت کنید:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## کامپوننت IconBase [#iconbase-component]
+
+برای ساختن آیکون‌های سفارشی از `IconBase` استفاده کنید:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

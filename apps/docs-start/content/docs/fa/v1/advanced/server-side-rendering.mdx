@@ -1,0 +1,55 @@
+---
+title: رندر سمت سرور (SSR)
+description: استفاده از Solar Icons در محیط‌های SSR مانند Next.js یا Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+پکیج `@solar-icons/react` از رندر سمت کاربر و رندر سمت سرور پشتیبانی می‌کند.
+
+<Callout title="Note">
+    این راهنما درباره `@solar-icons/react` است. پکیج `@solar-icons/react-perf` بدون تنظیمات خاصی با SSR
+    کار می‌کند.
+</Callout>
+
+## نقاط ورود استاندارد و SSR [#standard-vs-ssr-entry-points]
+
+پکیج `@solar-icons/react` دو نقطه ورود ارائه می‌دهد:
+
+1. **`@solar-icons/react`**: نقطه ورود استاندارد. برای مدیریت سبک‌های پیش‌فرض از Context API در React (`SolarProvider` و `useSolar`) استفاده می‌کند. این کامپوننت‌ها برای سازگاری با App Router در Next.js از دستور `"use client"` استفاده می‌کنند.
+2. **`@solar-icons/react/ssr`**: نقطه ورود اختصاصی SSR. کامپوننت‌ها از Context API در React استفاده نمی‌کنند و Server Component باقی می‌مانند (بدون دستور `"use client"`).
+
+### چرا این تفاوت وجود دارد؟ [#why-the-difference]
+
+React Server Components نمی‌توانند از Context API استفاده کنند. نقطه ورود `/ssr` کامپوننت‌های بدون وضعیت را صادر می‌کند که پراپ‌ها را به‌صورت مستقیم می‌خوانند. این موضوع بیلد سرور را کم‌حجم و قابل پیش‌بینی نگه می‌دارد.
+
+---
+
+## استفاده با App Router در Next.js [#nextjs-app-router-usage]
+
+اگر از `SolarProvider` استفاده می‌کنید، آن را در یک کامپوننت سمت کاربر رندر کنید. برای آیکن‌های تکی، از ایمپورت‌های استاندارد استفاده کنید.
+
+برای رندر آیکن‌ها به‌صورت Server Component خالص و بدون جاوااسکریپت سمت کاربر، از `/ssr` ایمپورت کنید:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### چه زمانی از `@solar-icons/react/ssr` استفاده کنیم [#when-to-use-solar-iconsreactssr]
+
+- آیکن‌ها را روی سرور رندر می‌کنید و برای استایل‌دهی سراسری از `SolarProvider` استفاده نمی‌کنید.
+- می‌خواهید جاوااسکریپت سمت کاربر را به حداقل برسانید.

@@ -1,0 +1,75 @@
+---
+title: مهاجرت React-Perf
+description: از @solar-icons/react-perf به @solar-icons/react v2 مهاجرت کنید.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` بستهٔ کارایی پیش از v2 بود: یک سبک به‌ازای هر کامپوننت، سازگار با tree-shaking، بدون تعویض پویا و بدون provider. در v2 این مدل به پیش‌فرض تبدیل می‌شود. `react-perf` را حذف نصب کنید و `react` را نصب کنید.
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) می‌تواند الگوهای رایج وارد کردن React-Perf را به وارد کردن‌های v2 از `@solar-icons/react` بازنویسی کند. پیش از حذف `@solar-icons/react-perf` خروجی‌های تشخیصی آن را بازبینی کنید؛ الگوهای غیرمعمول دسته‌بندی و namespace همچنان به تصمیم دستی نیاز دارند.
+
+## بسته [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## نام‌گذاری کامپوننت‌ها [#component-naming]
+
+پسوند `Icon` را اضافه کنید. پسوند سبک به مسیر وارد کردن بستگی دارد.
+
+**قبل (سطح بالا، پسوند سبک در نام):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**بعد:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**قبل (مخصوص هر سبک، بدون پسوند سبک در نام):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**بعد:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## مسیرهای وارد کردن [#import-paths]
+
+دایرکتوری‌های سبک با kebab-case نوشته می‌شوند: `Bold` → `bold`، ‏`LineDuotone` → `line-duotone`.
+
+## حذف `mirrored` [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## تغییر مقدار پیش‌فرض `size` [#size-default-changed]
+
+مقدار پیش‌فرض `1em` بود و اکنون `24px` است. اندازه‌های صریح مانند گذشته کار می‌کنند.
+
+## قابلیت‌های جدید [#new-features]
+
+`SolarProvider`، ‏`secondaryColor`/`secondaryOpacity` برای دوتون و `strokeWidth` اکنون در دسترس‌اند. [صفحهٔ بستهٔ React](/docs/v2/packages/react) را ببینید.

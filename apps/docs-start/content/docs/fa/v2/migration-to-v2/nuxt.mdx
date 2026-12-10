@@ -1,0 +1,56 @@
+---
+title: مهاجرت Nuxt
+description: '@solar-icons/nuxt را به v2 به‌روزرسانی کنید.'
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) پیکربندی قطعی ماژول Nuxt را به‌روزرسانی می‌کند و الگوهای قدیمی وارد کردن را که نیازمند کار دستی هستند گزارش می‌دهد. پیش از اعمال تغییرات زیر، پیش‌نمایش آن را بررسی کنید.
+
+## پیکربندی ماژول [#module-config]
+
+**قبل:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**بعد:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## نام‌های auto-import [#auto-import-names]
+
+کامپوننت‌های auto-import پسوند سبک را در بر می‌گیرند:
+
+**قبل:** `<SolarHome />`  
+**بعد:** `<SolarHomeBoldIcon />`
+
+## کانتکست محلی [#scoped-context]
+
+باید `useSolar()` را داخل درخت `<SolarProvider>` فراخوانی کنید. کانتکست سراسری وجود ندارد.
+
+## حذف وارد کردن بر اساس دسته‌بندی و namespace [#category-and-namespace-imports-removed]
+
+**قبل:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+مسیر `#solar-icons/category` و namespace مربوط به `solar.*` دیگر وجود ندارند. آیکون‌ها را به‌صورت جداگانه وارد کنید.
+
+## مهاجرت Vue [#vue-migration]
+
+ماژول Nuxt، پکیج `@solar-icons/vue` را پوشش می‌دهد. برای تغییرات API کامپوننت‌ها، [راهنمای مهاجرت Vue](/docs/v2/migration-to-v2/vue) را ببینید.

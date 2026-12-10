@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: SolarProvider، useSolar، متغیرهای CSS، دوتونگ و ضخامت خط برای Svelte 5.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+نیازمند Svelte 5.0+ است. از ران‌ها (`$props`، `$derived`، `$bindable`) استفاده می‌کند.
+
+## الگوهای ایمپورت [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## استفادهٔ پایه [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## دوتونگ
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## ضخامت خط [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+پراپ‌های پروایدر از اتصال دوطرفه پشتیبانی می‌کنند (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | متغیر CSS                   | مقدار جایگزین   |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+پروایدر مقادیر پیش‌فرضی تعیین نمی‌کند. وقتی پروایدر یا پراپ مشخصی وجود نداشته باشد، آیکون‌ها از طریق CSS به این مقادیر برمی‌گردند.
+
+## آیکون‌های پویا [#dynamic-icons]
+
+مسیر `@solar-icons/svelte/dynamic` آیکون‌های قابل تعویض در زمان اجرا را صادر می‌کند (یک کامپوننت واحد برای هر آیکون منطقی با یک پراپ `weight`):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+سبک‌های موجود: `Bold`، `BoldDuotone`، `Broken`، `Linear`، `LineDuotone`، `Outline`.
+
+## useSolar
+
+باید داخل یک `<SolarProvider>` فراخوانی شود.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  فعلی: {solar.color}
+</button>
+```
+
+`solar` را به‌صورت یک شیء واحد نگه دارید. خواندن `solar.color` واکنش‌پذیر باقی می‌ماند، چون گتر پروایدر پراپ را در هر دسترسی دوباره ارزیابی می‌کند. ساختارزدایی (`const { color } = useSolar()`) مقدار اولیه را ثبت می‌کند و واکنش‌پذیری را از دست می‌دهد.
+
+## پراپ‌های آیکون [#icon-props]
+
+| Prop               | Type               | توضیحات              |
+| ------------------ | ------------------ | -------------------- |
+| `color`            | `string`           | رنگ آیکون            |
+| `size`             | `string \| number` | پهنا و ارتفاع        |
+| `strokeWidth`      | `string \| number` | ضخامت خط             |
+| `secondaryColor`   | `string`           | رنگ تأکیدی دوتونگ    |
+| `secondaryOpacity` | `number`           | شفافیت تأکیدی دوتونگ |
+| `isolated`         | `boolean`          | پروایدر را نادیده می‌گیرد |
+| `alt`              | `string`           | برچسب دسترسی‌پذیری   |
+
+همهٔ اتریبیوت‌های استاندارد SVG به المنت `<svg>` عبور داده می‌شوند (`class`، `style`، `data-*`، `role`، `aria-*` و غیره).
+
+## متغیرهای CSS [#css-variables]
+
+همان متغیرهای صفحهٔ [React](/docs/v2/packages/react#css-variables) هستند.
+
+## کلاس‌های CSS [#css-classes]
+
+هر آیکون با کلاس `solar` به‌علاوهٔ `solar-{name}-{style}` رندر می‌شود. صفحهٔ [React](/docs/v2/packages/react#css-classes) را ببینید.
+
+## فقط ESM [#esm-only]
+
+`@solar-icons/svelte` فقط ESM است. `require()` کار نمی‌کند.

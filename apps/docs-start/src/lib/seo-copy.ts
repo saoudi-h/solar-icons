@@ -437,26 +437,26 @@ export const siteSeo: Record<Locale, SiteSeo> = {
     },
     fa: {
         home: {
-            title: 'Solar Icons: ไอคอน SVG สำหรับแอปและ Figma ของคุณ',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.fa)} ไอคอน SVG โอเพนซอร์สใน ${styles} สไตล์ (Bold, Duotone, Broken, Linear, Outline) สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI และ MCP`,
+            title: 'Solar Icons: آیکون‌های SVG برای برنامه‌ها و Figma شما',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.fa)} آیکون SVG متن‌باز در ${styles} استایل (Bold, Duotone, Broken, Linear, Outline) برای React، Vue، Svelte، Flutter، Blade، Rails، Blazor، Figma، CLI و MCP`,
         },
         icons: {
-            title: 'แคตตาล็อกไอคอน SVG',
-            description: `เรียกดู กรอง และคัดลอกไอคอน SVG ${catalogStats.iconCount.toLocaleString(numberLocales.fa)} รายการใน ${styles} สไตล์ สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor และ Figma`,
+            title: 'کاتالوگ آیکون‌های SVG',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.fa)} آیکون SVG را در ${styles} استایل مرور، فیلتر و کپی کنید — برای React، Vue، Svelte، Flutter، Blade، Rails، Blazor و Figma.`,
         },
         blog: {
-            title: 'บล็อก',
-            titlePrefix: 'บล็อก Solar Icons',
+            title: 'وبلاگ',
+            titlePrefix: 'وبلاگ Solar Icons',
             description:
-                'บันทึกทางเทคนิค คู่มือ และข่าวการเผยแพร่ Solar Icons สำหรับเว็บ แอปมือถือ เฟรมเวิร์กฝั่งเซิร์ฟเวอร์ Figma และเครื่องมือเขียนโค้ดด้วย AI',
+                'یادداشت‌های فنی، راهنماها و اخبار انتشار Solar Icons برای وب، اپلیکیشن‌های موبایل، فریم‌ورک‌های سمت سرور، Figma و ابزارهای کدنویسی هوش مصنوعی.',
         },
         notFound: {
-            title: 'ไม่พบหน้า',
-            description: 'หน้านี้ไม่มีอยู่',
+            title: 'صفحه پیدا نشد',
+            description: 'این صفحه وجود ندارد.',
         },
         rss: {
-            title: 'บล็อก Solar Icons',
-            description: 'เรื่องราว คู่มือ และบันทึกผลิตภัณฑ์จาก Solar Icons',
+            title: 'وبلاگ Solar Icons',
+            description: 'داستان‌ها، راهنماها و یادداشت‌های محصول از Solar Icons.',
         },
     },
     zh: {

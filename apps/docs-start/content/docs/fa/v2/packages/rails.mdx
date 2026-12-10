@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons برای نماهای Ruby on Rails از طریق هلپر solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+به Ruby 3.1+ و Rails 7+ نیاز دارد. ریل‌تی هلپر را در هر قالب نما و میلر قرار می‌دهد، بنابراین نیازی به اینیشالایزر نیست.
+
+## استفاده [#usage]
+
+هلپر، SVG را بدون شبکه و بدون جاوااسکریپت درون قالب می‌گذارد:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+گزینه‌ها:
+
+- `weight:` یکی از `linear` (پیش‌فرض)، `broken`، `line-duotone`، `outline`، `bold`، `bold-duotone`
+- `size:` مقدار `width` و `height` را با هم تنظیم می‌کند
+- `stroke_width:` جایگزین ضخامت دورخط آیکون‌های Linear، Broken و Line Duotone می‌شود
+- `secondary_color:` و `secondary_opacity:` (از 0 تا 1) لایهٔ تأکیدی دو استایل دوتون را استایل می‌دهند
+- `alt:` یک `<title>` در دسترس‌پذیر رندر می‌کند و `aria-hidden` پیش‌فرض را حذف می‌کند
+- هر کلمه‌کلیدی اضافی به یک اتریبیوت SVG تبدیل می‌شود (`style:`، `class:` و ...)؛ ‏`class:` با پیش‌فرض‌های پیکربندی‌شده ادغام می‌شود
+
+نام یا وزن ناشناخته به‌جای رندر خراب، یک استثنا پرتاب می‌کند.
+
+## ثابت‌های جست‌وجو [#lookup-constants]
+
+ثابت‌های تولیدشده، کاتالوگ و هر شش وزن را در ویرایشگرها قابل کشف می‌کنند و غلط‌های تایپی به‌صورت `NameError` ظاهر می‌شوند:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+هلپر `solar_icon` این ثابت‌ها را هر جا می‌پذیرد که رشتهٔ نام یا وزن را می‌پذیرد. ثابت‌های آیکون به‌صورت خودکار بارگذاری می‌شوند، بنابراین اپلیکیشن‌هایی که فقط رشته ارسال می‌کنند هرگز آن‌ها را بار نمی‌کنند؛ برای شمارش در زمان اجرا از `SolarIcons.icon_names(style)` استفاده کنید.
+
+## پیکربندی
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+برای تاریخچهٔ انتشارها، به [`solar_icons`](https://rubygems.org/gems/solar_icons) مراجعه کنید.

@@ -1,0 +1,185 @@
+---
+title: استایل سراسری
+description: نحوهٔ مدیریت استایل در Solar Icons، آبشار متغیرهای CSS، قواعد اولویت، تو در تو کردن provider و حالت ایزوله.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 برای ارسال مقادیر پیش‌فرض به‌جای React Context یا پراپ‌های زمان اجرا از ویژگی‌های سفارشی CSS استفاده می‌کند. عنصر پوشاننده با تغییر پراپ به‌روزرسانی نمی‌شود. آبشار بومی CSS مرورگر انتشار را انجام می‌دهد.
+
+## آبشار متغیرهای CSS [#css-variable-cascade]
+
+‏`SolarProvider` ویژگی‌های سفارشی CSS را روی یک `<div>` با `display: contents` تنظیم می‌کند. هر آیکن درون آن این متغیرها را از طریق وراثت عادی CSS می‌خواند.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+این provider مقدار `--solar-color: #3b82f6` را روی پوشاننده تنظیم می‌کند. آیکن `var(--solar-color, currentColor)` را برای پرشدگی و خط خود می‌خواند.
+
+## قواعد اولویت [#priority-rules]
+
+وقتی چند منبع یک ویژگی را تنظیم می‌کنند، برنده از قواعد زیر پیروی می‌کند.
+
+1. **پراپ صریح روی آیکن** (بالاترین اولویت). استایل درون‌خطی روی SVG تنظیم می‌کند.
+2. **SolarProvider** (متغیرهای CSS). آیکن `var(--solar-color, currentColor)` را می‌خواند. وقتی provider متغیر را تنظیم می‌کند، تعریف شده است و آیکن از آن استفاده می‌کند.
+3. **والد CSS مستقیم** (فقط وقتی آیکن `isolated` است یا providerی وجود ندارد). پراپ `isolated` مقدار `currentColor` را روی آیکن اجبار می‌کند که به ویژگی `color` نزدیک‌ترین جد CSS حل می‌شود.
+4. **پیش‌فرض سیستم** (`24px`، `currentColor`، `1.5`).
+
+### مثال [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- ‏`ArrowUpIcon` مقدار `var(--solar-color, currentColor)` را می‌خواند. provider مقدار `--solar-color: red` را تنظیم می‌کند. متغیر تعریف شده است، پس آیکن **قرمز** می‌شود.
+- ‏`ArrowDownIcon isolated` متغیر CSS provider را کاملاً رد می‌کند. ویژگی `color` در SVG روی `currentColor` تنظیم می‌شود که به `color: blue` دکمه حل می‌شود. آیکن **آبی** می‌شود.
+- ‏`ArrowLeftIcon color="yellow"` مقدار درون‌خطی `color: yellow` را روی SVG تنظیم می‌کند. استایل درون‌خطی بر همه چیز مقدم است. آیکن **زرد** می‌شود.
+
+## حالت ایزوله [#isolated-mode]
+
+‏`isolated` را روی یک آیکن تنظیم کنید تا از `SolarProvider` جدا شود. آنگاه آیکن مقادیر خود را از والد CSS می‌خواند (برای رنگ از طریق `currentColor`) و برای اندازه و خط از پیش‌فرض‌های ثابت‌شده استفاده می‌کند.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+وقتی `isolated` مقدار `true` داشته باشد:
+
+- رنگ: `currentColor`. به ویژگی `color` نزدیک‌ترین جد CSS حل می‌شود
+- اندازه: `24px` (ثابت‌شده)
+- پهنای خط: `1.5` (ثابت‌شده)
+- متغیرهای CSS دوتون: `initial` (بازآغازشده به پیش‌فرض مرورگر)
+
+در این موارد از `isolated` استفاده کنید:
+
+- آیکن درون یک والد استایل‌شده (دکمه، پیوند، کارت) قرار دارد و باید با رنگ آن والد هماهنگ شود
+- آیکن در یک portal یا shadow DOM رندر می‌شود که در آن وراثت متغیرهای CSS می‌شکند
+- می‌خواهید یک زیردرخت از آیکن‌ها از تم سراسری جدا شود
+
+## تو در تو کردن provider [#provider-nesting]
+
+‏`SolarProvider`ها را تو در تو کنید تا مقادیر یک زیردرخت را بازنویسی کنید.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+آبشار متغیرهای CSS تو در تو کردن را مدیریت می‌کند. ‏`<div>` پوشانندهٔ داخلی‌ترین provider برای آیکن‌های درون آن، چون در درخت DOM نزدیک‌تر است، از provider بیرونی ویژگی بیشتری دارد.
+
+## provider اختیاری است [#provider-is-optional]
+
+‏`SolarProvider` الزامی نیست. هر آیکن سبک خود را نخست از پراپ‌ها، سپس از متغیرهای CSS و بعد از پیش‌فرض‌های سیستم حل می‌کند. provider را حذف کنید و پراپ‌ها را مستقیم ارسال کنید:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR و کامپوننت‌های سرور [#ssr-and-server-components]
+
+چون provider از متغیرهای CSS استفاده می‌کند، ‏`<div>` پوشاننده پس از mount تغییر نمی‌کند. provider و آیکن‌های آن روی سرور به‌صورت HTML ساده رندر می‌شوند. فقط `useSolar`، هوکی که وضعیت provider را می‌خواند و می‌نویسد، به یک کامپوننت کلاینت نیاز دارد.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## پیش‌فرض‌های دوتون [#duotone-defaults]
+
+آیکن‌های دوتون (`BoldDuotone`، `LineDuotone`) یک مسیر تأکیدی ثانویه دارند. متغیرهای CSS این تأکید دارای جایگزین‌های داخلی هستند:
+
+- ‏`--solar-secondary-color` به‌صورت پیش‌فرض `currentColor` است. بدون provider، تأکید رنگ اصلی آیکن را به ارث می‌برد.
+- ‏`--solar-secondary-opacity` به‌صورت پیش‌فرض `0.5` است. این همان ظاهر استاندارد دوتون Solar است.
+
+‏`secondaryColor` و `secondaryOpacity` را روی provider یا آیکن‌های منفرد تنظیم کنید تا بازنویسی شوند.
+
+## کلاس‌های CSS [#css-classes]
+
+هر آیکن با دو کلاس رندر می‌شود:
+
+| کلاس                   | اعمال روی                              |
+| ---------------------- | -------------------------------------- |
+| `solar`                | هر آیکن                                |
+| `solar-{name}-{style}` | هر آیکن (استاتیک یا پویا)              |
+
+**آیکن‌های استاتیک** سبک را از مسیر وارد کردن حمل می‌کنند: `@solar-icons/react/bold` مقدار `solar solar-heart-bold` را تولید می‌کند.
+
+**آیکن‌های پویا** (`@solar-icons/react/dynamic`) کلاس خودشان را نمی‌افزایند. درونی، یک کامپوننت استاتیک رندر می‌کنند که کلاس منطبق با وزن فعال را حمل می‌کند. پس `<HeartIcon weight="Linear" />` مقدار `solar solar-heart-linear` را تولید می‌کند و تعویض به `weight="Bold"` آن را به `solar solar-heart-bold` تغییر می‌دهد.
+
+برای استایل سراسری آیکن‌ها از `.solar` و برای هدف‌گیری یک آیکن مشخص در یک سبک مشخص از `.solar-heart-bold` استفاده کنید.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## یادداشت‌های فریم‌ورک [#framework-notes]
+
+### React, Vue, Solid
+
+‏`SolarProvider` یک `<div>` با `display: contents` رندر می‌کند و متغیرهای CSS را به‌عنوان مقادیر درون‌خطی `style` تنظیم می‌کند. تابع `useSolar()` سترهایی برمی‌گرداند که این متغیرها را به‌روزرسانی می‌کنند.
+
+### Svelte
+
+پراپ‌های provider از نوع `$bindable()` هستند. اتصال دوسویه به شما اجازه می‌دهد provider را از وضعیت خارجی برانید:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+‏`<solar-provider>` یک کامپوننت استندالون با ورودی‌های مبتنی بر سیگنال است. این کامپوننت `SolarService` را تزریق می‌کند که مقادیر را به‌صورت `signal`های Angular نگه می‌دارد. تابع `useSolar()` همان نمونهٔ `SolarService` را برمی‌گرداند.
+
+### React Native
+
+React Native متغیر CSS ندارد. ‏`SolarProvider` از React Context و `useState` استفاده می‌کند. مقادیر از طریق `prop → context → default` حل می‌شوند. مدل آبشاری اعمال نمی‌شود. هر آیکن مقدار خود را صریحاً از نزدیک‌ترین provider جد می‌خواند.

@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: 'کامپوننت‌های مبتنی بر Signals برای Solar Icons. بهینه‌شده برای Angular 17+ با tree-shaking بومی.'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+با استفاده از `@solar-icons/angular` می‌توانید آیکون‌های Solar را در اپلیکیشن‌های Angular 17+ ادغام کنید. این پکیج با Signals و کامپوننت‌های مستقل (Standalone) ساخته شده است.
+
+## نصب [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## استفاده [#usage]
+
+### کامپوننت‌ها [#components]
+
+کامپوننت‌های آیکون را به‌صورت جداگانه ایمپورت کنید:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## رندر پویا [#dynamic-rendering]
+
+برای جست‌وجوی زمان اجرا یا تعویض پویای نام، از دایرکتیو `SolarIcon` استفاده کنید.
+
+### 1. ثبت آیکون‌ها [#1-register-icons]
+
+آیکون‌ها را ثبت کنید تا برای جست‌وجوی پویا در دسترس باشند:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. نمایش آیکون‌های پویا [#2-render-dynamic-icons]
+
+`SolarIcon` را ایمپورت کنید و نام یا کلاس کامپوننت را به `solarIcon` پاس دهید:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="هشدارهای IDE">
+    وقتی کلاس‌ها به‌صورت مستقیم ارجاع داده می‌شوند، Angular ممکن است هشدار دهد که کامپوننت استفاده نشده است (`NG8113`).
+    می‌توانید با خیال راحت این هشدار را نادیده بگیرید.
+</Callout>
+
+## ورودی‌ها و Props [#inputs--props]
+
+کامپوننت‌های آیکون از ورودی‌های زیر پشتیبانی می‌کنند:
+
+| Input      | Type               | پیش‌فرض          | توضیحات                                      |
+| ---------- | ------------------ | ---------------- | -------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | پیکسل یا واحدهای CSS (مثل `32` یا `'2rem'`). |
+| `color`    | `string`           | `'currentColor'` | مقدار رنگ CSS.                               |
+| `alt`      | `string`           | `undefined`      | یک `<title>` و برچسب دسترس‌پذیری اضافه می‌کند. |
+| `mirrored` | `boolean`          | `false`          | آیکون را به‌صورت افقی برعکس می‌کند.           |
+
+وقتی `alt` تنظیم شده باشد، کامپوننت برای صفحه‌خوان‌ها یک تگ `<title>` رندر می‌کند. در غیر این صورت، مقدار پیش‌فرض `aria-hidden="true"` است.
+
+## انتخابگرهای اتریبیوت [#attribute-selectors]
+
+این پکیج به‌جای تگ‌های پوشانندهٔ سفارشی، SVGها را با انتخابگرهای اتریبیوت هدف می‌گیرد (مثل `solarHeartBold` روی `<svg>`).
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+با این کار درخت DOM تمیز می‌ماند، می‌توانید مستقیماً با CSS هدفش بگیرید و سربار المان پوشاننده حذف می‌شود.

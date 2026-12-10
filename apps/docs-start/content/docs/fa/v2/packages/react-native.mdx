@@ -1,0 +1,130 @@
+---
+title: React Native
+description: SolarProvider مبتنی بر React Context، دوتون و ضخامت خط برای React Native 0.72+. نیازمند react-native-svg است.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` یک وابستگی همتا (peer dependency) است. اگر پروژه‌تان هنوز از آن استفاده نمی‌کند، آن را به‌صورت دستی نصب کنید.
+
+یک `<Svg>` از `react-native-svg` رندر می‌کند. بدون متغیرهای CSS. مقادیر در JavaScript تعیین می‌شوند.
+
+## الگوهای ایمپورت [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## استفادهٔ پایه [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` همیشه یک عدد است (بر حسب پیکسل).
+
+## دوتونگ
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## ضخامت خط [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+از React Context استفاده می‌کند.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | مقدار جایگزین     | توضیحات               |
+| ------------------ | ----------------- | --------------------- |
+| `color`            | `'currentColor'`  | رنگ آیکون             |
+| `size`             | `24`              | اندازه بر حسب پیکسل (عدد) |
+| `strokeWidth`      | `1.5`             | ضخامت خط              |
+| `secondaryColor`   | `'currentColor'`  | رنگ تأکیدی دوتونگ     |
+| `secondaryOpacity` | `0.5`             | شفافیت تأکیدی دوتونگ  |
+
+پروایدر مقادیر پیش‌فرضی تعیین نمی‌کند. وقتی پروایدر یا پراپ مشخصی وجود نداشته باشد، آیکون‌ها به این مقادیر برمی‌گردند.
+
+## useSolar
+
+باید داخل یک `<SolarProvider>` فراخوانی شود.
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## پراپ‌های آیکون [#icon-props]
+
+| Prop               | Type               | مقدار جایگزین | توضیحات                                                                                    |
+| ------------------ | ------------------ | -------------- | ------------------------------------------------------------------------------------------ |
+| `color`            | `string`           | `currentColor` | رنگ آیکون                                                                                  |
+| `size`             | `number`           | `24`           | اندازه بر حسب پیکسل (فقط عدد)                                                               |
+| `strokeWidth`      | `number \| string` | `1.5`          | ضخامت خط                                                                                    |
+| `secondaryColor`   | `string`           | `currentColor` | رنگ تأکیدی دوتونگ                                                                           |
+| `secondaryOpacity` | `number`           | `0.5`          | شفافیت تأکیدی دوتونگ                                                                        |
+| `isolated`         | `boolean`          | `false`        | پروایدر را نادیده می‌گیرد                                                                   |
+| `alt`              | `string`           | —              | برچسب دسترسی‌پذیری. روی SVG به `accessible` به‌علاوهٔ `accessibilityLabel` نگاشت می‌شود |
+
+اگر پراپی را حذف کنید، مقدار `SolarProvider` و سپس مقدار جایگزینِ فهرست‌شده در بالا به کار می‌رود.
+
+## تفاوت با React تحت وب [#differences-from-web-react]
+
+- بدون متغیرهای CSS. ترتیب تعیین مقدار: `prop → context → default`.
+- `size` فقط از نوع `number` است (پیکسل).
+- یک `<Svg>` از `react-native-svg` رندر می‌کند.
+
+## کلاس‌های CSS [#css-classes]
+
+React Native از کلاس‌های CSS استفاده نمی‌کند. استایل‌دهی از طریق پراپ‌ها (`color`، `size`، `strokeWidth`) و کانتکست `SolarProvider` انجام می‌شود.
+
+## فقط ESM [#esm-only]
+
+`@solar-icons/react-native` فقط ESM است.

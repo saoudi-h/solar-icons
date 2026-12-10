@@ -1,0 +1,155 @@
+---
+title: پیکربندی سراسری
+description: پیکربندی سبک‌های پیش‌فرض آیکن‌ها با SolarProvider و useSolar.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+‏`SolarProvider` ویژگی‌های سفارشی CSS را تنظیم می‌کند که به هر آیکن درون آن آبشاری می‌شوند. آیکن‌ها پیش‌فرض‌ها را بدون رندر مجدد به ارث می‌برند.
+
+## زنجیرهٔ provider [#provider-cascade]
+
+‏`SolarProvider` را نزدیک ریشه قرار دهید. برای بازنویسی در زیردرخت‌ها providerها را تو در تو کنید.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## متغیرهای CSS [#css-variables]
+
+| پراپ provider      | متغیر CSS                 | نقش                                          |
+| ------------------ | -------------------------- | -------------------------------------------- |
+| `color`            | `--solar-color`             | رنگ پرشدگی و خط                              |
+| `size`             | `--solar-size`              | پهنا و ارتفاع                                |
+| `strokeWidth`      | `--solar-stroke-width`      | پهنای خط برای Linear/Broken/LineDuotone      |
+| `secondaryColor`   | `--solar-secondary-color`   | رنگ تأکیدی دوتون                             |
+| `secondaryOpacity` | `--solar-secondary-opacity` | شفافیت تأکیدی دوتون                          |
+
+بازنویسی یک متغیر روی یک آیکن منفرد بر provider مقدم است.
+
+## تم‌های رنگ پویا [#dynamic-color-themes]
+
+با `useSolar` یک تعویض‌کنندهٔ تم بسازید.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## الگوهای فریم‌ورک [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+پراپ‌های provider از نوع `$bindable()` هستند:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+به‌جای متغیرهای CSS از React Context استفاده می‌کند.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## آیکن‌های ایزوله [#isolated-icons]
+
+‏`isolated` را تنظیم کنید تا آیکن از `SolarProvider` جدا شود. آنگاه آیکن `currentColor` را از والد CSS خود می‌خواند و برای اندازه و خط از پیش‌فرض‌های ثابت‌شده استفاده می‌کند.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+برای فهرست کامل مقادیری که `isolated` تنظیم می‌کند، [صفحهٔ استایل سراسری](/docs/v2/advanced/global-styling#isolated-mode) را ببینید.

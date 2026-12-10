@@ -1,0 +1,98 @@
+---
+title: استفادهٔ پایه
+description: Solar Icons را در React وارد و استفاده کنید.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## بستهٔ استاندارد (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+کامپوننت‌های بستهٔ استاندارد هر شش سبک را قرار می‌دهند. با پراپ `weight` سبک را عوض کنید.
+
+### واردکردن و استفاده [#import-and-use]
+
+هر آیکون را مستقیماً وارد کنید:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### سبک (`weight`) [#style-weight]
+
+با پراپ `weight` سبک را عوض کنید. گزینه‌ها این‌ها هستند: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone` و `Broken` (پیش‌فرض: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### پراپ‌ها [#props]
+
+کامپوننت‌های استاندارد علاوه بر ویژگی‌های استاندارد SVG در HTML، پراپ‌های زیر را هم می‌پذیرند:
+
+| پراپ      | نوع               | پیش‌فرض        | توضیحات                                     |
+| --------- | ----------------- | -------------- | ------------------------------------------- |
+| `color`   | `string`          | `currentColor` | رنگ آیکون را تنظیم می‌کند.                   |
+| `size`    | `string \| number` | `1em`          | عرض و ارتفاع را تنظیم می‌کند.                |
+| `weight`  | `IconWeight`      | `Linear`       | سبک آیکون را تنظیم می‌کند.                   |
+| `mirrored` | `boolean`         | `false`        | اگر `true` باشد، آیکون را به‌صورت افقی برمی‌گرداند. |
+| `alt`     | `string`          | `undefined`    | برچسب دسترس‌پذیری.                           |
+
+---
+
+## بستهٔ عملکرد (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+کامپوننت‌های بستهٔ عملکرد فقط یک سبک را قرار می‌دهند.
+
+### واردکردن و استفاده [#import-and-use-1]
+
+آیکون‌های مخصوص هر سبک را وارد کنید. نام کامپوننت از نام آیکون و سبک ساخته می‌شود (برای مثال، `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+همچنین می‌توانید از نقطه‌های ورودی مخصوص هر سبک وارد کنید تا از نام‌های پایهٔ آیکون استفاده کنید:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### پراپ‌ها [#props-1]
+
+این کامپوننت‌ها مجموعهٔ ساده‌تری از پراپ‌ها را می‌پذیرند:
+
+| پراپ      | نوع               | پیش‌فرض        | توضیحات                                     |
+| --------- | ----------------- | -------------- | ------------------------------------------- |
+| `color`   | `string`          | `currentColor` | رنگ آیکون را تنظیم می‌کند.                   |
+| `size`    | `string \| number` | `1em`          | عرض و ارتفاع را تنظیم می‌کند.                |
+| `mirrored` | `boolean`         | `false`        | اگر `true` باشد، آیکون را به‌صورت افقی برمی‌گرداند. |
+| `alt`     | `string`          | `undefined`    | برچسب دسترس‌پذیری.                           |

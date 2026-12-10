@@ -1,0 +1,71 @@
+---
+title: پیکربندی سراسری
+description: پیکربندی سراسری سبک‌های پیش‌فرض آیکن‌ها.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+برای تعیین سبک‌های پیش‌فرض آیکن‌های تو‌در‌تو، از `SolarProvider` در `@solar-icons/react` استفاده کنید.
+
+<Callout title="Note">
+    `SolarProvider` و هوک `useSolar` فقط در پکیج `@solar-icons/react` در دسترس هستند. آن‌ها در
+    `@solar-icons/react-perf` پشتیبانی نمی‌شوند.
+</Callout>
+
+## استفاده [#usage]
+
+درخت کامپوننت خود را با `SolarProvider` بپوشانید و مقادیر پیش‌فرض را ارسال کنید. آیکن‌های تو‌در‌تو از این مقادیر پیش‌فرض استفاده می‌کنند، مگر اینکه پراپ‌ها را روی خود کامپوننت بازنویسی کنید.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### پراپ‌های پذیرفته‌شده [#accepted-properties]
+
+`SolarProvider` پراپ‌های پیکربندی زیر را می‌پذیرد:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## پیکربندی‌های سفارشی با `useSolar` [#custom-configurations-with-usesolar]
+
+از هوک `useSolar` برای خواندن یا به‌روزرسانی پویای کانتکست پیکربندی جاری استفاده کنید.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>Toggle Weight</span>
+        </button>
+    )
+}
+```
