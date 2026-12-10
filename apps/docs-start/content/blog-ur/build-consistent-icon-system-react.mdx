@@ -1,0 +1,174 @@
+---
+title: React میں Solar Icons کے ساتھ مستقل آئکن سسٹم بنانے کا طریقہ
+description: ایک React انٹرفیس میں آئکنز کو پیش گوئی کے قابل رکھنے کے لیے اسٹائل کے مطابق مخصوص امپورٹس، مشترکہ ڈیفالٹس اور قابلِ رسائی SVG لیبلز استعمال کریں۔
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+آئکن سسٹم اس وقت بھٹکنا شروع ہو جاتا ہے جب ہر کمپوننٹ خود فیصلے کرنے لگتا ہے۔ ایک بٹن 16px کا آئکن دکھاتا ہے، دوسرا 20px کا استعمال کرتا ہے۔ تیسرا اس لیے مختلف اسٹائل چن لیتا ہے کہ امپورٹ آسان تھا۔ رنگ CSS، ہارڈ کوڈڈ پراپس اور وراثت میں ملے ہوئے متن کے اسٹائلز کے امتزاج سے آتے ہیں۔
+
+Solar Icons React ایپلیکیشنز کو ان فیصلوں کے لیے چند واضح حدود فراہم کرتا ہے: تصویری اسٹائل امپورٹ کے راستے میں منتخب کریں، `SolarProvider` کے ساتھ مشترکہ ڈیفالٹس مقرر کریں، اور کسی انفرادی آئکن کو صرف اس وقت تبدیل کریں جب کمپوننٹ کو مختلف قدر کی ضرورت ہو۔
+
+یہ مضمون موجودہ `@solar-icons/react` API کے ساتھ اس سیٹ اپ کی وضاحت کرتا ہے۔
+
+## React پیکیج انسٹال کریں [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+اس پیکیج میں چھ اسٹائلز میں کل 1,692 الگ الگ آئکنز شامل ہیں۔ ہر اسٹائل کا اپنا امپورٹ راستہ ہوتا ہے، اس لیے امپورٹ بتا دیتا ہے کہ کمپوننٹ کس تصویری انداز کا استعمال کر رہا ہے۔
+
+## امپورٹ راستے میں اسٹائل منتخب کریں [#choose-the-style-in-the-import-path]
+
+کسی مخصوص اسٹائل کے امپورٹ سے آغاز کریں:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+اسی آئکن کا نام دیگر اسٹائل راستوں میں بھی موجود ہے:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+امپورٹ کا یہ طریقہ اسٹائل کے انتخاب کو کال سائٹ پر واضح رکھتا ہے۔ یہ پیکیج کو tree-shakeable، اسٹائل کے مطابق مخصوص انٹری پوائنٹس پیش کرنے کے قابل بھی بناتا ہے۔
+
+جب آپ کسی ایک آئکن کو زیادہ محدود ماڈیول راستے سے امپورٹ کرنا چاہیں، تو آئکن کا نام kebab case میں استعمال کریں:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+کمپوننٹ دونوں صورتوں میں `Icon` کے لاحقے کو برقرار رکھتا ہے۔ اسٹائل راستے میں ہوتا ہے، کمپوننٹ کے نام میں نہیں۔
+
+## ایپلیکیشن کی عمومی ڈیفالٹس ایک بار مقرر کریں [#set-application-wide-defaults-once]
+
+ایپلیکیشن اپنی ڈیفالٹ تصویری زبان منتخب کر لے تو مشترکہ قدروں کو آئکن سسٹم کی حد پر مقرر کریں:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider`، `display: contents` والے ریپر میں CSS کسٹم پراپرٹیز لکھتا ہے۔ اس کے نیچے موجود آئکنز ان قدروں کو عام CSS cascade کے ذریعے پڑھتے ہیں۔ یہ پرووائیڈر رنگ، سائز، stroke width، اور duotone اسٹائلز میں استعمال ہونے والے ثانوی رنگ اور opacity کو کنٹرول کرتا ہے۔
+
+پرووائیڈر ڈیفالٹس مقرر کرتا ہے۔ آئکن پر واضح طور پر دی گئی پراپ کو ترجیح حاصل ہوتی ہے:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+پہلا آئکن پرووائیڈر کی قدروں کو پڑھتا ہے۔ دوسرا آئکن اپنے رنگ اور سائز کا استعمال کرتا ہے اور درخت کے باقی حصے کی ڈیفالٹس کو تبدیل نہیں کرتا۔
+
+## اسٹائل سے مماثل stroke حکمتِ عملی منتخب کریں [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons ان اسٹائلز کے لیے `strokeWidth` پیش کرتا ہے جن میں قابلِ ترتیب stroke استعمال ہوتا ہے:
+
+| اسٹائلز | Stroke کی چوڑائی | Duotone کنٹرولز |
+| --- | --- | --- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`، ڈیفالٹ قدر `1.5` کے ساتھ | `LineDuotone`، `secondaryColor` اور `secondaryOpacity` بھی قبول کرتا ہے |
+| `Bold`, `Outline`, `BoldDuotone` | اسٹائل کی اپنی جیومیٹری استعمال کریں | `BoldDuotone`، `secondaryColor` اور `secondaryOpacity` قبول کرتا ہے |
+
+یہ فرق اس وقت اہم ہوتا ہے جب کوئی ڈیزائن سسٹم کثافت تبدیل کرتا ہے۔ زیادہ موٹا linear آئکن مختلف stroke چوڑائی استعمال کر سکتا ہے، جبکہ `Linear` سے `Bold` پر تبدیلی اسی stroke سیٹنگ کے اطلاق کے بجائے ایسٹ کی جیومیٹری بدل دیتی ہے۔
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+جب قدر پورے انٹرفیس سے متعلق ہو تو پرووائیڈر استعمال کریں۔ جب قدر کسی ایک کمپوننٹ سے متعلق ہو تو آئکن کی پراپ استعمال کریں۔ یہ تقسیم ڈیزائن ریویو کے دوران استثنات کو آسانی سے تلاش کرنے میں مدد دیتی ہے۔
+
+## کمپوننٹ کے لیے CSS وراثت کو مؤثر بنائیں [#make-css-inheritance-work-for-the-component]
+
+جب کوئی رنگ پراپ یا پرووائیڈر قدر موجود نہ ہو تو Solar آئکنز ڈیفالٹ طور پر `currentColor` استعمال کرتے ہیں۔ اس سے وہ متن، لنکس اور ان کنٹرولز کے اندر فطری طور پر فٹ ہو جاتے ہیں جن میں پہلے سے کوئی رنگ مقرر ہو:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+واضح طور پر دی گئی `size`، `1em` کے ذریعے آئکن کو آس پاس کے متن کے سائز سے جوڑے رکھتی ہے۔ آپ کوئی بھی CSS لمبائی استعمال کر سکتے ہیں، جیسے `"1rem"` یا `"20px"`، اور عدد پکسل قدر بن جاتا ہے۔
+
+اگر کسی ایک آئکن کو کسی آبائی `SolarProvider` کی قدروں کو نظرانداز کرنا ضروری ہو تو `isolated` پاس کریں۔ پھر کمپوننٹ اپنے رنگ کے لیے `currentColor` استعمال کرتا ہے اور سائز اور stroke چوڑائی کے لیے ہارڈ کوڈڈ ڈیفالٹس `24px` اور `1.5` استعمال کرتا ہے۔ اسے مشترکہ آئکن تھیم سے جان بوجھ کر نکلنے کے لیے استعمال کریں، عام کمپوننٹ سطح کی پراپس کے متبادل کے طور پر نہیں۔
+
+## رسائی کو درست تہہ پر سنبھالیں [#handle-accessibility-at-the-right-layer]
+
+Solar آئکن کمپوننٹس ڈیفالٹ طور پر آرائشی ہوتے ہیں۔ جب آپ `alt`، `aria-label` اور `title` چھوڑ دیتے ہیں تو کمپوننٹ SVG میں `aria-hidden="true"` شامل کر دیتا ہے۔
+
+کسی لیبل والے بٹن کے اندر موجود آئکن کے لیے یہی درست رویہ ہے:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+جب آئکن خود معنی رکھتا ہو تو اسے لیبل دیں:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+`alt` پراپ SVG کے اندر `<title>` عنصر شامل کرتی ہے اور آرائشی `aria-hidden` خصوصیت کو روک دیتی ہے۔ انٹرایکٹو رویے کے لیے عمل کو `button` یا `a` جیسے سیمینٹک عنصر پر رکھیں؛ آئکن کو اس کنٹرول کی جگہ لینے کے بجائے اس کا معاون ہونا چاہیے۔
+
+## اصولوں کا چھوٹا مجموعہ استثنات کے بڑے مجموعے سے آگے تک کام کرتا ہے [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+آپ React آئکن سسٹم کو تین اصولوں سے پیش گوئی کے قابل رکھ سکتے ہیں:
+
+1. تصویری اسٹائل کو اسٹائل کے مخصوص راستے سے امپورٹ کریں۔
+2. مشترکہ رنگ، سائز اور stroke کی ڈیفالٹس کو ایپلیکیشن کی حد پر مقرر کریں۔
+3. مقامی پراپ صرف اس وقت شامل کریں جب کسی کمپوننٹ کے مختلف ہونے کی حقیقی وجہ ہو۔
+
+Solar Icons چھ اسٹائلز میں 1,692 آئکنز فراہم کرتا ہے، نیز دیگر فریم ورکس اور بغیر فریم ورک کے استعمال کے لیے پیکیجز بھی۔ اسٹائل کے انتخاب اور مشترکہ ڈیفالٹس کے درمیان یہی علیحدگی انٹرفیس بڑھنے کے ساتھ ٹیم کو ایک مستحکم آغاز فراہم کرتی ہے۔
+
+مکمل API کے لیے [React پیکیج گائیڈ](/docs/v2/packages/react) پڑھیں، یا امپورٹ منتخب کرنے سے پہلے اسٹائلز کا موازنہ کرنے کے لیے [آئکن کیٹلاگ دیکھیں](/icons)۔
+

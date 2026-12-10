@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: .NET 8 اور اس کے بعد کے ورژنز پر Blazor کے لیے SolarProvider، SolarContext، CSS متغیرات، ڈیوٹون اور اسٹروک کی چوڑائی۔
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+`_Imports.razor` میں نیم اسپیس شامل کریں:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## درآمد کے نمونے [#import-patterns]
+
+ہر آئیکن `SolarIcons.Blazor` نیم اسپیس میں ایک جزو ہے۔ ایک درآمد پورے کیٹلاگ کا احاطہ کرتی ہے۔
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+جب کوئی دوسری آئیکن لائبریری اسی نام کی وضاحت کرے تو جزو اور اینم کو کوالیفائی کریں:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## بنیادی استعمال [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+ہر آئیکن کی `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` اور `Outline` شکلیں موجود ہیں۔ جامد اجزاء صرف وہی آئیکنز رکھتے ہیں جو آپ استعمال کرتے ہیں، کیونکہ .NET ٹرمنگ باقی کو ہٹا دیتی ہے۔
+
+## Duotone
+
+`BoldDuotone` اور `LineDuotone` اسٹائلز ثانوی اکسنٹ راستہ رینڈر کرتے ہیں۔ اسے `SecondaryColor` اور `SecondaryOpacity` سے کنٹرول کریں۔
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity`، 0 سمیت 0 سے 1 تک کی اقدار قبول کرتا ہے۔
+
+## اسٹروک کی چوڑائی [#stroke-width]
+
+`Linear`, `Broken` اور `LineDuotone` آئیکنز `StrokeWidth` قبول کرتے ہیں۔ ڈیفالٹ قدر `1.5` ہے۔
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+ڈیفالٹ اقدار مقرر کرنے کے لیے اپنی ایپ کے کسی حصے کو `SolarProvider` میں لپیٹیں۔ آئیکنز CSS کیسکیڈ کے ذریعے انہیں وراثت میں حاصل کرتے ہیں۔
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+فراہم کنندہ `display: contents` کے ساتھ ایک `<div>` پر CSS کسٹم پراپرٹیز مقرر کرتا ہے۔ لپیٹنے والا عنصر آپ کے لے آؤٹ میں کوئی باکس نہیں جوڑتا۔ `class` اور `style` جیسے اضافی اٹریبیوٹس اسی `<div>` پر جاتے ہیں۔
+
+### فراہم کنندہ پیرامیٹرز [#provider-parameters]
+
+| پیرامیٹر          | CSS متغیر                   | متبادل قدر       |
+| ------------------ | --------------------------- | --------------- |
+| `Color`            | `--solar-color`             | `currentColor` |
+| `Size`             | `--solar-size`              | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+فراہم کنندہ صرف وہی اقدار مقرر کرتا ہے جو آپ بھیجتے ہیں۔ جب کوئی فراہم کنندہ یا پیرامیٹر قدر مہیا نہ کرے تو آئیکنز متبادل کالم استعمال کرتے ہیں۔ عددی `Size` پکسلز بن جاتا ہے۔
+
+ہر پیرامیٹر کا ایک مماثل `Changed` کال بیک ہوتا ہے، اس لیے `@bind-Color`, `@bind-Size` اور دیگر بائنڈنگز کام کرتی ہیں۔
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+فراہم کنندہ کے اندر موجود کوئی بھی جزو فراہم کنندہ کی اقدار پڑھ اور تبدیل کر سکتا ہے۔ Blazor میں ہکس نہیں ہوتے، اس لیے کانٹیکسٹ کیسکیڈنگ پیرامیٹر کے طور پر آتا ہے۔
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext`، `Size`, `Color`, `StrokeWidth`, `SecondaryColor` اور `SecondaryOpacity` ظاہر کرتا ہے، جو اس وقت `null` ہوتے ہیں جب فراہم کنندہ کچھ مقرر نہ کرے۔ اس میں `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` اور `SetSecondaryOpacityAsync` بھی ہوتے ہیں۔ قدر خالی کرنے کے لیے `null` بھیجیں۔ سیٹر لپیٹنے والے عنصر کو اپ ڈیٹ کرتا ہے، مماثل `Changed` کال بیک چلاتا ہے اور فراہم کنندہ کے نیچے موجود اجزاء کو دوبارہ رینڈر کرتا ہے۔
+
+اندرونی فراہم کنندہ اپنے والد کی اقدار کو بدل دیتا ہے۔ `Isolated="true"` والے آئیکنز ہر فراہم کنندہ کو نظر انداز کرتے ہیں۔
+
+### رینڈر موڈز [#render-modes]
+
+CSS متغیرات ہر رینڈر موڈ میں کام کرتے ہیں۔ کانٹیکسٹ اور اس کے سیٹرز کو ایک انٹرایکٹو جزو درکار ہوتا ہے۔
+
+| رینڈر موڈ             | متغیرات | کانٹیکسٹ اقدار | سیٹرز |
+| ----------------------- | --------- | -------------- | ------- |
+| Static SSR              | جی        | جی             | نہیں   |
+| Interactive Server      | جی        | جی             | جی      |
+| Interactive WebAssembly | جی        | جی             | جی      |
+| Interactive Auto        | جی        | جی             | جی      |
+
+کیسکیڈنگ قدر جامد جزو اور انٹرایکٹو جزو کے درمیان حد کو عبور نہیں کرتی۔ فراہم کنندہ کو اس انٹرایکٹو جزو کے اندر رکھیں جو کانٹیکسٹ استعمال کرتا ہے، یا ایسے لے آؤٹ میں رکھیں جو خود انٹرایکٹو ہو۔ جامد لے آؤٹ میں موجود فراہم کنندہ پھر بھی اپنے نیچے موجود ہر چیز کے لیے CSS متغیرات مقرر کرتا ہے۔
+
+## آئیکن پیرامیٹرز [#icon-parameters]
+
+ہر آئیکن یہ پیرامیٹرز اور کوئی بھی SVG اٹریبیوٹ قبول کرتا ہے، جسے Blazor `<svg>` عنصر تک آگے بھیجتا ہے۔
+
+| پیرامیٹر          | قسم      | تفصیل                                                                                         |
+| ------------------ | --------- | --------------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | آئیکن کا رنگ۔ فراہم کنندہ پر فوقیت رکھتا ہے۔                                                   |
+| `Size`             | `string`  | چوڑائی اور اونچائی۔ اعداد پکسلز بن جاتے ہیں؛ `2rem` جیسی CSS لمبائیاں کام کرتی ہیں۔            |
+| `StrokeWidth`      | `string`  | Linear، Broken اور LineDuotone کے لیے اسٹروک کی چوڑائی۔                                       |
+| `SecondaryColor`   | `string`  | ڈیوٹون کا ثانوی رنگ۔                                                                          |
+| `SecondaryOpacity` | `double?` | ڈیوٹون کے ثانوی رنگ کی دھندلاپ (0 سے 1 تک)۔                                                   |
+| `Isolated`         | `bool`    | فراہم کنندہ کو نظر انداز کرتا ہے۔ `24px`، `currentColor` اور `1.5` استعمال کرتا ہے۔          |
+| `Title`            | `string`  | قابل رسائی لیبل۔ SVG میں `<title>` رینڈر کرتا ہے۔                                             |
+| `Class`            | `string`  | CSS کلاسز، جو Solar کلاسز کے ساتھ ضم ہو جاتی ہیں۔                                            |
+| `Style`            | `string`  | ان لائن CSS۔ یہ دیگر پیرامیٹرز سے بننے والے CSS کے بعد لاگو ہوتا ہے۔                          |
+
+## متحرک آئیکنز [#dynamic-icons]
+
+متحرک جزو `Weight` کے ذریعے ایک آئیکن کے تمام چھ اسٹائلز کی حمایت کرتا ہے، جس کی ڈیفالٹ قدر `Linear` ہے۔
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` میں `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` اور `Outline` اقدار ہوتی ہیں۔ متحرک آئیکن کمپائل شدہ ایپ میں اس آئیکن کے تمام چھ اسٹائلز رکھتا ہے، اس لیے جب اسٹائل تبدیل نہ ہو تو جامد اجزاء کو ترجیح دیں۔
+
+## CSS متغیرات [#css-variables]
+
+آئیکنز CSS کسٹم پراپرٹیز کے ذریعے اسٹائلنگ حل کرتے ہیں۔ انہیں کسی بھی والد عنصر پر مقرر کریں۔
+
+| متغیر                    | کردار                                     |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | بھرنے اور اسٹروک کا رنگ                   |
+| `--solar-size`              | چوڑائی اور اونچائی                        |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone کے لیے اسٹروک کی چوڑائی |
+| `--solar-secondary-color`   | ڈیوٹون اسٹائلز کے لیے ثانوی رنگ           |
+| `--solar-secondary-opacity` | ڈیوٹون اسٹائلز کے لیے ثانوی دھندلاپ       |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## CSS کلاسز [#css-classes]
+
+ہر آئیکن دو کلاسز کے ساتھ رینڈر ہوتا ہے:
+
+| کلاس                  | تفصیل                                                              |
+| ---------------------- | ------------------------------------------------------------------ |
+| `solar`                | ہر آئیکن پر موجود۔ عالمی اسٹائلنگ کے لیے استعمال کریں۔             |
+| `solar-{name}-{style}` | آئیکن اور اسٹائل کے لیے مخصوص (مثلاً `solar-heart-bold`)۔         |
+
+متحرک آئیکنز اسٹائل لاحقے کے بغیر `solar-{name}` استعمال کرتے ہیں۔
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## رسائی [#accessibility]
+
+بغیر لیبل کے آئیکنز سجاوٹی ہوتے ہیں: یہ `aria-hidden="true"` کے ساتھ رینڈر ہوتے ہیں۔ آئیکن کو معاون ٹیکنالوجی کے سامنے ظاہر کرنے کے لیے `Title`, `aria-label` یا `aria-labelledby` بھیجیں۔
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+لائبریری عنوان کے متن کو انکوڈ کرتی ہے اور آپ کے مقرر کردہ کسی بھی `aria-hidden` یا `role` اٹریبیوٹ کو برقرار رکھتی ہے۔ متروک آئیکن نام متبادل نام کے ساتھ C# کا `[Obsolete]` اٹریبیوٹ رکھتے ہیں۔
+
+## ہوسٹنگ [#hosting]
+
+لائبریری بغیر کسی JavaScript انٹرآپ کے ان لائن SVG رینڈر کرتی ہے۔ یہ Static SSR، Interactive Server، Interactive WebAssembly اور Interactive Auto میں کام کرتی ہے، اور آپ کی ایپلیکیشن رینڈر موڈ منتخب کرتی ہے۔ یہ .NET 8 کو نشانہ بناتی ہے، اور اس کی رینڈرنگ اور ٹرِم شدہ WebAssembly آؤٹ پٹ کو .NET 8 اور .NET 10 ایپلیکیشنز کے خلاف جانچا گیا ہے۔
+
+[آئیکن ایکسپلورر](/icons) میں موجود **Blazor** ٹیب منتخب آئیکن اور اسٹائل کے لیے Razor کوڈ دکھاتا ہے۔ `apps/blazor-app` میں موجود پلے گراؤنڈ ہر رینڈر موڈ میں اصل اجزاء چلاتا ہے:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## لائسنس [#license]
+
+کوڈ MIT ہے۔ آئیکنز [480 Design](https://www.figma.com/community/file/1166831539721848736) کے CC BY 4.0 ہیں؛ نسبت ضروری ہے۔ NuGet پیکیج میں کوڈ لائسنس اور تیسری فریق کی نسبت کا نوٹس شامل ہیں۔

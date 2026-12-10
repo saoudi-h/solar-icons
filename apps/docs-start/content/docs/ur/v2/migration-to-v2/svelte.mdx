@@ -1,0 +1,128 @@
+---
+title: Svelte منتقلی
+description: '@solar-icons/svelte کو v2 میں اپ گریڈ کریں۔'
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) عام Svelte درآمدات کو دوبارہ لکھ سکتا ہے اور پرانے زمرے والی ساخت کو دستی منتقلی کے لیے رپورٹ کرتا ہے۔ نیچے دی گئی Svelte 5 اور API تبدیلیاں لاگو کرنے سے پہلے اس کا پیش منظر چلائیں۔
+
+## تقاضے [#requirements]
+
+v2 کے لیے Svelte 5.0+ (runes) درکار ہے۔ اگر آپ Svelte 4 پر ہیں تو پہلے Svelte کو اپ گریڈ کریں۔
+
+## درآمدی راستے [#import-paths]
+
+ڈائریکٹریز `kebab-case` میں ہیں اور ایک آئیکن والے درآمدات پر `.svelte` ایکسٹینشن لگتی ہے:
+
+**پہلے:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**بعد میں (ایک آئیکن):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**بعد میں (فی اسٹائل بیرل):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**بعد میں (سب سے اوپر والی سطح):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## کمپوننٹ کے نام [#component-naming]
+
+تمام کمپوننٹ اب `Icon` کا لاحقہ استعمال کرتے ہیں (مثلاً `HomeIcon`، `HeartBoldIcon`)۔ فی اسٹائل بیرل درآمدات (`@solar-icons/svelte/bold`) مختصر نام (`HomeIcon`) استعمال کرتے ہیں اور سب سے اوپر والی سطح کے درآمدات غیر مبہم نام (`HomeBoldIcon`) استعمال کرتے ہیں۔
+
+ایک فائل والے درآمدات ڈیفالٹ برآمد استعمال کرتے ہیں (Svelte کی روایت)۔ PascalCase کی جگہ `kebab-case` استعمال کریں: `@solar-icons/svelte/bold/home` (`.svelte` ایکسٹینشن خود بخود حل ہو جاتی ہے)۔
+
+## زمرے کے درآمدات ہٹا دیے گئے [#category-imports-removed]
+
+**پہلے:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**بعد میں:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## متروک: `mirrored` پراپ ہٹا دی گئی [#deprecated-mirrored-prop-removed]
+
+v2 `mirrored` پراپ ہٹا دیتا ہے۔ اس کے بجائے CSS میں `transform: scaleX(-1)` استعمال کریں۔
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>سرخ</button>
+```
+
+اسے `<SolarProvider>` کے اندر ہی بلانا ضروری ہے۔ `solar` کو ایک ہی آبجیکٹ کے طور پر رکھیں؛ `solar.color` پڑھنا ری ایکٹیو رہتا ہے۔ آبجیکٹ کو توڑ کر (destructuring) قیمت کو سنیپ شاٹ بنا دیتا ہے اور ری ایکٹیویٹی ختم کر دیتا ہے۔
+
+## متحرک درآمدات [#dynamic-imports]
+
+`@solar-icons/svelte/dynamic` کے ذریعے رن ٹائم پر بدلے جا سکنے والے آئیکنز۔ اسے صرف اس وقت استعمال کریں جب آپ رن ٹائم پر اسٹائل بدلتے ہوں۔ زیادہ تر ایپس کے لیے پچھلی سطروں میں دیا گیا فی اسٹائل راستہ ہی درست انتخاب ہے۔
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+متحرک کمپوننٹ تمام چھ اسٹائلز کو ایک ساتھ بंडل کرتا ہے۔ ایک دکھائیں یا چھ، بنڈل ایک ہی رہتا ہے۔
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+پرووائیڈر پراپس دو طرفہ بائنڈنگ کے لیے `$bindable()` ہیں۔
+
+## CSS متغیرات کا سلسلہ [#css-variable-cascade]
+
+`SolarProvider` ایک ریپر `<div style="display: contents">` پر CSS کسٹم پراپرٹیز سیٹ کرتا ہے۔ آئیکنز ان قیمتوں کو `var()` کے فال بیک کے ذریعے پڑھتے ہیں۔ آپ والد عنصر (parent element) پر کوئی بھی قیمت بدل سکتے ہیں:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## ڈوٹون اور اسٹروک کی چوڑائی [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

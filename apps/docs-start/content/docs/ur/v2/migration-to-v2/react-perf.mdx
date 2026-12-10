@@ -1,0 +1,75 @@
+---
+title: React-Perf منتقلی
+description: پیکج @solar-icons/react-perf سے @solar-icons/react v2 میں منتقلی کریں۔
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` v2 سے پہلے کا کارکردگی والا پیکج تھا: فی جزو ایک اسٹائل، tree-shakable، کوئی متحرک تبدیلی نہیں، کوئی provider نہیں۔ v2 میں یہ ماڈل ڈیفالٹ بن جاتا ہے۔ `react-perf` کو ان انسٹال کریں اور `react` انسٹال کریں۔
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) عام React-Perf درآمدی نمونوں کو `@solar-icons/react` v2 درآمدات میں دوبارہ لکھ سکتا ہے۔ `@solar-icons/react-perf` ہٹانے سے پہلے اس کی تشخیصات کا جائزہ لیں؛ غیر معمولی زمرہ اور نیم اسپیس نمونوں کو اب بھی دستی فیصلے کی ضرورت ہے۔
+
+## پیکج [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## اجزاء کے نام [#component-naming]
+
+`Icon` لاحقہ شامل کریں۔ اسٹائل لاحقہ درآمدی راستے پر منحصر ہے۔
+
+**پہلے (اوپر کی سطح، نام میں اسٹائل لاحقہ):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**بعد میں:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**پہلے (فی اسٹائل، نام میں اسٹائل لاحقہ نہیں):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**بعد میں:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## درآمدی راستے [#import-paths]
+
+اسٹائل ڈائریکٹریز kebab-case استعمال کرتی ہیں: `Bold` → `bold`، `LineDuotone` → `line-duotone`۔
+
+## `mirrored` ختم [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## `size` کی ڈیفالٹ قدر بدلی گئی [#size-default-changed]
+
+ڈیفالٹ `1em` تھا، اب `24px` ہے۔ واضح سائزز پہلے کی طرح کام کرتے ہیں۔
+
+## نئی خصوصیات [#new-features]
+
+`SolarProvider`، duotone کے لیے `secondaryColor`/`secondaryOpacity`، اور `strokeWidth` اب دستیاب ہیں۔ [React پیکج صفحہ](/docs/v2/packages/react) دیکھیں۔

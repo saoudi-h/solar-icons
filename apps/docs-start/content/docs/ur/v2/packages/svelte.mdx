@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: Svelte 5 کے لیے SolarProvider، useSolar، CSS متغیرات، ڈیوٹون اور اسٹروک کی چوڑائی۔
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Svelte 5.0+ درکار ہے۔ runes (`$props`، `$derived`، `$bindable`) استعمال کرتا ہے۔
+
+## امپورٹ کے پیٹرن [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## بنیادی استعمال [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## اسٹروک کی چوڑائی [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+پرووائیڈر کی پراپس دو طرفہ بائنڈنگ (`$bindable`) کی حمایت کرتی ہیں۔
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | CSS متغیر                 | فال بیک قدر    |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+پرووائیڈر ڈیفالٹ مقرر نہیں کرتا۔ جب پرووائیڈر یا پراپ مشخص نہ ہو تو آئیکنز CSS کے ذریعے انھی اقدار پر فال بیک کرتے ہیں۔
+
+## رن ٹائم پر بدلنے والے آئیکنز [#dynamic-icons]
+
+`@solar-icons/svelte/dynamic` راستہ رن ٹائم پر بدلنے والے آئیکنز ایکسپورٹ کرتا ہے (ہر منطقی آئیکن کے لیے ایک کمپوننٹ، جس میں `weight` پراپ ہے):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+دستیاب ویٹس یہ ہیں: `Bold`، `BoldDuotone`، `Broken`، `Linear`، `LineDuotone`، `Outline`۔
+
+## useSolar
+
+`<SolarProvider>` کے اندر ہی بلایا جانا چاہیے۔
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Current: {solar.color}
+</button>
+```
+
+`solar` کو ایک ہی آبجیکٹ کے طور پر رکھیں۔ `solar.color` پڑھنا ری ایکٹو رہتا ہے کیونکہ پرووائیڈر کا گیٹر ہر رسائی پر پراپ کا دوبارہ جائزہ لیتا ہے۔ ڈی اسٹرکچرنگ (`const { color } = useSolar()`) ابتدائی قدر کا اسنیپ شاٹ لیتی ہے اور ری ایکٹیویٹی ختم کر دیتی ہے۔
+
+## آئیکن کی پراپس [#icon-props]
+
+| Prop               | Type               | تفصیل                    |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | آئیکن کا رنگ             |
+| `size`             | `string \| number` | چوڑائی اور اونچائی       |
+| `strokeWidth`      | `string \| number` | اسٹروک کی چوڑائی         |
+| `secondaryColor`   | `string`           | ڈیوٹون کا ایکسینٹ رنگ    |
+| `secondaryOpacity` | `number`           | ڈیوٹون ایکسینٹ کی دھندلاہٹ |
+| `isolated`         | `boolean`          | پرووائیڈر کو نظر انداز کرتا ہے |
+| `alt`              | `string`           | رسائی کا لیبل            |
+
+تمام معیاری SVG ایٹریبیوٹس `<svg>` ایلیمنٹ تک پہنچائے جاتے ہیں (`class`، `style`، `data-*`، `role`، `aria-*` وغیرہ)۔
+
+## CSS متغیرات [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) جیسے ہی ہیں۔
+
+## CSS کلاسیں [#css-classes]
+
+ہر آئیکن کلاس `solar` کے ساتھ `solar-{name}-{style}` کے ساتھ رینڈر ہوتا ہے۔ [React کا صفحہ](/docs/v2/packages/react#css-classes) دیکھیں۔
+
+## صرف ESM [#esm-only]
+
+`@solar-icons/svelte` صرف ESM ہے۔ `require()` کام نہیں کرتا۔

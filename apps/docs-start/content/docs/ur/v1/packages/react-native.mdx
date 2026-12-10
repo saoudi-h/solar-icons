@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: React Native کے لیے Solar Icons۔
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-native` استعمال کر کے Solar آئیکنز کو React Native اور Expo ایپلیکیشنز میں ضم کریں۔ اس کے لیے `react-native-svg` درکار ہے۔
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## خصوصیات [#features]
+
+- **7,476 آئیکنز**: React Native کے لیے اسٹائل کی ہر قسم مرتب کی گئی ہے۔
+- **Expo ہم آہنگ**: Expo ماحول میں بغیر کسی اضافی ترتیب کے کام کرتا ہے۔
+- **TypeScript کے لیے تیار**: مکمل قسم کی تعریفیں شامل ہیں۔
+
+---
+
+## درآمد کے طریقے [#import-methods]
+
+یہ پیکیج درآمد کی تین حکمتِ عملیاں پیش کرتا ہے۔ تمام طریقے ٹری شیک کے قابل ہیں۔
+
+### 1. اسٹائل کے مطابق درآمد [#1-import-by-style]
+
+ایک ہی اسٹائل کے متعدد آئیکنز درآمد کریں:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. نام کے مطابق عالمی طور پر درآمد [#2-import-globally-by-name]
+
+روٹ سے اسٹائل کے لاحقوں کے ساتھ آئیکنز درآمد کریں:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. زمرے کے مطابق درآمد [#3-import-by-category]
+
+مخصوص زمرے اور اسٹائل کے راستے سے درآمد کریں:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+تمام اجزاء معیاری Props قبول کرتے ہیں جو `react-native-svg` کے `SvgProps` سے توسیع پاتے ہیں (`width` اور `height` کے سوا):
+
+| Prop       | Type               | پہلے سے طے شدہ          | تفصیل                  |
+| :--------- | :----------------- | :--------------- | :--------------------------- |
+| `size`     | `number \| string` | `24`             | آئیکن کی چوڑائی اور اونچائی۔       |
+| `color`    | `string`           | `'currentColor'` | آئیکن کا بھرنے یا خط کا رنگ۔   |
+| `mirrored` | `boolean`          | `false`          | آئیکن کو افقی طور پر پلٹتا ہے۔ |
+
+---
+
+## تکنیکی تفصیلات [#technical-details]
+
+### پیکیج کے داخلی مقامات [#package-entry-points]
+
+| داخلی مقام    | مواد                                          |
+| :------------- | :----------------------------------------------- |
+| `.`            | عالمی برآمدات اور اقسام۔                        |
+| `./[Style]`    | اسٹائل کے مخصوص بنڈلز (مثلاً `Bold`، `Linear`)۔ |
+| `./category/*` | انفرادی آئیکنز کی براہ راست درآمد۔             |
+| `./lib/*`      | بنیادی منطق، `IconBase` اور TypeScript اقسام۔    |

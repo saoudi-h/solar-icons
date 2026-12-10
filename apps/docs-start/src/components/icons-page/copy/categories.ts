@@ -653,6 +653,46 @@ const CATEGORY_LABELS_FA: Record<string, string> = {
     weather: 'آب‌وهوا',
 }
 
+const CATEGORY_LABELS_UR: Record<string, string> = {
+    arrows: 'تیر',
+    'arrows-action': 'ایکشن تیر',
+    astronomy: 'فلکیات',
+    building: 'عمارتیں',
+    business: 'کاروبار',
+    call: 'کالز',
+    devices: 'ڈیوائسز',
+    faces: 'چہرے',
+    files: 'فائلیں',
+    folders: 'فولڈرز',
+    food: 'کھانا',
+    hands: 'ہاتھ',
+    home: 'گھر',
+    it: 'آئی ٹی',
+    like: 'ری ایکشنز',
+    list: 'فہرستیں',
+    map: 'نقشے',
+    medicine: 'طب',
+    messages: 'پیغامات',
+    money: 'پیسے',
+    nature: 'قدرت',
+    notes: 'نوٹس',
+    notifications: 'نوٹیفکیشنز',
+    parts: 'اجزاء',
+    school: 'اسکول',
+    search: 'تلاش',
+    security: 'سیکیورٹی',
+    settings: 'سیٹنگز',
+    shopping: 'خریداری',
+    sports: 'کھیل',
+    'text-formatting': 'متن کی فارمیٹنگ',
+    time: 'وقت',
+    tools: 'ٹولز',
+    ui: 'انٹرفیس',
+    users: 'صارفین',
+    video: 'ویڈیو',
+    weather: 'موسم',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -794,6 +834,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     vi: CATEGORY_LABELS_VI,
     th: CATEGORY_LABELS_TH,
     fa: CATEGORY_LABELS_FA,
+    ur: CATEGORY_LABELS_UR,
 }
 
 /** Label of a catalogue category, in the reader's language. */

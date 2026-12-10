@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Ruby on Rails کے ویوز کے لیے Solar Icons، solar_icon ہیلپر کے ذریعے۔
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Ruby 3.1+ اور Rails 7+ درکار ہے۔ railtie ہر ویو اور میلر ٹیمپلیٹ میں ہیلپر شامل کرتا ہے، اس لیے کسی initializer کی ضرورت نہیں ہے۔
+
+## استعمال [#usage]
+
+ہیلپر بغیر نیٹ ورک اور بغیر JavaScript کے SVG شامل کرتا ہے:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+آپشنز:
+
+- `weight:` ڈیفالٹ `linear` سمیت ان میں سے کوئی ایک: `broken`، `line-duotone`، `outline`، `bold`، `bold-duotone`
+- `size:` `width` اور `height` کو ایک ساتھ مقرر کرتا ہے
+- `stroke_width:` Linear، Broken اور Line Duotone آئیکنز پر اسٹروک کو اووررائڈ کرتا ہے
+- `secondary_color:` اور `secondary_opacity:` (0 سے 1) دو duotone اسٹائلز کی accent پرت کو اسٹائل کرتے ہیں
+- `alt:` قابل رسائی `<title>` رینڈر کرتا ہے اور ڈیفالٹ `aria-hidden` ہٹا دیتا ہے
+- کوئی بھی اضافی keyword ایک SVG attribute بن جاتا ہے (`style:`، `class:`، ...)؛ `class:` ترتیب دی گئی defaults کے ساتھ merge ہو جاتا ہے
+
+نامعلوم نام یا weights خراب output رینڈر کرنے کے بجائے exception پیدا کرتے ہیں۔
+
+## تلاش کے مستقلات [#lookup-constants]
+
+تیار کردہ مستقلات catalogue اور چھ weights کو ایڈیٹرز میں قابل تلاش رکھتے ہیں، اور typos `NameError` کے طور پر سامنے آتے ہیں:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` ان مستقلات کو وہیں قبول کرتا ہے جہاں یہ نام یا weight کی strings قبول کرتا ہے۔ آئیکن مستقلات autoload ہوتے ہیں، اس لیے جو ایپس صرف strings پاس کرتی ہیں وہ انہیں کبھی لوڈ نہیں کرتیں؛ runtime پر enumeration کے لیے `SolarIcons.icon_names(style)` استعمال کریں۔
+
+## کنفیگریشن
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+ریلیز ہسٹری کے لیے [`solar_icons`](https://rubygems.org/gems/solar_icons) دیکھیں۔

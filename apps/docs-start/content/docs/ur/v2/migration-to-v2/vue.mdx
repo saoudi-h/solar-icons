@@ -1,0 +1,129 @@
+---
+title: Vue منتقلی
+description: '@solar-icons/vue سے v2 میں منتقل کریں۔ ڈیفالٹ کے طور پر فی اسٹائل درآمدی راستہ منتخب کریں اور رن ٹائم پر اسٹائل بدلنے کے لیے متحرک راستہ منتخب کریں۔'
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 پیکیج کو درآمد کے دو راستوں میں تقسیم کرتا ہے۔ وہی راستہ منتخب کریں جو آپ کے استعمال سے مطابقت رکھتا ہو۔
+
+- **فی اسٹائل راستہ** (ڈیفالٹ): ہر کمپوننٹ کے لیے ایک اسٹائل، درآمد کی سطح پر ٹری شیک کیا جا سکتا ہے۔ زیادہ تر ایپس کے لیے یہی استعمال کریں۔
+- **متحرک راستہ**: ایک ہی کمپوننٹ جو چھے کے چھے اسٹائلز کو بंडل کرتا ہے اور `weight` کے ذریعے بدلتا ہے۔ اسے صرف اس وقت استعمال کریں جب آپ رن ٹائم پر اسٹائل بدلتے ہوں۔
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) پیش منظر موڈ میں Vue کے یقینی درآمدات اور ٹیمپلیٹس کو منتقل کر سکتا ہے۔ تجویز کردہ فی اسٹائل آؤٹ پٹ کے لیے `--vue-v1-mode static` استعمال کریں، یا جب کسی کمپوننٹ کا اسٹائل رن ٹائم پر بدلتا ہو تو `dynamic` استعمال کریں۔ اس گائیڈ کی مدد سے پرووائیڈر اور رپورٹ کیے گئے دستی تبدیلیوں کو حل کریں۔
+
+## درآمدی راستے [#import-paths]
+
+`kebab-case` اسٹائل ڈائریکٹریز۔
+
+**پہلے (v2 سے پہلے):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**بعد میں (تجویز کردہ — فی اسٹائل):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**بعد میں (صرف رن ٹائم پر بدلنے کے لیے — متحرک):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+سب سے اوپر والی بیرل فائل غیر مبہم نام برآمد کرتی ہے:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## کمپوننٹ کے نام [#component-naming]
+
+جب اسٹائل درآمدی راستے میں موجود ہو تو نام سے اسٹائل کا لاحقہ ختم ہو جاتا ہے اور اس کی جگہ `Icon` کا لاحقہ آ جاتا ہے (`Home` → `HomeIcon`)۔ مکمل نام رکھنے کے اصولوں کے لیے [React منتقلی](/docs/v2/migration-to-v2/react#component-naming) دیکھیں۔ v2 میں الگ الگ آئیکن کے نام بھی بدل دیے گئے تھے۔ [آئیکن کے ناموں میں تبدیلی والا صفحہ](/docs/v2/migration-to-v2/icon-renames) دیکھیں۔
+
+## زمرے کے درآمدات ہٹا دیے گئے [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**بعد میں (تجویز کردہ — فی اسٹائل):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**بعد میں (صرف رن ٹائم پر بدلنے کے لیے — متحرک):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## `weight` پراپ ہٹا دی گئی [#weight-prop-removed]
+
+v2 سے پہلے والا واحد پیکیج ہر کمپوننٹ کے چھ اسٹائلز کو ایک ساتھ بंडل کرتا تھا اور `weight` کے ذریعے بدلتا تھا۔ v2 فی اسٹائل راستے سے `weight` ہٹا دیتا ہے۔ متحرک راستہ اسے برقرار رکھتا ہے۔
+
+**پہلے:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**بعد میں (تجویز کردہ — فی اسٹائل، بغیر `weight` کے):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**بعد میں (صرف رن ٹائم پر بدلنے کے لیے — متحرک، `weight` برقرار):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## `mirrored` پراپ ہٹا دی گئی [#mirrored-prop-removed]
+
+اس کے بجائے CSS میں `scaleX(-1)` استعمال کریں۔
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue ٹیمپلیٹ پراپس `kebab-case` میں ہوتے ہیں: `stroke-width`، `secondary-color`، `secondary-opacity`۔
+
+## ڈوٹون اور اسٹروک کی چوڑائی [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

@@ -1,0 +1,103 @@
+---
+title: React منتقلی
+description: پیکج @solar-icons/react سے v2 میں منتقلی کریں۔ بطور ڈیفالٹ per-style درآمدی راستہ منتخب کریں، رن ٹائم پر اسٹائل بدلنے کے لیے dynamic راستہ منتخب کریں۔
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+پرانا `@solar-icons/react` ہر آئیکن کو تمام چھ اسٹائلز کے ساتھ بنڈل کرتا تھا اور `weight="Bold"` کے ذریعے بدلتا تھا۔ v2 پیکج کو دو درآمدی راستوں میں تقسیم کرتا ہے۔ وہ منتخب کریں جو آپ کے استعمال سے مطابقت رکھتا ہو۔
+
+- **فی اسٹائل راستہ** (ڈیفالٹ): فی جزو ایک اسٹائل، درآمد کی سطح پر tree-shakable۔ زیادہ تر صورتوں کے لیے یہی استعمال کریں۔ زیادہ تر ایپلیکیشنز آئیکن کو ایک ہی اسٹائل میں رینڈر کرتی ہیں اور رن ٹائم پر کبھی نہیں بدلتیں۔
+- **متحرک راستہ**: فی آئیکن ایک جزو جو تمام چھ اسٹائلز بنڈل کرتا ہے اور `weight` کے ذریعے بدلتا ہے۔ اسے صرف اسی وقت استعمال کریں جب آپ رن ٹائم پر اسٹائلز کو بدلتے ہوں۔
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) جائزہ موڈ میں معلوم React درآمدات منتقل کر سکتا ہے اور مبہم صورتوں کی اطلاع دے سکتا ہے۔ تجویز کردہ فی اسٹائل آؤٹ پٹ کے لیے اسے `--react-v1-mode static` کے ساتھ چلائیں، یا جب وزن رن ٹائم پر بدلتے ہوں تو `dynamic` منتخب کریں۔ provider، SSR، اور اطلاع شدہ دستی تبدیلیوں کے لیے اس رہنما کو مکمل کریں۔
+
+## درآمدی راستہ [#import-path]
+
+وہی پیکج، مختلف درآمدی راستے۔
+
+**پہلے (v2 سے پہلے):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**بعد میں (تجویز کردہ — فی اسٹائل):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**بعد میں (صرف اس صورت میں جب آپ رن ٹائم پر اسٹائل بدلتے ہوں — متحرک):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+اسٹائلز کا مکمل مجموعہ `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` ہے۔ متحرک درآمد تمام چھ بنڈل کرتی ہے۔ اگر آپ ان میں سے پانچ رینڈر کریں یا ایک، بنڈل ایک جیسا ہی رہتا ہے۔
+
+## اجزاء کے نام [#component-naming]
+
+تمام v2 اجزاء کو `Icon` لاحقہ ملتا ہے۔
+
+- فی اسٹائل barrel (`@solar-icons/react/bold`) `HeartIcon` برآمد کرتا ہے۔
+- اوپر کی سطح کا barrel (`@solar-icons/react`) `HeartBoldIcon` برآمد کرتا ہے (ابہام دور کیا گیا)۔
+- متحرک barrel (`@solar-icons/react/dynamic`) `HeartIcon` برآمد کرتا ہے۔
+
+## ڈیفالٹ نیم اسپیس برآمد ختم [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+یہ اب موجود نہیں ہے۔ آئیکنز کو فی اسٹائل انفرادی طور پر درآمد کریں۔
+
+## زمرہ درآمدات ختم [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**بعد میں (تجویز کردہ — فی اسٹائل):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**بعد میں (صرف رن ٹائم پر بدلنے کے لیے — متحرک):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## SSR سب پاتھ ختم [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 `/ssr` سب پاتھ ختم کر دیتا ہے۔ تمام آئیکنز بطور ڈیفالٹ سرور پر رینڈر ہوتے ہیں۔
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## نئی خصوصیات [#new-features]
+
+`SolarProvider`، `secondaryColor` / `secondaryOpacity`، اور `strokeWidth` اب ہر ویب فریم ورک پیکج کا حصہ ہیں۔ مکمل API کے لیے [React پیکج صفحہ](/docs/v2/packages/react) دیکھیں۔

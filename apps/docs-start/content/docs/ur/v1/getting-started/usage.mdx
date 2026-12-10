@@ -1,0 +1,98 @@
+---
+title: بنیادی استعمال
+description: React میں Solar Icons امپورٹ کریں اور استعمال کریں۔
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## معیاری پیکیج (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+معیاری پیکیج کے کمپوننٹس چھوں کے چھوں اسٹائلز بنڈل کرتے ہیں۔ `weight` پراپ استعمال کرکے اسٹائلز تبدیل کریں۔
+
+### امپورٹ اور استعمال [#import-and-use]
+
+کسی بھی آئیکن کو براہِ راست امپورٹ کریں:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### اسٹائل (`weight`) [#style-weight]
+
+`weight` پراپ استعمال کرکے اسٹائل تبدیل کریں۔ اختیارات یہ ہیں: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone` اور `Broken` (ڈیفالٹ: `Linear`)۔
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### پراپس [#props]
+
+معیاری کمپوننٹس معیاری HTML SVG خصوصیات کے علاوہ درج ذیل پراپس قبول کرتے ہیں:
+
+| پراپ | ٹائپ | ڈیفالٹ | تفصیل |
+| --- | --- | --- | --- |
+| `color` | `string` | `currentColor` | آئیکن کا رنگ سیٹ کرتا ہے۔ |
+| `size` | `string \| number` | `1em` | چوڑائی اور اونچائی سیٹ کرتا ہے۔ |
+| `weight` | `IconWeight` | `Linear` | آئیکن کا اسٹائل سیٹ کرتا ہے۔ |
+| `mirrored` | `boolean` | `false` | اگر `true` ہو تو آئیکن کو افقی طور پر پلٹ دیتا ہے۔ |
+| `alt` | `string` | `undefined` | رسائی لیبل۔ |
+
+---
+
+## کارکردگی پیکیج (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+کارکردگی پیکیج کے کمپوننٹس صرف ایک اسٹائل بنڈل کرتے ہیں۔
+
+### امپورٹ اور استعمال [#import-and-use-1]
+
+مخصوص اسٹائل والے آئیکنز امپورٹ کریں۔ کمپوننٹ کا نام آئیکن کے نام اور اسٹائل کو ملا کر بنتا ہے (مثلاً `Home` + `Bold` = `HomeBold`)۔
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+آپ اسٹائل کے مخصوص انٹری پوائنٹس سے بھی امپورٹ کر سکتے ہیں تاکہ آئیکنز کے بنیادی نام استعمال کر سکیں:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### پراپس [#props-1]
+
+یہ کمپوننٹس پراپس کا ایک سادہ سیٹ قبول کرتے ہیں:
+
+| پراپ | ٹائپ | ڈیفالٹ | تفصیل |
+| --- | --- | --- | --- |
+| `color` | `string` | `currentColor` | آئیکن کا رنگ سیٹ کرتا ہے۔ |
+| `size` | `string \| number` | `1em` | چوڑائی اور اونچائی سیٹ کرتا ہے۔ |
+| `mirrored` | `boolean` | `false` | اگر `true` ہو تو آئیکن کو افقی طور پر پلٹ دیتا ہے۔ |
+| `alt` | `string` | `undefined` | رسائی لیبل۔ |

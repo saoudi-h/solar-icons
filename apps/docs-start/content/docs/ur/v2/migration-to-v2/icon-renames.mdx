@@ -1,0 +1,103 @@
+---
+title: آئیکن کے ناموں کی تبدیلیاں
+description: v2 میں تبدیل کیے گئے آئیکن۔ پرانے نام اب برآمد نہیں ہوتے۔
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 نے متروک عرفی نام برقرار رکھے بغیر 37 آئیکن نام ہٹا دیے ہیں۔ جو کوڈ ان پرانے ناموں میں سے کسی کو درآمد کرتا ہے وہ کمپائل نہیں ہو گا۔
+
+## issue #493 سے تبدیلیاں [#renames-from-issue-493]
+
+یہ Figma سورس میں غلطیاں اور غیر ہم آہنگ نام تھے، جنہیں v2 میں درست کر دیا گیا۔
+
+| پرانا نام                   | نیا نام                    |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## v2 کے backward-compat shim سے تبدیلیاں [#renames-from-the-v2-backward-compat-shim]
+
+یہ v2 میں متروک عرفی نام تھے (`@deprecated` برآمدات جو درست نام کی طرف اشارہ کرتی تھیں)۔ v2 ان عرفی ناموں کو ختم کر دیتا ہے۔
+
+| پرانا نام      | نیا نام        |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Barrel تصادم کی تبدیلیاں [#barrel-collision-renames]
+
+ان آئیکنز کے نام اسٹائل کے لفظ (`bold`، `broken`) پر ختم ہوتے تھے، جس سے Nuxt آٹو درآمدات میں مرکزی barrel اور متحرک barrel کے درمیان ناموں کا تصادم ہوتا تھا۔ ابہام ختم کرنے کے لیے ان کے نام تبدیل کر دیے گئے ہیں۔
+
+| پرانا نام                   | نیا نام               |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## موجودہ کیٹلاگ کی معمول پر لانا [#current-catalogue-normalizations]
+
+کیٹلاگ نے بعد میں چند خاندانی ناموں کو معیاری بنا دیا بغیر پرانے برآمدات فوراً ہٹائے۔ موجودہ پیکج ریلیزز ان پرانے ناموں کو متروک عرفی ناموں کے طور پر برقرار رکھتی ہیں، جبکہ codemod ایپلیکیشن کوڈ منتقل کرتے وقت انہیں معمول پر لاتا ہے:
+
+| متروک نام      | معیاری نام         |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## منتقلی
+
+اپنے کوڈ بیس میں، درآمدی راستے اور جزو نام دونوں میں ہر پرانے نام کو نئے نام سے تبدیل کریں۔
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

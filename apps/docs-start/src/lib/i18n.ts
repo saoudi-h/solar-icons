@@ -1,6 +1,6 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh', 'ar', 'ko', 'ru', 'hi', 'tr', 'vi', 'th', 'fa'] as const
+export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh', 'ar', 'ko', 'ru', 'hi', 'tr', 'vi', 'th', 'fa', 'ur'] as const
 
 export type Locale = (typeof languages)[number]
 
@@ -40,6 +40,7 @@ export const languageNames: Record<Locale, string> = {
     vi: 'Tiếng Việt',
     th: 'ไทย',
     fa: 'فارسی',
+    ur: 'اردو',
 }
 
 /**
@@ -70,6 +71,7 @@ export const numberLocales: Record<Locale, string> = {
     vi: 'vi-VN',
     th: 'th-TH-u-nu-latn',
     fa: 'fa-IR-u-nu-latn',
+    ur: 'ur-PK-u-nu-latn',
 }
 
 /** Locale of a pathname, falling back to the default language. */
@@ -80,7 +82,7 @@ export function localeFromPath(pathname: string): Locale {
 
 /** Writing direction of a locale: Arabic is the first right-to-left one. */
 export function localeDirection(locale: Locale): 'ltr' | 'rtl' {
-    return locale === 'ar' || locale === 'fa' ? 'rtl' : 'ltr'
+    return locale === 'ar' || locale === 'fa' || locale === 'ur' ? 'rtl' : 'ltr'
 }
 
 /** Changes the locale of a site URL while preserving its query and fragment. */

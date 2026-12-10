@@ -1,0 +1,81 @@
+---
+title: رسائی
+description: ARIA ایٹریبیوٹس، متبادل متن، اور Solar Icons پہلے سے طے شدہ طور پر رسائی کس طرح سنبھالتا ہے۔
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons معقول ڈیفالٹس کے ساتھ `<svg>` ایلیمنٹس رینڈر کرتا ہے اور مکمل کنٹرول کے لیے پراپس فراہم کرتا ہے۔
+
+## ڈیفالٹ برتاؤ [#default-behavior]
+
+ہر آئیکن **پہلے سے طے شدہ طور پر آرائشی** ہے۔ اگر آپ رسائی لیبل پاس نہیں کرتے تو SVG `aria-hidden="true"` کے ساتھ رینڈر ہوتا ہے۔ اسکرین ریڈرز اسے چھوڑ دیتے ہیں۔
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+یہ آرائشی تصاویر کے لیے [WAI-ARIA سفارش](https://www.w3.org/WAI/tutorials/images/decorative/) سے میل کھاتا ہے۔
+
+## لیبل فراہم کرنا [#providing-a-label]
+
+آئیکن کو بامعنی ایلیمنٹ بنانے کے لیے `alt` پاس کریں۔ SVG کو `<title>` چائلڈ ملتا ہے اور `aria-hidden` ہٹ جاتا ہے۔
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+اسکرین ریڈرز "Add to favorites, image" اعلان کرتے ہیں۔
+
+### اضافی ایٹریبیوٹس [#additional-attributes]
+
+باریک کنٹرول کے لیے `aria-label` یا `title` استعمال کریں۔ دونوں `aria-hidden` کو روکتے ہیں:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## رنگ کنٹراسٹ [#color-contrast]
+
+آئیکنز CSS کیسکیڈ سے اپنا رنگ وراثت میں پاتے ہیں۔ وہ `currentColor` پر ڈیفالٹ ہوتے ہیں، جس کا مطلب ہے آئیکن ارد گرد کے متن رنگ سے میل کھاتا ہے۔ متن کے لیے معیاری CSS رنگ کنٹراسٹ تکنیک استعمال کریں، آئیکن اس کی پیروی کریں گے۔
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+`color` پراپ کے ساتھ واضح رنگ سیٹ کرتے وقت پس منظر کے مقابلے میں کنٹراسٹ تناسب تصدیق کریں:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## فوکس اور انٹرایکشن [#focus-and-interaction]
+
+آئیکنز پہلے سے طے شدہ طور پر فوکس ایبل نہیں ہیں۔ وہ آپ کے منسلک کردہ کسی بھی ایونٹ ہینڈلرز کو پاس کرتے ہیں:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+ایسے آئیکنز کے لیے جو انٹرایکٹو ایلیمنٹس کے طور پر کام کرتے ہیں، انہیں سیمیٹک بٹن میں لپیٹیں:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG ایٹریبیوٹس [#svg-attributes]
+
+ہر آئیکن معیاری SVG ایٹریبیوٹس (`className`، `style`، `onClick`، `onFocus`، وغیرہ) قبول کرتا ہے۔ یہ `<svg>` ایلیمنٹ تک پاس ہوتے ہیں۔ کسی بھی اضافی ARIA یا اسٹائلنگ ضروریات کے لیے انہیں استعمال کریں۔

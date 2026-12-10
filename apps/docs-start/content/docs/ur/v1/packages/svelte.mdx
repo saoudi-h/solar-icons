@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Solar Icons کے لیے Svelte 5 اجزاء۔
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/svelte` کو Svelte 5 منصوبوں میں استعمال کریں۔ بہترین کارکردگی اور کم سے کم بنڈل سائز کے لیے رنز کے ساتھ بنایا گیا ہے۔
+
+```package-install
+@solar-icons/svelte
+```
+
+## خصوصیات [#features]
+
+- **Svelte 5 کے لیے تیار**: رنز کے ساتھ بنایا گیا ہے۔
+- **ٹری شیک کے قابل**: بنڈل میں صرف وہی آئیکنز شامل ہوتے ہیں جنہیں آپ درآمد کرتے ہیں۔
+- **TypeScript کے لیے تیار**: مکمل قسم کی تعریفیں شامل ہیں۔
+
+## استعمال [#usage]
+
+کسی اسٹائل سے آئیکنز درآمد کریں اور انہیں Svelte اجزاء کے طور پر استعمال کریں:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+آئیکن اجزاء ان Props کے ساتھ معیاری SVG ایٹریبیوٹس بھی قبول کرتے ہیں:
+
+| Prop       | Type               | پہلے سے طے شدہ        | تفصیل                            |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | آئیکن کا رنگ مقرر کرتا ہے۔                   |
+| `size`     | `string \| number` | `1em`          | چوڑائی اور اونچائی مقرر کرتا ہے۔                 |
+| `mirrored` | `boolean`          | `false`        | `true` ہونے پر آئیکن کو افقی طور پر پلٹتا ہے۔ |
+| `alt`      | `string`           | `undefined`    | رسائی کا عنوان۔                   |
+
+---
+
+## درآمد کے نمونے [#import-patterns]
+
+### اسٹائل کے مطابق درآمد [#import-by-style]
+
+کسی اسٹائل کے تمام آئیکنز درآمد کریں:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+دستیاب اسٹائلز: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone`، `Broken`۔
+
+### زمرے کے مطابق درآمد [#import-by-category]
+
+کسی زمرے میں موجود آئیکنز درآمد کریں:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### جزو کی براہ راست درآمد [#direct-component-import]
+
+انفرادی اجزاء براہ راست درآمد کریں:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## IconBase جزو [#iconbase-component]
+
+اپنے آئیکنز بنانے کے لیے `IconBase` استعمال کریں:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

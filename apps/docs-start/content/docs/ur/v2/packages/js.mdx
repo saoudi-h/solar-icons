@@ -1,0 +1,155 @@
+---
+title: JS
+description: Solar Icons کو ہلکے ASTs استعمال کرتے ہوئے DOM میں dynamically inject کرنے کے لیے Vanilla JavaScript لائبریری۔
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## CDN استعمال کرنا (کوئی bundler نہیں) [#using-a-cdn-no-bundler]
+
+چونکہ Solar Icons میں مختلف اسٹائلز میں بالکل 10,152 آئیکنز ہیں، ایک روایتی global script (UMD) بہت بڑا ہوگا۔ اس کے بجائے، یہ پیکج مقامی طور پر ES Modules (ESM) کے طور پر تقسیم کیا جاتا ہے۔
+
+آپ اسے جدید CDN جیسے [esm.sh](https://esm.sh/) استعمال کرتے ہوئے براہ راست براؤزر میں استعمال کر سکتے ہیں:
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+ہم سختی سے تجویز کرتے ہیں کہ production میں غیر متوقع breaking changes سے بچنے کے لیے `@latest` کے بجائے `https://esm.sh/@solar-icons/js@<version>` استعمال کیا جائے۔
+</Callout>
+
+**آپ کیا کر سکتے ہیں:**
+
+- runtime پر DOM placeholders کو Solar Icons سے dynamically تبدیل کریں
+- CSS properties، stroke weights اور رنگ dynamically پاس کریں
+- پیچیدہ framework setups یا VDOM overhead کے بغیر ایپلیکیشنز بنائیں
+
+یہ پیکج `document.createElementNS()` کے ذریعے مقامی طور پر DOM elements بنانے کے لیے انتہائی تیز Lucide طرز کا AST طریقہ استعمال کرتا ہے، اور کسی سست `DOMParser` یا `innerHTML` injection سے بچتا ہے۔
+
+## بنیادی استعمال [#basic-usage]
+
+اپنے HTML میں placeholders شامل کریں۔ آئیکن کے kebab-case نام اور اسٹائل کے ساتھ `data-solar` attribute استعمال کریں:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+پھر JavaScript میں انہیں initialize کریں، درآمد شدہ آئیکنز کو `createIcons` میں پاس کر کے:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## اسٹائلنگ اور attributes [#styling-and-attributes]
+
+آپ placeholder element کو attributes پاس کر کے آئیکنز کو براہ راست اسٹائل کر سکتے ہیں۔
+
+### حسب ضرورت Attributes (تجویز کردہ) [#custom-attributes-recommended]
+
+ہمارے React یا Vue پیکجز کی طرح، آپ حسب ضرورت attributes براہ راست placeholder کو پاس کر سکتے ہیں۔ یہ خودکار طور پر inject شدہ SVG پر inline styles میں map ہو جاتے ہیں:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS کلاسز اور عالمی اسٹائلنگ [#css-classes-and-global-styling]
+
+placeholder element پر رکھی گئی کوئی بھی کلاس محفوظ رہتی ہے اور merge ہو جاتی ہے۔ مزید برآں، inject شدہ SVG کو خودکار طور پر ایک عام \`solar\` کلاس اور ایک مخصوص کلاس ملتی ہے جیسے \`solar-heart-bold\`۔
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+اس سے بنتا ہے:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+آپ ڈیفالٹ sizing یا stroke widths مقرر کرنے کے لیے اپنی global CSS میں \`solar\` کلاس کو ہدف بنا سکتے ہیں:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API حوالہ [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): PascalCase آئیکن ناموں سے ان کے درآمد شدہ AST structures کا نقشہ۔ **درکار ہے**۔
+- `nameAttr` (string): placeholders کی شناخت کے لیے استعمال ہونے والا HTML attribute۔ ڈیفالٹ `'data-solar'` ہے۔
+- `attrs` (Object): ہر inject شدہ SVG پر لاگو کرنے کے لیے اضافی attributes۔ مکمل طور پر typed ہے اور حسب ضرورت Solar properties کی حمایت کرتا ہے۔ **نوٹ: یہاں فراہم کی گئی CSS کلاسز overwrite نہیں ہوتیں، merge ہو جاتی ہیں۔ ڈیفالٹ `solar` کلاسز محفوظ رہتی ہیں۔**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    چونکہ یہ پیکج DOM nodes کو dynamically بناتا ہے، tree-shaking مکمل طور پر معاون ہے۔ صرف وہی
+    آئیکنز جو آپ واضح طور پر import کر کے `createIcons` کو پاس کرتے ہیں آپ کے آخری bundle میں
+    شامل ہوں گے۔
+</Callout>

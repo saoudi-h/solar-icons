@@ -1,0 +1,201 @@
+---
+title: Angular
+description: Angular 17+ کے لیے SolarProvider، useSolar، CSS متغیرات، ڈیوٹون اور اسٹروک کی چوڑائی۔
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+سگنل پر مبنی ان پٹس کے ساتھ اسٹینڈ الون اجزاء۔ `Solar` سے شروع ہونے والے پاسکل کیس اجزاء کے نام، جن کے ساتھ `<svg>` پر اٹریبیوٹ سلیکٹرز استعمال ہوتے ہیں۔
+
+## درآمد کے نمونے [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## جامد اجزاء [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## اسٹروک کی چوڑائی [#stroke-width]
+
+Linear، LineDuotone اور Broken اسٹائلز `strokeWidth` کی حمایت کرتے ہیں:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+CSS کسٹم پراپرٹیز کے ذریعے آئیکن اسٹائلنگ مشترکہ کرنے کے لیے کسی ذیلی درخت کو لپیٹیں:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| ان پٹ              | CSS متغیر                   | متبادل قدر       |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+فراہم کنندہ کوئی ڈیفالٹ قدر مقرر نہیں کرتا۔ جب کوئی فراہم کنندہ یا ان پٹ مقرر نہ ہو تو آئیکنز CSS کے ذریعے ان اقدار پر واپس آتے ہیں۔
+
+## useSolar
+
+فراہم کنندہ کی حالت تک رسائی کے لیے `<solar-provider>` کے **ذیلی** جزو کے اندر `useSolar()` کو کال کریں۔ فراہم کنندہ ٹیمپلیٹ میں آبائی جزو ہونا چاہیے، بچہ نہیں۔
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+`useSolar()` استعمال کرنے والا جزو `<solar-provider>` میں پیش کیا جانا چاہیے (فراہم کنندہ اسے لپیٹتا ہے):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+ڈیفالٹ اقدار `<solar-provider>` پراپس کے ساتھ مقرر کریں۔ بچہ اجزاء میں `useSolar()` سے پڑھیں اور اس میں **صرف** صارف کے واقعات کے جواب میں لکھیں۔ بچہ کنسٹرکٹر میں ابتدائی تحریریں فراہم کنندہ کے ان پٹس سے اوور رائٹ ہو جاتی ہیں۔ ان سے پرہیز کریں۔
+</Callout>
+
+## متحرک آئیکنز [#dynamic-icons]
+
+دو تکمیلی خصوصیات اس نام کو مشترکہ رکھتی ہیں لیکن مختلف مسائل حل کرتی ہیں۔
+
+### کثیر اسٹائل اجزاء [#multi-style-components]
+
+ایسا جزو درآمد کریں جو تمام 6 اسٹائلز کو سمویے اور `weight` کے ذریعے تبدیل کرے۔ اسے براہ راست اپنے ٹیمپلیٹ میں استعمال کریں۔ کسی ڈائریکٹیو کی ضرورت نہیں۔
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+`@solar-icons/angular/dynamic` (بیرل) یا `@solar-icons/angular/dynamic/home` (واحد آئیکن) سے دستیاب ہے۔
+
+### `SolarIcon` کے ساتھ متحرک رینڈرنگ [#dynamic-rendering-with-solaricon]
+
+`SolarIcon` ڈائریکٹیو کسی جزو کلاس یا رجسٹرڈ نام سے رن ٹائم پر آئیکنز بناتا ہے۔ اسے اس وقت استعمال کریں جب رینڈر کرنے والا آئیکن صرف رن ٹائم پر معلوم ہو (ڈیٹا پر مبنی، CMS، صارف کی ترتیب)۔
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| استعمال                       | درآمد          | رجسٹری درکار ہے   |
+| ---------------------------- | --------------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | کلاس حوالہ      | نہیں                |
+| `solarIcon="'RegisterName'"` | اسٹرنگ نام      | `provideSolarIcons` |
+
+`SolarIcon`، `size`، `color`، `strokeWidth`، `weight`، `secondaryColor`، `secondaryOpacity`، `alt`، `ariaLabel` اور `titleAttr` قبول کرتا ہے۔ یہ سب بنائے گئے آئیکن تک آگے بھیجے جاتے ہیں۔ ان پٹ کو خالی کرنے (اسے `undefined` پر مقرر کرنے) سے آئیکن اپنی ڈیفالٹ اقدار پر واپس آ جاتا ہے۔
+
+## آئیکن پراپس [#icon-props]
+
+| ان پٹ              | قسم                 | تفصیل                                               |
+| ------------------ | ------------------- | --------------------------------------------------- |
+| `color`            | `string`           | آئیکن کا رنگ                                        |
+| `size`             | `string \| number` | چوڑائی اور اونچائی                                  |
+| `strokeWidth`      | `string \| number` | اسٹروک کی چوڑائی                                    |
+| `secondaryColor`   | `string`           | ڈیوٹون کا ثانوی رنگ                                 |
+| `secondaryOpacity` | `number`           | ڈیوٹون کے ثانوی رنگ کی دھندلاپ            |
+| `isolated`         | `boolean`          | فراہم کنندہ کو نظر انداز کرتا ہے                   |
+| `alt`              | `string`           | رسائی لیبل۔ SVG میں `<title>` رینڈر کرتا ہے۔        |
+| `ariaLabel`        | `string`           | `aria-label` اٹریبیوٹ                              |
+| `titleAttr`        | `string`           | واضح `<title>` متن                                 |
+
+Angular ان پٹس camelCase میں ہوتے ہیں۔ انہیں ٹیمپلیٹس میں `[strokeWidth]="2"` کے ساتھ باندھیں، `[stroke-width]` کے ساتھ نہیں۔
+
+## CSS متغیرات [#css-variables]
+
+جب واضح ان پٹس چھوڑے جائیں تو آئیکنز CSS کسٹم پراپرٹیز سے پڑھتے ہیں:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## CSS کلاسز [#css-classes]
+
+ہر آئیکن کلاس `solar` کے ساتھ `solar-{kebab-name}-{style}` کے اصول پر رینڈر ہوتا ہے۔ مثال کے طور پر، `SolarHeartBold`، `solar solar-heart-bold` کے ساتھ رینڈر ہوتا ہے۔
+
+## صرف ESM [#esm-only]
+
+`@solar-icons/angular` صرف ESM ہے۔
