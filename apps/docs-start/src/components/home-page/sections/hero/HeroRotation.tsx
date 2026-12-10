@@ -891,6 +891,25 @@ export const HeroRotation: FC = () => {
         const rate = speedAdjustment * directionFactor.current
         registry.forEach(anim => {
             try {
+                // Backward playback (the state an upward scroll leaves
+                // behind) drives currentTime down without bound, and
+                // engines retire an infinite animation once it crosses
+                // zero: the wheels then freeze for good on return to the
+                // top. Adding whole durations before the crossing keeps
+                // currentTime positive and leaves the phase untouched.
+                if (rate < 0) {
+                    const duration = anim.effect?.getTiming().duration
+                    let current = anim.currentTime
+                    if (
+                        typeof duration === 'number' &&
+                        duration > 0 &&
+                        typeof current === 'number' &&
+                        current < duration
+                    ) {
+                        while (current < duration) current += duration
+                        anim.currentTime = current
+                    }
+                }
                 anim.playbackRate = rate
             } catch {
                 // Negative rates are unsupported in some engines; the rings
