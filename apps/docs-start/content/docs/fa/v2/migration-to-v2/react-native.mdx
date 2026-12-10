@@ -1,0 +1,59 @@
+---
+title: مهاجرت React Native
+description: بستهٔ @solar-icons/react-native را به v2 ارتقا دهید.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) می‌تواند وارد کردن‌های رایج React Native را بازنویسی کند و الگوهای پشتیبانی‌نشدهٔ دسته‌بندی، namespace و پراپ را گزارش دهد. پیش‌نمایش آن را پیش از اعمال تغییرات بسته و API در زیر بازبینی کنید.
+
+## مسیرهای وارد کردن [#import-paths]
+
+**بعد:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` همیشه از نوع عدد است [#size-is-always-number]
+
+**قبل:** `size="32"`  
+**بعد:** `size={32}`
+
+## حذف وارد کردن بر اساس دسته‌بندی [#category-imports-removed]
+
+**قبل:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**بعد:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## بدون متغیرهای CSS [#no-css-variables]
+
+مقدارها از طریق پراپ‌ها یا SolarProvider (کانتکست React) حل می‌شوند.
+
+## جدید: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## جدید: دوتون و پهنای خط [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

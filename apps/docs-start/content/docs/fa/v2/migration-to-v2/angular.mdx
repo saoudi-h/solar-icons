@@ -1,0 +1,147 @@
+---
+title: مهاجرت Angular
+description: '@solar-icons/angular را به v2 به‌روزرسانی کنید.'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) می‌تواند وارد کردن‌ها و سلکتورهای قطعی Angular را در templateهای درون‌خطی یا templateهای خارجیِ قابل‌حل تغییر نام دهد. این ابزار templateها و تغییرات API را که نمی‌تواند با اطمینان استنباط کند گزارش می‌دهد تا با این راهنما آن‌ها را کامل کنید.
+
+## کامپوننت‌های standalone [#standalone-components]
+
+کامپوننت‌های v2 مستقل (standalone) هستند. پیش از v2 نیز مستقل بوده‌اند. نیازی به حذف ماژول نیست.
+
+## نام کامپوننت‌ها [#component-names]
+
+v2 از وارد کردن‌های PascalCase با پیشوند `Solar` و پسوند سبک استفاده می‌کند. پیش از v2، آیکون‌ها نام‌های دارای پسوند سبک را بدون پیشوند به کار می‌بردند.
+
+**قبل (پیش از v2):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**بعد (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2، تگ `<solar-provider>` را برای اشتراک‌گذاری سبک از طریق ویژگی‌های سفارشی CSS اضافه می‌کند:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+API فرزندمحور برای کامپوننت‌هایی که داخل `<solar-provider>` قرار دارند:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+مقادیر پیش‌فرض را با پراپ‌های `<solar-provider>` تنظیم کنید. در کامپوننت‌های فرزند، از `useSolar()` بخوانید و **فقط** در واکنش به رویدادهای کاربر در آن بنویسید. نوشته‌های اولیه در سازندهٔ فرزند توسط ورودی‌های provider بازنویسی می‌شوند؛ از آن‌ها پرهیز کنید.
+</Callout>
+
+## دوتون و پهنای خط [#duotone-and-stroke-width]
+
+v2 پشتیبانی از دوتون و کنترل پهنای خط را برای سبک‌های خطی اضافه می‌کند:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## ورودی‌های اضافی [#additional-inputs]
+
+آیکون‌های v2 ورودی‌های اضافی را می‌پذیرند:
+
+| ورودی              | نوع                | توضیحات                                          |
+| ------------------ | ------------------ | ------------------------------------------------ |
+| `strokeWidth`      | `string \| number` | پهنای خط (فقط سبک‌های خطی)                       |
+| `secondaryColor`   | `string`           | رنگ تأکیدی دوتون                                 |
+| `secondaryOpacity` | `number`           | شفافیت رنگ تأکیدی دوتون                          |
+| `isolated`         | `boolean`          | متغیرهای CSS مربوط به provider را نادیده می‌گیرد |
+| `alt`              | `string`           | برچسب دسترس‌پذیری                                |
+| `ariaLabel`        | `string`           | ویژگی `aria-label`                               |
+| `titleAttr`        | `string`           | متن صریح `<title>`                               |
+
+پیش از v2، فقط `size`، `color`، `alt` و `mirrored` در دسترس بودند.
+
+## رندر پویا (پیش از v2) [#dynamic-rendering-pre-v2]
+
+دایرکتیو قدیمی `SolarDynamicIcon` به همراه رجیستری `provideSolarIcons` همچنان در دسترس است و به `SolarIcon` تغییر نام داده است. عملکرد آن دقیقاً یکسان است. آیکون‌ها را با نام ثبت کنید و سپس با رشته یا ارجاع به کلاس رندر کنید.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## کامپوننت‌های پویای چندسبکی [#multi-style-dynamic-components]
+
+v2 کامپوننت‌های چندسبکی را اضافه می‌کند که هر 6 سبک را در یک کامپوننت جای می‌دهند و با ورودی `weight` بین آن‌ها جابه‌جا می‌شوند.
+
+آن‌ها را از نقطهٔ ورود جدید `@solar-icons/angular/dynamic` وارد کنید:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+مستقیماً در template از آن‌ها استفاده کنید:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+این کامپوننت‌ها مستقل از `SolarIcon` هستند. نه دایرکتیو لازم است، نه رجیستری و نه provider.
+
+### کدام را انتخاب کنیم [#which-to-choose]
+
+| نیاز                                            | راه‌حل                                            |
+| ----------------------------------------------- | ------------------------------------------------- |
+| یک سبک، یک فایل، حداقل bundle                   | کامپوننت ایستا (`SolarHomeBold`)                  |
+| تعویض سبک در زمان اجرا روی یک آیکون مشخص        | کامپوننت چندسبکی (`SolarHome` از `./dynamic`)     |
+| آیکون‌های برگرفته از API، CMS یا پیکربندی کاربر | دایرکتیو `SolarIcon` به همراه `provideSolarIcons` |
+
+## کلاس‌های CSS [#css-classes]
+
+v2 یک کلاس CSS پایه با نام `solar` و یک گونهٔ مخصوص هر آیکون با الگوی `solar-{kebab}-{style}` روی هر آیکون اضافه می‌کند:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+پیش از v2، آیکون‌ها هیچ کلاس CSS نداشتند.

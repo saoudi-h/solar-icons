@@ -231,6 +231,14 @@ const TEXT: Record<
         empty: 'ไม่มีบันทึกการเปลี่ยนแปลง',
         typeLabel: { major: 'การเปลี่ยนแปลงที่ทำให้ใช้ไม่ได้', minor: 'คุณสมบัติใหม่', patch: 'การแก้ไข', other: 'อื่น ๆ' },
     },
+    fa: {
+        title: 'یادداشت‌های انتشار',
+        description: 'تاریخچه کامل انتشار همه بسته‌های Solar Icons.',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'انتشار در GitHub →',
+        empty: 'گزارش تغییرات در دسترس نیست.',
+        typeLabel: { major: 'تغییرات ناسازگار', minor: 'قابلیت جدید', patch: 'اصلاحیه', other: 'سایر' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',

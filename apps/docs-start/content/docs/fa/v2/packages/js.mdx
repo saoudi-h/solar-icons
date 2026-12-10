@@ -1,0 +1,153 @@
+---
+title: JS
+description: کتابخانهٔ جاوااسکریپت وانیلا برای تزریق پویای آیکون‌های Solar در DOM با ASTهای سبک‌وزن.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## استفاده از یک CDN (بدون باندلر) [#using-a-cdn-no-bundler]
+
+از آنجا که Solar Icons دقیقاً 10,152 آیکون در استایل‌های مختلف دارد، یک اسکریپت سراسری سنتی (UMD) بسیار حجیم می‌شد. به همین دلیل، این پکیج به‌صورت بومی به شکل ماژول‌های ES (ESM) توزیع می‌شود.
+
+می‌توانید مستقیماً در مرورگر و با یک CDN مدرن مانند [esm.sh](https://esm.sh/) از آن استفاده کنید:
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+توصیهٔ اکید ما این است که به‌جای `@latest` از `https://esm.sh/@solar-icons/js@<version>` استفاده کنید تا از تغییرات ناسازگار غیرمنتظره در محیط پروداکشن جلوگیری شود.
+</Callout>
+
+**آنچه می‌توانید انجام دهید:**
+
+- جایگزین‌های DOM را در زمان اجرا به‌صورت پویا با آیکون‌های Solar جایگزین کنید
+- ویژگی‌های CSS، ضخامت دورخط و رنگ‌ها را به‌صورت پویا ارسال کنید
+- بدون راه‌اندازی پیچیدهٔ فریم‌ورک و بدون سربار VDOM، اپلیکیشن بسازید
+
+این پکیج از یک رویکرد AST بسیار پرکارایی به سبک Lucide استفاده می‌کند که عناصر DOM را به‌صورت بومی با `document.createElementNS()` می‌سازد و از هر تزریق کندِ `DOMParser` یا `innerHTML` اجتناب می‌کند.
+
+## استفادهٔ پایه [#basic-usage]
+
+جایگزین‌ها را در HTML خود قرار دهید. از اتریبیوت `data-solar` همراه با نام kebab-case آیکون و استایل آن استفاده کنید:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+سپس در جاوااسکریپت خود، آن‌ها را با ارسال آیکون‌های ایمپورت‌شده به `createIcons` مقداردهی اولیه کنید:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## استایل و اتریبیوت‌ها [#styling-and-attributes]
+
+می‌توانید آیکون‌ها را مستقیماً با ارسال اتریبیوت به عنصر جایگزین استایل دهید.
+
+### اتریبیوت‌های سفارشی (توصیه‌شده) [#custom-attributes-recommended]
+
+درست مانند پکیج‌های React یا Vue ما، می‌توانید اتریبیوت‌های سفارشی را مستقیماً به جایگزین ارسال کنید. این اتریبیوت‌ها به‌صورت خودکار به استایل‌های درون‌خطی روی SVG تزریق‌شده نگاشت می‌شوند:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### کلاس‌های CSS و استایل سراسری [#css-classes-and-global-styling]
+
+هر کلاسی که روی عنصر جایگزین قرار گیرد حفظ و با بقیه ادغام می‌شود. علاوه بر این، SVG تزریق‌شده به‌صورت خودکار هم یک کلاس عمومی \`solar\` و هم یک کلاس اختصاصی مانند \`solar-heart-bold\` دریافت می‌کند.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+این نتیجه را تولید می‌کند:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+می‌توانید کلاس \`solar\` را در CSS سراسری خود هدف بگیرید تا اندازهٔ پیش‌فرض یا ضخامت دورخط را تعریف کنید:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## مرجع API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): نگاشتی از نام‌های آیکون PascalCase به ساختارهای AST ایمپورت‌شدهٔ آن‌ها. **الزامی**.
+- `nameAttr` (string): اتریبیوت HTML که برای شناسایی جایگزین‌ها استفاده می‌شود. پیش‌فرض `'data-solar'` است.
+- `attrs` (Object): اتریبیوت‌های اضافی که روی _هر_ SVG تزریق‌شده اعمال می‌شوند. کاملاً تایپ‌گذاری شده است و از ویژگی‌های سفارشی Solar پشتیبانی می‌کند. **توجه: کلاس‌های CSS که اینجا ارائه می‌شوند ادغام می‌شوند، نه اینکه بازنویسی شوند. کلاس‌های پیش‌فرض `solar` حفظ می‌شوند.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    از آنجا که این پکیج گره‌های DOM را به‌صورت پویا می‌سازد، tree-shaking به‌طور کامل پشتیبانی می‌شود. فقط آیکون‌هایی که صراحتاً ایمپورت می‌کنید و به `createIcons` ارسال می‌کنید وارد باندل نهایی شما می‌شوند.
+</Callout>

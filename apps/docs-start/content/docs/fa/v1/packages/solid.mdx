@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: 'کامپوننت‌های SolidJS برای Solar Icons.'
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+از `@solar-icons/solid` در اپلیکیشن‌های SolidJS استفاده کنید. این پکیج کامپوننت‌های واکنشی‌ای دارد که برای کمترین اندازهٔ باندل بهینه شده‌اند.
+
+```package-install
+@solar-icons/solid
+```
+
+## ویژگی‌ها [#features]
+
+- **آمادهٔ SolidJS**: واکنش‌پذیری بهینه شده است.
+- **قابل tree-shaking**: فقط آیکون‌هایی که ایمپورت می‌کنید وارد باندل می‌شوند.
+- **آمادهٔ TypeScript**: تعریف‌های کامل تایپ پیوست شده‌اند.
+
+## استفاده [#usage]
+
+آیکون‌ها را از یک استایل ایمپورت کنید و به‌عنوان کامپوننت‌های Solid به کار ببرید:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+کامپوننت‌های آیکون در کنار این پراپ‌ها، اتریبیوت‌های استاندارد SVG را می‌پذیرند:
+
+| Prop       | Type               | پیش‌فرض         | توضیحات                                   |
+| ---------- | ------------------ | --------------- | ----------------------------------------- |
+| `color`    | `string`           | `currentColor`  | رنگ آیکون را تنظیم می‌کند.                |
+| `size`     | `string \| number` | `1em`           | عرض و ارتفاع را تنظیم می‌کند.             |
+| `mirrored` | `boolean`          | `false`         | اگر `true` باشد، آیکون را افقی برعکس می‌کند. |
+| `alt`      | `string`           | `undefined`     | عنوان دسترس‌پذیری.                        |
+
+---
+
+## الگوهای ایمپورت [#import-patterns]
+
+### ایمپورت بر اساس استایل [#import-by-style]
+
+همهٔ آیکون‌های یک استایل را ایمپورت کنید:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+استایل‌های موجود: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone`، `Broken`.
+
+### ایمپورت بر اساس دسته‌بندی [#import-by-category]
+
+آیکون‌های یک دسته‌بندی را ایمپورت کنید:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### ایمپورت مستقیم کامپوننت [#direct-component-import]
+
+کامپوننت‌های منفرد را به‌صورت مستقیم ایمپورت کنید:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## کامپوننت IconBase [#iconbase-component]
+
+برای ساختن آیکون‌های سفارشی از `IconBase` استفاده کنید:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: 'ماژول Nuxt برای Solar Icons. با پشتیبانی از ایمپورت خودکار و پیکربندی سراسری.'
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+با استفاده از `@solar-icons/nuxt` می‌توانید آیکون‌های Solar را در اپلیکیشن‌های Nuxt 3+ ادغام کنید. این ماژول روی `@solar-icons/vue` ساخته شده تا ایمپورت خودکار، پیکربندی سراسری و بهینه‌سازی SSR را فعال کند.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## ویژگی‌ها [#features]
+
+- **ایمپورت خودکار**: آیکون‌ها به‌عنوان کامپوننت‌های سراسری Vue با پیشوند اختیاری ثبت می‌شوند.
+- **استایل سراسری**: پراپ‌های پیش‌فرض را مستقیماً در `nuxt.config.ts` تنظیم کنید.
+- **بهینه‌سازی SSR**: برای رندر سمت سرور در Nuxt 3 از پیش پیکربندی شده است.
+
+## پیکربندی [#configuration]
+
+گزینه‌ها را در `nuxt.config.ts` پیکربندی کنید:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## استفاده [#usage]
+
+### کامپوننت‌های ایمپورت خودکار [#auto-imported-components]
+
+با فعال بودن ایمپورت خودکار، آیکون‌ها را مستقیماً با نام‌های پیشونددارشان نمایش دهید (پیش‌فرض: `Solar` + دسته‌بندی + نام آیکون):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### ایمپورت دستی [#manual-imports]
+
+می‌توانید با استفاده از نام‌های مستعار مسیر، به‌صورت دستی هم ایمپورت کنید:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+نام‌های مستعار موجود:
+
+- `#solar-icons`: کامپوننت‌های Vue را صادر می‌کند.
+- `#solar-icons/lib`: ابزارها را صادر می‌کند (مثل `SolarProvider` و `useSolar`).
+- `#solar-icons/category`: مجموعه‌آیکون‌های دسته‌بندی‌شده را صادر می‌کند.
+
+### Composition API [#composition-api]
+
+تنظیمات پیش‌فرض را به‌صورت پویا بخوانید یا به‌روزرسانی کنید:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+کامپوننت‌های آیکون در کنار این پراپ‌ها، اتریبیوت‌های استاندارد SVG را هم می‌پذیرند:
+
+| Prop       | Type                                                                            | پیش‌فرض         | توضیحات                              |
+| ---------- | ------------------------------------------------------------------------------- | --------------- | ------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor`  | رنگ آیکون را تنظیم می‌کند.           |
+| `size`     | `string \| number`                                                              | `24`            | عرض و ارتفاع را تنظیم می‌کند.        |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`        | استایل آیکون را تنظیم می‌کند.        |
+| `mirrored` | `boolean`                                                                       | `false`         | اگر `true` باشد، آیکون را افقی برعکس می‌کند. |
+| `alt`      | `string`                                                                        | `undefined`     | عنوان دسترس‌پذیری.                   |

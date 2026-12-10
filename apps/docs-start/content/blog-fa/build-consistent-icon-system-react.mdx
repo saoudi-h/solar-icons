@@ -1,0 +1,173 @@
+---
+title: ساخت سیستم آیکون یکدست در React با Solar Icons
+description: از وارد کردن مخصوص هر سبک، مقادیر پیش‌فرض مشترک و برچسب‌های دسترس‌پذیر SVG استفاده کنید تا آیکون‌ها در سراسر رابط React قابل پیش‌بینی بمانند.
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+سیستم آیکون وقتی از مسیر خود منحرف می‌شود که هر کامپوننت تصمیم خودش را بگیرد. یک دکمه آیکون 16px نمایش می‌دهد، دیگری 20px. سومی سبک دیگری انتخاب می‌کند چون وارد کردن آن راحت‌تر بوده است. رنگ‌ها از ترکیبی از CSS، پراپ‌های ثابت و سبک‌های متن به‌ارث‌رسیده می‌آیند.
+
+Solar Icons برای برنامه‌های React مجموعهٔ کوچکی از مرزها برای این تصمیم‌ها فراهم می‌کند: سبک بصری را در مسیر وارد کردن انتخاب کنید، مقادیر پیش‌فرض مشترک را با `SolarProvider` تنظیم کنید و تنها وقتی یک آیکون منفرد را بازنویسی کنید که کامپوننت به مقدار متفاوتی نیاز داشته باشد.
+
+این مقاله آن راه‌اندازی را با API فعلی `@solar-icons/react` مرور می‌کند.
+
+## نصب پکیج React [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+این پکیج 1,692 آیکون متمایز را در شش سبک شامل می‌شود. هر سبک مسیر وارد کردن مخصوص خودش را دارد، پس وارد کردن به شما می‌گوید کامپوننت از کدام پرداخت بصری استفاده می‌کند.
+
+## انتخاب سبک در مسیر وارد کردن [#choose-the-style-in-the-import-path]
+
+با وارد کردن مخصوص یک سبک شروع کنید:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+همین نام آیکون در مسیرهای سبک دیگر هم وجود دارد:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+این قرارداد وارد کردن، انتخاب سبک را در محل فراخوانی آشکار نگه می‌دارد. همچنین به پکیج اجازه می‌دهد نقاط ورود مخصوص هر سبک و سازگار با tree-shaking ارائه دهد.
+
+وقتی می‌خواهید یک آیکون را از مسیر ماژول محدودتری وارد کنید، از نام آیکون در قالب kebab-case استفاده کنید:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+کامپوننت در هر دو شکل پسوند `Icon` را حفظ می‌کند. سبک در مسیر قرار دارد، نه در نام کامپوننت.
+
+## تنظیم یک‌بارهٔ مقادیر پیش‌فرض سراسری برنامه [#set-application-wide-defaults-once]
+
+وقتی برنامه زبان بصری پیش‌فرض خودش را انتخاب کرد، مقادیر مشترک را در مرز سیستم آیکون تنظیم کنید:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` ویژگی‌های سفارشی CSS را روی یک پوشاننده با `display: contents` می‌نویسد. آیکون‌های زیر آن این مقادیر را از طریق آبشار معمول CSS می‌خوانند. این provider رنگ، اندازه، ضخامت خط و رنگ و شفافیت ثانویهٔ مورد استفاده در سبک‌های دوتون را کنترل می‌کند.
+
+provider مقادیر پیش‌فرض را تنظیم می‌کند. یک پراپ صریح روی آیکون اولویت دارد:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+آیکون اول مقادیر provider را می‌خواند. آیکون دوم از رنگ و اندازهٔ خودش استفاده می‌کند، بدون اینکه مقادیر پیش‌فرض بقیهٔ درخت را تغییر دهد.
+
+## انتخاب راهبرد ضخامت خط متناسب با سبک [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons ویژگی `strokeWidth` را برای سبک‌هایی ارائه می‌دهد که از خطوط قابل تنظیم استفاده می‌کنند:
+
+| سبک‌ها | ضخامت خط | کنترل‌های دوتون |
+| --- | --- | --- |
+| `Linear`، `Broken`، `LineDuotone` | `strokeWidth`، با مقدار پیش‌فرض `1.5` | `LineDuotone` همچنین `secondaryColor` و `secondaryOpacity` را می‌پذیرد |
+| `Bold`، `Outline`، `BoldDuotone` | استفاده از هندسهٔ خود سبک | `BoldDuotone`، `secondaryColor` و `secondaryOpacity` را می‌پذیرد |
+
+این تمایز وقتی مهم می‌شود که یک سیستم طراحی چگالی‌اش را تغییر دهد. یک آیکون خطی ضخیم‌تر می‌تواند از ضخامت خط متفاوتی استفاده کند، درحالی‌که جابه‌جایی از `Linear` به `Bold` هندسهٔ دارایی را تغییر می‌دهد، به‌جای اینکه همان تنظیم خط اعمال شود.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+وقتی مقدار به سراسر رابط تعلق دارد از یک provider استفاده کنید. وقتی مقدار به یک کامپوننت تعلق دارد از یک پراپ آیکون استفاده کنید. این تفکیک، استثناها را هنگام بازبینی طراحی به‌راحتی قابل یافتن نگه می‌دارد.
+
+## بهره‌گیری از ارث‌بری CSS برای کامپوننت [#make-css-inheritance-work-for-the-component]
+
+آیکون‌های Solar وقتی هیچ پراپ رنگ یا مقدار provider وجود ندارد، به‌صورت پیش‌فرض از `currentColor` استفاده می‌کنند. به همین دلیل به‌طور طبیعی در متن، لینک‌ها و کنترل‌هایی جا می‌گیرند که از قبل رنگ تعریف کرده‌اند:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+یک `size` صریح، آیکون را از طریق `1em` به اندازهٔ متن پیرامون گره می‌زند. می‌توانید از هر طول CSS، مثل `"1rem"` یا `"20px"`، استفاده کنید و یک عدد به مقدار پیکسلی تبدیل می‌شود.
+
+اگر یک آیکون باید مقادیر یک `SolarProvider` بالادستی را نادیده بگیرد، `isolated` را پاس دهید. در این صورت کامپوننت برای رنگش از `currentColor` و برای اندازه و ضخامت خط از مقادیر پیش‌فرض ثابت `24px` و `1.5` استفاده می‌کند. از این گزینه برای یک خروج آگاهانه از یک تم آیکون مشترک استفاده کنید، نه به‌عنوان جایگزین پراپ‌های معمول سطح کامپوننت.
+
+## مدیریت دسترس‌پذیری در لایهٔ درست [#handle-accessibility-at-the-right-layer]
+
+کامپوننت‌های آیکون Solar به‌صورت پیش‌فرض تزئینی هستند. وقتی `alt`، `aria-label` و `title` را حذف کنید، کامپوننت `aria-hidden="true"` را به SVG اضافه می‌کند.
+
+این رفتار درست برای آیکونی است که داخل یک دکمهٔ دارای برچسب قرار دارد:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+وقتی خود آیکون معنا حمل می‌کند، به آن یک برچسب بدهید:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+پراپ `alt` یک عنصر `<title>` داخل SVG اضافه می‌کند و مانع ویژگی تزئینی `aria-hidden` می‌شود. برای رفتار تعاملی، عمل را روی یک عنصر معنایی مثل `button` یا `a` نگه دارید؛ آیکون باید از آن کنترل پشتیبانی کند، نه اینکه جای آن را بگیرد.
+
+## مجموعهٔ کوچکی از قانون‌ها بهتر از مجموعهٔ بزرگی از استثناها مقیاس می‌گیرد [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+با سه قانون می‌توانید یک سیستم آیکون React را قابل پیش‌بینی نگه دارید:
+
+1. سبک بصری را از یک مسیر مخصوص سبک وارد کنید.
+2. مقادیر پیش‌فرض مشترک رنگ، اندازه و خط را در مرز برنامه تنظیم کنید.
+3. تنها وقتی یک پراپ محلی اضافه کنید که یک کامپوننت دلیل واقعی برای متفاوت بودن داشته باشد.
+
+Solar Icons، 1,692 آیکون را در شش سبک ارائه می‌دهد، به‌علاوهٔ پکیج‌هایی برای فریم‌ورک‌های دیگر و استفادهٔ بدون فریم‌ورک. همین جدایی میان انتخاب سبک و مقادیر پیش‌فرض مشترک، با رشد رابط، یک نقطهٔ شروع پایدار به تیم می‌دهد.
+
+برای API کامل، [راهنمای پکیج React](/docs/v2/packages/react) را بخوانید، یا [فهرست آیکون‌ها](/icons) را مرور کنید تا پیش از انتخاب یک وارد کردن، سبک‌ها را مقایسه کنید.

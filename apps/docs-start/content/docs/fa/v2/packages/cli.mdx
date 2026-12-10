@@ -1,0 +1,30 @@
+---
+title: CLI
+description: رابط خط فرمان Solar Icons برای جست‌وجو، بازرسی و خروجی گرفتن از آیکون‌ها از ترمینال.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## جست‌وجو [#search]
+
+رابط خط فرمان کاتالوگ نگهداری‌شده را به‌صورت آفلاین جست‌وجو می‌کند و از `@solar-icons/static` به‌عنوان منبع حقیقت استفاده می‌کند:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## بازرسی و خروجی گرفتن [#inspect-and-export]
+
+سبک‌ها، دسته‌بندی‌ها و فراداده‌ها را فهرست کنید و دقیقاً بدنه‌های SVG موردنیاز بیلد خود را خروجی بگیرید. برای استفاده به‌صورت برنامه‌نویسی، `--json` را ارسال کنید:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+برای مرجع کامل دستورها، [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli) را ببینید.

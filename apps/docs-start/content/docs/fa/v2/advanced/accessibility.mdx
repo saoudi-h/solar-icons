@@ -1,0 +1,81 @@
+---
+title: دسترس‌پذیری
+description: ویژگی‌های ARIA، متن جایگزین و نحوهٔ برخورد پیش‌فرض Solar Icons با دسترس‌پذیری.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons عنصرهای `<svg>` را با پیش‌فرض‌های معقول رندر می‌کند و پراپ‌هایی برای کنترل کامل فراهم می‌کند.
+
+## رفتار پیش‌فرض [#default-behavior]
+
+هر آیکن **به‌صورت پیش‌فرض تزئینی** است. اگر برچسب دسترس‌پذیری ندهید، SVG با `aria-hidden="true"` رندر می‌شود. صفحه‌خوان‌ها از آن می‌گذرند.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+این با [توصیهٔ WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) برای تصاویر تزئینی مطابقت دارد.
+
+## ارائهٔ برچسب [#providing-a-label]
+
+`alt` را ارسال کنید تا آیکن به عنصری معنادار تبدیل شود. SVG یک فرزند `<title>` می‌گیرد و `aria-hidden` حذف می‌شود.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+صفحه‌خوان‌ها «Add to favorites, image» را اعلام می‌کنند.
+
+### ویژگی‌های اضافی [#additional-attributes]
+
+برای کنترل دقیق‌تر از `aria-label` یا `title` استفاده کنید. هر دو مانع `aria-hidden` می‌شوند:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## کنتراست رنگ [#color-contrast]
+
+آیکن‌ها رنگ خود را از آبشار CSS به ارث می‌برند. پیش‌فرض آن‌ها `currentColor` است، یعنی آیکن با رنگ متن پیرامون هماهنگ می‌شود. از تکنیک‌های استاندارد کنتراست رنگ CSS برای متن استفاده کنید و آیکن‌ها نیز تابع آن خواهند بود.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+هنگام تعیین رنگ‌های صریح با پراپ `color`، نسبت کنتراست با پس‌زمینه را بررسی کنید:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## فوکوس و تعامل [#focus-and-interaction]
+
+آیکن‌ها به‌صورت پیش‌فرض قابل فوکوس نیستند. آن‌ها هر هندلر رویدادی را که ضمیمه کنید عبور می‌دهند:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+برای آیکن‌هایی که نقش عنصر تعاملی دارند، آن‌ها را در یک دکمهٔ معنایی بپیچید:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## ویژگی‌های SVG [#svg-attributes]
+
+هر آیکن ویژگی‌های استاندارد SVG ‏(`className`، `style`، `onClick`، `onFocus` و…) را می‌پذیرد. این‌ها به عنصر `<svg>` منتقل می‌شوند. برای هر نیاز اضافی ARIA یا استایل از آن‌ها استفاده کنید.

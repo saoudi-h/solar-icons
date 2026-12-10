@@ -1,0 +1,147 @@
+---
+title: Nuxt
+description: ماژول Nuxt برای Solar Icons. ایمپورت خودکار همهٔ کامپوننت‌های آیکون با پیشوند نام قابل پیکربندی.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/nuxt
+```
+
+## نصب
+
+ماژول، `@solar-icons/vue` را دربر می‌گیرد و موارد زیر را ارائه می‌دهد:
+
+- **آیکون‌های ایمپورت خودکار:** همهٔ 10,152 آیکون ایستا + 1,692 آیکون پویا
+- **`SolarProvider`** و **`useSolar`:** به‌صورت خودکار ایمپورت می‌شوند
+- **نام‌های مستعار `#solar-icons`:** برای ایمپورت‌های صریح با پشتیبانی کامل TypeScript
+- **پیش‌فرض‌های پرووایدر:** رنگ، اندازه و ضخامت دورخط پیش‌فرض را از `nuxt.config.ts` پیکربندی کنید
+
+## گزینه‌های ماژول [#module-options]
+
+| گزینه             | نوع                | پیش‌فرض           | توضیحات                                                             |
+| ----------------- | ------------------ | ----------------- | ------------------------------------------------------------------- |
+| `namePrefix`      | `string`           | `'Solar'`         | پیشوند نام کامپوننت‌های ایمپورت خودکار                              |
+| `autoImport`      | `boolean`          | `true`            | همهٔ آیکون‌ها را به‌عنوان کامپوننت‌های ایمپورت خودکار ثبت می‌کند    |
+| `provider`        | `boolean`          | `true`            | حالت سراسری پرووایدر را که دور اپلیکیشن قرار می‌گیرد تزریق می‌کند   |
+| `color`           | `string`           | `'currentColor'`  | رنگ پیش‌فرض آیکون (نیازمند `provider: true`)                        |
+| `size`            | `string \| number` | `24`              | اندازهٔ پیش‌فرض آیکون (نیازمند `provider: true`)                    |
+| `strokeWidth`     | `number`           | `1.5`             | ضخامت دورخط پیش‌فرض (نیازمند `provider: true`)                      |
+| `secondaryColor`  | `string`           | `'currentColor'`  | رنگ تأکیدی پیش‌فرض دوتون (نیازمند `provider: true`)                |
+| `secondaryOpacity` | `number`          | `0.5`             | کدورت تأکیدی پیش‌فرض دوتون (نیازمند `provider: true`)              |
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar',
+        autoImport: true,
+        provider: true,
+        color: 'currentColor',
+        size: 24,
+        strokeWidth: 1.5,
+        secondaryColor: '#3b82f6',
+        secondaryOpacity: 0.5,
+    },
+})
+```
+
+وقتی `provider: true` (پیش‌فرض) باشد، ماژول یک `SolarState` سراسری را در اپلیکیشن Vue مربوط به Nuxt تزریق می‌کند و مقادیر پیکربندی‌شده را به‌صورت متغیرهای CSS با پیشوند `--solar-*` روی `document.body` می‌نویسد (سمت کلاینت). `useSolar()` در هر کامپوننتی بدون نیاز به `<SolarProvider>` پوشاننده کار می‌کند. گزینه‌هایی را که تنظیم نکنید به پیش‌فرض‌های ماژول در بالا برمی‌گردند.
+
+وقتی `provider: false` باشد، گزینه‌های استایل نادیده گرفته می‌شوند و ماژول دربارهٔ آن هشدار می‌دهد. حالت را دستی راه بیندازید: یا `createSolarIcons` را از یک پلاگین Nuxt فراخوانی کنید، یا `app.vue` را درون `<SolarProvider>` قرار دهید:
+
+```vue
+<!-- app.vue -->
+<template>
+    <SolarProvider color="#ef4444" :size="24">
+        <NuxtPage />
+    </SolarProvider>
+</template>
+```
+
+## ایمپورت خودکار
+
+با `autoImport: true` (پیش‌فرض)، هر آیکونی بدون ایمپورت صریح در قالب‌ها در دسترس است. ماژول دو دسته کامپوننت ثبت می‌کند:
+
+### Barrel اصلی (نام‌های تفکیک‌شده) [#main-barrel-disambiguated-names]
+
+الگو: `{prefix}{IconName}{Style}Icon`. استایل همیشه به‌صراحت در نام می‌آید.
+
+```vue
+<template>
+    <SolarHeartBoldIcon color="#ef4444" :size="32" />
+    <SolarSettingsOutlineIcon :stroke-width="2" />
+    <SolarHomeBoldDuotoneIcon secondary-color="#3b82f6" :secondary-opacity="0.4" />
+</template>
+```
+
+### آیکون‌های پویا (تغییر استایل در زمان اجرا) [#dynamic-icons-runtime-style-switching]
+
+الگو: `{prefix}{IconName}Icon` (بدون پسوند استایل). این کامپوننت‌ها هر 6 استایل را دربر می‌گیرند و پراپ `weight` را می‌پذیرند.
+
+```vue
+<template>
+    <SolarArrowUpIcon weight="Bold" />
+    <SolarHeartIcon :weight="selectedWeight" />
+</template>
+```
+
+صرف‌نظر از تنظیم `autoImport`، هم `SolarProvider` و هم `useSolar` به‌صورت خودکار ایمپورت می‌شوند.
+
+## ایمپورت‌های صریح با نام‌های مستعار #solar-icons [#explicit-imports-with-solar-icons-aliases]
+
+ماژول نام‌های مستعار Nuxt را ثبت می‌کند که به زیرمسیرهای `@solar-icons/vue` اشاره می‌کنند. این نام‌های مستعار هم در `<script>` و هم در `<template>` کار می‌کنند و از پشتیبانی کامل TypeScript برخوردارند.
+
+| نام مستعار               | اشاره می‌کند به                 | محتوا                            |
+| ------------------------ | ------------------------------- | -------------------------------- |
+| `#solar-icons`           | `@solar-icons/vue`              | Barrel اصلی (10,152 آیکون)       |
+| `#solar-icons/lib`       | `@solar-icons/vue/lib`          | SolarProvider، useSolar          |
+| `#solar-icons/dynamic`   | `@solar-icons/vue/dynamic`      | آیکون‌های پویا (1,692)           |
+| `#solar-icons/bold`      | `@solar-icons/vue/bold`         | Barrel استایل Bold               |
+| `#solar-icons/bold-duotone` | `@solar-icons/vue/bold-duotone` | Barrel استایل BoldDuotone        |
+| `#solar-icons/broken`    | `@solar-icons/vue/broken`       | Barrel استایل Broken             |
+| `#solar-icons/linear`    | `@solar-icons/vue/linear`       | Barrel استایل Linear             |
+| `#solar-icons/line-duotone` | `@solar-icons/vue/line-duotone` | Barrel استایل LineDuotone        |
+| `#solar-icons/outline`   | `@solar-icons/vue/outline`      | Barrel استایل Outline            |
+
+```vue
+<script setup>
+import { HeartIcon } from '#solar-icons/bold'
+import { HeartIcon as DynamicHeart } from '#solar-icons/dynamic'
+import { useSolar } from '#solar-icons/lib'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+    <DynamicHeart weight="Outline" />
+</template>
+```
+
+## نقاط ورود [#entry-points]
+
+برای استفاده‌کنندگان خارج از Nuxt (اسکریپت‌ها، تست‌ها و فریم‌ورک‌های دیگر)، این پکیج نقاط ورود استاندارد را نیز صادر می‌کند:
+
+| مسیر ایمپورت                       | دوباره صادر می‌کند                   |
+| ---------------------------------- | ------------------------------------- |
+| `@solar-icons/nuxt/icons`          | `@solar-icons/vue` (Barrel اصلی)      |
+| `@solar-icons/nuxt/icons/{style}`  | `@solar-icons/vue/{style}`            |
+| `@solar-icons/nuxt/dynamic`        | `@solar-icons/vue/dynamic`            |
+| `@solar-icons/nuxt/lib`            | `@solar-icons/vue/lib`                |
+
+در یک اپلیکیشن Nuxt، نام‌های مستعار `#solar-icons` را ترجیح دهید. آن‌ها در زمان بیلد حل می‌شوند و از طریق tsconfig تولیدشده، پشتیبانی TypeScript دارند.
+
+## SolarProvider و useSolar [#solarprovider-and-usesolar]
+
+پرووایدر و کامپوسیبل دقیقاً مانند پکیج Vue کار می‌کنند. برای پراپ‌ها، متغیرهای CSS و نمونه‌های استفاده، به [مستندات Vue](/docs/v2/packages/vue#solarprovider) مراجعه کنید.
+
+با `provider: true` (پیش‌فرض)، `useSolar()` در هر جای اپلیکیشن کار می‌کند: ماژول از طریق پلاگین زمان اجرا یک کانتکست سراسری فراهم می‌کند و پیش‌فرض‌ها روی `document.body` به‌صورت متغیرهای CSS قرار دارند.
+
+با `provider: false`، ‏`useSolar()` باید داخل درختی از `<SolarProvider>` فراخوانی شود که خودتان قرار می‌دهید. پرووایدر از `provide`/`inject` محدوده‌ای استفاده می‌کند؛ هیچ کانتکست سراسری وجود ندارد.
+
+## فقط ESM [#esm-only]
+
+پکیج `@solar-icons/nuxt` فقط ESM است.

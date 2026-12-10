@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: آیکون‌های Solar در قالب ویجت‌های Flutter، تولیدشده از کاتالوگ استاتیک.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## ویجت‌های استاتیک [#static-widgets]
+
+هر آیکون برای هر سبک یک ویجت دارد. سبک در مسیر ایمپورت و در نام ویجت آمده است و فقط SVG همان سبک جاسازی می‌شود:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+فایل‌های برل سبک (`linear.dart`، `bold.dart`، `bold_duotone.dart`، `broken.dart`، `line_duotone.dart`، `outline.dart`) و ریشهٔ پکیج، همان ویجت‌ها را با همان نام‌ها صادر می‌کنند.
+
+## ویجت‌های پویا [#dynamic-widgets]
+
+یک ویجت، برای نام‌ها یا سبک‌هایی که فقط هنگام اجرا مشخص می‌شوند، همهٔ آیکون‌ها و سبک‌ها را پوشش می‌دهد. این ویجت هر شش SVG را جاسازی می‌کند؛ پس وقتی سبک از پیش مشخص است، ویجت‌های استاتیک را ترجیح دهید:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+هر ویجت پویا، هر شش پیلود خود را هم در دسترس می‌گذارد. وقتی داده را مستقیم می‌خواهید، یکی از آن‌ها را به `SolarIcon` ارسال کنید:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## تم [#theme]
+
+`SolarProvider` برای آیکون‌های زیر خود مقادیر پیش‌فرض تعیین می‌کند. آرگومان‌های روی آیکون برنده‌اند، بعد پرووایدر و بعد `IconTheme` محیطی. ضخامت خط به `1.5` برمی‌گردد. `style` هم به پرووایدر برمی‌گردد؛ پس یک رَپر می‌تواند سبک همهٔ ویجت‌های پویای داخل خود را تعیین کند و ویجت‌های استاتیک همیشه سبک خودشان را رسم می‌کنند:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+`isolated: true` را تنظیم کنید تا `SolarProvider` و `IconTheme` محیطی نادیده گرفته شوند و از پیش‌فرض‌های پکیج استفاده شود: 24px، مقدار `#1C274C` و یک خط 1.5.
+
+## دوتونگ
+
+`boldDuotone` و `lineDuotone` رنگ دومی را روی لایهٔ تأکیدی نقاشی می‌کنند. مقدار پیش‌فرض `secondaryColor` همان رنگ اصلی است و مقدار پیش‌فرض `secondaryOpacity` برابر `0.5` است:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## نام‌های منسوخ‌شده [#deprecated-names]
+
+آیکون‌هایی که نامشان عوض شده است، با تایپ‌دف‌های `@Deprecated` که به ویجت کانونیکال اشاره می‌کنند همچنان کار می‌کنند:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## دسترس‌پذیری [#accessibility]
+
+`semanticLabel` را ارسال کنید تا آیکون برای صفحه‌خوان‌ها اعلام شود. آیکون‌های بدون برچسب از معناشناسی کنار گذاشته می‌شوند:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

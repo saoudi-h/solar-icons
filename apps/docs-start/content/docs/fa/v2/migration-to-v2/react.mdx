@@ -1,0 +1,103 @@
+---
+title: مهاجرت React
+description: از @solar-icons/react به v2 مهاجرت کنید. مسیر وارد کردن مخصوص هر سبک را به‌صورت پیش‌فرض برگزینید و مسیر پویا را برای تعویض سبک در زمان اجرا انتخاب کنید.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+بستهٔ قدیمی `@solar-icons/react` هر آیکون را با هر شش سبک در خود جای می‌داد و با `weight="Bold"` بین آن‌ها جابه‌جا می‌شد. v2 بسته را به دو مسیر وارد کردن تقسیم می‌کند. مسیری را برگزینید که با کاربرد شما مطابقت دارد.
+
+- **مسیر مخصوص هر سبک** (پیش‌فرض): برای هر کامپوننت یک سبک، با قابلیت tree-shaking در سطح وارد کردن. برای اکثریت قاطع موارد از این مسیر استفاده کنید. بیشتر اپلیکیشن‌ها یک آیکون را در یک سبک واحد رندر می‌کنند و هرگز در زمان اجرا تعویض نمی‌کنند.
+- **مسیر پویا**: یک کامپوننت منفرد به‌ازای هر آیکون که هر شش سبک را در خود جای می‌دهد و با `weight` بین آن‌ها جابه‌جا می‌شود. فقط وقتی از آن استفاده کنید که سبک‌ها را در زمان اجرا تعویض می‌کنید.
+
+## ابتدا codemod را امتحان کنید [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) می‌تواند وارد کردن‌های قطعی React را در حالت preview مهاجرت دهد و موارد مبهم را گزارش کند. آن را با `--react-v1-mode static` برای خروجی مخصوص هر سبکِ توصیه‌شده اجرا کنید، یا وقتی وزن‌ها در زمان اجرا تغییر می‌کنند `dynamic` را برگزینید. این راهنما را برای provider، SSR و تغییرات دستی گزارش‌شده کامل کنید.
+
+## مسیر وارد کردن [#import-path]
+
+همان بسته، مسیرهای وارد کردن متفاوت.
+
+**قبل (پیش از v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**بعد (توصیه‌شده — مخصوص هر سبک):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**بعد (فقط اگر سبک‌ها را در زمان اجرا تعویض می‌کنید — پویا):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+مجموعهٔ کامل سبک‌ها `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` است. وارد کردن پویا هر شش سبک را در خود جای می‌دهد. چه پنج تای آن‌ها را رندر کنید و چه یکی را، باندل یکسان است.
+
+## نام‌گذاری کامپوننت‌ها [#component-naming]
+
+همهٔ کامپوننت‌های v2 پسوند `Icon` می‌گیرند.
+
+- barrel مخصوص هر سبک (`@solar-icons/react/bold`)، ‏`HeartIcon` را صادر می‌کند.
+- barrel سطح بالا (`@solar-icons/react`)، ‏`HeartBoldIcon` را صادر می‌کند (برای رفع ابهام).
+- barrel پویا (`@solar-icons/react/dynamic`)، ‏`HeartIcon` را صادر می‌کند.
+
+## حذف خروجی پیش‌فرض namespace [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+دیگر چنین خروجی‌ای وجود ندارد. آیکون‌ها را به‌صورت تکی و مخصوص هر سبک وارد کنید.
+
+## حذف وارد کردن بر اساس دسته‌بندی [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**بعد (توصیه‌شده — مخصوص هر سبک):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**بعد (فقط برای تعویض در زمان اجرا — پویا):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## حذف زیرمسیر SSR [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 زیرمسیر `/ssr` را حذف می‌کند. همهٔ آیکون‌ها به‌صورت پیش‌فرض روی سرور رندر می‌شوند.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## قابلیت‌های جدید [#new-features]
+
+`SolarProvider`، ‏`secondaryColor` / `secondaryOpacity` و `strokeWidth` اکنون بخشی از هر بستهٔ فریم‌ورک وب‌اند. برای API کامل [صفحهٔ بستهٔ React](/docs/v2/packages/react) را ببینید.

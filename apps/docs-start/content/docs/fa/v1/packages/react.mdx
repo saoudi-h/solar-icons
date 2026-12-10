@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: 'Solar Icons برای React. با پشتیبانی از استایل‌های پویا و پیکربندی سراسری.'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+از `@solar-icons/react` برای اپلیکیشن‌های استاندارد React استفاده کنید. این پکیج از استایل‌های پویا، کانتکست پیکربندی سراسری و رندر سمت کاربر و سرور پشتیبانی می‌کند.
+
+```package-install
+@solar-icons/react
+```
+
+## ویژگی‌ها [#features]
+
+- **وزن‌های پویا**: استایل را در زمان اجرا با پراپ `weight` تغییر دهید.
+- **استایل سراسری**: استایل‌های پیش‌فرض را با `SolarProvider` تنظیم کنید.
+- **قابل tree-shaking**: فقط آیکون‌هایی که ایمپورت می‌کنید وارد باندل می‌شوند.
+- **آمادهٔ RSC و SSR**: با رندر سمت سرور (SSR) و Server Components کار می‌کند.
+
+## استفاده [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+کامپوننت‌های آیکون در کنار این پراپ‌ها، همهٔ اتریبیوت‌های استاندارد HTML SVG را می‌پذیرند:
+
+| Prop       | Type                                                                            | پیش‌فرض         | توضیحات                                                   |
+| ---------- | ------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor`  | رنگ آیکون را تنظیم می‌کند. از پرووایدر به ارث می‌برد.      |
+| `size`     | `string \| number`                                                              | `1em`           | عرض و ارتفاع را تنظیم می‌کند. از پرووایدر به ارث می‌برد.   |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`        | استایل آیکون را تنظیم می‌کند. از پرووایدر به ارث می‌برد.   |
+| `mirrored` | `boolean`                                                                       | `false`         | اگر `true` باشد، آیکون را افقی برعکس می‌کند.              |
+| `alt`      | `string`                                                                        | `undefined`     | عنوان دسترس‌پذیری.                                        |
+
+---
+
+## ایمپورت بر اساس دسته‌بندی [#category-imports]
+
+همهٔ آیکون‌های یک دسته‌بندی را به‌صورت یک آبجکت واحد ایمپورت کنید:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```
