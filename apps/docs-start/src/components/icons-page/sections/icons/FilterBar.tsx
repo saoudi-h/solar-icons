@@ -271,7 +271,7 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
                 </DrawerTrigger>
                 {/* The panel floats below the site header pill (top-20 = 72px
                     reserved header + 8px gap), with overlay and content above
-                    the header (z-60) so the two never overlap. */}
+                    the header so the two never overlap. */}
                 <DrawerContent
                     overlayClassName="z-70!"
                     className={cn(
