@@ -613,6 +613,46 @@ const CATEGORY_LABELS_TH: Record<string, string> = {
     weather: 'สภาพอากาศ',
 }
 
+const CATEGORY_LABELS_FA: Record<string, string> = {
+    arrows: 'ลูกศร',
+    'arrows-action': 'ลูกศรแอ็กชัน',
+    astronomy: 'ดาราศาสตร์',
+    building: 'อาคาร',
+    business: 'ธุรกิจ',
+    call: 'การโทร',
+    devices: 'อุปกรณ์',
+    faces: 'ใบหน้า',
+    files: 'ไฟล์',
+    folders: 'โฟลเดอร์',
+    food: 'อาหาร',
+    hands: 'มือ',
+    home: 'บ้าน',
+    it: 'เทคโนโลยีสารสนเทศ',
+    like: 'ปฏิกิริยา',
+    list: 'รายการ',
+    map: 'แผนที่',
+    medicine: 'การแพทย์',
+    messages: 'ข้อความ',
+    money: 'เงิน',
+    nature: 'ธรรมชาติ',
+    notes: 'บันทึกย่อ',
+    notifications: 'การแจ้งเตือน',
+    parts: 'ชิ้นส่วน',
+    school: 'โรงเรียน',
+    search: 'ค้นหา',
+    security: 'ความปลอดภัย',
+    settings: 'การตั้งค่า',
+    shopping: 'การช็อปปิ้ง',
+    sports: 'กีฬา',
+    'text-formatting': 'การจัดรูปแบบข้อความ',
+    time: 'เวลา',
+    tools: 'เครื่องมือ',
+    ui: 'ส่วนติดต่อผู้ใช้',
+    users: 'ผู้ใช้',
+    video: 'วิดีโอ',
+    weather: 'สภาพอากาศ',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -753,6 +793,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     tr: CATEGORY_LABELS_TR,
     vi: CATEGORY_LABELS_VI,
     th: CATEGORY_LABELS_TH,
+    fa: CATEGORY_LABELS_FA,
 }
 
 /** Label of a catalogue category, in the reader's language. */

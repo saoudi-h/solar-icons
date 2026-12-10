@@ -35,6 +35,7 @@ const loaders: Record<Locale, () => Promise<{ default: HomeCopy }>> = {
     tr: () => import('./tr'),
     vi: () => import('./vi'),
     th: () => import('./th'),
+    fa: () => import('./fa'),
     zh: () => import('./zh'),
     ar: () => import('./ar'),
 }

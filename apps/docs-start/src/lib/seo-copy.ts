@@ -435,6 +435,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'เรื่องราว คู่มือ และบันทึกผลิตภัณฑ์จาก Solar Icons',
         },
     },
+    fa: {
+        home: {
+            title: 'Solar Icons: ไอคอน SVG สำหรับแอปและ Figma ของคุณ',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.fa)} ไอคอน SVG โอเพนซอร์สใน ${styles} สไตล์ (Bold, Duotone, Broken, Linear, Outline) สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI และ MCP`,
+        },
+        icons: {
+            title: 'แคตตาล็อกไอคอน SVG',
+            description: `เรียกดู กรอง และคัดลอกไอคอน SVG ${catalogStats.iconCount.toLocaleString(numberLocales.fa)} รายการใน ${styles} สไตล์ สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor และ Figma`,
+        },
+        blog: {
+            title: 'บล็อก',
+            titlePrefix: 'บล็อก Solar Icons',
+            description:
+                'บันทึกทางเทคนิค คู่มือ และข่าวการเผยแพร่ Solar Icons สำหรับเว็บ แอปมือถือ เฟรมเวิร์กฝั่งเซิร์ฟเวอร์ Figma และเครื่องมือเขียนโค้ดด้วย AI',
+        },
+        notFound: {
+            title: 'ไม่พบหน้า',
+            description: 'หน้านี้ไม่มีอยู่',
+        },
+        rss: {
+            title: 'บล็อก Solar Icons',
+            description: 'เรื่องราว คู่มือ และบันทึกผลิตภัณฑ์จาก Solar Icons',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',

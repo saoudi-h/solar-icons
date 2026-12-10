@@ -248,6 +248,17 @@ const thaiBlog = defineCollections({
     },
 })
 
+const persianBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-fa',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -360,6 +371,11 @@ const thaiBlogSource = loader({
     source: thaiBlog.toFumadocsSource(),
 })
 
+const persianBlogSource = loader({
+    baseUrl: '/fa/blog',
+    source: persianBlog.toFumadocsSource(),
+})
+
 /**
  * Blog source of a locale.
  *
@@ -386,6 +402,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     tr: turkishBlogSource,
     vi: vietnameseBlogSource,
     th: thaiBlogSource,
+    fa: persianBlogSource,
 }
 
 export function blogSourceFor(locale: Locale) {
