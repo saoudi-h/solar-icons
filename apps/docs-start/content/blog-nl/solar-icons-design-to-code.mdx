@@ -1,0 +1,148 @@
+---
+title: 'Solar Icons: van Figma naar web en mobiel'
+description: Verken een onderhouden pictogramfamilie in designbestanden, webframeworks, server-gerenderde views en mobiele applicaties.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Het kiezen van een pictogrambibliotheek gaat verder dan een paar symbolen vinden voor een werkbalk.
+Ontwerpers hebben een bewerkbare bron nodig. Ontwikkelaars hebben een pakket nodig dat past bij hun
+applicatie. Beide partijen moeten dezelfde onderwerpen vinden en het eens worden over hun uiterlijk.
+
+Solar Icons brengt de Solar-tekeningen van 480 Design samen in een onderhouden bibliotheek
+met zes visuele stijlen, een pictogramverkenner, een Figma-bestand en pakketten voor web,
+server-gerenderde en mobiele applicaties. Deze gids loopt die ingangen door, zodat je de bibliotheek kunt beoordelen
+aan de hand van een scherm dat je moet bouwen.
+
+## Vergelijk de visuele familie [#compare-the-visual-family]
+
+Solar biedt Linear, Outline, Broken, Bold, LineDuotone en BoldDuotone. Het
+staal hieronder toont hetzelfde onderwerp in elke stijl, waardoor de verschillen in
+geometrie en visueel gewicht samen zichtbaar worden.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Het Solar planeetpictogram in Linear, Outline, Broken, Bold, LineDuotone en BoldDuotone."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear gebruikt open lijnen. Bold vult meer van de vorm. De duotone-behandelingen
+introduceren een tweede opacity-niveau. Met deze keuzes kan een team dezelfde pictogramfamilie
+gebruiken in interfaces met verschillende visuele behoeften.
+
+Kies een behandeling aan de hand van een kleine inventaris uit je eigen product. Een instellingenscherm
+kan bijvoorbeeld `user-circle`, `bell`, `shield-check`, `wallet` en `monitor` nodig hebben.
+Zoek die onderwerpen samen op en bekijk ze vervolgens naast hun labels op de
+groottes die je wilt uitbrengen. Voor Uiterlijk suggereert een monitor schermvoorkeuren;
+een maan zou een smaller bedieningselement voor de donkere modus suggereren.
+
+Je hoeft niet alle zes stijlen in één interface te gebruiken. Begin met een standaard,
+en introduceer een andere behandeling wanneer die een duidelijke rol dient. Een staal helpt
+de tekeningen vergelijken; het scherm dat je bouwt is waar je de pasvorm beoordeelt.
+
+## Gebruik het onderhouden Figma-bestand [#use-the-maintained-figma-file]
+
+De [Solar Figma-bibliotheek](/docs/v2/figma-library) plaatst de
+stijlen naast elkaar en biedt hoofdcomponenten die je via
+instances in je kopie kunt gebruiken. Lokale variabelen bepalen pictogramkleur, live lijndikte
+en duotone-opacity.
+
+Linear, Broken en LineDuotone behouden bewerkbare lijnen. Outline, Bold en
+BoldDuotone gebruiken gevulde geometrie, zodat het vergroten van de lijndikte niet op dezelfde manier
+op die vormen van toepassing is. Bold kiezen betekent een andere tekening kiezen,
+in plaats van de Linear-versie dikker te maken.
+
+Houd de naam en stijl van het pictogram in de overdracht. Bijvoorbeeld, `shield-check` in
+BoldDuotone identificeert zowel het onderwerp als de behandeling.
+De ontwikkelaar kan die combinatie dan vinden in de pakketdocumentatie.
+
+Een Community-kopie is een momentopname: updates komen er niet automatisch in.
+Ga terug naar het gepubliceerde bestand wanneer je de huidige bibliotheek nodig hebt.
+
+## Kies de integratie voor je applicatie [#pick-the-integration-for-your-application]
+
+Solar biedt frameworkpakketten in plaats van een React-laag te vereisen voor elk
+project. Het juiste startpunt hangt af van waar de interface rendert.
+
+Voor een React-applicatie hebben stijlen hun eigen importpaden:
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+De [React-gids](/docs/v2/packages/react) behandelt gedeelde
+standaardwaarden, kleur, lijnbediening en toegankelijke labels. Er zijn ook aparte
+gidsen voor Vue, Nuxt, Svelte, Solid, Angular en React Native.
+
+Voor een Laravel-view installeer je `solar-icons/blade` via Composer. Blade Icons-
+componenten renderen inline SVG:
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Voor een Rails-view biedt de `solar_icons`-gem een helper:
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+Deze server-gerenderde integraties embedden de tekening in de pagina; je hoeft
+geen JavaScript-pictogramrenderer te introduceren voor die views. Volg de
+[Blade](/docs/v2/packages/blade)- of
+[Rails](/docs/v2/packages/rails)-gids voor installatie,
+grootte en configuratie.
+
+Flutter-applicaties kunnen [`flutter_solar_icons`](/docs/v2/packages/flutter) gebruiken.
+Blazor-applicaties kunnen [`SolarIcons.Blazor`](/docs/v2/packages/blazor) gebruiken.
+Voor gebruik zonder framework biedt het [statische pakket](/docs/v2/packages/static)
+SVG-bestanden en een sprite.
+
+De tekening hoort in al deze integraties tot dezelfde familie. De API's
+volgen hun respectieve ecosystemen: een React-prop, een Rails-helperoptie en een
+Flutter-widgetargument zijn onderling niet uitwisselbaar. Raadpleeg de doelgids in plaats van
+een voorbeeld op gevoel te vertalen.
+
+## Controleer de pasvorm voordat je overneemt [#check-the-fit-before-adopting-it]
+
+Gebruik een kleine inventaris uit je eigen product. Neem navigatie op, een paar acties
+en de domeinspecifieke onderwerpen die je niet kunt vervangen door een generiek symbool.
+Vergelijk ze samen op de groottes die je wilt uitbrengen. Houd zichtbare labels waar
+de betekenis van een symbool dubbelzinnig kan zijn.
+
+Controleer daarna de integratie die je gaat gebruiken. Bevestig de pictogramnaam, de stijl en
+eventuele aanpassing die het ontwerp vereist. Een instelbare lijn is relevant voor de
+lijn-gebaseerde stijlen; duotone introduceert zijn eigen kleur- en opacity-keuzes.
+Die kleine set testen geeft je een concretere basis voor overname dan alleen
+een catalogusaantal.
+
+Solar credits [480 Design](https://www.figma.com/community/file/1166831539721848736)
+voor de originele tekening. Die pictogrammen en correcties behouden CC BY 4.0; nieuwe
+originele toevoegingen en pakketcode gebruiken MIT. Lees de
+[licentiegids](/docs/v2/community/license) wanneer je beslist
+hoe je de bestanden in je project gebruikt en crediteert.
+
+[Verken Solar Icons en vind de onderwerpen voor je interface.](/icons)

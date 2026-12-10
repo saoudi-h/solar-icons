@@ -1,0 +1,173 @@
+---
+title: Zo bouw je een consistent iconsysteem in React met Solar Icons
+description: Gebruik imports per stijl, gedeelde standaardwaarden en toegankelijke SVG-labels om iconen voorspelbaar te houden in een React-interface.
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Een iconsysteem begint af te wijken zodra elk component zijn eigen beslissingen neemt. De ene knop rendert een pictogram van 16px, een andere gebruikt 20px. Een derde kiest een andere stijl omdat de import toevallig uitkwam. Kleuren komen uit een mix van CSS, hardcoded props en overgenomen tekststijlen.
+
+Solar Icons geeft React-applicaties een kleine set grenzen voor die beslissingen: kies de visuele stijl in het importpad, stel gedeelde standaardwaarden in met `SolarProvider`, en overschrijf een afzonderlijk pictogram alleen wanneer het component een andere waarde nodig heeft.
+
+Dit artikel loopt die opzet door met de huidige API van `@solar-icons/react`.
+
+## Installeer het React-pakket [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+Het pakket bevat 1.692 verschillende pictogrammen in zes stijlen. Elke stijl heeft zijn eigen importpad, zodat de import je vertelt welke visuele behandeling het component gebruikt.
+
+## Kies de stijl in het importpad [#choose-the-style-in-the-import-path]
+
+Begin met een import per stijl:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+Dezelfde pictogramnaam bestaat in de andere stijlpaden:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+Deze importconventie houdt de stijlkeuze zichtbaar op de aanroepplek. Ze laat het pakket ook boom-shakeable, stijlspecifieke entrypoints aanbieden.
+
+Wanneer je één pictogram via een smaller modulepad wilt importeren, gebruik je de pictogramnaam in kebab-case:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+Het component behoudt in beide vormen het achtervoegsel `Icon`. De stijl staat in het pad, niet in de componentnaam.
+
+## Stel applicatiebrede standaardwaarden één keer in [#set-application-wide-defaults-once]
+
+Zodra de applicatie haar standaard visuele taal heeft gekozen, stel je de gangbare waarden in op de grens van het iconsysteem:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` schrijft CSS custom properties naar een wrapper met `display: contents`. Pictogrammen daaronder lezen die waarden via de normale CSS-cascade. De provider bepaalt kleur, grootte, lijndikte en de secondaire kleur en opacity die duotone-stijlen gebruiken.
+
+De provider stelt standaardwaarden in. Een expliciete prop op een pictogram heeft voorrang:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+Het eerste pictogram leest de providerwaarden. Het tweede pictogram gebruikt zijn eigen kleur en grootte zonder de standaardwaarden voor de rest van de boom te veranderen.
+
+## Kies een lijnstrategie die bij de stijl past [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons stelt `strokeWidth` beschikbaar voor de stijlen die instelbare lijnen gebruiken:
+
+| Stijlen                            | Lijndikte                            | Duotone-bediening                                                   |
+| --------------------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, met een standaard van `1.5` | `LineDuotone` accepteert ook `secondaryColor` en `secondaryOpacity` |
+| `Bold`, `Outline`, `BoldDuotone`  | Gebruik de eigen geometrie van de stijl | `BoldDuotone` accepteert `secondaryColor` en `secondaryOpacity`      |
+
+Dat onderscheid telt wanneer een designsysteem van dichtheid verandert. Een dikkere lineaire pictogram kan een andere lijndikte gebruiken, terwijl overstappen van `Linear` naar `Bold` de geometrie van het bestand verandert in plaats van dezelfde lijninstelling toe te passen.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+Gebruik een provider wanneer de waarde bij de hele interface hoort. Gebruik een prop op het pictogram wanneer de waarde bij één component hoort. Die splitsing maakt uitzonderingen tijdens een designreview makkelijk te vinden.
+
+## Laat CSS-overname voor het component werken [#make-css-inheritance-work-for-the-component]
+
+Solar-pictogrammen gebruiken standaard `currentColor` wanneer er geen kleurprop of providerwaarde bestaat. Daardoor passen ze van nature in tekst, links en bedieningselementen die al een kleur definiëren:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+Een expliciete `size` houdt het pictogram via `1em` verbonden met de omliggende tekstgrootte. Je kunt elke CSS-lengte gebruiken, zoals `"1rem"` of `"20px"`, en een getal wordt een pixelwaarde.
+
+Als één pictogram de waarden van een bovenliggende `SolarProvider` moet negeren, geef je `isolated` door. Het component gebruikt dan `currentColor` voor zijn kleur en hardcoded standaardwaarden van `24px` en `1.5` voor grootte en lijndikte. Gebruik dit als bewuste ontsnapping aan een gedeeld pictogramthema, niet als vervanging voor normale props op componentniveau.
+
+## Regel toegankelijkheid op de juiste laag [#handle-accessibility-at-the-right-layer]
+
+Solar-pictogramcomponenten zijn standaard decoratief. Wanneer je `alt`, `aria-label` en `title` weglaat, voegt het component `aria-hidden="true"` toe aan de SVG.
+
+Dat is het juiste gedrag voor een pictogram in een gelabelde knop:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+Wanneer het pictogram zelf betekenis draagt, geef je het een label:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+De `alt`-prop voegt een `<title>`-element toe in de SVG en voorkomt het decoratieve `aria-hidden`-attribuut. Houd voor interactief gedrag de actie op een semantisch element zoals `button` of `a`; het pictogram moet dat element ondersteunen in plaats van het te vervangen.
+
+## Een kleine set regels schaalt verder dan een grote set uitzonderingen [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+Je houdt een React-iconsysteem voorspelbaar met drie regels:
+
+1. Importeer de visuele stijl uit een stijlspecifiek pad.
+2. Stel gedeelde standaardwaarden voor kleur, grootte en lijndikte in op de applicatiegrens.
+3. Voeg een lokale prop alleen toe wanneer een component een echte reden heeft om af te wijken.
+
+Solar Icons biedt 1.692 pictogrammen in zes stijlen, plus pakketten voor andere frameworks en voor gebruik zonder framework. Dezelfde scheiding tussen stijlkeuze en gedeelde standaardwaarden geeft het team een stabiel startpunt naarmate de interface groeit.
+
+Lees de [React-pakketgids](/docs/v2/packages/react) voor de volledige API, of [blader door de pictogramcatalogus](/icons) om stijlen te vergelijken voordat je een import kiest.

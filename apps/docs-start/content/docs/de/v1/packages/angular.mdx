@@ -1,0 +1,108 @@
+---
+title: 'Angular'
+description: Signalbasierte Komponenten für Solar Icons. Optimiert für Angular 17+ mit nativem Tree-Shaking.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/angular` verwenden, um Solar-Symbole in Angular-17+-Anwendungen einzubinden. Mit Signals und Standalone-Komponenten gebaut.
+
+## Installation [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## Verwendung [#usage]
+
+### Komponenten [#components]
+
+Einzelne Symbolkomponenten importieren:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## Dynamisches Rendering [#dynamic-rendering]
+
+Für die Suche zur Laufzeit oder dynamisches Austauschen von Namen die Direktive `SolarIcon` verwenden.
+
+### 1. Symbole registrieren [#1-register-icons]
+
+Symbole registrieren, um sie für die dynamische Suche verfügbar zu machen:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. Dynamische Symbole rendern [#2-render-dynamic-icons]
+
+`SolarIcon` importieren und den Namen oder die Komponentenkklasse an `solarIcon` übergeben:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE-Warnungen">
+    Angular warnt möglicherweise, dass die Komponente ungenutzt ist (`NG8113`), wenn Klassen direkt referenziert werden. Das kann sicher ignoriert werden.
+</Callout>
+
+## Inputs und Props [#inputs--props]
+
+Symbolkomponenten unterstützen diese Inputs:
+
+| Input      | Typ                | Standard         | Beschreibung                                        |
+| ---------- | ------------------ | ---------------- | --------------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | Pixel oder CSS-Einheiten (z. B. `32`, `'2rem'`).    |
+| `color`    | `string`           | `'currentColor'` | CSS-Farbwert.                                       |
+| `alt`      | `string`           | `undefined`      | Fügt `<title>` und eine Bezeichnung für Barrierefreiheit hinzu. |
+| `mirrored` | `boolean`          | `false`          | Spiegelt das Symbol horizontal.                     |
+
+Wenn `alt` gesetzt ist, rendert die Komponente ein `<title>`-Tag für Screenreader. Andernfalls gilt standardmäßig `aria-hidden="true"`.
+
+## Attribut-Selektoren [#attribute-selectors]
+
+Dieses Paket zielt auf SVGs mit Attribut-Selektoren (z. B. `solarHeartBold` auf `<svg>`) statt auf eigene Wrapper-Tags.
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+So bleibt der DOM-Baum sauber, direktes CSS-Targeting ist möglich und der Overhead von Wrapper-Elementen entfällt.

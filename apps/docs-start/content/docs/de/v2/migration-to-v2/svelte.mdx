@@ -1,0 +1,128 @@
+---
+title: Svelte-Migration
+description: Aktualisieren Sie @solar-icons/svelte auf v2.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Zuerst den Codemod versuchen
+
+Der [V2-Codemod](/docs/v2/migration-to-v2/codemod) kann gängige Svelte-Importe umschreiben und meldet veraltete Kategorie-Syntax für die manuelle Migration. Führen Sie seine Vorschau aus, bevor Sie die Änderungen für Svelte 5 und die API unten anwenden.
+
+## Anforderungen
+
+v2 erfordert Svelte 5.0+ (Runes). Wenn Sie Svelte 4 verwenden, aktualisieren Sie zuerst Svelte.
+
+## Importpfade
+
+Verzeichnisse in Kebab-Case, `.svelte`-Erweiterung bei Einzel-Symbol-Importen:
+
+**Vorher:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**Nachher (einzelnes Symbol):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**Nachher (Barrel pro Stil):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**Nachher (oberste Ebene):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## Komponentennamen
+
+Alle Komponenten verwenden jetzt ein `Icon`-Suffix (z. B. `HomeIcon`, `HeartBoldIcon`). Importe aus dem Barrel pro Stil (`@solar-icons/svelte/bold`) verwenden den kurzen Namen (`HomeIcon`), Importe auf oberster Ebene verwenden den disambiguierten Namen (`HomeBoldIcon`).
+
+Einzeldatei-Importe verwenden den Standard-Export (Svelte-Konvention). Ersetzen Sie PascalCase durch Kebab-Case: `@solar-icons/svelte/bold/home` (die `.svelte`-Erweiterung wird automatisch aufgelöst).
+
+## Kategorie-Importe entfernt
+
+**Vorher:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**Nachher:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## Veraltet: Prop `mirrored` entfernt
+
+v2 entfernt die Prop `mirrored`. Verwenden Sie stattdessen CSS `transform: scaleX(-1)`.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Red</button>
+```
+
+Muss innerhalb eines `<SolarProvider>` aufgerufen werden. Behalten Sie `solar` als einzelnes Objekt; das Lesen von `solar.color` ist reaktiv. Das Destrukturieren macht eine Momentaufnahme des Werts und verliert die Reaktivität.
+
+## Dynamische Importe
+
+Zur Laufzeit umschaltbare Symbole über `@solar-icons/svelte/dynamic`. Verwenden Sie dies nur, wenn Sie Stile zur Laufzeit tauschen. Für die meisten Anwendungen ist der Pfad pro Stil in den vorherigen Zeilen die richtige Wahl.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+Die dynamische Komponente bündelt alle sechs Stile. Ob Sie einen oder sechs rendern, das Bundle ist dasselbe.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Provider-Props sind `$bindable()` für bidirektionale Bindung.
+
+## Kaskade der CSS-Variablen
+
+`SolarProvider` setzt CSS-Benutzerdefinierte Eigenschaften an einem umschließenden `<div style="display: contents">`. Symbole lesen diese Werte über `var()`-Rückfallwerte. Sie können jeden Wert an einem übergeordneten Element überschreiben:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## Duotone und Strichstärke
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

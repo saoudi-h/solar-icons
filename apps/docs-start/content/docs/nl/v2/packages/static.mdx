@@ -1,0 +1,214 @@
+---
+title: Static
+description: Statische SVG-bestanden, SVG-sprites en Node.js-hulpprogramma's voor het gebruik van Solar Icons zonder een JavaScript-framework.
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/static
+```
+
+**Wat je kunt bereiken:**
+
+- Ruwe SVG's of een SVG-sprite rechtstreeks in je HTML insluiten
+- SVG-tekenreeksen importeren in Node.js-applicaties en bij server-side rendering
+- Statische websites en apps bouwen zonder afhankelijkheden van een JavaScript-framework
+
+Dit pakket bevat de volgende implementaties van Solar Icons:
+
+- Individuele SVG-bestanden
+- Een SVG-sprite
+- Een JavaScript-bibliotheek die SVG-tekenreeksen exporteert
+- JSON-metagegevens
+
+## SVG-sprite [#svg-sprite]
+
+Het pakket bevat een kant-en-klare sprite met alle iconen. Symbolen heten `{kebab-name}-{style}` (bijv. `heart-bold`). De sprite is een extern symboolbestand: sluit je hem inline in de pagina in, dan verwijs je met `<use>` naar de symbolen.
+
+#### Basisgebruik van de sprite: [#basic-sprite-usage]
+
+```html
+<!-- Sluit de sprite ergens op de pagina inline in en verwijs daarna naar de symbolen -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script>
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### Een CDN gebruiken [#using-a-cdn]
+
+Omdat `@solar-icons/static` op npm wordt gepubliceerd, kun je individuele SVG's of de sprite rechtstreeks laden vanaf een CDN zoals jsDelivr of unpkg:
+
+```html
+<!-- Laad een individuele SVG in een <img> -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- Laad een individuele SVG in een <figure> -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Solar-harticoon</figcaption>
+</figure>
+```
+
+Een `<img>` kan niet naar een symbool in een externe sprite navigeren. Gebruik voor symbolen het inline `<svg><use>`-patroon hierboven.
+
+#### Inline plaatsen met een CSS-helperklasse [#inline-with-css-helper-class]
+
+Als je dat liever hebt, kun je je basis-SVG-eigenschappen in CSS vastleggen. In tegenstelling tot standaard SVG-eigenschappen vertrouwen Solar Icons op specifieke CSS-variabelen om hun rendering te sturen, vooral bij duotone-stijlen.
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* Standaardvariabelen */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* Voor Linear, Broken en LineDuotone */
+        --solar-stroke-width: 1.5;
+
+        /* Voor duotone-stijlen */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- Gebruik de CSS-helperklasse samen met de icoonspecifieke klasse -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- Voeg de sprite hier in -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // Met bundlers zoals Vite importeer je de ruwe SVG-tekenreeks
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## SVG-bestand als tekenreeks [#svg-file-as-string]
+
+Om een SVG als tekenreeks te importeren (bijv. voor templating). Werkt in Node.js en in bundlers zoals Vite en Webpack:
+
+```js
+// Import per icoon: de stijl staat in het pad, de export behoudt het stijlachtervoegsel
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// Import op top-level: dezelfde exportnaam
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+De ruwe `.svg`-bestanden zelf kun je niet uit het pakket importeren (alleen de geëxporteerde subpaden worden opgelost). Om een SVG-bestand direct in te sluiten, gebruik je de CDN-URL in een `<img>` zoals hierboven weergegeven.
+
+## Node.js
+
+Je kunt Solar Icons rechtstreeks als SVG-tekenreeksen importeren in Node.js-projecten. `@solar-icons/static` is alleen ESM.
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// Import per icoon voor lichtere resolutie
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    Elke icoon-exportnaam is PascalCase en bevat het stijlachtervoegsel (bijv. `HeartBoldIcon`,
+    `HeartLinearIcon`), ongeacht of je importeert vanaf het top-level of vanaf een
+    stijlsubpad.
+</Callout>
+
+#### Voorbeeld met Node.js [#example-with-nodejs]
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>Dit is een Solar-icoon:</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## Metagegevens en collecties [#metadata--collections]
+
+Als je een icoonkiezer bouwt of een doorzoekbare lijst nodig hebt, kun je de metagegevens-JSON-bestanden importeren.
+
+```ts
+// Volledige metagegevens met tags en categorieën
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// Alleen de lijst met icoonnamen en stijlen
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Nuxt-Modul für Solar Icons. Unterstützt Auto-Import und globale Konfiguration.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/nuxt` verwenden, um Solar-Symbole in Nuxt-3+-Anwendungen einzubinden. Das Modul basiert auf `@solar-icons/vue` und ermöglicht Auto-Import, globale Konfiguration und SSR-Optimierung.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Funktionen [#features]
+
+- **Auto-Import**: Symbole werden als globale Vue-Komponenten mit optionalem Präfix registriert.
+- **Globales Styling**: Standard-Props direkt in `nuxt.config.ts` festlegen.
+- **SSR-Optimierung**: Für serverseitiges Rendering mit Nuxt 3 vorkonfiguriert.
+
+## Konfiguration [#configuration]
+
+Optionen in `nuxt.config.ts` konfigurieren:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Verwendung [#usage]
+
+### Automatisch importierte Komponenten [#auto-imported-components]
+
+Mit aktiviertem Auto-Import Symbole direkt über die präfixierten Namen rendern (Standard: `Solar` + Kategorie + Symbolname):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Manuelle Importe [#manual-imports]
+
+Alternativ manuell über Pfad-Aliase importieren:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Verfügbare Aliase:
+
+- `#solar-icons` - Exportiert Vue-Komponenten.
+- `#solar-icons/lib` - Exportiert Utilities (z. B. `SolarProvider`, `useSolar`).
+- `#solar-icons/category` - Exportiert kategorisierte Symbolsets.
+
+### Composition API [#composition-api]
+
+Standardeinstellungen dynamisch lesen oder aktualisieren:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Symbolkomponenten akzeptieren neben den folgenden Props die üblichen SVG-Attribute:
+
+| Prop       | Typ                                                                             | Standard       | Beschreibung                                     |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | Legt die Farbe des Symbols fest.                 |
+| `size`     | `string \| number`                                                              | `24`           | Legt Breite und Höhe fest.                       |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Legt den Stil des Symbols fest.                  |
+| `mirrored` | `boolean`                                                                       | `false`        | Spiegelt das Symbol horizontal, wenn `true`.     |
+| `alt`      | `string`                                                                        | `undefined`    | Titel für Barrierefreiheit.                      |

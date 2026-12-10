@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons für React, optimiert für minimale Bundle-Größe.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` für Produktions-Builds verwenden, bei denen die Bundle-Größe kritisch ist. Jede Komponente enthält nur einen Symbolstil.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Funktionen [#features]
+
+- **Performance-Fokus**: Jede Stilvariante ist eine eigene Komponente (z. B. `HomeBold`).
+- **Minimale Bundle-Größe**: Tree-Shaking entfernt alle ungenutzten Stile aus dem Build.
+- **Bereit für TypeScript**: Vollständige Typdefinitionen enthalten.
+
+## Verwendung [#usage]
+
+Komponenten über den kombinierten Namen und das Gewicht importieren:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Import über den Stilpfad [#import-by-style-path]
+
+Für sauberere Komponentennamen aus dem stilspezifischen Einstiegspunkt importieren:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Symbolkomponenten akzeptieren neben den folgenden Props alle üblichen HTML-SVG-Attribute:
+
+| Prop       | Typ                | Standard       | Beschreibung                                     |
+| ---------- | ------------------ | -------------- | ------------------------------------------------ |
+| `color`    | `string`           | `currentColor` | Legt die Farbe des Symbols fest.                 |
+| `size`     | `string \| number` | `1em`          | Legt Breite und Höhe fest.                       |
+| `mirrored` | `boolean`          | `false`        | Spiegelt das Symbol horizontal, wenn `true`.     |
+| `alt`      | `string`           | `undefined`    | Titel für Barrierefreiheit.                      |

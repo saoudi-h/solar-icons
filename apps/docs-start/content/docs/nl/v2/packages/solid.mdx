@@ -1,0 +1,173 @@
+---
+title: SolidJS
+description: SolarProvider, useSolar, CSS-variabelen, duotone en lijnbreedte voor Solid 2 (@solar-icons/solid-v2) en Solid 1 (@solar-icons/solid).
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+Vereist `solid-js` en `@solidjs/web` `^2.0.0`, en een Solid 2 JSX-build (`@solidjs/vite-plugin` 3 of `unplugin-solid` 3 met `"jsxImportSource": "@solidjs/web"` in `tsconfig.json`).
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+Vereist `solid-js` `^1.6.0`.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    De `v2` in `@solar-icons/solid-v2` verwijst naar de **hoofdversie van Solid**, niet naar de
+    hoofdversie van Solar Icons. Zowel `@solar-icons/solid-v2` als `@solar-icons/solid` delen
+    dezelfde Solar Icons v2-API: identieke importpaden, componentnamen, props, CSS-variabelen en
+    CSS-klassen.
+</Callout>
+
+## Importpatronen [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per stijl (geen stijlachtervoegsel - stijl in het pad)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Eén icoon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (stijlachtervoegsel in de naam)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per stijl (geen stijlachtervoegsel - stijl in het pad)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Eén icoon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (stijlachtervoegsel in de naam)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## Basisgebruik [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Lijnbreedte [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Gebruikt intern Solid-signalen.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Geeft Solid-`Accessor`s terug. Moet worden aangeroepen binnen een `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Huidig: {color()}</button>
+}
+```
+
+## Icoonprops [#icon-props]
+
+| Prop               | Type               | Beschrijving                      |
+| ------------------ | ------------------ | --------------------------------- |
+| `color`            | `string`           | Kleur van het icoon               |
+| `size`             | `string \| number` | Breedte en hoogte                 |
+| `strokeWidth`      | `string \| number` | Lijnbreedte                       |
+| `secondaryColor`   | `string`           | Accentkleur van de duotone        |
+| `secondaryOpacity` | `number`           | Dekkingsgraad van het duotone-accent |
+| `isolated`         | `boolean`          | Negeert de provider               |
+| `alt`              | `string`           | Toegankelijkheidslabel            |
+
+Alle standaard SVG-attributen worden doorgegeven.
+
+## CSS-variabelen [#css-variables]
+
+Hetzelfde als bij [React](/docs/v2/packages/react#css-variables).
+
+## CSS-klassen [#css-classes]
+
+Elk icoon wordt gerenderd met de klasse `solar` plus `solar-{name}-{style}`. Zie de [React-pagina](/docs/v2/packages/react#css-classes).
+
+## Alleen ESM [#esm-only]
+
+Zowel `@solar-icons/solid-v2` als `@solar-icons/solid` zijn alleen ESM. `require()` werkt niet.
+
+## Solid 2 vs Solid 1 [#solid-2-vs-solid-1]
+
+Solid 1 en Solid 2 verschillen in hun compileruitvoer, runtimes (`solid-js/web` werd `@solidjs/web`), reactiviteitsregels en JSX-typen. Eén build kan beide niet bedienen zonder compromissen bij serverrendering, hydratie en typering, dus bestaan de twee pakketten naast elkaar. `@solar-icons/solid` blijft actief onderhouden voor Solid 1 en is niet deprecated.
+
+| Onderwerp          | `@solar-icons/solid-v2` (Solid 2)                                                    | `@solar-icons/solid` (Solid 1) |
+| ------------------ | ------------------------------------------------------------------------------------ | ------------------------------ |
+| Peer dependency    | `solid-js` en `@solidjs/web`, `^2.0.0`                                               | `solid-js` `^1.6.0`            |
+| JSX-typen          | `JSX` uit `@solidjs/web`                                                             | `JSX` uit `solid-js`           |
+| `class`            | Tekenreeks, array of object (Solid 2-klassewaarden)                                  | Tekenreeks                     |
+| `useSolar`-setters | Gebatcht zoals elke Solid 2-signaalschrijfactie: de DOM wordt bijgewerkt bij de volgende flush | Worden meteen toegepast        |
+| Geen provider      | `useSolar()` geeft de contextfout van Solid                                          | `useSolar()` geeft een fout    |
+
+Zie de [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) en [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) voor volledige metagegevens van de pakketten.

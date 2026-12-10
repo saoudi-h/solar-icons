@@ -1,0 +1,109 @@
+---
+title: Laravel Blade
+description: Solar Icons voor Laravel Blade-views, aangedreven door Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Installatie
+
+Solar Icons Blade gebruikt [Blade Icons](https://github.com/driesvints/blade-icons) onder de motorkap. Raadpleeg de readme van Blade Icons voor extra functies, zoals caching en standaardattributen. Met meer dan 8.000 meegeleverde SVG's raden we je sterk aan om [icooncaching](https://github.com/driesvints/blade-icons#icon-caching) in te schakelen.
+
+## Statische iconen [#static-icons]
+
+Iconen worden geleverd in zes stijlen (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) als zelfsluitende Blade-componenten die compileren naar inline SVG:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Geef klassen en inline-stijlen door, net als bij elke andere Blade-component:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Pas de grootte aan met `width`/`height` en stem de lijnbreedte van Linear-, Broken- en LineDuotone-iconen af met `stroke-width`:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Duotone-stijlen (`bold-duotone`, `line-duotone`) bieden een tweede kleur via CSS-variabelen, die de browser oplost tijdens het renderen:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Dynamische iconen [#dynamic-icons]
+
+Eén component dekt elk icoon en elke stijl. Schakel server-side van stijl of render icoonnamen die uit de database komen:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` is standaard `linear`. Onbekende namen of gewichten falen direct met een exceptie in plaats van stilletjes kapotte uitvoer te renderen.
+
+## PHP-helper [#php-helper]
+
+Blade Icons biedt ook een PHP-helper, handig buiten templates (mailables, notificaties, pakketten):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP-enum [#php-enum]
+
+Elk canoniek icoon is beschikbaar als getypeerd enum-geval, handig met Filament en andere PHP-gestuurde interfaces:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Ruwe SVG-bestanden [#raw-svg-assets]
+
+Publiceer de ruwe SVG's om ze als statische bestanden te gebruiken:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Deze bestanden zijn genormaliseerd voor gebruik in een framework: net als de componenten worden ze geleverd zonder een ingebakken `stroke-width`, zodat een los `<img>`-element rendert met de standaard lijnbreedte van de SVG. Geef de voorkeur aan de componenten, of aan `@solar-icons/static` als je de ruwe artwork met eigen standaardwaarden nodig hebt.
+
+## Configuratie
+
+Publiceer het configuratiebestand om standaardklassen of -attributen in te stellen die op elk icoon worden toegepast:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Meegeleverde SVG's dragen bewust geen `class`-attribuut, zodat een doorgegeven klasse nooit kan worden gedupliceerd. Wil je in één keer alle Solar-iconen targeten, stel dan hier een globale klasse in (bijvoorbeeld `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Een bug gevonden in de PHP-laag? Open die dan in de [blade
+    repository](https://github.com/solar-icons/blade). Voor verzoeken om nieuwe iconen en
+    al het andere gebruik je de [hoofdrepository](https://github.com/saoudi-h/solar-icons), zodat alle
+    feedback op één plek blijft.
+</Callout>

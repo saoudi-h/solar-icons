@@ -1,0 +1,103 @@
+---
+title: React-migratie
+description: Migreer van @solar-icons/react naar v2. Kies standaard het importpad per stijl en het dynamische pad om stijlen tijdens runtime te wisselen.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Het oude `@solar-icons/react` bundelde elk icoon met alle zes stijlen en wisselde via `weight="Bold"`. v2 splitst het pakket in twee importpaden. Kies het pad dat past bij je gebruik.
+
+- **Pad per stijl** (standaard): één stijl per component, tree-shakable op importniveau. Gebruik dit voor het overgrote deel van de gevallen. De meeste apps renderen een icoon in één stijl en wisselen nooit tijdens runtime.
+- **Dynamisch pad**: één component per icoon dat alle zes stijlen bundelt en wisselt via `weight`. Gebruik dit alleen als je stijlen tijdens runtime verwisselt.
+
+## Probeer eerst de codemod [#try-the-codemod-first]
+
+De [V2-codemod](/docs/v2/migration-to-v2/codemod) kan deterministische React-imports migreren in previewmodus en meldt dubbelzinnige gevallen. Voer hem uit met `--react-v1-mode static` voor de aanbevolen uitvoer per stijl, of kies `dynamic` als gewichten tijdens runtime veranderen. Werk deze gids af voor de provider, SSR en gemelde handmatige wijzigingen.
+
+## Importpad [#import-path]
+
+Hetzelfde pakket, andere importpaden.
+
+**Voor (pre-v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**Na (aanbevolen — per stijl):**
+
+```jsx
+// Eén component, één stijl. De lichtste bundel die je kunt krijgen.
+// Voeg het achtervoegsel `Icon` toe aan de componentnaam (API-hernoeming, geldt overal).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**Na (alleen als je stijlen tijdens runtime wisselt — dynamisch):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+De volledige set stijlen is `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`. De dynamische import bundelt alle zes. Of je er vijf rendert of één, de bundel is hetzelfde.
+
+## Componentnamen [#component-naming]
+
+Alle v2-componenten krijgen een `Icon`-achtervoegsel.
+
+- De barrel per stijl (`@solar-icons/react/bold`) exporteert `HeartIcon`.
+- De toplaag-barrel (`@solar-icons/react`) exporteert `HeartBoldIcon` (ondubbelzinnig gemaakt).
+- De dynamische barrel (`@solar-icons/react/dynamic`) exporteert `HeartIcon`.
+
+## Standaard namespace-export verwijderd [#default-namespace-export-removed]
+
+```jsx
+// Voor — trekt alle 7.000+ iconen in de bundel
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+Dit bestaat niet meer. Importeer iconen individueel per stijl.
+
+## Categorie-imports verwijderd [#category-imports-removed]
+
+```jsx
+// Voor — importeert de hele categorie arrows en verslaat tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**Na (aanbevolen — per stijl):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**Na (alleen voor wisselen tijdens runtime — dynamisch):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## SSR-subpad verwijderd [#ssr-subpath-removed]
+
+```jsx
+// Voor
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 schrapt het subpad `/ssr`. Alle iconen renderen standaard op de server.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## Nieuwe functies [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity` en `strokeWidth` maken nu deel uit van elk webframeworkpakket. Zie de [React-pakketpagina](/docs/v2/packages/react) voor de volledige API.

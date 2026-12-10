@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons voor Ruby on Rails-views via de solar_icon-helper.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Vereist Ruby 3.1+ en Rails 7+. De railtie neemt de helper op in elk view- en mailer-template, zodat je geen initializer nodig hebt.
+
+## Gebruik [#usage]
+
+De helper neemt de SVG op zonder netwerk en zonder JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Opties:
+
+- `weight:` een van `linear` (standaard), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` stelt `width` en `height` samen in
+- `stroke_width:` overschrijft de lijndikte bij iconen in Linear, Broken en Line Duotone
+- `secondary_color:` en `secondary_opacity:` (0 tot 1) geven stijl aan de accentlaag van de twee duotone-stijlen
+- `alt:` rendert een toegankelijke `<title>` en verwijdert de standaard `aria-hidden`
+- elk extra keyword wordt een SVG-attribuut (`style:`, `class:`, ...); `class:` wordt samengevoegd met de geconfigureerde standaardwaarden
+
+Onbekende namen of gewichten resulteren in een exception in plaats van kapotte uitvoer te renderen.
+
+## Zoekconstanten [#lookup-constants]
+
+Gegenereerde constanten houden de catalogus en de zes gewichten vindbaar in editors en tikfouten komen naar boven als `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` accepteert de constanten overal waar het naam- of gewichtstrings accepteert. Icoonconstanten worden automatisch geladen, zodat apps die alleen strings doorgeven ze nooit laden; gebruik `SolarIcons.icon_names(style)` voor enumeratie tijdens runtime.
+
+## Configuratie
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Zie [`solar_icons`](https://rubygems.org/gems/solar_icons) voor de releasegeschiedenis.

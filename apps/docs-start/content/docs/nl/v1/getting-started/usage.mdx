@@ -1,0 +1,98 @@
+---
+title: Basisgebruik
+description: Importeer en gebruik Solar Icons in React.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Standaardpakket (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+De componenten van het standaardpakket bevatten alle zes stijlen. Wissel van stijl met de `weight`-prop.
+
+### Importeren en gebruiken [#import-and-use]
+
+Importeer een icoon direct:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Stijl (`weight`) [#style-weight]
+
+De `weight`-prop wijzigt de stijl. Mogelijke waarden zijn `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone` en `Broken` (standaard: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+Standaardcomponenten accepteren de volgende props, naast de gebruikelijke HTML SVG-attributen:
+
+| Prop       | Type               | Standaard         | Beschrijving                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Stelt de kleur van het icoon in.              |
+| `size`     | `string \| number` | `1em`          | Stelt de breedte en hoogte in.           |
+| `weight`   | `IconWeight`       | `Linear`       | Stelt de stijl van het icoon in.                |
+| `mirrored` | `boolean`          | `false`        | Spiegelt het icoon horizontaal als `true`. |
+| `alt`      | `string`           | `undefined`    | Toegankelijkheidslabel.                    |
+
+---
+
+## Prestatiepakket (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+De componenten van het prestatiepakket bevatten slechts één stijl.
+
+### Importeren en gebruiken [#import-and-use-1]
+
+Importeer stijlspecifieke iconen. De componentnaam combineert de icoonnaam en de stijl (bijvoorbeeld `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Je kunt ook importeren vanaf stijlspecifieke entrypoints om de basisicoonnamen te behouden:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+Deze componenten accepteren een beperktere set props:
+
+| Prop       | Type               | Standaard         | Beschrijving                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Stelt de kleur van het icoon in.              |
+| `size`     | `string \| number` | `1em`          | Stelt de breedte en hoogte in.           |
+| `mirrored` | `boolean`          | `false`        | Spiegelt het icoon horizontaal als `true`. |
+| `alt`      | `string`           | `undefined`    | Toegankelijkheidslabel.                    |

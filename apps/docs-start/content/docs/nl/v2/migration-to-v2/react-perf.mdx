@@ -1,0 +1,75 @@
+---
+title: React-Perf-migratie
+description: Migreer van @solar-icons/react-perf naar @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` was het prestatiepakket van vóór v2: één stijl per component, tree-shakable, geen dynamisch wisselen, geen provider. In v2 wordt dit model de standaard. Deïnstalleer `react-perf` en installeer `react`.
+
+## Probeer eerst de codemod [#try-the-codemod-first]
+
+De [V2-codemod](/docs/v2/migration-to-v2/codemod) kan de gangbare React-Perf-importpatronen omzetten naar imports voor `@solar-icons/react` v2. Bekijk de diagnostiek voordat je `@solar-icons/react-perf` verwijdert; ongebruikelijke categorie- en namespacepatronen vereisen nog steeds een handmatige beslissing.
+
+## Pakket [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Componentnamen [#component-naming]
+
+Voeg het achtervoegsel `Icon` toe. Het stijlachtervoegsel hangt af van het importpad.
+
+**Voor (toplaag, stijlachtervoegsel in de naam):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Na:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Voor (per stijl, geen stijlachtervoegsel in de naam):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Na:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Importpaden [#import-paths]
+
+Stijlmapen gebruiken kebab-case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` verwijderd [#mirrored-removed]
+
+```jsx
+// Voor
+<ArrowRight mirrored />
+
+// Na
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Standaardwaarde van `size` gewijzigd [#size-default-changed]
+
+De standaard was `1em` en is nu `24px`. Expliciete groottes werken zoals voorheen.
+
+## Nieuwe functies [#new-features]
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` voor duotone en `strokeWidth` zijn nu beschikbaar. Zie de [React-pakketpagina](/docs/v2/packages/react).

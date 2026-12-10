@@ -171,4 +171,52 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Cerita, panduan, dan catatan produk Solar Icons.',
         },
     },
+    de: {
+        home: {
+            title: 'Solar Icons: SVG-Symbole für Apps und Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.de)} Open-Source-SVG-Symbole in ${styles} Stilen für Apps und Figma-Designs.`,
+        },
+        icons: {
+            title: 'SVG-Symbole entdecken',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.de)} SVG-Symbole in ${styles} Stilen durchsuchen, filtern und kopieren – für Apps und Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Solar-Icons-Blog',
+            description:
+                'Technische Notizen, Anleitungen und Neuigkeiten zu Solar Icons für Web, Mobile, Server-Frameworks, Figma und KI-Coding-Tools.',
+        },
+        notFound: {
+            title: 'Seite nicht gefunden',
+            description: 'Diese Seite existiert nicht.',
+        },
+        rss: {
+            title: 'Solar-Icons-Blog',
+            description: 'Geschichten, Anleitungen und Produktnotizen von Solar Icons.',
+        },
+    },
+    nl: {
+        home: {
+            title: 'Solar Icons: SVG-iconen voor je apps en Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.nl)} opensource SVG-iconen in ${styles} stijlen voor je apps en Figma-ontwerpen.`,
+        },
+        icons: {
+            title: 'SVG-iconen verkennen',
+            description: `Blader, filter en kopieer ${catalogStats.iconCount.toLocaleString(numberLocales.nl)} SVG-iconen in ${styles} stijlen voor je apps en Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Solar Icons-blog',
+            description:
+                'Technische notities, gidsen en releases van Solar Icons voor web, mobiel, serverframeworks, Figma en AI-codingtools.',
+        },
+        notFound: {
+            title: 'Pagina niet gevonden',
+            description: 'Deze pagina bestaat niet.',
+        },
+        rss: {
+            title: 'Solar Icons-blog',
+            description: 'Verhalen, gidsen en productnotities van Solar Icons.',
+        },
+    },
 }

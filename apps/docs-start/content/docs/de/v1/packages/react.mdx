@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons für React. Unterstützt dynamische Stile und globale Konfiguration.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react` für Standard-React-Anwendungen verwenden. Das Paket unterstützt dynamische Stile, einen globalen Konfigurationskontext sowie client- und serverseitiges Rendering.
+
+```package-install
+@solar-icons/react
+```
+
+## Funktionen [#features]
+
+- **Dynamische Stile**: Den Stil zur Laufzeit über die Prop `weight` ändern.
+- **Globales Styling**: Standardstile über `SolarProvider` festlegen.
+- **Tree-shakeable**: Nur die importierten Symbole landen im Bundle.
+- **Bereit für RSC und SSR**: Funktioniert mit Server-Side Rendering (SSR) und Server Components.
+
+## Verwendung [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+Symbolkomponenten akzeptieren neben den folgenden Props alle üblichen HTML-SVG-Attribute:
+
+| Prop       | Typ                                                                             | Standard       | Beschreibung                                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | Legt die Farbe des Symbols fest. Wird vom Provider übernommen. |
+| `size`     | `string \| number`                                                              | `1em`          | Legt Breite und Höhe fest. Wird vom Provider übernommen.       |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Legt den Stil des Symbols fest. Wird vom Provider übernommen.  |
+| `mirrored` | `boolean`                                                                       | `false`        | Spiegelt das Symbol horizontal, wenn `true`.                   |
+| `alt`      | `string`                                                                        | `undefined`    | Titel für Barrierefreiheit.                                    |
+
+---
+
+## Kategorie-Importe [#category-imports]
+
+Alle Symbole einer Kategorie als ein einzelnes Objekt importieren:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

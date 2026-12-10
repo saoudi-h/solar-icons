@@ -1,0 +1,129 @@
+---
+title: Vue-Migration
+description: Migrieren Sie von @solar-icons/vue zu v2. Wählen Sie standardmäßig den Importpfad pro Stil, den dynamischen Pfad zum Wechseln des Stils zur Laufzeit.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 teilt das Paket in zwei Importpfade. Wählen Sie den, der zu Ihrer Verwendung passt.
+
+- **Pfad pro Stil** (Standard): ein Stil pro Komponente, auf Importebene tree-shakable. Verwenden Sie dies in den meisten Anwendungen.
+- **Dynamischer Pfad**: eine einzelne Komponente, die alle sechs Stile bündelt und über `weight` wechselt. Verwenden Sie ihn nur, wenn Sie Stile zur Laufzeit tauschen.
+
+## Zuerst den Codemod versuchen
+
+Der [V2-Codemod](/docs/v2/migration-to-v2/codemod) kann deterministische Vue-Importe und -Templates im Vorschau-Modus migrieren. Verwenden Sie `--vue-v1-mode static` für die empfohlene Ausgabe pro Stil oder `dynamic`, wenn sich der Stil einer Komponente zur Laufzeit ändert. Lösen Sie Provider- und gemeldete manuelle Änderungen mit dieser Anleitung.
+
+## Importpfade
+
+Stilverzeichnisse in Kebab-Case.
+
+**Vorher (vor v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Nachher (empfohlen — pro Stil):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Nachher (nur zum Wechseln zur Laufzeit — dynamisch):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+Das Barrel auf oberster Ebene exportiert disambiguierte Namen:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Komponentennamen
+
+Wenn der Stil im Importpfad steht, verliert der Name das Stil-Suffix und erhält ein `Icon`-Suffix (`Home` → `HomeIcon`). Siehe die [React-Migration](/docs/v2/migration-to-v2/react#component-naming) für die vollständigen Namensregeln. Separate Symbolnamen wurden in v2 ebenfalls umbenannt. Siehe die Seite [Symbolumbenennungen](/docs/v2/migration-to-v2/icon-renames).
+
+## Kategorie-Importe entfernt
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Nachher (empfohlen — pro Stil):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Nachher (nur zum Wechseln zur Laufzeit — dynamisch):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## Prop `weight` entfernt
+
+Das Vor-v2-Einzelpaket bündelte sechs Stile pro Komponente und wechselte über `weight`. v2 entfernt `weight` aus dem Pfad pro Stil. Der dynamische Pfad behält es.
+
+**Vorher:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Nachher (empfohlen — pro Stil, ohne `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Nachher (nur zum Wechseln zur Laufzeit — dynamisch, behält `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## Prop `mirrored` entfernt
+
+Verwenden Sie stattdessen CSS `scaleX(-1)`.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue-Template-Props verwenden Kebab-Case: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone und Strichstärke
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

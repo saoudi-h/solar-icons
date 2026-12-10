@@ -1,0 +1,31 @@
+---
+title: CLI
+description: Die Command-Line-Schnittstelle von Solar Icons zum Suchen, Prüfen und Exportieren von Symbolen im Terminal.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## Suchen [#search]
+
+Die CLI durchsucht den gepflegten Katalog offline und nutzt `@solar-icons/static` als maßgebliche Quelle:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## Prüfen und exportieren [#inspect-and-export]
+
+Listen Sie Stile, Kategorien und Metadaten auf und exportieren Sie genau die SVG-Inhalte, die Ihre Erstellung benötigt. Für die programmatische Nutzung übergeben Sie `--json`:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+Die vollständige Befehlsreferenz finden Sie unter [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli).
+

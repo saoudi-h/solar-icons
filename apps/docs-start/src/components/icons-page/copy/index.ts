@@ -26,6 +26,8 @@ const loaders: Record<Locale, () => Promise<{ default: IconsCopy }>> = {
     'pt-br': () => import('./pt-br'),
     it: () => import('./it'),
     id: () => import('./id'),
+    de: () => import('./de'),
+    nl: () => import('./nl'),
 }
 
 const pending = new Map<Locale, Promise<IconsCopy>>()

@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, CSS-Variablen, Duotone und Strichstärke für React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Importmuster [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Grundlegende Verwendung [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Die Stile BoldDuotone und LineDuotone rendern einen sekundären Akzentpfad. Steuern Sie ihn mit `secondaryColor` und `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Strichstärke [#stroke-width]
+
+Symbole in Linear, Broken und LineDuotone akzeptieren `strokeWidth`. Der Standardwert ist `1,5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Umschließen Sie Ihre App mit `SolarProvider`, um Standards festzulegen. Symbole erben sie über die CSS-Kaskade, ohne erneut gerendert zu werden.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Der Provider setzt benutzerdefinierte CSS-Eigenschaften auf einem `<div>` mit `display: contents`. Eine Wertänderung aktualisiert nur die Hülle. Symbole werden nicht erneut gerendert.
+
+### Provider-Props [#provider-props]
+
+| Prop               | CSS-Variable                | Rückfallwert   |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Der Provider setzt keine Standards. Symbole fallen über CSS auf diese Werte zurück, wenn kein Provider und keine Prop angegeben ist.
+
+## useSolar
+
+Greifen Sie aus jeder Nachfahren-Komponente auf Provider-Werte zu und ändern Sie sie. Muss innerhalb eines `<SolarProvider>` aufgerufen werden.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Aktuell: {color}</button>
+}
+```
+
+## Symbol-Props [#icon-props]
+
+Jedes Symbol akzeptiert diese Props sowie die Standard-SVG-Attribute (`ref`, `className`, `style`, usw.).
+
+| Prop               | Typ                | Beschreibung                                                |
+| ------------------ | ------------------ | ----------------------------------------------------------- |
+| `color`            | `string`           | Symbolfarbe. Überschreibt den Provider.                     |
+| `size`             | `string \| number` | Breite und Höhe. Zahlen werden zu `{n}px`.                  |
+| `strokeWidth`      | `string \| number` | Strichstärke für Linear/Broken/LineDuotone.                  |
+| `secondaryColor`   | `string`           | Duotone-Akzentfarbe.                                         |
+| `secondaryOpacity` | `number`           | Duotone-Akzentdeckkraft (0–1).                               |
+| `isolated`         | `boolean`          | Ignoriert den Provider. Verwendet `24px`, `currentColor` und `1.5`. |
+| `alt`              | `string`           | Barrierefreiheitsbezeichnung. Rendert `<title>` im SVG.      |
+
+## Dynamische Symbole [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+Die Prop `weight` akzeptiert `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## CSS-Variablen [#css-variables]
+
+Symbole lösen ihre Gestaltung über benutzerdefinierte CSS-Eigenschaften auf.
+
+| Variable                    | Rolle                                       |
+| --------------------------- | ------------------------------------------- |
+| `--solar-color`             | Füll- und Strichfarbe                       |
+| `--solar-size`              | Breite und Höhe                             |
+| `--solar-stroke-width`      | Strichstärke für Linear/Broken/LineDuotone  |
+| `--solar-secondary-color`   | Sekundärfarbe für Duotone-Stile             |
+| `--solar-secondary-opacity` | Sekundärdeckkraft für Duotone-Stile         |
+
+## CSS-Klassen [#css-classes]
+
+Jedes Symbol wird mit zwei Klassen gerendert:
+
+| Klasse                 | Beschreibung                                                        |
+| ---------------------- | ------------------------------------------------------------------- |
+| `solar`                | Auf jedem Symbol vorhanden. Für globale Gestaltung verwenden.      |
+| `solar-{name}-{style}` | Spezifisch für Symbol und Stil (z. B. `solar-heart-bold`).         |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Nur ESM [#esm-only]
+
+`@solar-icons/react` ist nur ESM. `require()` funktioniert nicht. Verwenden Sie die Syntax `import` oder `await import()`. Alle V2-Pakete folgen dieser Konvention.

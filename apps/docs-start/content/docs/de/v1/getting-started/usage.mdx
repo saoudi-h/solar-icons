@@ -1,0 +1,98 @@
+---
+title: Grundlegende Verwendung
+description: Solar Icons in React importieren und verwenden.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Standardpaket (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+Komponenten des Standardpakets enthalten alle sechs Stile. Den Stil über die Prop `weight` wechseln.
+
+### Importieren und verwenden [#import-and-use]
+
+Ein Symbol direkt importieren:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Stil (`weight`) [#style-weight]
+
+Die Prop `weight` ändert den Stil. Mögliche Werte: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone` und `Broken` (Standard: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+Standardkomponenten akzeptieren neben den üblichen HTML-SVG-Eigenschaften die folgenden Props:
+
+| Prop       | Typ                | Standard       | Beschreibung                                     |
+| ---------- | ------------------ | -------------- | ------------------------------------------------ |
+| `color`    | `string`           | `currentColor` | Legt die Farbe des Symbols fest.                 |
+| `size`     | `string \| number` | `1em`          | Legt Breite und Höhe fest.                       |
+| `weight`   | `IconWeight`       | `Linear`       | Legt den Stil des Symbols fest.                  |
+| `mirrored` | `boolean`          | `false`        | Spiegelt das Symbol horizontal, wenn `true`.     |
+| `alt`      | `string`           | `undefined`    | Bezeichnung für Barrierefreiheit.                |
+
+---
+
+## Performance-Paket (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+Komponenten des Performance-Pakets enthalten nur einen Stil.
+
+### Importieren und verwenden [#import-and-use-1]
+
+Stilspezifische Symbole importieren. Der Komponentenname kombiniert Symbolname und Stil (z. B. `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Alternativ aus stilspezifischen Einstiegspunkten importieren, um die Basis-Symbolnamen zu verwenden:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+Diese Komponenten akzeptieren eine einfachere Auswahl von Props:
+
+| Prop       | Typ                | Standard       | Beschreibung                                     |
+| ---------- | ------------------ | -------------- | ------------------------------------------------ |
+| `color`    | `string`           | `currentColor` | Legt die Farbe des Symbols fest.                 |
+| `size`     | `string \| number` | `1em`          | Legt Breite und Höhe fest.                       |
+| `mirrored` | `boolean`          | `false`        | Spiegelt das Symbol horizontal, wenn `true`.     |
+| `alt`      | `string`           | `undefined`    | Bezeichnung für Barrierefreiheit.                |

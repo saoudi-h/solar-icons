@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, CSS-variabelen, duotone en lijnbreedte voor React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Importpatronen [#import-patterns]
+
+```jsx
+// Per stijl (geen stijlachtervoegsel in de naam - stijl in het pad)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Eén icoon (lichter op de dev-server — voorkomt dat ~8.000 modules worden geladen)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (stijlachtervoegsel in de naam - het pad geeft geen stijl aan)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamisch (tijdens runtime van stijl wisselen)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Basisgebruik [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+De stijlen BoldDuotone en LineDuotone renderen een secundair accentpad. Stuur dat aan met `secondaryColor` en `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Lijnbreedte [#stroke-width]
+
+De iconen Linear, Broken en LineDuotone accepteren `strokeWidth`. De standaardwaarde is `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Wikkel je app in `SolarProvider` om standaardwaarden in te stellen. Iconen erven die via de CSS-cascade, zonder opnieuw te renderen.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+De provider zet CSS-custom properties op een `<div>` met `display: contents`. Als je een waarde wijzigt, wordt alleen de wrapper bijgewerkt. Iconen worden niet opnieuw gerenderd.
+
+### Providerprops [#provider-props]
+
+| Prop               | CSS-variabele               | Terugvalwaarde |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+De provider stelt geen standaardwaarden in. Iconen vallen via CSS terug op deze waarden als er geen provider of prop is opgegeven.
+
+## useSolar
+
+Lees en wijzig de providerwaarden vanuit elke onderliggende component. Moet worden aangeroepen binnen een `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Huidig: {color}</button>
+}
+```
+
+## Icoonprops [#icon-props]
+
+Elk icoon accepteert deze props, plus de standaard SVG-attributen (`ref`, `className`, `style`, enz.).
+
+| Prop               | Type               | Beschrijving                                              |
+| ------------------ | ------------------ | --------------------------------------------------------- |
+| `color`            | `string`           | Kleur van het icoon. Heeft voorrang op de provider.       |
+| `size`             | `string \| number` | Breedte en hoogte. Getallen worden `{n}px`.               |
+| `strokeWidth`      | `string \| number` | Lijnbreedte voor Linear/Broken/LineDuotone.               |
+| `secondaryColor`   | `string`           | Accentkleur van de duotone.                               |
+| `secondaryOpacity` | `number`           | Dekkingsgraad van het duotone-accent (0–1).               |
+| `isolated`         | `boolean`          | Negeert de provider. Gebruikt `24px`, `currentColor`, `1.5`. |
+| `alt`              | `string`           | Toegankelijkheidslabel. Rendert een `<title>` in de SVG.  |
+
+## Dynamische iconen [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+De prop `weight` accepteert `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## CSS-variabelen [#css-variables]
+
+Iconen bepalen hun stijl via CSS-custom properties.
+
+| Variabele                   | Rol                                           |
+| --------------------------- | --------------------------------------------- |
+| `--solar-color`             | Vulkleur en lijnkleur                         |
+| `--solar-size`              | Breedte en hoogte                             |
+| `--solar-stroke-width`      | Lijnbreedte voor Linear/Broken/LineDuotone    |
+| `--solar-secondary-color`   | Secundaire kleur voor duotone-stijlen         |
+| `--solar-secondary-opacity` | Secundaire dekkingsgraad voor duotone-stijlen |
+
+## CSS-klassen [#css-classes]
+
+Elk icoon wordt gerenderd met twee klassen:
+
+| Klasse                 | Beschrijving                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | Aanwezig op elk icoon. Gebruik dit voor globale stijl.           |
+| `solar-{name}-{style}` | Specifiek voor het icoon en de stijl (bijvoorbeeld `solar-heart-bold`). |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Alleen ESM [#esm-only]
+
+`@solar-icons/react` is alleen ESM. `require()` werkt niet. Gebruik de `import`-syntaxis of `await import()`. Alle V2-pakketten volgen deze conventie.

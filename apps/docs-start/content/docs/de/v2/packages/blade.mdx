@@ -1,0 +1,110 @@
+---
+title: Laravel Blade
+description: Solar Icons für Laravel-Blade-Ansichten, bereitgestellt von Blade Icons.
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## Installation
+
+Solar Icons Blade nutzt [Blade Icons](https://github.com/driesvints/blade-icons) unter der Haube. Weitere Informationen, etwa zu Caching und Standardattributen, finden Sie in der Blade-Icons-README. Mit über 8.000 ausgelieferten SVGs empfehlen wir dringend, das [Icon-Caching](https://github.com/driesvints/blade-icons#icon-caching) zu aktivieren.
+
+## Statische Symbole [#static-icons]
+
+Symbole werden in sechs Stilen (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) als selbstschließende Blade-Komponenten ausgeliefert, die zu Inline-SVG kompilieren:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+Übergeben Sie Klassen und Inline-Styles wie bei jeder anderen Blade-Komponente:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+Dimensionieren Sie Symbole mit `width`/`height` und stimmen Sie Strichsymbole mit `stroke-width` ab:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+Duotone-Stile (`bold-duotone`, `line-duotone`) stellen eine zweite Farbe über CSS-Variablen bereit, die der Browser zur Renderzeit auflöst:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## Dynamische Symbole [#dynamic-icons]
+
+Eine Komponente deckt jedes Symbol und jeden Stil ab. Wechseln Sie Stile serverseitig oder rendern Sie Symbolnamen aus der Datenbank:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` fällt standardmäßig auf `linear` zurück. Unbekannte Namen oder Gewichte führen sofort zu einer Ausnahme, statt still fehlerhafte Ausgaben zu rendern.
+
+## PHP-Hilfsfunktion [#php-helper]
+
+Blade Icons stellt außerdem eine PHP-seitige Hilfsfunktion bereit, nützlich außerhalb von Vorlagen (Mailables, Benachrichtigungen, Pakete):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP-Enum [#php-enum]
+
+Jedes kanonische Symbol ist als typisierter Enum-Fall verfügbar, nützlich mit Filament und anderen PHP-getriebenen Oberflächen:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## Rohe SVG-Assets [#raw-svg-assets]
+
+Veröffentlichen Sie die rohen SVGs, um sie als statische Assets zu verwenden:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+Diese Dateien sind für die Framework-Nutzung normalisiert: Wie die Komponenten werden sie ohne fest eingebettete `stroke-width` ausgeliefert, sodass ein eigenständiges `<img>` mit der Standard-Strichstärke des SVG rendert. Ziehen Sie die Komponenten vor, oder `@solar-icons/static`, wenn Sie die rohen Grafiken mit ihren eigenen Standards benötigen.
+
+## Konfiguration
+
+Veröffentlichen Sie die Konfigurationsdatei, um Standardklassen oder -attribute festzulegen, die auf jedes Symbol angewendet werden:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    Ausgelieferte SVGs tragen absichtlich kein `class`-Attribut, sodass eine übergebene Klasse dieses niemals duplizieren kann. Um alle Solar-Symbole auf einmal anzusprechen, setzen Sie hier eine globale Klasse (z. B. `'class' => 'solar'`).
+</Callout>
+
+<Callout type="info">
+    Einen Fehler in der PHP-Schicht gefunden? Öffnen Sie ihn im [Blade-
+    Repository](https://github.com/solar-icons/blade). Für neue Symbolwünsche und alles andere
+    verwenden Sie das [Hauptrepository](https://github.com/saoudi-h/solar-icons), damit alle Rückmeldungen an einem
+    Ort bleiben.
+</Callout>
+

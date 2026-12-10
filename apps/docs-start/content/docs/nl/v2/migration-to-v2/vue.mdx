@@ -1,0 +1,129 @@
+---
+title: Vue-migratie
+description: Migreer van @solar-icons/vue naar v2. Kies standaard het importpad per stijl en het dynamische pad om stijlen tijdens runtime te wisselen.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 splitst het pakket in twee importpaden. Kies het pad dat past bij je gebruik.
+
+- **Pad per stijl** (standaard): één stijl per component, tree-shakable op importniveau. Gebruik dit voor de meeste apps.
+- **Dynamisch pad**: één component dat alle zes stijlen bundelt en wisselt via `weight`. Gebruik dit alleen als je stijlen tijdens runtime verwisselt.
+
+## Probeer eerst de codemod [#try-the-codemod-first]
+
+De [V2-codemod](/docs/v2/migration-to-v2/codemod) kan deterministische Vue-imports en -templates migreren in previewmodus. Gebruik `--vue-v1-mode static` voor de aanbevolen uitvoer per stijl, of `dynamic` als een componentstijl tijdens runtime verandert. Los de provider en gemelde handmatige wijzigingen op met deze gids.
+
+## Importpaden [#import-paths]
+
+Stijlmapen in kebab-case.
+
+**Voor (pre-v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Na (aanbevolen — per stijl):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Na (alleen voor wisselen tijdens runtime — dynamisch):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+De toplaag-barrel exporteert ondubbelzinnige namen:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Componentnamen [#component-naming]
+
+Als de stijl in het importpad zit, verliest de naam het stijlachtervoegsel en krijgt hij een `Icon`-achtervoegsel (`Home` → `HomeIcon`). Zie de [React-migratie](/docs/v2/migration-to-v2/react#component-naming) voor de volledige naamgevingsregels. Afzonderlijke icoonnamen zijn in v2 ook hernoemd. Zie de pagina [Icoonhernoemingen](/docs/v2/migration-to-v2/icon-renames).
+
+## Categorie-imports verwijderd [#category-imports-removed]
+
+```js
+// Voor — importeert de hele categorie
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Na (aanbevolen — per stijl):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Na (alleen voor wisselen tijdens runtime — dynamisch):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## Prop `weight` verwijderd [#weight-prop-removed]
+
+Het oude pakket van vóór v2 bundelde zes stijlen per component en wisselde via `weight`. v2 schrapt `weight` uit het pad per stijl. Het dynamische pad behoudt de prop.
+
+**Voor:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Na (aanbevolen — per stijl, geen `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Na (alleen voor wisselen tijdens runtime — dynamisch, behoudt `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## Prop `mirrored` verwijderd [#mirrored-prop-removed]
+
+Gebruik in plaats daarvan CSS `scaleX(-1)`.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Vue-templateprops gebruiken kebab-case: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone en lijnbreedte [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```
