@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: Vue için Solar Icons. Dinamik stilleri ve genel yapılandırmayı destekler.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Vue 3 uygulamalarında `@solar-icons/vue` paketini kullanın. Dinamik stilleri ve genel yapılandırmayı destekler; Vue 3 ve Nuxt ile çalışır.
+
+```package-install
+@solar-icons/vue
+```
+
+## Özellikler [#features]
+
+- **Dinamik ağırlıklar**: Stili çalışma zamanında `weight` propunu kullanarak değiştirin.
+- **Genel stil**: Varsayılan stilleri `SolarProvider` ya da bir eklentiyle ayarlayın.
+- **Tree-shaking desteği**: Pakete yalnızca içe aktardığınız simgeler dahil edilir.
+- **TypeScript hazır**: Tam tip tanımları dahildir.
+
+## Kullanım [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+Simge bileşenleri, bu proplara ek olarak standart SVG özniteliklerini kabul eder:
+
+| Prop       | Tür                                                                             | Varsayılan     | Açıklama                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Simgenin rengini ayarlar. Sağlayıcıdan devralınır. |
+| `size`     | `string \| number`                                                              | `24`           | Genişliği ve yüksekliği ayarlar. Sağlayıcıdan devralınır. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Simge stilini ayarlar. Sağlayıcıdan devralınır.    |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` ise simgeyi yatay olarak çevirir.           |
+| `alt`      | `string`                                                                        | `undefined`    | Erişilebilirlik başlığı.                           |
+
+---
+
+## Gelişmiş kullanım [#advanced-usage]
+
+### `SolarProvider` ile genel yapılandırma [#global-configuration-with-solarprovider]
+
+Varsayılan ayarları uygulamak için bileşenleri `SolarProvider` ile sarın:
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Vue eklentisi [#vue-plugin]
+
+Alternatif olarak varsayılanları Vue eklentisiyle genel olarak yapılandırın:
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API [#composition-api]
+
+Ayarlara `useSolar` kullanarak dinamik olarak erişin ve bunları değiştirin:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Boyutu artır</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### Kategoriye göre içe aktarma [#category-imports]
+
+Kategorilere ayrılmış koleksiyonları tek bir nesne olarak içe aktarın:
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## Nuxt entegrasyonu [#nuxt-integration]
+
+Nuxt 3 projeleri için otomatik içe aktarma desteği sunan özel `@solar-icons/nuxt` paketini kullanın.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

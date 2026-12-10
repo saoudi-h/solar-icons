@@ -1,0 +1,222 @@
+---
+title: Blazor
+description: .NET 8 ve sonraki sürümler için Blazor'da SolarProvider, SolarContext, CSS değişkenleri, duotone ve çizgi kalınlığı.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Ad alanını `_Imports.razor` dosyasına ekleyin:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## İçe aktarma kalıpları [#import-patterns]
+
+Her ikon, `SolarIcons.Blazor` ad alanında bir bileşendir. Tek bir içe aktarma tüm kataloğu kapsar.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Başka bir ikon kitaplığı aynı adı tanımladığında bileşeni ve enum'u niteleyin:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Temel kullanım [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Her ikonun `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` ve `Outline` biçimleri vardır. Statik bileşenler yalnızca kullandığınız ikonları korur; çünkü .NET kırpması geri kalanını kaldırır.
+
+## Duotone
+
+`BoldDuotone` ve `LineDuotone` stilleri ikincil bir vurgu yolu oluşturur. Bunu `SecondaryColor` ve `SecondaryOpacity` ile denetleyin:
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity`, 0 ile 1 arasında, 0 dahil olmak üzere değerleri kabul eder.
+
+## Çizgi kalınlığı [#stroke-width]
+
+`Linear`, `Broken` ve `LineDuotone` ikonları `StrokeWidth` kabul eder. Varsayılan değer `1.5`'tir.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Varsayılanları ayarlamak için uygulamanızın bir bölümünü `SolarProvider` ile sarın. İkonlar bu değerleri CSS kaskadı üzerinden devralır.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+Sağlayıcı, CSS özel özelliklerini `display: contents` değerine sahip bir `<div>` üzerinde ayarlar. Sarmalayıcı, düzeninize bir kutu eklemez. `class` ve `style` gibi ek öznitelikler bu `<div>` üzerine yerleştirilir.
+
+### Sağlayıcı parametreleri [#provider-parameters]
+
+| Parametre          | CSS değişkeni              | Yedek değer    |
+| ------------------ | -------------------------- | -------------- |
+| `Color`            | `--solar-color`            | `currentColor` |
+| `Size`             | `--solar-size`             | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`     | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`  | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Sağlayıcı yalnızca ilettiğiniz değerleri ayarlar. Hiçbir sağlayıcı veya parametre bir değer sağlamadığında ikonlar yedek değerler sütununu kullanır. Sayısal bir `Size` değeri piksele dönüşür.
+
+Her parametrenin eşleşen bir `Changed` geri çağrısı vardır; böylece `@bind-Color`, `@bind-Size` ve diğer bağlamalar çalışır.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Bir sağlayıcının içindeki her bileşen, sağlayıcı değerlerini okuyabilir ve değiştirebilir. Blazor'da hook'lar yoktur; bu nedenle bağlam, kaskad bir parametre olarak gelir.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Rengi değiştir</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext`; `Size`, `Color`, `StrokeWidth`, `SecondaryColor` ve `SecondaryOpacity` alanlarını sunar; sağlayıcı hiçbir değer ayarlamadığında bunlar `null` değerini alır. Ayrıca `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` ve `SetSecondaryOpacityAsync` yöntemlerine sahiptir. Bir değeri temizlemek için `null` iletin. Bir ayarlayıcı sarmalayıcıyı günceller, eşleşen `Changed` geri çağrısını tetikler ve sağlayıcının altındaki bileşenleri yeniden oluşturur.
+
+İç içe bir sağlayıcı, üst öğesinin değerlerini değiştirir. `Isolated="true"` ayarına sahip ikonlar her sağlayıcıyı yoksayar.
+
+### Oluşturma modları [#render-modes]
+
+CSS değişkenleri her oluşturma modunda çalışır. Bağlam ve ayarlayıcıları etkileşimli bir bileşen gerektirir.
+
+| Oluşturma modu          | Değişkenler | Bağlam değerleri | Ayarlayıcılar |
+| ----------------------- | ----------- | ---------------- | ------------- |
+| Static SSR              | Evet        | Evet             | Hayır         |
+| Interactive Server      | Evet        | Evet             | Evet          |
+| Interactive WebAssembly | Evet        | Evet             | Evet          |
+| Interactive Auto        | Evet        | Evet             | Evet          |
+
+Kaskad bir değer, statik bir bileşen ile etkileşimli bir bileşen arasındaki sınırı geçmez. Sağlayıcıyı, bağlamı kullanan etkileşimli bileşenin içine veya kendisi de etkileşimli olan bir düzene yerleştirin. Statik bir düzendeki sağlayıcı, altındaki her şey için CSS değişkenlerini yine de ayarlar.
+
+## İkon parametreleri [#icon-parameters]
+
+Her ikon bu parametreleri ve Blazor'ın `<svg>` öğesine ilettiği her SVG özniteliğini kabul eder.
+
+| Parametre          | Tür       | Açıklama                                                                                |
+| ------------------ | --------- | --------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | İkon rengi. Sağlayıcıyı geçersiz kılar.                                                  |
+| `Size`             | `string`  | Genişlik ve yükseklik. Sayılar piksele dönüşür; `2rem` gibi CSS uzunlukları çalışır.     |
+| `StrokeWidth`      | `string`  | Linear, Broken ve LineDuotone için çizgi kalınlığı.                                     |
+| `SecondaryColor`   | `string`  | Duotone vurgu rengi.                                                                    |
+| `SecondaryOpacity` | `double?` | Duotone vurgu opaklığı (0 ile 1 arasında).                                              |
+| `Isolated`         | `bool`    | Sağlayıcıyı yoksayar. `24px`, `currentColor` ve `1.5` değerlerini kullanır.             |
+| `Title`            | `string`  | Erişilebilir etiket. SVG içinde `<title>` oluşturur.                                    |
+| `Class`            | `string`  | Solar sınıflarıyla birleştirilen CSS sınıfları.                                         |
+| `Style`            | `string`  | Satır içi CSS. Diğer parametrelerin oluşturduğu CSS'in ardından uygulanır.              |
+
+## Dinamik ikonlar [#dynamic-icons]
+
+Dinamik bir bileşen, bir ikonun altı stilinin tümünü `Weight` üzerinden destekler; bu parametre varsayılan olarak `Linear` değerini alır.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight`; `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` ve `Outline` değerlerine sahiptir. Dinamik bir ikon, o ikonun altı stilinin tümünü derlenmiş uygulamada korur; bu nedenle stil değişmediğinde statik bileşenleri tercih edin.
+
+## CSS değişkenleri [#css-variables]
+
+İkonlar biçimlendirmelerini CSS özel özellikleri üzerinden çözer. Bunları herhangi bir üst öğe üzerinde ayarlayın.
+
+| Değişken                    | Rol                                                  |
+| --------------------------- | ---------------------------------------------------- |
+| `--solar-color`             | Dolgu ve çizgi rengi                                 |
+| `--solar-size`              | Genişlik ve yükseklik                                |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone için çizgi kalınlığı       |
+| `--solar-secondary-color`   | Duotone stilleri için ikincil renk                   |
+| `--solar-secondary-opacity` | Duotone stilleri için ikincil opaklık                |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## CSS sınıfları [#css-classes]
+
+Her ikon iki sınıfla oluşturulur:
+
+| Sınıf                  | Açıklama                                                        |
+| ---------------------- | --------------------------------------------------------------- |
+| `solar`                | Her ikonda bulunur. Genel biçimlendirme için kullanın.          |
+| `solar-{name}-{style}` | İkona ve stile özeldir (örneğin `solar-heart-bold`).            |
+
+Dinamik ikonlar, stil son eki olmadan `solar-{name}` sınıfını kullanır.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Erişilebilirlik [#accessibility]
+
+Etiketi olmayan ikonlar süs amaçlıdır: `aria-hidden="true"` ile oluşturulurlar. Bir ikonu yardımcı teknolojilere açmak için `Title`, `aria-label` veya `aria-labelledby` iletin.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+Kitaplık başlık metnini kodlar ve ayarladığınız `aria-hidden` veya `role` özniteliğini korur. Kullanımdan kaldırılan ikon adları, yerine geçen adla birlikte C# `[Obsolete]` özniteliğini taşır.
+
+## Barındırma [#hosting]
+
+Kitaplık, JavaScript birlikte çalışabilirliği olmadan satır içi SVG oluşturur. Statik SSR, Interactive Server, Interactive WebAssembly ve Interactive Auto modlarında çalışır; oluşturma moduna uygulamanız karar verir. Kitaplık .NET 8'i hedefler; oluşturması ve kırpılmış WebAssembly çıktısı, .NET 8 ve .NET 10 uygulamalarıyla doğrulanır.
+
+[İkon gezgini](/icons) içindeki **Blazor** sekmesi, seçili ikon ve stil için Razor kodunu gösterir. `apps/blazor-app` içindeki playground, gerçek bileşenleri her oluşturma modunda çalıştırır:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Lisans [#license]
+
+Kod MIT lisanslıdır. İkonlar, [480 Design](https://www.figma.com/community/file/1166831539721848736) tarafından CC BY 4.0 lisansı altındadır; kaynak göstermek zorunludur. NuGet paketi, kod lisansını ve üçüncü taraf kaynak belirtme bildirimini içerir.
+

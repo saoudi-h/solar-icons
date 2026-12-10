@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 6 stilde 1.692 simge. Her framework için bir paket. CSS değişkenleri, duotone ve tree-shakable içe aktarmalar.
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Solar Icons size altı stilde 1.692 farklı simge sunar: **Bold**, **Linear**, **Outline**, **BoldDuotone**, **LineDuotone** ve **Broken**. Toplam 10.152 çeşidi vardır.
+
+## Her framework için paketler [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="Statik stiller, çalışma zamanı ağırlıkları ve CSS temalandırması içeren yerel Blazor bileşenleri."
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="SolarProvider, useSolar ve CSS değişkenleriyle React 18+."
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="SolarProvider, useSolar ve CSS değişkenleriyle Vue 3.0+."
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="$bindable provider ve adlandırılmış dışa aktarmalarla Svelte 5 runes."
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="Sinyal tabanlı useSolar ile Solid 2 (@solar-icons/solid-v2) ve Solid 1 (@solar-icons/solid)."
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="Sinyal tabanlı girdilere sahip Angular 17+ bağımsız bileşenler."
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="react-native-svg ile React Native 0.72+."
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="Otomatik içe aktarma ve yapılandırılabilir önek ile Nuxt 3+ modülü."
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="Altı stilin tamamı için Blade bileşenleri, dinamik bir bileşen ve bir PHP enum."
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="Duotone kontrolleri ve yapılandırma varsayılanlarıyla altı stilin tamamı için görünüm yardımcısı."
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="Temalandırma ve duotone kontrolleriyle altı stilin tamamı için widget'lar."
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="Framework'ten bağımsız SVG'ler, sprite'lar ve string modülleri. JS gerekmez."
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="Sıfır VDOM yüküyle vanilla DOM enjeksiyonu. Framework gerekmez."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="Solar Icons v1'den v2'ye güvenli geçişlerin önizlemesi ve uygulanması."
+    />
+</Cards>
+
+## Yapay zeka araçları [#ai-tools]
+
+Solar Icons'u terminalden kullanın, bir MCP istemcisine bağlayın veya bir kodlama ajanına katalogdan haberdar bir skill verin.
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI, MCP ve Skills"
+        description="Simgeleri arayın, framework'e özgü kod parçacıkları alın ve kataloğu yapay zeka destekli iş akışlarına açın."
+    />
+</Cards>
+
+## v2'de neler değişti [#what-changed-in-v2]
+
+v2 sürümü, kitaplığı her framework'te tek bir API altında birleştirir.
+
+- **Her framework için bir paket.** `@solar-icons/react`, `@solar-icons/vue`, `@solar-icons/svelte`, `@solar-icons/solid-v2` (Solid 2) ve `@solar-icons/solid` (Solid 1), `@solar-icons/angular`, `@solar-icons/react-native` ve `@solar-icons/nuxt`. Laravel Blade, Packagist üzerinde `solar-icons/blade` olarak yayınlanır. Rails, RubyGems üzerinde `solar_icons` olarak yayınlanır. Flutter, pub.dev üzerinde `flutter_solar_icons` olarak yayınlanır. Framework'süz seçenekler: `@solar-icons/static` ve `@solar-icons/js`. V2, `@solar-icons/react-perf` paketini `@solar-icons/react` içinde birleştirir.
+- **Varsayılan olarak klasik mod.** Her simge, bileşen başına tek bir stile sahiptir ve içe aktarma düzeyinde tree-shakable'dır. Dinamik stil değiştirme için ayrı bir `dynamic` içe aktarma yolu kullanılır.
+- **CSS değişken kaskadı.** `SolarProvider`, bir sarmalayıcı öğeye `--solar-color`, `--solar-size`, `--solar-stroke-width` ve duotone değişkenlerini ayarlar. Simgeler bunları normal CSS kalıtımıyla devralır; değişiklikte yeniden render gerekmez.
+- **Duotone yerleşik.** `secondaryColor` ve `secondaryOpacity` propları duotone vurgu yolunu kontrol eder.
+- **Stroke genişliği kontrolü.** Linear, Broken ve LineDuotone simgeleri `strokeWidth` kabul eder. Varsayılan değer `1.5`'tir.
+- **Bileşen adlarında `Icon` son eki.** `HomeBoldIcon`, `Home` değil. Angular bunun yerine bir `Solar` öneki kullanır (`SolarHomeBold`).
+- **Kebab-case içe aktarma yolları.** `@solar-icons/react/bold/heart`, `@solar-icons/react/Bold/Heart` değil.
+
+## Simge sayfası [#icons-page]
+
+1.692 simgenin tamamında canlı stil önizlemeleri, renk kontrolleri ve duotone yapılandırmasıyla gezinin ve arama yapın.
+
+[Simgeleri Keşfet →](/icons)
+
+## Figma
+
+Düzenlenebilir bileşenler, yan yana altı stil ve yerel değişkenler içeren, bakımı yapılan Community dosyasını kullanın. Mevcut bir tasarıma simge aramak ve eklemek için eklentiyi kullanın.
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="Figma kitaplığı"
+        description="Kitaplığın tamamını kopyalayın ve düzenlenebilir bileşenlerini özelleştirin."
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="Figma eklentisi"
+        description="Dosyanın tamamını kopyalamadan simgeleri bulun ve ekleyin."
+    />
+</Cards>
+
+[Figma kitaplığını aç](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[Figma eklentisini al](https://www.figma.com/community/plugin/1664759238792120976)
+
+## Talepler ve katkılar [#requests-and-contributions]
+
+Bir simge mi eksik? [Bir tane talep edin](/docs/v2/community/request-an-icon) ve kullanım durumunuzu anlatın. Çizim veya kod gerekmez.
+
+Kod, dokümantasyon veya simge tasarımına yardımcı olmak için [katkı kılavuzunu](/docs/v2/community/contributing) okuyun.
+
+## Geçiş
+
+Eski bir sürümden yükseltiyorsanız her kırıcı değişikliğin adım adım anlatıldığı [geçiş kılavuzunu](/docs/v2/migration-to-v2) izleyin.
+
+## Teşekkür [#acknowledgements]
+
+Bu proje, **480 Design** tarafından oluşturulan ve [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736) ile lisanslanan **Solar Icon Set**'i sarar.
+
+Tasarım ilhamı **Phosphor Icons** ve **Lucide Icons** kaynaklarından gelir.

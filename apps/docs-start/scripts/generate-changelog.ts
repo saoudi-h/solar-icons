@@ -207,6 +207,14 @@ const TEXT: Record<
         empty: 'बदलाव लॉग उपलब्ध नहीं है।',
         typeLabel: { major: 'ब्रेकिंग बदलाव', minor: 'नई सुविधा', patch: 'सुधार', other: 'अन्य' },
     },
+    tr: {
+        title: 'Sürüm Notları',
+        description: 'Tüm Solar Icons paketlerinin tam sürüm geçmişi.',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: "GitHub'da sürüm →",
+        empty: 'Değişiklik günlüğü kullanılamıyor.',
+        typeLabel: { major: 'Kırıcı değişiklik', minor: 'Yeni özellik', patch: 'Düzeltme', other: 'Diğer' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',

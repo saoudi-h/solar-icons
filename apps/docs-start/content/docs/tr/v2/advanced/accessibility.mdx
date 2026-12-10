@@ -1,0 +1,81 @@
+---
+title: Erişilebilirlik
+description: ARIA öznitelikleri, alt metin ve Solar Icons'un erişilebilirliği varsayılan olarak nasıl ele aldığı.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons, makul varsayılanlarla `<svg>` öğeleri render eder ve tam kontrol için proplar sunar.
+
+## Varsayılan davranış [#default-behavior]
+
+Her simge **varsayılan olarak dekoratiftir**. Bir erişilebilirlik etiketi geçirmezseniz SVG, `aria-hidden="true"` ile render edilir. Ekran okuyucular onu atlar.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+Bu, dekoratif görseller için [WAI-ARIA önerisiyle](https://www.w3.org/WAI/tutorials/images/decorative/) uyumludur.
+
+## Etiket sağlama [#providing-a-label]
+
+Simgeyi anlamlı bir öğeye dönüştürmek için `alt` değerini geçirin. SVG bir `<title>` çocuğu alır ve `aria-hidden` kaldırılır.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+Ekran okuyucular "Add to favorites, image" diye duyurur.
+
+### Ek öznitelikler [#additional-attributes]
+
+Daha ince kontrol için `aria-label` veya `title` kullanın. İkisi de `aria-hidden` kullanımını engeller:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## Renk karşıtlığı [#color-contrast]
+
+Simgeler renklerini CSS kaskadından devralır. Varsayılan olarak `currentColor` kullanırlar; yani simge çevredeki metin rengiyle eşleşir. Metin için standart CSS renk karşıtlığı tekniklerini kullanın, simgeler de onu izler.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Favorilere ekle
+</p>
+```
+
+`color` propuyla açık renkler ayarlarken arka plana karşı karşıtlık oranını doğrulayın:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## Odak ve etkileşim [#focus-and-interaction]
+
+Simgeler varsayılan olarak odaklanabilir değildir. Eklediğiniz tüm olay işleyicilerini geçirirler:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+Etkileşimli öğe işlevi gören simgeler için onları anlamsal bir düğmeye sarın:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG öznitelikleri [#svg-attributes]
+
+Her simge standart SVG özniteliklerini (`className`, `style`, `onClick`, `onFocus` vb.) kabul eder. Bunlar `<svg>` öğesine geçirilir. Ek ARIA veya stil ihtiyaçlarınız için bunları kullanın.

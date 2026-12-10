@@ -1,0 +1,56 @@
+---
+title: Nuxt geçişi
+description: '@solar-icons/nuxt paketini v2''ye yükseltin.'
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod), deterministik Nuxt modül yapılandırmasını günceller ve elle çalışma gerektiren eski içe aktarma kalıplarını bildirir. Aşağıdaki değişiklikleri yapmadan önce önizlemesini gözden geçirin.
+
+## Modül yapılandırması [#module-config]
+
+**Önce:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**Sonra:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## Otomatik içe aktarılan adlar [#auto-import-names]
+
+Otomatik içe aktarılan bileşenler stil ekini içerir:
+
+**Önce:** `<SolarHome />`  
+**Sonra:** `<SolarHomeBoldIcon />`
+
+## Yerel bağlam [#scoped-context]
+
+`useSolar()` çağrısı bir `<SolarProvider>` ağacının içinde yapılmalıdır. Küresel bağlam yoktur.
+
+## Kategori ve ad alanı içe aktarmaları kaldırıldı [#category-and-namespace-imports-removed]
+
+**Önce:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+`#solar-icons/category` ve `solar.*` ad alanı artık yoktur. İkonları tek tek içe aktarın.
+
+## Vue geçişi [#vue-migration]
+
+Nuxt modülü `@solar-icons/vue` paketini sarar. Bileşen API değişiklikleri için [Vue geçiş kılavuzuna](/docs/v2/migration-to-v2/vue) bakın.

@@ -363,6 +363,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Solar Icons की कहानियाँ, गाइड और प्रोडक्ट नोट्स।',
         },
     },
+    tr: {
+        home: {
+            title: 'Solar Icons: Uygulamalarınız ve Figma için SVG ikonları',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.tr)} açık kaynak SVG ikonu, ${styles} stilde (Bold, Duotone, Broken, Linear, Outline) — React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI ve MCP için.`,
+        },
+        icons: {
+            title: 'SVG ikon kataloğu',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.tr)} SVG ikonunu ${styles} stilde inceleyin, filtreleyin ve kopyalayın — React, Vue, Svelte, Flutter, Blade, Rails, Blazor ve Figma için.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Solar Icons blogu',
+            description:
+                'Web, mobil uygulamalar, sunucu frameworkleri, Figma ve AI kodlama araçları için Solar Icons mühendislik notları, kılavuzları ve sürümleri.',
+        },
+        notFound: {
+            title: 'Sayfa bulunamadı',
+            description: 'Bu sayfa mevcut değil.',
+        },
+        rss: {
+            title: 'Solar Icons blogu',
+            description: 'Solar Icons’tan öyküler, kılavuzlar ve ürün notları.',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',

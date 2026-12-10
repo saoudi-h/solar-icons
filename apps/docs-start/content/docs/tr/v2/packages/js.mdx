@@ -1,0 +1,155 @@
+---
+title: JS
+description: Hafif AST'ler kullanarak Solar Icons ikonlarını DOM'a dinamik olarak eklemek için saf JavaScript kitaplığı.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## CDN kullanımı (paketleyici olmadan) [#using-a-cdn-no-bundler]
+
+Solar Icons, farklı stillerde tam 10.152 ikon içerdiğinden geleneksel bir genel betik (UMD) çok büyük olurdu. Bunun yerine paket, native olarak ES Modülleri (ESM) olarak dağıtılır.
+
+Paketi, [esm.sh](https://esm.sh/) gibi modern bir CDN ile doğrudan tarayıcıda kullanabilirsiniz:
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+Üretimde beklenmedik kırıcı değişiklikleri önlemek için `@latest` yerine `https://esm.sh/@solar-icons/js@<version>` kullanmanızı kesinlikle öneririz.
+</Callout>
+
+**Gerçekleştirebilecekleriniz:**
+
+- Çalışma zamanında DOM yer tutucularını Solar Icons ikonlarıyla dinamik olarak değiştirme
+- CSS özelliklerini, çizgi kalınlıklarını ve renkleri dinamik olarak iletme
+- Karmaşık framework kurulumları ya da VDOM yükü olmadan uygulamalar geliştirme
+
+Bu paket, DOM öğelerini `document.createElementNS()` ile native olarak oluşturmak ve yavaş `DOMParser` ya da `innerHTML` eklemelerinden kaçınmak için Lucide tarzı, yüksek performanslı bir AST yaklaşımı kullanır.
+
+## Temel kullanım [#basic-usage]
+
+HTML'inizde yer tutucular ekleyin. İkonun kebab-case adını ve stilini `data-solar` özniteliğiyle belirtin:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+Ardından içe aktardığınız ikonları `createIcons` işlevine geçirerek JavaScript'te başlatın:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## Biçimlendirme ve öznitelikler [#styling-and-attributes]
+
+Yer tutucu öğeye öznitelikler geçirerek ikonları doğrudan biçimlendirebilirsiniz.
+
+### Özel öznitelikler (önerilir) [#custom-attributes-recommended]
+
+React ve Vue paketlerimizde olduğu gibi özel öznitelikleri doğrudan yer tutucuya geçirebilirsiniz. Bunlar, eklenen SVG üzerinde otomatik olarak satır içi stillere eşlenir:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS sınıfları ve genel biçimlendirme [#css-classes-and-global-styling]
+
+Yer tutucu öğeye eklenen sınıflar korunur ve birleştirilir. Ayrıca eklenen SVG, genel bir \`solar\` sınıfının yanı sıra \`solar-heart-bold\` gibi özel bir sınıf da alır.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+Bunun çıktısı:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+Genel CSS'inizde \`solar\` sınıfını hedefleyerek varsayılan boyutları ya da çizgi kalınlıklarını tanımlayabilirsiniz:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API başvurusu [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): PascalCase ikon adlarını içe aktarılan AST yapılarına eşleyen harita. **Zorunlu**.
+- `nameAttr` (string): Yer tutucuları tanımlamak için kullanılan HTML özniteliği. Varsayılanı `'data-solar'`.
+- `attrs` (Object): Eklenen _her_ SVG'ye uygulanacak ek öznitelikler. Tamamen tiplidir ve özel Solar özelliklerini destekler. **Not: Burada sağlanan CSS sınıfları üzerine yazılmaz, birleştirilir. Varsayılan `solar` sınıfları korunur.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    Bu paket DOM düğümlerini dinamik olarak oluşturduğundan tree-shaking tamamen desteklenir.
+    Yalnızca açıkça içe aktarıp `createIcons` işlevine geçtiğiniz ikonlar son paketinizde yer
+    alır.
+</Callout>

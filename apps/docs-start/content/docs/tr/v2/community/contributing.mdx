@@ -1,0 +1,67 @@
+---
+title: Katkıda bulunma
+description: Kod katkısında bulunun, simge isteyin veya düzenlenebilir simge çizimi önerin.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Kod, dokümantasyon ve simge kataloğuna yapılacak katkıları memnuniyetle karşılıyoruz.
+
+## Simge iste [#request-an-icon]
+
+Faydalı bir ekleme önermek için hiçbir şey çizmeniz gerekmez. [Simge isteyin](/docs/v2/community/request-an-icon) ve onu nerede kullanacağınızı açıklayın.
+
+## Kod veya dokümantasyona katkı sağlama [#contribute-code-or-documentation]
+
+1. Kapsamlı değişiklikler veya yeni bir paket için bir issue açın ve kapsamı önce birlikte belirleyin. Odaklı hata düzeltmeleri ve dokümantasyon düzeltmeleri için ayrı bir kapsam görüşmesine gerek yoktur.
+2. Depoyu fork'layın ve `main` dalından bir dal oluşturun.
+3. Bağımlılıkları `pnpm install` ile kurun, ardından değişikliğiniz için gereken paketleri derleyin. Depodaki [geliştirme kurulumu](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) tüm kurulumu açıklar.
+4. Üretilmiş simge bileşenleri yerine kaynak dosyaları düzenleyin. Davranış değişiklikleri için anlamlı testler ekleyin ve etkilenen paket için kontrolleri çalıştırın.
+5. Sorunu, ortaya çıkan davranışı ve nasıl doğruladığınızı açıklayan, ilgili issue ile bağlantılı odaklı bir pull request açın. Görsel değişiklikler için ekran görüntülerini, yayımlanmış paket davranışı değiştiğinde ise bir Changeset'i ekleyin.
+
+## Simge katkısı sağlama [#contribute-an-icon]
+
+1. Çizmeden veya pull request göndermeden önce bir [simge isteği veya tasarım önerisi](/docs/v2/community/request-an-icon) açın. İhtiyacı, mevcut seçenekleri ve katkı sağlamak istediğiniz ilgili simgeleri açıklayın.
+2. Kapsam üzerinde anlaşılmayı bekleyin.
+3. Önce [bakımı yapılan Figma kitaplığını](/docs/v2/figma-library) referans alarak düzenlenebilir bir **Linear** sürümü çizin.
+4. Düzenlenebilir Linear çiziminizi ve bir önizlemeyi aşağıdaki yöntemlerden birini kullanarak aynı GitHub issue içinde paylaşın.
+5. Linear onaylandıktan sonra kalan beş stili hazırlayın: Broken, Line Duotone, Outline, Bold ve Bold Duotone. Altısının tamamını birlikte gözden geçirin.
+6. Kabul edilen çizim, bakımı yapılan Figma kaynağına işlenir, ardından paketler için dışa aktarılır ve doğrulanır. Yalnızca SVG içeren bir pull request bu entegrasyonu tamamlamaz.
+
+### Düzenlenebilir çizimi paylaşma [#share-editable-artwork]
+
+İhtiyacı görüştüğümüz, çizimi incelediğimiz ve kararları takip ettiğimiz yer GitHub'dır. Figma kataloğumuzun tek doğruluk kaynağıdır; katkı sağlamak için Figma'da düzenleme erişimine veya ücretli bir Figma planına ihtiyacınız yoktur.
+
+**Figma kullanıyorsanız:**
+
+1. Kendi taslağınızda çalışın. İlgili bileşenleri ve keyline öğelerini [Figma kitaplığından](/docs/v2/figma-library) referans olarak kopyalayabilirsiniz.
+2. Önerilen simgeyi açıkça adlandırılmış 24 × 24 bir çerçeve veya bileşen içinde tutun.
+3. O çerçeveye bir bağlantıyı, görüntüleme ve kopyalamaya izin verecek şekilde GitHub issue içinde paylaşın. Yalnızca bir prototipe veya ekran görüntüsüne değil, vektör geometrisine ihtiyacımız var.
+4. Çizimin, dosyayı her seferinde açmak zorunda kalmadan tartışılabilmesi için issue içinde bir önizleme ekleyin. İncelememiz sürdükçe aynı öneriyi güncelleyin.
+
+**Başka bir vektör düzenleyici kullanıyorsanız:**
+
+SVG kaynağını issue içinde bir `svg` kod bloğunda, görsel bir önizlemeyle birlikte paylaşın. Canlı vuruşları düzenlenebilir durumda tutun ve varsa referans çizimleri belirtin. Vektörleri inceleme için Figma'ya aktarabiliriz; SVG'leri doğrudan depoya eklemek katalog entegrasyonunu tamamlamaz.
+
+Her durumda Linear ile başlayın. Onayımızın ardından kalan beş stili aynı öneriye ekleyin. Kabul edilen vektörleri bakımı yapılan Figma dosyasına işler, ardından paket varlıklarını dışa aktarıp doğrularız.
+
+### Asgari teknik beklentiler [#minimum-technical-expectations]
+
+- Setle uyumlu oranlara ve optik dengeye sahip 24 × 24 bir bileşen.
+- Linear, Broken ve Line Duotone için düzenlenebilir vuruşlar; standart kalınlık, noktalar dahil, 1,5 px'tir.
+- Açıkta kalan uçlar yuvarlatılmış, kesişimler düzgün olmalı. Kapalı yollarda açıkta kalan uç bulunmaz.
+- Outline, Bold ve Bold Duotone için dolu geometri.
+- Duotone öğeleri %100 ve %50 opaklık kullanır. Bir denetimi yalnızca karşılamak için gizli geometri eklemeyin.
+- Açık bir adlandırma, uygun bir kategori ve mevcut bir simgenin tekrarı olmaması.
+
+Her keyline yararlı bir başvuru kaynağıdır, her koşulda geçerli bir yapışma kuralı değildir. Görsel inceleme hâlâ gereklidir; otomatik denetimlerden geçmek tek başına bir simgenin Solar'a uyduğunu göstermez.
+
+### Özgünlük ve atıf [#originality-and-attribution]
+
+Solar'ın görsel diline uyan özgün çalışmalar istiyoruz. Uyarladığınız mevcut bir çizim varsa bunu açıklayın ve başvurduğunuz kaynakları belirtin. Kabulün ardından ortaya çıkarılan bildirilmemiş bir kopyalama, simgenin kaldırılmasına ve yerine özgün bir tasarımla değiştirilmesine yol açabilir.
+
+Orijinal 480 Design çizimleri, düzeltmeler dahil, CC BY 4.0 kapsamında kalmaya devam eder. Yeni özgün simgeler MIT lisanslıdır ve yazarları belirtilir. Kabul edilen çalışmalar, lisansları doğrultusunda bakıma alınabilir, değiştirilebilir, yenisiyle değiştirilebilir veya kaldırılabilir; katkı sağlamak bir yönetim rolü vermez.
+
+Depodaki [katkı politikasına](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md), [Davranış Kurallarına](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) ve [lisanslama kılavuzuna](/docs/v2/community/license) bakın.

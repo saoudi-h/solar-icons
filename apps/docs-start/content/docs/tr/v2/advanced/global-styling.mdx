@@ -1,0 +1,185 @@
+---
+title: Genel Styling
+description: Solar Icons'un stil işlemeyi, CSS değişken kaskadını, öncelik kurallarını, provider iç içe geçirmesini ve yalıtılmış modu nasıl ele aldığı.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2, varsayılan değerleri iletmek için React Context veya çalışma zamanı propları yerine CSS özel özelliklerini kullanır. Sarmalayıcı öğe prop değiştiğinde güncellenmez. Yayılımı tarayıcının yerel CSS kaskadı yönetir.
+
+## CSS değişken kaskadı [#css-variable-cascade]
+
+`SolarProvider`, `display: contents` değerine sahip bir `<div>` üzerine CSS özel özelliklerini ayarlar. İçindeki her simge bu değişkenleri normal CSS kalıtımı yoluyla okur.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+Provider, sarmalayıcıya `--solar-color: #3b82f6` ayarlar. Simge, dolgusu ve stroke'u için `var(--solar-color, currentColor)` okur.
+
+## Öncelik kuralları [#priority-rules]
+
+Birden fazla kaynak aynı özelliği ayarladığında kazanan aşağıdaki kurallara göre belirlenir.
+
+1. **Simge üzerindeki açık prop** (en yüksek öncelik). SVG üzerine satır içi stil ayarlar.
+2. **SolarProvider** (CSS değişkenleri). Simge `var(--solar-color, currentColor)` okur. Provider değişkeni ayarladığında değişken tanımlıdır ve simge onu kullanır.
+3. **Doğrudan CSS üst öğesi** (yalnızca simge `isolated` olduğunda veya provider olmadığında). `isolated` propu simgeye `currentColor` zorlar; bu da en yakın CSS atasının `color` özelliğine çözülür.
+4. **Sistem varsayılanı** (`24px`, `currentColor`, `1.5`).
+
+### Örnek [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon`, `var(--solar-color, currentColor)` okur. Provider `--solar-color: red` ayarlar. Değişken tanımlıdır; bu nedenle simge **kırmızı** kullanır.
+- `ArrowDownIcon isolated`, provider'ın CSS değişkenini tamamen atlar. SVG'nin `color` özniteliği `currentColor` olarak ayarlanır; bu da düğmenin `color: blue` değerine çözülür. Simge **mavi** kullanır.
+- `ArrowLeftIcon color="yellow"`, SVG üzerine satır içi `color: yellow` ayarlar. Satır içi stil her şeyi yener. Simge **sarı** kullanır.
+
+## Yalıtılmış mod [#isolated-mode]
+
+Bir simgeyi `SolarProvider`'dan ayırmak için simge üzerinde `isolated` ayarlayın. Simge daha sonra değerlerini CSS üst öğesinden (renk için `currentColor` yoluyla) okur ve boyut ile stroke için sabit varsayılanları kullanır.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+`isolated` değeri `true` olduğunda:
+
+- Renk: `currentColor`. En yakın CSS atasının `color` özelliğine çözülür
+- Boyut: `24px` (sabit)
+- Stroke genişliği: `1.5` (sabit)
+- Duotone CSS değişkenleri: `initial` (tarayıcı varsayılanına yeniden başlatılır)
+
+Şu durumlarda `isolated` kullanın:
+
+- Bir simge stilli bir üst öğenin (düğme, bağlantı, kart) içinde yer alıyorsa ve o üst öğenin rengiyle eşleşmesi gerekiyorsa
+- Bir simge CSS değişken kalıtımının bozulduğu bir portal veya shadow DOM'da render ediliyorsa
+- Bir simge alt ağacının genel temadan ayrılmasını istiyorsanız
+
+## Provider iç içe geçirme [#provider-nesting]
+
+Bir alt ağaç için değerleri geçersiz kılmak üzere `SolarProvider` bileşenlerini iç içe geçirin.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+CSS değişken kaskadı iç içe geçirmeyi yönetir. En içteki provider'ın sarmalayıcı `<div>` öğesi, DOM ağacında daha yakında yer aldığı için içindeki simgeler için dış provider'dan daha yüksek özgüllüğe sahiptir.
+
+## Provider isteğe bağlıdır [#provider-is-optional]
+
+`SolarProvider` gerekli değildir. Her simge stilini önce proplardan, sonra CSS değişkenlerinden, ardından sistem varsayılanlarından çözer. Provider'ı bırakın ve propları doğrudan geçirin:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR ve Sunucu Bileşenleri [#ssr-and-server-components]
+
+Provider CSS değişkenlerini kullandığı için sarmalayıcı `<div>` mount sonrası değişmez. Provider ve simgeleri sunucuda düz HTML olarak render edilir. Yalnızca provider durumunu okuyan ve yazan kancası olan `useSolar`, bir istemci bileşeni gerektirir.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Kırmızı</button>
+}
+```
+
+## Duotone varsayılanları [#duotone-defaults]
+
+Duotone simgeler (`BoldDuotone`, `LineDuotone`) ikincil bir vurgu yoluna sahiptir. Bu vurgunun CSS değişkenleri yerleşik yedeklere sahiptir:
+
+- `--solar-secondary-color`, `currentColor` varsayılanına sahiptir. Provider olmadan vurgu, simgenin birincil rengini devralır.
+- `--solar-secondary-opacity`, `0.5` varsayılanına sahiptir. Bu, standart Solar duotone görünümüdür.
+
+Geçersiz kılmak için provider veya tek tek simgeler üzerinde `secondaryColor` ve `secondaryOpacity` ayarlayın.
+
+## CSS sınıfları [#css-classes]
+
+Her simge iki sınıfla render edilir:
+
+|| Sınıf                  | Geçerli olduğu yer          |
+|| ---------------------- | --------------------------- |
+|| `solar`                | Her simge                   |
+|| `solar-{name}-{style}` | Her simge (statik veya dinamik) |
+
+**Statik simgeler** stili içe aktarma yolundan taşır: `@solar-icons/react/bold`, `solar solar-heart-bold` üretir.
+
+**Dinamik simgeler** (`@solar-icons/react/dynamic`) kendi sınıflarını eklemez. İçeride, etkin ağırlıkla eşleşen sınıfı taşıyan statik bir bileşen render ederler. Böylece `<HeartIcon weight="Linear" />`, `solar solar-heart-linear` üretir; `weight="Bold"` değerine geçmek bunu `solar solar-heart-bold` olarak değiştirir.
+
+Genel simge stillendirmesi için `.solar` kullanın. Belirli bir simgeyi belirli bir stilde hedeflemek için `.solar-heart-bold` kullanın.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Framework notları [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider`, `display: contents` değerine sahip bir `<div>` render eder ve CSS değişkenlerini satır içi `style` değerleri olarak ayarlar. `useSolar()` bu değişkenleri güncelleyen ayarlayıcıları döndürür.
+
+### Svelte
+
+Provider propları `$bindable()`'dır. Çift yönlü bağlama, provider'ı dış durumdan sürmenizi sağlar:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>`, sinyal tabanlı girdilere sahip bağımsız bir bileşendir. Değerleri Angular `signal`'ları olarak tutan `SolarService`'i enjekte eder. `useSolar()` işlevi aynı `SolarService` örneğini döndürür.
+
+### React Native
+
+React Native'de CSS değişkeni yoktur. `SolarProvider`, React Context ve `useState` kullanır. Değerler `prop → context → default` yoluyla çözülür. Kaskad modeli geçerli değildir. Her simge değerini en yakın ata provider'dan açıkça okur.

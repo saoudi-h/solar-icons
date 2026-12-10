@@ -1,0 +1,99 @@
+---
+title: SolidJS geçişi
+description: '@solar-icons/solid paketini v2''ye yükseltin.'
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod), deterministik Solid içe aktarmalarını yeniden yazar ve elle seçim gerektiren kategori ya da ad alanı durumlarını bildirir. Bu kılavuzu izlemeden önce önizlemesini gözden geçirin.
+
+## İçe aktarma yolları [#import-paths]
+
+**Önce:**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**Sonra (stile özgü):**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## Bileşen adlandırma [#component-naming]
+
+Tüm bileşenler artık `Icon` eki kullanır (ör. `HomeIcon`, `HeartBoldIcon`). Stile özgü barrel içe aktarmaları (`@solar-icons/solid/bold`) kısa adı (`HomeIcon`), üst düzey içe aktarmalar belirsizliği giderilmiş adı (`HomeBoldIcon`) kullanır.
+
+Tek dosyalık içe aktarmalar adlandırılmış dışa aktarımı kullanır: `@solar-icons/solid/bold/home` yolu `HomeIcon` dışa aktarır.
+
+## Kullanımdan kaldırıldı: `mirrored` prop'u kaldırıldı [#deprecated-mirrored-prop-removed]
+
+`mirrored` prop'u v2'de kaldırıldı. Bunun yerine CSS `transform: scaleX(-1)` kullanın.
+
+## Kategori içe aktarmaları kaldırıldı [#category-imports-removed]
+
+**Önce:**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Usage:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**Sonra:**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Usage:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## Yeni: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+Solid `Accessor` değerleri döndürür. `solar` nesnesini tek bir nesne olarak koruyun. `solar.color()` çağrısı sinyali yeniden değerlendirir. Yapı sökümü (`const { color } = useSolar()`) değeri sabitler ve tepkiselliği kaybetmenize yol açar.
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>Mevcut: {solar.color()}</button>
+}
+```
+
+## Yeni: Duotone ve çizgi kalınlığı [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## Dinamik içe aktarmalar (isteğe bağlı) [#dynamic-imports-optional]
+
+`@solar-icons/solid/dynamic` yolunu yalnızca stilleri çalışma zamanında değiştirirken kullanın. Çoğu uygulama için önceki satırlardaki stile özgü yol doğru seçimdir.
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+Dinamik bileşen altı stilin tamamını içerir. Birini de gösterseniz altısını da gösterseniz paket aynıdır.

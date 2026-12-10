@@ -1,0 +1,75 @@
+---
+title: React-Perf'e Geçiş
+description: '@solar-icons/react-perf paketinden @solar-icons/react v2 paketine geçiş yapın.'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` v2 öncesindeki performans paketiydi: bileşen başına tek stil, tree-shaking desteği, dinamik stil değiştirme yok, sağlayıcı yok. v2'de bu model varsayılan hâline gelir. `react-perf` paketini kaldırın ve `react` paketini kurun.
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod), yaygın React-Perf import kalıplarını `@solar-icons/react` v2 importlarına yeniden yazabilir. `@solar-icons/react-perf` paketini kaldırmadan önce tanılamalarını inceleyin; olağandışı kategori ve ad alanı kalıpları hâlâ elle karar verilmesini gerektirir.
+
+## Paket [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Bileşen adlandırma [#component-naming]
+
+`Icon` sonekini ekleyin. Stil soneki, import yoluna bağlıdır.
+
+**Önce (üst düzey, adın içinde stil soneki):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Sonra:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Önce (stile özgü, adında stil soneki yok):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Sonra:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Import yolları [#import-paths]
+
+Stil dizinleri kebab-case kullanır: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` kaldırıldı [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## `size` varsayılan değeri değişti [#size-default-changed]
+
+Varsayılan değer `1em` idi, artık `24px`. Açıkça belirtilen boyutlar eskisi gibi çalışır.
+
+## Yeni özellikler [#new-features]
+
+`SolarProvider`, duotone için `secondaryColor`/`secondaryOpacity` ve `strokeWidth` artık kullanılabilir. [React paketi sayfasına](/docs/v2/packages/react) bakın.

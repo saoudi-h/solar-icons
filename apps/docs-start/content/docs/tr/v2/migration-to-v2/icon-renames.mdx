@@ -1,0 +1,103 @@
+---
+title: İkon yeniden adlandırmaları
+description: v2'de yeniden adlandırılan ikonlar. Eski adlar artık dışa aktarılmıyor.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2, 37 ikon adını, kullanımdan kaldırılan takma adları saklamadan kaldırdı. Eski adlardan birini import eden kod derlenemez.
+
+## #493 sorunundaki yeniden adlandırmalar [#renames-from-issue-493]
+
+Bunlar, Figma kaynağındaki yazım hataları ve tutarsız adlandırmalardı; v2'de düzeltildiler.
+
+| Eski ad                     | Yeni ad                    |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## V2 geriye uyumluluk shim'inden gelen yeniden adlandırmalar [#renames-from-the-v2-backward-compat-shim]
+
+Bunlar, v2'deki kullanımdan kaldırılan takma adlardı (doğru adı gösteren `@deprecated` dışa aktarımları). v2 bu takma adları kaldırıyor.
+
+| Eski ad       | Yeni ad        |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Barrel çakışması için yapılan yeniden adlandırmalar [#barrel-collision-renames]
+
+Bu ikonların adları bir stil sözcüğüyle (`bold`, `broken`) bitiyordu; bu durum, ana barrel ile dinamik barrel arasında, Nuxt otomatik importlarında ad çakışmalarına neden oluyordu. Belirsizliği ortadan kaldırmak için yeniden adlandırıldılar.
+
+| Eski ad                    | Yeni ad               |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## Güncel katalog normalleştirmeleri [#current-catalogue-normalizations]
+
+Katalog daha sonra birkaç aile adını standartlaştırdı; eski dışa aktarımları hemen kaldırmadı. Güncel paket sürümleri bu eski adları kullanımdan kaldırılan takma adlar olarak korurken codemod, uygulama kodu taşınırken bunları standartlaştırır:
+
+| Kullanımdan kaldırılan ad | Standart ad          |
+| ------------------------- | -------------------- |
+| `code-file`               | `file-code`          |
+| `cloud-file`              | `file-cloud`         |
+| `figma-file`              | `file-figma`         |
+| `chat-dots`               | `chat-square-dots`   |
+| `chat-line`               | `chat-square-line`   |
+| `chat-unread`             | `chat-square-unread` |
+
+## Geçiş
+
+Kod tabanınızda her eski adı yeni adıyla değiştirin; bunu hem import yolunda hem de bileşen adında yapın.
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

@@ -1,0 +1,103 @@
+---
+title: React'e Geçiş
+description: '@solar-icons/react paketinden v2 paketine geçiş yapın. Varsayılan olarak stile özgü import yolunu, çalışma zamanında stil değiştirmek için dinamik yolu seçin.'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Eski `@solar-icons/react`, her ikonu altı stilin tamamıyla birlikte paketliyor ve stil seçimini `weight="Bold"` üzerinden yapıyordu. v2 paketi iki import yoluna ayırır. Kullanımınıza uyanı seçin.
+
+- **Stile özgü yol** (varsayılan): bileşen başına tek stil ve import düzeyinde tree-shaking desteği. Vakaların büyük çoğunluğu için bunu kullanın. Çoğu uygulama bir ikonu tek bir stilde gösterir ve çalışma zamanında asla stil değiştirmez.
+- **Dinamik yol**: altı stilin tamamını paketleyen ve `weight` üzerinden stil değiştiren, ikon başına tek bileşen. Yalnızca stilleri çalışma zamanında değiştiriyorsanız kullanın.
+
+## Önce codemod'u deneyin [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) deterministik React importlarını önizleme modunda taşıyabilir ve belirsiz durumları bildirebilir. Önerilen stile özgü çıktıyı almak için `--react-v1-mode static` ile çalıştırın veya `weight` değerleri çalışma zamanında değişiyorsa `dynamic` seçeneğini kullanın. Sağlayıcı, SSR ve bildirilen elle yapılacak değişiklikler için bu kılavuzun devamını izleyin.
+
+## Import yolu [#import-path]
+
+Aynı paket, farklı import yolları.
+
+**Önce (v2 öncesi):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**Sonra (önerilen — stile özgü):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**Sonra (yalnızca çalışma zamanında stil değiştiriyorsanız — dinamik):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+Stillerin tamamı `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` biçimindedir. Dinamik import altı stilin tamamını paketler. Bunların beşini de gösterseniz birini de gösterseniz bundle aynıdır.
+
+## Bileşen adlandırma [#component-naming]
+
+Tüm v2 bileşenleri bir `Icon` soneki kazanır.
+
+- Stile özgü barrel (`@solar-icons/react/bold`), `HeartIcon` dışa aktarır.
+- Üst düzey barrel (`@solar-icons/react`), `HeartBoldIcon` dışa aktarır (belirsizlik giderildi).
+- Dinamik barrel (`@solar-icons/react/dynamic`), `HeartIcon` dışa aktarır.
+
+## Varsayılan ad alanı dışa aktarımı kaldırıldı [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+Bu artık bulunmuyor. İkonları her stil için tek tek import edin.
+
+## Kategori importları kaldırıldı [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**Sonra (önerilen — stile özgü):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**Sonra (yalnızca çalışma zamanında stil değiştirmek için — dinamik):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## SSR alt yolu kaldırıldı [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+V2, `/ssr` alt yolunu kaldırır. Tüm ikonlar varsayılan olarak sunucuda oluşturulur.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## Yeni özellikler [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity` ve `strokeWidth` artık her web framework paketinin parçasıdır. Tam API için [React paketi sayfasına](/docs/v2/packages/react) bakın.

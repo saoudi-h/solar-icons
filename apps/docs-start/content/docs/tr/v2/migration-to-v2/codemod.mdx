@@ -1,0 +1,119 @@
+---
+title: Codemod v2
+description: Solar Icons v1'den v2'ye temkinli kaynak geçişlerini önizleyin ve uygulayın.
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod`, bir projeyi v1'den v2'ye taşımanıza yardımcı olur. Deterministik importları ve bileşen adlarını yeniden yazar, ardından elle karar verilmesi gereken kalıpları bildirir. Bu bir geçiş yardımcısıdır; her uygulamanın tam olarak taşındığını garanti etmez.
+
+<Callout type="warn" title="Geçiş farkını inceleyin">
+    Codemod, bir uygulamanın doğru davrandığını kanıtlayamaz. Temiz bir çalışma
+    ağacından çalıştırın, farkı inceleyin, ardından tip denetiminizi, testlerinizi
+    ve üretim derlemenizi çalıştırın.
+</Callout>
+
+## Bir projeyi taşıyın [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### Geçişi önizleyin
+
+        Codemod'u projenizin kökünden çalıştırın. İlk çalıştırma salt okunurdur: değiştireceği dosyaları ve tüm tanılamaları yazdırır.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### İncelenen değişiklikleri uygulayın
+
+        `--write` seçeneğini yalnızca önizlemeyi inceledikten sonra ekleyin. Oluşturulan fark kolayca incelenebilsin diye çalışmanızı önce commit edin veya stash edin.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### v2'yi kurun ve doğrulayın
+
+        v2 bağımlılıklarını kurun, v2'de artık bulunmayan `@solar-icons/react-perf` gibi paketleri kaldırın ve projenizin kontrollerini çalıştırın.
+    </Step>
+
+</Steps>
+
+Komut, uygulama kaynak dosyalarını tarar ve `node_modules`, `dist` ve `.git` gibi oluşturulan klasörleri ve bağımlılıkları yok sayar.
+
+## Etkileşimli yardımcıyı kullanın [#use-the-interactive-assistant]
+
+Geçişi el ile yapıyorsanız projenizi algılaması ve seçimlerde size yol göstermesi için yardımcıyı kullanın. Yardımcı, React veya Vue stratejisini yalnızca söz konusu framework varsa sorar ve dosyaları yazmadan önce onay ister.
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+Betikler ve CI için bunun yerine argümanları kullanın. Konumsal dizin argümanı isteğe bağlıdır, `--cwd` mevcut betikler için kullanılabilir durumda kalır ve `--json` makine tarafından okunabilir bir rapor yazar.
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## Geçiş modunu seçin [#choose-the-migration-mode]
+
+React ve Vue v1 bileşenleri, stile özgü bir v2 importuna veya dinamik bir v2 importuna dönüşebilir.
+
+- `--react-v1-mode static` varsayılan moddur. Birebir yazılmış `weight` değerleri stile özgü bir importa dönüşür. Böylece bundle yalnızca o stili içerir.
+- `--react-v1-mode dynamic` dinamik bir ikon bileşenini ve onun `weight` propunu korur. Stil çalışma zamanında gerçekten değişiyorsa bu modu seçin.
+- `--vue-v1-mode static` ve `--vue-v1-mode dynamic`, Vue için aynı seçimi sunar.
+
+Örneğin statik React geçişi şunu:
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+şuna dönüştürür:
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## Ne taşıyabilir [#what-it-can-migrate]
+
+Codemod'un React, React-Perf, React Native, Vue, Nuxt, Svelte, Solid ve Angular için adaptörleri vardır. Bilinen ikon yeniden adlandırmalarını, yaygın v1 import yollarını, React-Perf paketinin birleştirilmesini, Nuxt'un `namePrefix` yapılandırmasını ve satır içi ve çözümlenebilir harici şablonlardaki deterministik Angular seçicilerini işler.
+
+Ayrıca `package.json` içindeki eşleşen v1 paket aralıklarını da günceller. Ardından v2 paketlerini kurun ve sonra `@solar-icons/react-perf` gibi v2'de artık bulunmayan paketleri kaldırın.
+
+## Her tanılamayı inceleyin [#review-every-diagnostic]
+
+Bazı v1 kalıplarının güvenli ve tek bir v2 karşılığı yoktur. Codemod bu kararları size bırakır ve dosya, satır ve sütun bilgisiyle bir uyarı yazdırır. Özellikle şunlara dikkat edin:
+
+- istenenden çok daha fazla ikon içerebilecek kategori ve ad alanı importları;
+- v2 tasarımı v1'den farklı olan sağlayıcılar ve bağlam API'leri;
+- statik mod kullanılırken çalışma zamanına bağlı stiller;
+- kaldırılmış `mirrored` propu;
+- bileşen kaynağından çözülemeyen Angular şablonları.
+
+Bu durumları elle tamamlamak için framework geçiş kılavuzunu kullanın. Codemod, tahmin yürütüp uygulama davranışını sessizce değiştirmek yerine açık bir uyarı vermeyi bilinçli olarak tercih eder.
+
+## Sonucu doğrulayın [#verify-the-result]
+
+Başarılı bir codemod çalıştırması, uygulama düzeyinde doğrulamanın yerini tutmaz. Bunları kullanan projede şablonları, sağlayıcıları, dinamik bileşen kullanımını ve bundle boyutunu kontrol edin.
+
+## Framework kılavuzları [#framework-guides]
+
+Otomatik geçişin ardından ilgili [geçiş kılavuzunu](/docs/v2/migration-to-v2) izleyin. Kılavuz, her framework için API değişikliklerini ve elle yapılması gereken adımları belgeler.

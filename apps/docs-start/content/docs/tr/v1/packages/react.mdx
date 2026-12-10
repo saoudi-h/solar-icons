@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: React için Solar Icons. Dinamik stilleri ve genel yapılandırmayı destekler.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Standart React uygulamaları için `@solar-icons/react` paketini kullanın. Dinamik stilleri, genel yapılandırma bağlamını ve istemci/sunucu tarafı oluşturmayı destekler.
+
+```package-install
+@solar-icons/react
+```
+
+## Özellikler [#features]
+
+- **Dinamik ağırlıklar**: Stili çalışma zamanında `weight` propunu kullanarak değiştirin.
+- **Genel stil**: Varsayılan stilleri `SolarProvider` kullanarak ayarlayın.
+- **Tree-shaking desteği**: Pakete yalnızca içe aktardığınız simgeler dahil edilir.
+- **RSC ve SSR hazır**: Sunucu tarafı oluşturma (SSR) ve Server Components ile çalışır.
+
+## Kullanım [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+Simge bileşenleri, bu proplara ek olarak standart HTML SVG özniteliklerinin tümünü kabul eder:
+
+| Prop       | Tür                                                                             | Varsayılan     | Açıklama                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Simgenin rengini ayarlar. Sağlayıcıdan devralınır. |
+| `size`     | `string \| number`                                                              | `1em`          | Genişliği ve yüksekliği ayarlar. Sağlayıcıdan devralınır. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Simge stilini ayarlar. Sağlayıcıdan devralınır.    |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` ise simgeyi yatay olarak çevirir.           |
+| `alt`      | `string`                                                                        | `undefined`    | Erişilebilirlik başlığı.                           |
+
+---
+
+## Kategoriye göre içe aktarma [#category-imports]
+
+Bir kategorideki tüm simgeleri tek bir nesne olarak içe aktarın:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```
