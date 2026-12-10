@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons para React. Admite estilos dinámicos y configuración global.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/react` para aplicaciones estándar de React. Admite estilos dinámicos, contexto de configuración global y renderizado en cliente y servidor.
+
+```package-install
+@solar-icons/react
+```
+
+## Características [#features]
+
+- **Pesos dinámicos**: cambia el estilo en tiempo de ejecución con la prop `weight`.
+- **Estilo global**: define los estilos predeterminados con `SolarProvider`.
+- **Compatible con tree-shaking**: incluye en el paquete solo los iconos que importas.
+- **Listo para RSC y SSR**: funciona con renderizado en el servidor (SSR) y Server Components.
+
+## Uso [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+Los componentes de icono aceptan todos los atributos SVG de HTML estándar junto con estas props:
+
+| Prop       | Type                                                                            | Default        | Description                                    |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Define el color del icono. Lo hereda del proveedor.   |
+| `size`     | `string \| number`                                                              | `1em`          | Define el ancho y el alto. Los hereda del proveedor. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Define el estilo del icono. Lo hereda del proveedor.       |
+| `mirrored` | `boolean`                                                                       | `false`        | Invierte el icono horizontalmente si es `true`.         |
+| `alt`      | `string`                                                                        | `undefined`    | Título de accesibilidad.                           |
+
+---
+
+## Importaciones por categoría [#category-imports]
+
+Importa todos los iconos de una categoría como un único objeto:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

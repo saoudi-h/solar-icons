@@ -1,0 +1,75 @@
+---
+title: Migración de React-Perf
+description: Migra de @solar-icons/react-perf a @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` era el paquete de rendimiento anterior a la v2: un estilo por componente, compatible con tree shaking, sin cambio dinámico ni provider. En la v2, este modelo se convierte en el predeterminado. Desinstala `react-perf` e instala `react`.
+
+## Prueba primero el codemod [#try-the-codemod-first]
+
+El [codemod v2](/docs/v2/migration-to-v2/codemod) puede reescribir los patrones de importación habituales de React-Perf como importaciones de `@solar-icons/react` v2. Revisa sus diagnósticos antes de eliminar `@solar-icons/react-perf`; los patrones inusuales por categoría y por espacio de nombres siguen requiriendo una decisión manual.
+
+## Paquete [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Nombres de componentes [#component-naming]
+
+Añade el sufijo `Icon`. El sufijo de estilo depende de la ruta de importación.
+
+**Antes (nivel superior, sufijo de estilo en el nombre):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Después:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Antes (por estilo, sin sufijo de estilo en el nombre):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Después:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Rutas de importación [#import-paths]
+
+Los directorios de estilo usan kebab-case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` eliminado [#mirrored-removed]
+
+```jsx
+// Antes
+<ArrowRight mirrored />
+
+// Después
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Valor predeterminado de `size` cambiado [#size-default-changed]
+
+Antes era `1em`, ahora es `24px`. Los tamaños explícitos funcionan como antes.
+
+## Nuevas funciones [#new-features]
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` para duotone y `strokeWidth` ya están disponibles. Consulta la [página del paquete React](/docs/v2/packages/react).

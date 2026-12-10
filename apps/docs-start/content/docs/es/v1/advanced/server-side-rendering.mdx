@@ -1,0 +1,55 @@
+---
+title: Renderizado en el servidor (SSR)
+description: Usa Solar Icons en entornos SSR como Next.js o Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+El paquete `@solar-icons/react` admite el renderizado en el cliente y en el servidor.
+
+<Callout title="Nota">
+    Esta guía se aplica a `@solar-icons/react`. El paquete `@solar-icons/react-perf` funciona con SSR
+    sin configuración adicional.
+</Callout>
+
+## Puntos de entrada estándar y SSR [#standard-vs-ssr-entry-points]
+
+El paquete `@solar-icons/react` ofrece dos puntos de entrada:
+
+1. **`@solar-icons/react`**: Punto de entrada estándar. Usa la Context API de React (`SolarProvider` y `useSolar`) para gestionar los estilos predeterminados. Estos componentes usan la directiva `"use client"` para ser compatibles con el App Router de Next.js.
+2. **`@solar-icons/react/ssr`**: Punto de entrada dedicado para SSR. Los componentes no usan la Context API de React y permanecen como Server Components (sin la directiva `"use client"`).
+
+### ¿Por qué la diferencia? [#why-the-difference]
+
+Los React Server Components no pueden usar la Context API. El punto de entrada `/ssr` exporta componentes sin estado que leen las props directamente. Así, el build del servidor se mantiene ligero y predecible.
+
+---
+
+## Uso con el App Router de Next.js [#nextjs-app-router-usage]
+
+Si usas `SolarProvider`, renderízalo en un componente de cliente. Para iconos individuales, usa las importaciones estándar.
+
+Para renderizar iconos como Server Components puros, sin JavaScript en el cliente, importa desde `/ssr`:
+
+```jsx
+// Se renderiza en el servidor.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Panel</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### Cuándo usar `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- Renderizas iconos en el servidor y no usas `SolarProvider` para el estilo global.
+- Quieres minimizar el JavaScript en el cliente.

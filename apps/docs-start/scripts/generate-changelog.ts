@@ -119,6 +119,14 @@ const TEXT: Record<
         empty: 'Aucun journal disponible.',
         typeLabel: { major: 'Rupture', minor: 'Nouveauté', patch: 'Correctif', other: 'Autre' },
     },
+    es: {
+        title: 'Notas de versión',
+        description: 'Historial completo de versiones de todos los paquetes de Solar Icons.',
+        onGitHub: 'en GitHub →',
+        releaseOnGitHub: 'Versión en GitHub →',
+        empty: 'Sin registro disponible.',
+        typeLabel: { major: 'Ruptura', minor: 'Novedad', patch: 'Corrección', other: 'Otro' },
+    },
 }
 
 function render(locale: Locale): string {

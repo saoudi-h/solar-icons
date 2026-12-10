@@ -1,0 +1,119 @@
+---
+title: Codemod v2
+description: Previsualiza y aplica migraciones de código prudentes de Solar Icons v1 a v2.
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod` ayuda a pasar un proyecto de la v1 a la v2. Reescribe importaciones y nombres de componentes deterministas, y luego señala los patrones que requieren una decisión manual. Es una ayuda para la migración, no una garantía de que toda aplicación quede migrada por completo.
+
+<Callout type="warn" title="Revisa el diff de la migración">
+    El codemod no puede probar que una aplicación se comporte correctamente. Ejecútalo desde un
+    árbol de trabajo limpio, inspecciona el diff y luego ejecuta tu comprobación de tipos, tus pruebas
+    y tu build de producción.
+</Callout>
+
+## Migrar un proyecto [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### Previsualizar la migración
+
+        Ejecuta el codemod desde la raíz de tu proyecto. La primera ejecución es de solo lectura: imprime los archivos que cambiaría y todos los diagnósticos.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### Aplicar los cambios revisados
+
+        Añade `--write` solo después de revisar la vista previa. Confirma o guarda primero tu trabajo para que el diff generado siga siendo fácil de inspeccionar.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### Instalar y verificar la v2
+
+        Instala las dependencias de la v2, elimina paquetes como `@solar-icons/react-perf` que ya no existen en la v2 y ejecuta las comprobaciones de tu proyecto.
+    </Step>
+
+</Steps>
+
+El comando examina los archivos fuente de la aplicación e ignora las carpetas generadas y las dependencias como `node_modules`, `dist` y `.git`.
+
+## Usar el asistente interactivo [#use-the-interactive-assistant]
+
+Al migrar a mano, deja que el asistente detecte el proyecto y te guíe en las elecciones. Pide una estrategia de React o Vue solo cuando ese framework está presente, y pide confirmación antes de escribir archivos.
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+Para scripts y CI, usa argumentos en su lugar. El directorio posicional es opcional, `--cwd` sigue disponible para los scripts existentes, y `--json` escribe un informe legible por máquina.
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## Elegir el modo de migración [#choose-the-migration-mode]
+
+Los componentes React y Vue de la v1 pueden convertirse en una importación v2 por estilo o en una importación v2 dinámica.
+
+- `--react-v1-mode static` es el predeterminado. Los valores literales de `weight` se convierten en una importación por estilo, que conserva solo ese estilo en el paquete.
+- `--react-v1-mode dynamic` conserva un componente de icono dinámico y su prop `weight`. Elígelo cuando el estilo cambia realmente en tiempo de ejecución.
+- `--vue-v1-mode static` y `--vue-v1-mode dynamic` ofrecen la misma elección para Vue.
+
+Por ejemplo, la migración estática de React convierte esto:
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+en esto:
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## Qué puede migrar [#what-it-can-migrate]
+
+El codemod tiene adaptadores para React, React-Perf, React Native, Vue, Nuxt, Svelte, Solid y Angular. Gestiona los cambios de nombre de iconos conocidos, las rutas de importación habituales de la v1, la consolidación del paquete React-Perf, la configuración `namePrefix` de Nuxt y los selectores deterministas de Angular en plantillas en línea y externas resolubles.
+
+También actualiza los rangos de versión v1 coincidentes en `package.json`. Instala después los paquetes de la v2 y elimina los paquetes como `@solar-icons/react-perf` que ya no existen en la v2.
+
+## Revisar cada diagnóstico [#review-every-diagnostic]
+
+Algunos patrones de la v1 no tienen un equivalente v2 único y seguro. El codemod te deja esas decisiones y muestra una advertencia con archivo, línea y columna. Presta especial atención a:
+
+- las importaciones por categoría y por espacio de nombres que podrían incluir muchos más iconos de los previstos;
+- los providers y las API de contexto cuyo diseño v2 difiere del de la v1;
+- los estilos dependientes del tiempo de ejecución al usar el modo estático;
+- la prop `mirrored` eliminada;
+- las plantillas de Angular que no pueden resolverse desde el código fuente de su componente.
+
+Usa la guía de migración del framework para completar esos casos a mano. El codemod prefiere deliberadamente una advertencia clara a adivinar y cambiar en silencio el comportamiento de la aplicación.
+
+## Verificar el resultado [#verify-the-result]
+
+Una ejecución correcta del codemod no sustituye la verificación a nivel de aplicación. Comprueba plantillas, providers, uso de componentes dinámicos y tamaño del paquete en el proyecto que los usa.
+
+## Guías de frameworks [#framework-guides]
+
+Sigue la [guía de migración](/docs/v2/migration-to-v2) correspondiente después del paso automático. Documenta los cambios de API y los pasos manuales de cada framework.

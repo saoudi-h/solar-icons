@@ -19,6 +19,7 @@ export type { SiteCopy }
 const loaders: Record<Locale, () => Promise<{ default: SiteCopy }>> = {
     en: () => import('./en'),
     fr: () => import('./fr'),
+    es: () => import('./es'),
 }
 
 const pending = new Map<Locale, Promise<SiteCopy>>()

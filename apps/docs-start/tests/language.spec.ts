@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { languages } from '../src/lib/i18n'
+
 test('the header language menu keeps the current page and explorer query', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 })
     await page.goto('/icons?search=heart')
@@ -29,7 +31,7 @@ test('the header language menu keeps the current page and explorer query', async
     const flagMasks = await page
         .locator('svg.iconify--circle-flags mask')
         .evaluateAll(masks => masks.map(mask => mask.id))
-    expect(flagMasks).toHaveLength(3)
+    expect(flagMasks).toHaveLength(languages.length + 1)
     expect(new Set(flagMasks).size).toBe(flagMasks.length)
 
     // The documentation keeps its own layout: no site header above it, and the
@@ -91,4 +93,44 @@ test('the French site prerenders its pages and searches French documentation', a
     await expect(result).toBeVisible()
     await result.click()
     await expect(page).toHaveURL(/\/fr\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the Spanish site prerenders its pages and searches Spanish documentation', async ({
+    page,
+    request,
+}) => {
+    for (const [path, title] of [
+        ['/es', 'Solar Icons'],
+        ['/es/blog', 'Blog'],
+        ['/es/blog/build-consistent-icon-system-react', 'Cómo construir'],
+        ['/es/docs/v2/packages/react', 'React'],
+    ] as const) {
+        const response = await request.get(path)
+        expect(response.status(), path).toBe(200)
+        const html = await response.text()
+        expect(html).toContain('<html lang="es"')
+        expect(html).toMatch(new RegExp(`<h1[^>]*>[^<]*${title}`))
+        expect(html).not.toContain('[EN]')
+    }
+
+    const sitemap = await request.get('/sitemap.xml')
+    const sitemapText = await sitemap.text()
+    expect(sitemapText).toContain('https://solar-icons.dev/es/icons')
+    expect(sitemapText).toContain('https://solar-icons.dev/es/blog/build-consistent-icon-system-react')
+    expect(sitemapText).toContain('https://solar-icons.dev/es/docs/v2/packages/react')
+
+    await page.goto('/es/docs/v2')
+    const search = page.getByRole('combobox', { name: 'Buscar' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /Buscar/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('accesibilidad')
+    const result = page.getByRole('option', { name: /Accesibilidad/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/es\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })

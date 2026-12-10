@@ -1,0 +1,62 @@
+---
+title: Migración a la v2
+description: Guías paso a paso para actualizar de la v1 a la v2 en cada framework compatible.
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 introduce una API unificada para todos los frameworks, la cascada de variables CSS, la compatibilidad con duotone y rutas de importación en kebab-case. Elige tu framework abajo para ver una guía de migración detallada.
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod v2"
+        description="Previsualiza los cambios automáticos y revisa los diagnósticos de migración manual."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+, sufijo Icon, modo clásico por defecto."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+, importaciones con nombre, inyección por Symbol."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5, runes, provider $bindable."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+, useSolar basado en señales."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+, standalone, entradas basadas en señales."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+, react-native-svg."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+, módulo de autoimportación."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="Integración de react-perf en el paquete principal."
+    />
+</Cards>
+
+Consulta también la referencia de [cambios de nombre de iconos](/docs/v2/migration-to-v2/icon-renames) para conocer cada cambio de nombre entre la versión anterior a la v2 y la v2.

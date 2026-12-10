@@ -1,5 +1,6 @@
 import type { Translations } from 'fumadocs-ui/i18n'
 
+import { fumadocsSpanish } from './fumadocs-es'
 import type { Locale } from './i18n'
 
 export const fumadocsFrench: Partial<Translations> = {
@@ -65,4 +66,5 @@ export const fumadocsFrench: Partial<Translations> = {
 export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefined> = {
     en: undefined,
     fr: fumadocsFrench,
+    es: fumadocsSpanish,
 }
