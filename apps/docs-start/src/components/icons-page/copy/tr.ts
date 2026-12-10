@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} ikon`,
         countLocale: 'tr-TR',
     },
+    sketch: {
+        button: 'Çizerek ara',
+        title: 'Bir ikon çiz',
+        hint: 'Aradığın ikonu kabaca çiz',
+        loading: 'Yükleniyor…',
+        error: 'Çizerek arama başlatılamadı.',
+        retry: 'Tekrar dene',
+        undo: 'Fırça vuruşunu geri al',
+        clear: 'Temizle',
+        results: count => `${count} eşleşen ikon`,
+    },
     style: {
         group: 'Stil',
     },

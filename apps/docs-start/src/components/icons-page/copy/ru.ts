@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} иконок`,
         countLocale: 'ru-RU',
     },
+    sketch: {
+        button: 'Рисовать для поиска',
+        title: 'Нарисуйте иконку',
+        hint: 'Набросайте иконку, которую ищете',
+        loading: 'Загрузка…',
+        error: 'Поиск по рисунку не удалось запустить.',
+        retry: 'Повторить',
+        undo: 'Отменить штрих',
+        clear: 'Очистить',
+        results: count => `${count} совпадающих иконок`,
+    },
     style: {
         group: 'Стиль',
     },

@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} أيقونة`,
         countLocale: 'ar-EG',
     },
+    sketch: {
+        button: 'ارسم للبحث',
+        title: 'ارسم أيقونة',
+        hint: 'ارسم الأيقونة التي تبحث عنها',
+        loading: 'جارٍ التحميل…',
+        error: 'تعذّر بدء البحث بالرسم.',
+        retry: 'حاول مرة أخرى',
+        undo: 'التراجع عن الخط',
+        clear: 'مسح',
+        results: count => `${count} أيقونة مطابقة`,
+    },
     style: {
         group: 'النمط',
     },
@@ -51,8 +62,7 @@ const copy: IconsCopy = {
     grid: {
         label: 'الأيقونات',
         emptyTitle: 'لا توجد أيقونات',
-        emptyDescription:
-            'جرّب بحثًا آخر أو اطلب أيقونة لحالتك. لا حاجة للرسم.',
+        emptyDescription: 'جرّب بحثًا آخر أو اطلب أيقونة لحالتك. لا حاجة للرسم.',
         emptyAction: 'طلب أيقونة',
     },
     detail: {

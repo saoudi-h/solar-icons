@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} ícones`,
         countLocale: 'pt-BR',
     },
+    sketch: {
+        button: 'Desenhar para buscar',
+        title: 'Desenhe um ícone',
+        hint: 'Esboce o ícone que você procura',
+        loading: 'Carregando…',
+        error: 'A busca por desenho não pôde começar.',
+        retry: 'Tentar novamente',
+        undo: 'Desfazer traço',
+        clear: 'Limpar',
+        results: count => `${count} ícones correspondentes`,
+    },
     style: {
         group: 'Estilo',
     },

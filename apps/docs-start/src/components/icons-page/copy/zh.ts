@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} 个图标`,
         countLocale: 'zh-CN',
     },
+    sketch: {
+        button: '画画搜索',
+        title: '画一个图标',
+        hint: '勾勒出你要找的图标',
+        loading: '加载中…',
+        error: '无法启动涂鸦搜索。',
+        retry: '重试',
+        undo: '撤销笔画',
+        clear: '清除',
+        results: count => `${count} 个匹配图标`,
+    },
     style: {
         group: '风格',
     },

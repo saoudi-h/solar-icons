@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} Symbole`,
         countLocale: 'de-DE',
     },
+    sketch: {
+        button: 'Per Zeichnung suchen',
+        title: 'Symbol zeichnen',
+        hint: 'Skizziere das gesuchte Symbol',
+        loading: 'Wird geladen…',
+        error: 'Die Suche per Zeichnung konnte nicht starten.',
+        retry: 'Erneut versuchen',
+        undo: 'Strich rückgängig',
+        clear: 'Leeren',
+        results: count => `${count} übereinstimmende Symbole`,
+    },
     style: {
         group: 'Stil',
     },

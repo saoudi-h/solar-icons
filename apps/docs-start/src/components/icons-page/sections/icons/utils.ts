@@ -117,6 +117,22 @@ export const getAllIcons = (): IconData[] => {
     return icons as IconData[]
 }
 
+/**
+ * Catalogue icons in the order of `ids` (drawing-search ranking), keeping the
+ * origin filter the text search applies. Unknown ids drop out.
+ */
+export const iconsInRankOrder = (
+    ids: readonly string[],
+    origin: OriginFilter = 'all'
+): IconData[] => {
+    const byName = new Map(getAllIcons().map(icon => [icon.name, icon]))
+    const ranked = ids.flatMap(id => {
+        const icon = byName.get(id)
+        return icon ? [icon] : []
+    })
+    return origin === 'extended' ? ranked.filter(icon => icon.origin === 'extended') : ranked
+}
+
 export type OriginFilter = 'all' | 'extended'
 
 export const searchIcons = ({

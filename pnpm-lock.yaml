@@ -373,6 +373,9 @@ importers:
       react-virtualized:
         specifier: ^10.0.0
         version: 10.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      sketch-svg-match:
+        specifier: 0.1.0
+        version: 0.1.0
       sonner:
         specifier: ^2.0.8
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -13072,6 +13075,9 @@ packages:
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
+
+  sketch-svg-match@0.1.0:
+    resolution: {integrity: sha512-nylDwDJECbCdcxm1QaoFooiaUkETQummaOs/v/+lug8cVEhPWau5bQGWdYI0f7fjrefIa3eyWKNwA09jv0+Q9A==}
 
   slash@5.1.0:
     resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
@@ -29038,6 +29044,8 @@ snapshots:
       totalist: 3.0.1
 
   sisteransi@1.0.5: {}
+
+  sketch-svg-match@0.1.0: {}
 
   slash@5.1.0: {}
 

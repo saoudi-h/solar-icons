@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} biểu tượng`,
         countLocale: 'vi-VN',
     },
+    sketch: {
+        button: 'Vẽ để tìm kiếm',
+        title: 'Vẽ một biểu tượng',
+        hint: 'Phác thảo biểu tượng bạn đang tìm',
+        loading: 'Đang tải…',
+        error: 'Tìm kiếm bằng cách vẽ không thể bắt đầu.',
+        retry: 'Thử lại',
+        undo: 'Hoàn tác nét vẽ',
+        clear: 'Xóa',
+        results: count => `${count} biểu tượng phù hợp`,
+    },
     style: {
         group: 'Phong cách',
     },

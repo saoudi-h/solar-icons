@@ -4,7 +4,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { parseSvgs, transformDuotoneAccent } from '@solar-icons/core'
+import { createIndex, serializeIndex } from 'sketch-svg-match'
 
+import { categoryCards } from '../generated/categories'
 import icons from '../generated/descriptions'
 import { categories } from '../generated/utils'
 
@@ -70,6 +72,9 @@ const { groups } = await parseSvgs({
 })
 const groupsByName = new Map(groups.map(group => [group.kebabName, group]))
 const svgFiles: Record<string, string> = {}
+// Sketch search indexes the Linear style only: people draw strokes, not filled
+// shapes, and the explorer re-renders every match in the selected style.
+const sketchSources: Record<string, string> = {}
 for (const { name } of catalog) {
     const group = groupsByName.get(name)
     if (!group) throw new Error(`Missing SVG source for ${name}`)
@@ -83,6 +88,7 @@ for (const { name } of catalog) {
         })
     )
     if (styleSlugs.some(style => !styles[style])) throw new Error(`Missing SVG style for ${name}`)
+    sketchSources[name] = styles['linear']!
     const body = JSON.stringify(styles)
     const hash = createHash('sha256').update(body).digest('hex').slice(0, 12)
     const filename = `${name}.${hash}.json`
@@ -90,6 +96,16 @@ for (const { name } of catalog) {
     svgFiles[name] = filename
 }
 await writeIfChanged(path.join(generatedDir, 'icon-svg-files.json'), JSON.stringify(svgFiles))
+
+// Binary sketch index, fetched lazily on the first drawing (see sketch-search.ts).
+const sketchBuffer = Buffer.from(serializeIndex(createIndex(sketchSources)))
+const sketchHash = createHash('sha256').update(sketchBuffer).digest('hex').slice(0, 12)
+const sketchFilename = `sketch-linear.${sketchHash}.bin`
+await writeBinaryIfChanged(path.join(outputDir, sketchFilename), sketchBuffer)
+await writeIfChanged(
+    path.join(generatedDir, 'sketch-index-file.json'),
+    JSON.stringify({ file: sketchFilename, icons: catalog.length })
+)
 
 // SVG previews are data, not thousands of linked React modules in Vite dev.
 const previewDir = path.join(outputDir, 'icon-previews')
@@ -104,6 +120,11 @@ const initialNames = new Set([
         .map(icon => icon.name),
 ])
 const initialIcons: Record<string, string> = {}
+// Category representatives render in the sidebar on every /icons load, always
+// in Linear: embed them like the initial grid previews instead of fetching a
+// preview chunk per category.
+const representativeNames = new Set(categoryCards.map(category => category.representative))
+const categoryInitialIcons: Record<string, string> = {}
 let chunkCount = 0
 for (const style of styleSlugs) {
     for (const category of categories) {
@@ -118,6 +139,8 @@ for (const style of styleSlugs) {
                     (transformDuotoneAccent(icon.duotoneAccentInner, false) ?? '') + icon.inner
                 contents[name] = body
                 if (style === 'bold-duotone' && initialNames.has(name)) initialIcons[name] = body
+                if (style === 'linear' && representativeNames.has(name))
+                    categoryInitialIcons[name] = body
             }
             const body = JSON.stringify(contents)
             const hash = createHash('sha256').update(body).digest('hex').slice(0, 12)
@@ -137,14 +160,26 @@ await writeIfChanged(
     JSON.stringify(initialIcons)
 )
 await writeIfChanged(
+    path.join(generatedDir, 'icon-category-initial.json'),
+    JSON.stringify(categoryInitialIcons)
+)
+await writeIfChanged(
     loadersFile,
     `export const iconChunkSize = ${chunkSize}\nexport type IconStyle = ${styleSlugs.map(style => JSON.stringify(style)).join(' | ')}\n`
 )
 // Obsolete JS chunks are no longer part of the explorer's module graph.
 await rm(chunksDir, { recursive: true, force: true })
 console.log(
-    `Generated ${catalog.length} icon records, ${chunkCount} SVG preview sets and ${initialNames.size} initial previews.`
+    `Generated ${catalog.length} icon records, ${chunkCount} SVG preview sets, ${initialNames.size} initial previews and sketch index ${sketchFilename} (${sketchBuffer.byteLength} bytes).`
 )
+
+async function writeBinaryIfChanged(filename: string, body: Buffer) {
+    const previous = await readFile(filename).catch(() => undefined)
+    if (previous?.equals(body)) return
+    const temporary = `${filename}.${process.pid}.tmp`
+    await writeFile(temporary, body)
+    await rename(temporary, filename)
+}
 
 async function writeIfChanged(filename: string, body: string) {
     const previous = await readFile(filename, 'utf8').catch(() => undefined)

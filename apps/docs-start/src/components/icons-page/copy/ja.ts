@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count}個のアイコン`,
         countLocale: 'ja-JP',
     },
+    sketch: {
+        button: '描いて検索',
+        title: 'アイコンを描く',
+        hint: '探しているアイコンをスケッチしてください',
+        loading: '読み込み中…',
+        error: '描画検索を開始できませんでした。',
+        retry: '再試行',
+        undo: '線を取り消す',
+        clear: 'クリア',
+        results: count => `${count}件の一致するアイコン`,
+    },
     style: {
         group: 'スタイル',
     },

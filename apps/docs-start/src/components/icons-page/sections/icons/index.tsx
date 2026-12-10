@@ -12,6 +12,7 @@ import { FilterBar } from './FilterBar'
 import { IconDetail } from './icon-detail'
 import { IconGridVirtualized, INITIAL_GRID_HEIGHT } from './IconGrid'
 import { IconNameTooltipProvider } from './IconNameTooltip'
+import { SketchStrip, SketchZone } from './SketchSearch'
 
 /**
  * Three zones, each with one job: the bar finds and tunes, the grid shows,
@@ -22,6 +23,11 @@ import { IconNameTooltipProvider } from './IconNameTooltip'
  * three scrolls on its own and the page itself never does. From `lg` the
  * details are a column beside the grid. Below, they are a sheet under it
  * and the grid gives up the sheet's height instead.
+ *
+ * Drawing has no floating surface: on desktop the canvas sits at the top of
+ * the category sidebar, so opening it only pushes the category list inside
+ * its own scroll area and the grid never moves. Below `md` the sidebar is
+ * gone, so the canvas is a bare strip in the flow above the grid instead.
  */
 export const IconShowcase: React.FC<{ className?: string }> = ({ className }) => {
     const copy = useIconsCopy(useSiteLocale())
@@ -52,13 +58,17 @@ export const IconShowcase: React.FC<{ className?: string }> = ({ className }) =>
                         </>
                     }
                 />
+                <SketchStrip />
                 <div
                     className="flex min-h-0 gap-3"
                     style={{ height: gridHeight > 0 ? `${gridHeight}px` : undefined }}>
                     <aside
                         aria-label={copy.categories.navigation}
-                        className="hidden w-44 shrink-0 overflow-y-auto md:block">
-                        <CategoryNav />
+                        className="hidden w-44 shrink-0 flex-col md:flex">
+                        <SketchZone />
+                        <div className="min-h-0 flex-1 overflow-y-auto">
+                            <CategoryNav />
+                        </div>
                     </aside>
                     <div className="min-w-0 flex-1">
                         <IconNameTooltipProvider>

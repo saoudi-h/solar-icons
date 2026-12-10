@@ -33,6 +33,7 @@ import {
     DEFAULT_VALUES,
     displayedIconsAtom,
     filteredIconsAtom,
+    sketchIdsAtom,
     useCategoryURL,
     useOriginFilter,
     useSearchKeyword,
@@ -45,7 +46,7 @@ import {
 } from './context'
 import { IconCard } from './IconCard'
 import { useGlossaryReady } from './use-glossary'
-import { searchIcons } from './utils'
+import { iconsInRankOrder, searchIcons } from './utils'
 
 export const INITIAL_GRID_HEIGHT = 1024
 
@@ -81,14 +82,20 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     const wrapperRef = useRef<HTMLDivElement>(null)
     const [keyword] = useSearchKeyword()
     const [origin] = useOriginFilter()
+    const sketchIds = useAtomValue(sketchIdsAtom)
     const [, setDisplayedIcons] = useAtom<IconData[]>(displayedIconsAtom)
     const setFilteredIcons = useSetAtom(filteredIconsAtom)
     const filteredIcons = useMemo(
-        () => searchIcons({ keyword, categories: [], origin, locale }),
+        // Drawing search replaces the text query in this same grid, in rank
+        // order; typing a word or resetting clears it (see FilterBar).
+        () =>
+            sketchIds
+                ? iconsInRankOrder(sketchIds, origin)
+                : searchIcons({ keyword, categories: [], origin, locale }),
         // `glossaryReady` rebuilds the index once the words of the language are
         // in memory; before that the search only answers in English.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [keyword, origin, locale, glossaryReady]
+        [sketchIds, keyword, origin, locale, glossaryReady]
     )
     const [viewMode, setViewMode] = useViewModeURL()
     const [urlCategory] = useCategoryURL()
