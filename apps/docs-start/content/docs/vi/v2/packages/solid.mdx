@@ -1,0 +1,172 @@
+---
+title: SolidJS
+description: SolarProvider, useSolar, biến CSS, duotone và độ dày nét cho Solid 2 (@solar-icons/solid-v2) và Solid 1 (@solar-icons/solid).
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+Cần có `solid-js` và `@solidjs/web` `^2.0.0`, cùng một bản dựng JSX cho Solid 2 (`@solidjs/vite-plugin` 3 hoặc `unplugin-solid` 3 với `"jsxImportSource": "@solidjs/web"` trong `tsconfig.json`).
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+Cần có `solid-js` `^1.6.0`.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    Chữ `v2` trong `@solar-icons/solid-v2` chỉ phiên bản **chính của Solid**, không phải phiên bản
+    chính của Solar Icons. Cả `@solar-icons/solid-v2` và `@solar-icons/solid` đều dùng chung API
+    Solar Icons v2: đường dẫn import, tên component, prop, biến CSS và lớp CSS giống hệt nhau.
+</Callout>
+
+## Mẫu nhập [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## Sử dụng cơ bản [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Độ dày nét [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Ở bên trong, nó dùng signal của Solid.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Trả về các `Accessor` của Solid. Phải được gọi bên trong một `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Hiện tại: {color()}</button>
+}
+```
+
+## Prop của biểu tượng [#icon-props]
+
+| Prop               | Loại               | Mô tả                          |
+| ------------------ | ------------------ | ------------------------------ |
+| `color`            | `string`           | Màu biểu tượng                 |
+| `size`             | `string \| number` | Chiều rộng và chiều cao        |
+| `strokeWidth`      | `string \| number` | Độ dày nét                     |
+| `secondaryColor`   | `string`           | Màu nhấn duotone               |
+| `secondaryOpacity` | `number`           | Độ mờ của màu nhấn duotone     |
+| `isolated`         | `boolean`          | Bỏ qua provider                |
+| `alt`              | `string`           | Nhãn trợ năng                  |
+
+Mọi thuộc tính SVG tiêu chuẩn đều được truyền qua.
+
+## Biến CSS [#css-variables]
+
+Giống như trong [React](/docs/v2/packages/react#css-variables).
+
+## Lớp CSS [#css-classes]
+
+Mọi biểu tượng đều hiển thị với lớp `solar` cộng thêm `solar-{name}-{style}`. Xem [trang React](/docs/v2/packages/react#css-classes).
+
+## Chỉ ESM [#esm-only]
+
+Cả `@solar-icons/solid-v2` và `@solar-icons/solid` đều chỉ dùng ESM. `require()` không hoạt động.
+
+## Solid 2 so với Solid 1 [#solid-2-vs-solid-1]
+
+Solid 1 và Solid 2 khác nhau về đầu ra của trình biên dịch, các runtime (`solid-js/web` đã trở thành `@solidjs/web`), quy tắc tính phản ứng và kiểu JSX. Một bản dựng không thể phục vụ cả hai mà không đánh đổi về render phía máy chủ, hydration và hệ thống kiểu, nên hai gói tồn tại song song. `@solar-icons/solid` vẫn được duy trì tích cực cho Solid 1 và không bị ngừng dùng.
+
+| Chủ đề              | `@solar-icons/solid-v2` (Solid 2)                                                | `@solar-icons/solid` (Solid 1) |
+| ------------------- | ------------------------------------------------------------------------------ | ------------------------------ |
+| Phụ thuộc peer      | `solid-js` và `@solidjs/web`, `^2.0.0`                                         | `solid-js` `^1.6.0`            |
+| Kiểu JSX            | `JSX` từ `@solidjs/web`                                                        | `JSX` từ `solid-js`            |
+| `class`             | Chuỗi, mảng hoặc đối tượng (giá trị lớp của Solid 2)                           | Chuỗi                          |
+| Setter của `useSolar` | Được gom nhóm như mọi phép ghi signal của Solid 2: DOM cập nhật ở lần flush kế tiếp | Áp dụng ngay lập tức        |
+| Không có provider   | `useSolar()` ném lỗi context của Solid                                         | `useSolar()` ném lỗi          |
+
+Xem README của [`@solar-icons/solid-v2`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) và [`@solar-icons/solid`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) để biết siêu dữ liệu đầy đủ của gói.

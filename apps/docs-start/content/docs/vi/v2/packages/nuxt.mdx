@@ -1,0 +1,147 @@
+---
+title: Nuxt
+description: Mô-đun Nuxt của Solar Icons. Tự động nhập mọi thành phần biểu tượng với tiền tố tên có thể cấu hình.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/nuxt
+```
+
+## Cài đặt
+
+Mô-đun bao bọc `@solar-icons/vue` và cung cấp:
+
+- **Các biểu tượng được tự động nhập:** toàn bộ 10.152 biểu tượng tĩnh + 1.692 biểu tượng động
+- **`SolarProvider`** và **`useSolar`:** được tự động nhập
+- **Các bí danh `#solar-icons`:** để nhập rõ ràng với hỗ trợ TypeScript đầy đủ
+- **Các giá trị mặc định của provider:** cấu hình màu, kích thước và độ dày nét mặc định từ `nuxt.config.ts`
+
+## Tùy chọn của mô-đun [#module-options]
+
+| Tùy chọn           | Loại               | Mặc định         | Mô tả                                                                 |
+| ------------------ | ------------------ | ---------------- | --------------------------------------------------------------------- |
+| `namePrefix`       | `string`           | `'Solar'`        | Tiền tố cho tên thành phần tự động nhập                               |
+| `autoImport`       | `boolean`          | `true`           | Đăng ký mọi biểu tượng thành thành phần tự động nhập                  |
+| `provider`         | `boolean`          | `true`           | Chèn trạng thái provider toàn cục bao bọc ứng dụng                    |
+| `color`            | `string`           | `'currentColor'` | Màu biểu tượng mặc định (yêu cầu `provider: true`)                    |
+| `size`             | `string \| number` | `24`             | Kích thước biểu tượng mặc định (yêu cầu `provider: true`)             |
+| `strokeWidth`      | `number`           | `1.5`            | Độ dày nét mặc định (yêu cầu `provider: true`)                        |
+| `secondaryColor`   | `string`           | `'currentColor'` | Màu nhấn duotone mặc định (yêu cầu `provider: true`)                  |
+| `secondaryOpacity` | `number`           | `0.5`            | Độ mờ của màu nhấn duotone mặc định (yêu cầu `provider: true`)        |
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar',
+        autoImport: true,
+        provider: true,
+        color: 'currentColor',
+        size: 24,
+        strokeWidth: 1.5,
+        secondaryColor: '#3b82f6',
+        secondaryOpacity: 0.5,
+    },
+})
+```
+
+Khi `provider: true` (mặc định), mô-đun chèn một `SolarState` toàn cục vào ứng dụng Vue của Nuxt và ghi các giá trị đã cấu hình thành biến CSS `--solar-*` trên `document.body` (phía máy khách). `useSolar()` hoạt động trong mọi thành phần mà không cần `<SolarProvider>` bao bọc. Các tùy chọn bạn không đặt sẽ quay về giá trị mặc định của mô-đun ở trên.
+
+Khi `provider: false`, các tùy chọn định kiểu sẽ bị bỏ qua và mô-đun sẽ cảnh báo về điều đó. Hãy tự thiết lập trạng thái: gọi `createSolarIcons` từ một plugin Nuxt, hoặc bao bọc `app.vue` trong `<SolarProvider>`:
+
+```vue
+<!-- app.vue -->
+<template>
+    <SolarProvider color="#ef4444" :size="24">
+        <NuxtPage />
+    </SolarProvider>
+</template>
+```
+
+## Tự động nhập
+
+Khi `autoImport: true` (mặc định), mọi biểu tượng đều dùng được trong template mà không cần nhập rõ ràng. Mô-đun đăng ký hai tập thành phần:
+
+### Barrel chính (tên đã phân định rõ) [#main-barrel-disambiguated-names]
+
+Mẫu: `{prefix}{IconName}{Style}Icon`. Kiểu luôn được nêu rõ trong tên.
+
+```vue
+<template>
+    <SolarHeartBoldIcon color="#ef4444" :size="32" />
+    <SolarSettingsOutlineIcon :stroke-width="2" />
+    <SolarHomeBoldDuotoneIcon secondary-color="#3b82f6" :secondary-opacity="0.4" />
+</template>
+```
+
+### Biểu tượng động (chuyển đổi kiểu tại thời điểm chạy) [#dynamic-icons-runtime-style-switching]
+
+Mẫu: `{prefix}{IconName}Icon` (không có hậu tố kiểu). Các biểu tượng này bao bọc cả 6 kiểu và chấp nhận prop `weight`.
+
+```vue
+<template>
+    <SolarArrowUpIcon weight="Bold" />
+    <SolarHeartIcon :weight="selectedWeight" />
+</template>
+```
+
+`SolarProvider` và `useSolar` được tự động nhập bất kể thiết đặt `autoImport`.
+
+## Nhập rõ ràng bằng bí danh #solar-icons [#explicit-imports-with-solar-icons-aliases]
+
+Mô-đun đăng ký các bí danh Nuxt trỏ tới các đường dẫn con của `@solar-icons/vue`. Chúng hoạt động cả trong `<script>` lẫn `<template>` và được hỗ trợ TypeScript đầy đủ.
+
+| Bí danh                     | Trỏ tới                        | Nội dung                        |
+| --------------------------- | ------------------------------ | ------------------------------- |
+| `#solar-icons`              | `@solar-icons/vue`             | Barrel chính (10.152 biểu tượng) |
+| `#solar-icons/lib`          | `@solar-icons/vue/lib`         | SolarProvider, useSolar         |
+| `#solar-icons/dynamic`      | `@solar-icons/vue/dynamic`     | Biểu tượng động (1.692)         |
+| `#solar-icons/bold`         | `@solar-icons/vue/bold`        | Barrel kiểu Bold                |
+| `#solar-icons/bold-duotone` | `@solar-icons/vue/bold-duotone` | Barrel kiểu BoldDuotone         |
+| `#solar-icons/broken`       | `@solar-icons/vue/broken`      | Barrel kiểu Broken              |
+| `#solar-icons/linear`       | `@solar-icons/vue/linear`      | Barrel kiểu Linear              |
+| `#solar-icons/line-duotone` | `@solar-icons/vue/line-duotone` | Barrel kiểu LineDuotone         |
+| `#solar-icons/outline`      | `@solar-icons/vue/outline`     | Barrel kiểu Outline             |
+
+```vue
+<script setup>
+import { HeartIcon } from '#solar-icons/bold'
+import { HeartIcon as DynamicHeart } from '#solar-icons/dynamic'
+import { useSolar } from '#solar-icons/lib'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+    <DynamicHeart weight="Outline" />
+</template>
+```
+
+## Điểm vào [#entry-points]
+
+Đối với người dùng ngoài Nuxt (tập lệnh, kiểm thử, các framework khác), gói cũng xuất các điểm vào tiêu chuẩn:
+
+| Đường dẫn nhập                | Tái xuất                            |
+| ----------------------------- | ----------------------------------- |
+| `@solar-icons/nuxt/icons`     | `@solar-icons/vue` (barrel chính)   |
+| `@solar-icons/nuxt/icons/{style}` | `@solar-icons/vue/{style}`      |
+| `@solar-icons/nuxt/dynamic`   | `@solar-icons/vue/dynamic`          |
+| `@solar-icons/nuxt/lib`       | `@solar-icons/vue/lib`              |
+
+Trong ứng dụng Nuxt, hãy ưu tiên các bí danh `#solar-icons`. Chúng được phân giải tại thời điểm build và được hỗ trợ TypeScript thông qua tsconfig được tạo ra.
+
+## SolarProvider và useSolar [#solarprovider-and-usesolar]
+
+Provider và composable hoạt động hoàn toàn giống gói Vue. Xem [tài liệu Vue](/docs/v2/packages/vue#solarprovider) để biết các prop, biến CSS và ví dụ sử dụng.
+
+Với `provider: true` (mặc định), `useSolar()` hoạt động ở mọi nơi trong ứng dụng: mô-đun cung cấp một ngữ cảnh toàn cục thông qua plugin runtime, và các giá trị mặc định nằm trên `document.body` dưới dạng biến CSS.
+
+Với `provider: false`, `useSolar()` phải được gọi bên trong cây `<SolarProvider>` do bạn tự đặt. Provider sử dụng `provide`/`inject` theo phạm vi; không có ngữ cảnh toàn cục.
+
+## Chỉ ESM [#esm-only]
+
+`@solar-icons/nuxt` chỉ dùng ESM.

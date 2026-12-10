@@ -1,0 +1,155 @@
+---
+title: JS
+description: Thư viện JavaScript thuần để chèn biểu tượng Solar vào DOM một cách động bằng các AST nhẹ.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## Sử dụng qua CDN (không dùng bundler) [#using-a-cdn-no-bundler]
+
+Vì Solar Icons chứa đúng 10.152 biểu tượng trên nhiều kiểu khác nhau, một tập lệnh toàn cục truyền thống (UMD) sẽ rất lớn. Thay vào đó, gói này được phân phối trực tiếp dưới dạng mô-đun ES (ESM).
+
+Bạn có thể sử dụng trực tiếp trong trình duyệt bằng một CDN hiện đại như [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+Chúng tôi đặc biệt khuyến nghị sử dụng `https://esm.sh/@solar-icons/js@<version>` thay vì `@latest`, để tránh những thay đổi gây vỡ tính tương thích bất ngờ trên môi trường production.
+</Callout>
+
+**Những gì bạn có thể làm:**
+
+- Thay các phần tử giữ chỗ trong DOM bằng biểu tượng Solar một cách động tại thời điểm chạy
+- Truyền các thuộc tính CSS, độ dày nét và màu sắc một cách động
+- Xây dựng ứng dụng mà không cần thiết lập framework phức tạp hay chi phí phụ của DOM ảo (VDOM)
+
+Gói này sử dụng cách tiếp cận AST theo kiểu Lucide với hiệu năng cao, xây dựng các phần tử DOM trực tiếp bằng `document.createElementNS()`, nhằm tránh mọi thao tác chèn bằng `DOMParser` hay `innerHTML` chậm chạp.
+
+## Sử dụng cơ bản [#basic-usage]
+
+Đặt các phần tử giữ chỗ trong HTML của bạn. Sử dụng thuộc tính `data-solar` với tên biểu tượng theo kebab-case và kiểu của biểu tượng:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+Sau đó, khởi tạo chúng trong JavaScript bằng cách truyền các biểu tượng đã nhập vào `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## Định kiểu và thuộc tính [#styling-and-attributes]
+
+Bạn có thể định kiểu cho các biểu tượng trực tiếp bằng cách truyền thuộc tính vào phần tử giữ chỗ.
+
+### Thuộc tính tùy chỉnh (khuyến nghị) [#custom-attributes-recommended]
+
+Giống như các gói React hoặc Vue của chúng tôi, bạn có thể truyền thuộc tính tùy chỉnh trực tiếp vào phần tử giữ chỗ. Các thuộc tính này tự động được ánh xạ thành kiểu nội tuyến trên SVG được chèn:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### Lớp CSS và định kiểu toàn cục [#css-classes-and-global-styling]
+
+Mọi lớp được đặt trên phần tử giữ chỗ sẽ được giữ nguyên và hợp nhất. Hơn nữa, SVG được chèn tự động nhận cả lớp chung \`solar\` và một lớp cụ thể như \`solar-heart-bold\`.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+Kết quả tạo ra:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+Bạn có thể nhắm vào lớp \`solar\` trong CSS toàn cục để định nghĩa kích thước mặc định hoặc độ dày nét mặc định:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## Tham chiếu API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): Ánh xạ từ tên biểu tượng PascalCase sang cấu trúc AST đã nhập tương ứng. **Bắt buộc**.
+- `nameAttr` (string): Thuộc tính HTML dùng để xác định các phần tử giữ chỗ. Mặc định là `'data-solar'`.
+- `attrs` (Object): Các thuộc tính bổ sung áp dụng cho _mọi_ SVG được chèn. Được nhập kiểu đầy đủ và hỗ trợ các thuộc tính Solar tùy chỉnh. **Lưu ý: Các lớp CSS được cung cấp tại đây sẽ được hợp nhất chứ không bị ghi đè. Các lớp `solar` mặc định được giữ nguyên.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    Vì gói này xây dựng các nút DOM một cách động, việc loại bỏ mã không dùng (tree-shaking) được hỗ
+    trợ đầy đủ. Chỉ những biểu tượng bạn nhập rõ ràng và truyền vào `createIcons` mới được đưa vào
+    gói cuối cùng của bạn.
+</Callout>

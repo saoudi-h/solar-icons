@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: SolarProvider, useSolar, biến CSS, duotone và độ dày nét cho Svelte 5.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Cần có Svelte 5.0+. Dùng các rune (`$props`, `$derived`, `$bindable`).
+
+## Mẫu nhập [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## Sử dụng cơ bản [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## Độ dày nét [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Các prop của provider hỗ trợ liên kết hai chiều (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | Biến CSS                    | Giá trị dự phòng |
+| ------------------ | --------------------------- | ---------------- |
+| `color`            | `--solar-color`             | `currentColor`   |
+| `size`             | `--solar-size`              | `24px`           |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`            |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`   |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`            |
+
+Provider không đặt giá trị mặc định. Các biểu tượng quay về các giá trị này qua CSS khi không có provider hay prop nào được chỉ định.
+
+## Biểu tượng động [#dynamic-icons]
+
+Đường dẫn `@solar-icons/svelte/dynamic` xuất các biểu tượng có thể chuyển phong cách lúc runtime (một component cho mỗi biểu tượng logic, với một prop `weight`):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+Các trọng lượng sẵn có: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
+
+## useSolar
+
+Phải được gọi bên trong một `<SolarProvider>`.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Hiện tại: {solar.color}
+</button>
+```
+
+Giữ `solar` như một đối tượng duy nhất. Việc đọc `solar.color` vẫn giữ tính phản ứng vì getter của provider đánh giá lại prop mỗi lần truy cập. Tách cấu trúc (`const { color } = useSolar()`) sẽ chụp giá trị ban đầu và làm mất tính phản ứng.
+
+## Prop của biểu tượng [#icon-props]
+
+| Prop               | Loại               | Mô tả                          |
+| ------------------ | ------------------ | ------------------------------ |
+| `color`            | `string`           | Màu biểu tượng                 |
+| `size`             | `string \| number` | Chiều rộng và chiều cao        |
+| `strokeWidth`      | `string \| number` | Độ dày nét                     |
+| `secondaryColor`   | `string`           | Màu nhấn duotone               |
+| `secondaryOpacity` | `number`           | Độ mờ của màu nhấn duotone     |
+| `isolated`         | `boolean`          | Bỏ qua provider                |
+| `alt`              | `string`           | Nhãn trợ năng                  |
+
+Mọi thuộc tính SVG tiêu chuẩn đều được truyền qua phần tử `<svg>` (`class`, `style`, `data-*`, `role`, `aria-*`, v.v.).
+
+## Biến CSS [#css-variables]
+
+Giống như trong [React](/docs/v2/packages/react#css-variables).
+
+## Lớp CSS [#css-classes]
+
+Mọi biểu tượng đều hiển thị với lớp `solar` cộng thêm `solar-{name}-{style}`. Xem [trang React](/docs/v2/packages/react#css-classes).
+
+## Chỉ ESM [#esm-only]
+
+`@solar-icons/svelte` chỉ dùng ESM. `require()` không hoạt động.

@@ -1,0 +1,40 @@
+---
+title: Chọn gói
+description: So sánh các gói Solar Icons tiêu chuẩn và tối ưu hiệu năng.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Một số gói dành cho framework có hai biến thể: **Standard** và **Performance** (`-perf`).
+
+---
+
+## So sánh [#comparison]
+
+| Tính năng                | Gói Standard                    | Gói Performance (`-perf`)             |
+| ------------------------ | ------------------------------- | ------------------------------------- |
+| **Kiểu dáng động**       | ✅ Có                           | ❌ Không                              |
+| **Kích thước bundle**    | Lớn hơn                         | ✅ Nhỏ hơn                            |
+| **Cấu hình toàn cục**    | ✅ Có                           | ❌ Không                              |
+| **Trường hợp sử dụng chính** | Phát triển, kiểu dáng động  | Production, ứng dụng yêu cầu hiệu năng cao |
+
+---
+
+## Cách chúng hoạt động [#how-they-work]
+
+- **Các gói Standard** đóng gói cả sáu kiểu trong mỗi thành phần. Bạn có thể đổi kiểu tại thời gian chạy bằng prop `weight`, hoặc cấu hình các giá trị mặc định toàn cục bằng một context provider.
+- **Các gói Performance** chỉ đóng gói một kiểu duy nhất cho mỗi thành phần (ví dụ: `HomeBold`). Các kiểu không được sử dụng sẽ bị tree-shake và loại khỏi bản dựng.
+
+---
+
+## Ví dụ với React [#react-example]
+
+- `@solar-icons/react`: Gói Standard. Mọi kiểu đều dùng được trong mọi biểu tượng. Hỗ trợ cấu hình toàn cục.
+- `@solar-icons/react-perf`: Gói Performance. Mỗi biểu tượng chỉ bao gồm một kiểu duy nhất, giúp giảm thiểu kích thước bundle.
+
+[**Tài liệu `@solar-icons/react` →**](/docs/v1/packages/react)  
+[**Tài liệu `@solar-icons/react-perf` →**](/docs/v1/packages/react)

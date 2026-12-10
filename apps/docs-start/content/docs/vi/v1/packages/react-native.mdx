@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons cho React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sử dụng `@solar-icons/react-native` để tích hợp biểu tượng Solar vào các ứng dụng React Native và Expo. Yêu cầu `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Tính năng [#features]
+
+- **7.476 biểu tượng**: Mọi biến thể kiểu đều được biên dịch cho React Native.
+- **Tương thích với Expo**: Hoạt động ngay trong môi trường Expo.
+- **Sẵn sàng cho TypeScript**: Bao gồm đầy đủ định nghĩa kiểu.
+
+---
+
+## Phương thức import [#import-methods]
+
+Gói này cung cấp ba cách import. Mọi cách import đều hỗ trợ tree-shaking.
+
+### 1. Import theo kiểu [#1-import-by-style]
+
+Import nhiều biểu tượng cùng một kiểu:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Import toàn cục theo tên [#2-import-globally-by-name]
+
+Import các biểu tượng có hậu tố kiểu từ root:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Import theo danh mục [#3-import-by-category]
+
+Import từ đường dẫn danh mục và kiểu cụ thể:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+Mọi thành phần đều chấp nhận các prop tiêu chuẩn mở rộng từ `SvgProps` của `react-native-svg` (ngoại trừ `width` và `height`):
+
+| Prop       | Kiểu               | Mặc định         | Mô tả                                    |
+| :--------- | :----------------- | :--------------- | :--------------------------------------- |
+| `size`     | `number \| string` | `24`             | Chiều rộng và chiều cao của biểu tượng.  |
+| `color`    | `string`           | `'currentColor'` | Màu tô hoặc màu nét của biểu tượng.      |
+| `mirrored` | `boolean`          | `false`          | Lật biểu tượng theo chiều ngang.         |
+
+---
+
+## Chi tiết kỹ thuật [#technical-details]
+
+### Điểm vào của gói [#package-entry-points]
+
+| Điểm vào       | Nội dung                                                    |
+| :------------- | :---------------------------------------------------------- |
+| `.`            | Xuất toàn cục và kiểu.                                    |
+| `./[Style]`    | Bundle dành riêng cho từng kiểu (ví dụ: `Bold`, `Linear`). |
+| `./category/*` | Import trực tiếp từng biểu tượng.                         |
+| `./lib/*`      | Logic lõi, `IconBase` và kiểu TypeScript.                 |

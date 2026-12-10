@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Thành phần Svelte 5 cho Solar Icons.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sử dụng `@solar-icons/svelte` trong các dự án Svelte 5. Được xây dựng với runes cho hiệu năng tối ưu và kích thước bundle tối thiểu.
+
+```package-install
+@solar-icons/svelte
+```
+
+## Tính năng [#features]
+
+- **Sẵn sàng cho Svelte 5**: Xây dựng với runes.
+- **Tree-shakeable**: Bundle chỉ chứa những biểu tượng bạn import.
+- **Sẵn sàng cho TypeScript**: Bao gồm đầy đủ định nghĩa kiểu.
+
+## Cách sử dụng [#usage]
+
+Import các biểu tượng từ một kiểu và dùng chúng như thành phần Svelte:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+Các thành phần biểu tượng chấp nhận các thuộc tính SVG tiêu chuẩn cùng với các prop sau:
+
+| Prop       | Kiểu               | Mặc định       | Mô tả                                  |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Đặt màu của biểu tượng.                |
+| `size`     | `string \| number` | `1em`          | Đặt chiều rộng và chiều cao.           |
+| `mirrored` | `boolean`          | `false`        | Lật biểu tượng theo chiều ngang nếu `true`. |
+| `alt`      | `string`           | `undefined`    | Nhãn khả năng tiếp cận.                |
+
+---
+
+## Mẫu import [#import-patterns]
+
+### Import theo kiểu [#import-by-style]
+
+Import tất cả biểu tượng trong một kiểu:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+Các kiểu khả dụng: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Import theo danh mục [#import-by-category]
+
+Import các biểu tượng trong một danh mục:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### Import trực tiếp thành phần [#direct-component-import]
+
+Import từng thành phần trực tiếp:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## Thành phần IconBase [#iconbase-component]
+
+Sử dụng `IconBase` để xây dựng biểu tượng tùy chỉnh:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

@@ -1,0 +1,185 @@
+---
+title: Tạo kiểu toàn cục
+description: Cách Solar Icons xử lý tạo kiểu, cascade biến CSS, quy tắc ưu tiên, lồng provider và chế độ cô lập.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 dùng thuộc tính tùy chỉnh CSS thay vì React Context hay prop lúc runtime để truyền giá trị mặc định. Phần tử bao ngoài không cập nhật khi prop thay đổi. Cascade CSS gốc của trình duyệt xử lý việc lan truyền.
+
+## Cascade biến CSS [#css-variable-cascade]
+
+`SolarProvider` đặt thuộc tính tùy chỉnh CSS lên một `<div>` với `display: contents`. Mỗi biểu tượng bên trong đọc các biến này qua kế thừa CSS thông thường.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+Provider đặt `--solar-color: #3b82f6` lên phần tử bao ngoài. Biểu tượng đọc `var(--solar-color, currentColor)` cho phần tô và nét của nó.
+
+## Quy tắc ưu tiên [#priority-rules]
+
+Khi nhiều nguồn đặt cùng một thuộc tính, giá trị thắng cuộc tuân theo các quy tắc dưới đây.
+
+1. **Prop rõ ràng trên biểu tượng** (ưu tiên cao nhất). Đặt style nội tuyến lên SVG.
+2. **SolarProvider** (biến CSS). Biểu tượng đọc `var(--solar-color, currentColor)`. Khi provider đặt biến, biến được xác định và biểu tượng dùng nó.
+3. **Phần tử cha CSS trực tiếp** (chỉ khi biểu tượng `isolated` hoặc không tồn tại provider). Prop `isolated` ép `currentColor` lên biểu tượng, giá trị này phân giải thành thuộc tính `color` của tổ tiên CSS gần nhất.
+4. **Mặc định của hệ thống** (`24px`, `currentColor`, `1.5`).
+
+### Ví dụ [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` đọc `var(--solar-color, currentColor)`. Provider đặt `--solar-color: red`. Biến được xác định, nên biểu tượng dùng **đỏ**.
+- `ArrowDownIcon isolated` bỏ qua hoàn toàn biến CSS của provider. Thuộc tính `color` của SVG được đặt thành `currentColor`, phân giải thành `color: blue` của nút. Biểu tượng dùng **xanh dương**.
+- `ArrowLeftIcon color="yellow"` đặt `color: yellow` nội tuyến lên SVG. Style nội tuyến thắng mọi thứ. Biểu tượng dùng **vàng**.
+
+## Chế độ cô lập [#isolated-mode]
+
+Đặt `isolated` lên một biểu tượng để ngắt kết nối nó khỏi `SolarProvider`. Khi đó biểu tượng đọc giá trị từ phần tử cha CSS của nó (qua `currentColor` cho màu) và dùng giá trị cố định cho kích thước và nét.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+Khi `isolated` là `true`:
+
+- Màu: `currentColor`. Phân giải thành thuộc tính `color` của tổ tiên CSS gần nhất
+- Kích thước: `24px` (cố định)
+- Độ dày nét: `1.5` (cố định)
+- Biến CSS duotone: `initial` (khởi tạo lại về mặc định của trình duyệt)
+
+Dùng `isolated` khi:
+
+- Một biểu tượng nằm trong phần tử cha đã được tạo kiểu (nút, liên kết, thẻ) và nên khớp màu với phần tử cha đó
+- Một biểu tượng được hiển thị trong portal hoặc shadow DOM nơi kế thừa biến CSS bị gián đoạn
+- Bạn muốn một cây con biểu tượng tách khỏi chủ đề toàn cục
+
+## Lồng provider [#provider-nesting]
+
+Lồng các component `SolarProvider` để ghi đè giá trị cho một cây con.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+Cascade biến CSS xử lý việc lồng nhau. Phần tử bao ngoài `<div>` của provider trong cùng có độ đặc hiệu cao hơn cho các biểu tượng bên trong nó so với provider ngoài, vì nó nằm gần hơn trong cây DOM.
+
+## Provider là tùy chọn [#provider-is-optional]
+
+`SolarProvider` không bắt buộc. Mỗi biểu tượng phân giải kiểu của nó trước tiên từ prop, rồi biến CSS, rồi mặc định hệ thống. Hãy bỏ provider ra và truyền prop trực tiếp:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR và Server Component [#ssr-and-server-components]
+
+Vì provider dùng biến CSS, `<div>` bao ngoài không thay đổi sau khi gắn kết. Provider và các biểu tượng của nó hiển thị trên máy chủ dưới dạng HTML thuần. Chỉ `useSolar`, hook đọc và ghi trạng thái provider, mới cần một client component.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Đỏ</button>
+}
+```
+
+## Giá trị mặc định duotone [#duotone-defaults]
+
+Biểu tượng duotone (`BoldDuotone`, `LineDuotone`) có một đường nhấn phụ. Các biến CSS cho nhấn này có giá trị dự phòng tích hợp sẵn:
+
+- `--solar-secondary-color` mặc định là `currentColor`. Không có provider, nhấn kế thừa màu chính của biểu tượng.
+- `--solar-secondary-opacity` mặc định là `0.5`. Đây là diện mạo duotone chuẩn của Solar.
+
+Đặt `secondaryColor` và `secondaryOpacity` lên provider hoặc từng biểu tượng để ghi đè.
+
+## Lớp CSS [#css-classes]
+
+Mỗi biểu tượng hiển thị với hai lớp:
+
+| Lớp                    | Áp dụng cho                     |
+| ---------------------- | ------------------------------- |
+| `solar`                | Mọi biểu tượng                  |
+| `solar-{name}-{style}` | Mọi biểu tượng (tĩnh hoặc động) |
+
+**Biểu tượng tĩnh** mang theo phong cách từ đường dẫn import: `@solar-icons/react/bold` tạo ra `solar solar-heart-bold`.
+
+**Biểu tượng động** (`@solar-icons/react/dynamic`) không tự thêm lớp riêng. Bên trong, chúng hiển thị một component tĩnh mang lớp khớp với trọng lượng đang hoạt động. Vì vậy `<HeartIcon weight="Linear" />` tạo ra `solar solar-heart-linear`, và chuyển sang `weight="Bold"` sẽ đổi thành `solar solar-heart-bold`.
+
+Dùng `.solar` để tạo kiểu biểu tượng toàn cục. Dùng `.solar-heart-bold` để nhắm vào một biểu tượng cụ thể trong một phong cách cụ thể.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Ghi chú theo framework [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` hiển thị một `<div>` với `display: contents` và đặt biến CSS dưới dạng giá trị `style` nội tuyến. `useSolar()` trả về các hàm setter cập nhật các biến này.
+
+### Svelte
+
+Prop của provider là `$bindable()`. Ràng buộc hai chiều cho phép bạn điều khiển provider từ trạng thái bên ngoài:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` là một component standalone với input dựa trên signal. Nó tiêm `SolarService` giữ các giá trị dưới dạng `signal` của Angular. Hàm `useSolar()` trả về cùng một instance `SolarService`.
+
+### React Native
+
+React Native không có biến CSS. `SolarProvider` dùng React Context và `useState`. Giá trị phân giải qua `prop → context → default`. Mô hình cascade không áp dụng. Mỗi biểu tượng đọc giá trị của nó một cách rõ ràng từ provider tổ tiên gần nhất.

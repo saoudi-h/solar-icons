@@ -1,0 +1,201 @@
+---
+title: Angular
+description: SolarProvider, useSolar, biến CSS, duotone và độ dày nét vẽ cho Angular 17+.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+Các thành phần standalone với đầu vào dựa trên signal. Tên thành phần PascalCase có tiền tố `Solar`, dùng attribute selector trên `<svg>`.
+
+## Mẫu import [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## Thành phần tĩnh [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## Độ dày nét vẽ [#stroke-width]
+
+Các kiểu Linear, LineDuotone và Broken hỗ trợ `strokeWidth`:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+Bọc một cây con để chia sẻ kiểu dáng biểu tượng qua các thuộc tính tùy chỉnh CSS:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| Đầu vào           | Biến CSS                    | Giá trị dự phòng |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider không đặt giá trị mặc định nào. Các biểu tượng quay về các giá trị này qua CSS khi không có provider hay đầu vào nào được chỉ định.
+
+## useSolar
+
+Gọi `useSolar()` bên trong một thành phần là **descendant** của `<solar-provider>` để truy cập trạng thái của provider. Provider phải là tổ tiên trong template, không phải thành phần con.
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+Thành phần dùng `useSolar()` phải được chiếu vào trong `<solar-provider>` (provider bao bọc nó):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+Đặt giá trị mặc định bằng các prop của `<solar-provider>`. Trong các thành phần con, hãy đọc từ `useSolar()` và chỉ ghi vào đó **khi** phản ứng với thao tác của người dùng. Các lần ghi ban đầu trong constructor của thành phần con sẽ bị đầu vào của provider ghi đè. Hãy tránh làm vậy.
+</Callout>
+
+## Biểu tượng động [#dynamic-icons]
+
+Hai tính năng bổ trợ cùng dùng tên này nhưng giải quyết hai bài toán khác nhau.
+
+### Thành phần đa kiểu [#multi-style-components]
+
+Import một thành phần gom cả 6 kiểu và chuyển đổi qua `weight`. Dùng trực tiếp trong template. Không cần directive nào cả.
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+Có sẵn tại `@solar-icons/angular/dynamic` (barrel) hoặc `@solar-icons/angular/dynamic/home` (một biểu tượng).
+
+### Kết xuất động với `SolarIcon` [#dynamic-rendering-with-solaricon]
+
+Directive `SolarIcon` tạo biểu tượng khi chạy từ một class thành phần hoặc tên đã đăng ký. Dùng nó khi biểu tượng cần hiển thị chỉ được biết khi chạy (theo dữ liệu, CMS, cấu hình người dùng).
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| Cách dùng                    | Import          | Cần registry   |
+| ---------------------------- | --------------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | Tham chiếu class | Không                  |
+| `solarIcon="'RegisterName'"` | Tên dạng chuỗi     | `provideSolarIcons` |
+
+`SolarIcon` chấp nhận `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel` và `titleAttr`. Tất cả đều được chuyển tới biểu tượng được tạo. Xóa một đầu vào (đặt thành `undefined`) sẽ đặt lại biểu tượng về giá trị mặc định.
+
+## Thuộc tính biểu tượng [#icon-props]
+
+| Đầu vào           | Kiểu               | Mô tả                                    |
+| ------------------ | ------------------ | ---------------------------------------------- |
+| `color`            | `string`           | Màu của biểu tượng                                     |
+| `size`             | `string \| number` | Chiều rộng và chiều cao                               |
+| `strokeWidth`      | `string \| number` | Độ dày nét vẽ                                   |
+| `secondaryColor`   | `string`           | Màu nhấn duotone                           |
+| `secondaryOpacity` | `number`           | Độ mờ của màu nhấn duotone                         |
+| `isolated`         | `boolean`          | Bỏ qua provider                                      |
+| `alt`              | `string`           | Nhãn trợ năng. Hiển thị `<title>` trong SVG. |
+| `ariaLabel`        | `string`           | Thuộc tính `aria-label`                         |
+| `titleAttr`        | `string`           | Nội dung `<title>` rõ ràng                        |
+
+Đầu vào Angular viết theo camelCase. Hãy liên kết chúng trong template bằng `[strokeWidth]="2"`, không dùng `[stroke-width]`.
+
+## Biến CSS [#css-variables]
+
+Các biểu tượng đọc từ các thuộc tính tùy chỉnh CSS khi bỏ qua các đầu vào rõ ràng:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## Class CSS [#css-classes]
+
+Mọi biểu tượng đều hiển thị với class `solar` cộng thêm `solar-{kebab-name}-{style}`. Ví dụ, `SolarHeartBold` hiển thị với `solar solar-heart-bold`.
+
+## Chỉ dùng ESM [#esm-only]
+
+`@solar-icons/angular` chỉ dùng ESM.

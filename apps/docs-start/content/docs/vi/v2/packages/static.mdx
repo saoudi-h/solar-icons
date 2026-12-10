@@ -1,0 +1,214 @@
+---
+title: Static
+description: File SVG tĩnh, sprite SVG và tiện ích Node.js để dùng Solar Icons mà không cần framework JavaScript.
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/static
+```
+
+**Những gì bạn có thể làm:**
+
+- Nhúng SVG thô hoặc một sprite SVG trực tiếp vào HTML
+- Nhập chuỗi SVG trong các ứng dụng Node.js và trong render phía máy chủ
+- Xây dựng các trang web và ứng dụng tĩnh mà không phụ thuộc vào framework JavaScript
+
+Gói này bao gồm các cách triển khai Solar Icons sau:
+
+- File SVG riêng lẻ
+- Sprite SVG
+- Một thư viện JavaScript xuất chuỗi SVG
+- Siêu dữ liệu JSON
+
+## Sprite SVG [#svg-sprite]
+
+Gói bao gồm một sprite được dựng sẵn chứa mọi biểu tượng. Các symbol được đặt tên theo mẫu `{kebab-name}-{style}` (ví dụ `heart-bold`). Sprite là một file symbol bên ngoài: hãy nhúng nó vào trang, rồi tham chiếu các symbol bằng `<use>`.
+
+#### Cách dùng sprite cơ bản: [#basic-sprite-usage]
+
+```html
+<!-- Inline the sprite somewhere in the page, then reference symbols -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script>
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### Sử dụng CDN [#using-a-cdn]
+
+Vì `@solar-icons/static` được phát hành trên npm, bạn có thể tải các SVG riêng lẻ hoặc sprite trực tiếp từ một CDN như jsDelivr hay unpkg:
+
+```html
+<!-- Load an individual SVG in an <img> -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- Load an individual SVG in a <figure> -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Solar heart icon</figcaption>
+</figure>
+```
+
+`<img>` không thể điều hướng tới một symbol bên trong sprite bên ngoài. Hãy dùng mẫu `<svg><use>` nhúng trực tiếp ở trên cho các symbol.
+
+#### Nhúng trực tiếp với lớp CSS hỗ trợ [#inline-with-css-helper-class]
+
+Nếu muốn, bạn có thể dùng CSS để giữ các thuộc tính SVG cơ bản của mình. Khác với các thuộc tính SVG tiêu chuẩn, Solar Icons dựa vào các biến CSS riêng để điều khiển cách hiển thị, đặc biệt là với các phong cách duotone.
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* Default variables */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* For Linear, Broken and LineDuotone */
+        --solar-stroke-width: 1.5;
+
+        /* For duotone styles */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- Use the CSS helper class along with the icon-specific class -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- Inject the sprite here -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // With bundlers like Vite, import the raw SVG string
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## File SVG dưới dạng chuỗi [#svg-file-as-string]
+
+Để nhập một SVG dưới dạng chuỗi (ví dụ cho templating). Hoạt động trong Node.js và trong các bundler như Vite và Webpack:
+
+```js
+// Per-icon import: style is in the path, the export keeps the style suffix
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// Top-level import: same export name
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+Các file `.svg` thô tự thân không nhập được từ gói (chỉ các đường dẫn con được xuất ra mới phân giải được). Để nhúng một file SVG trực tiếp, hãy dùng URL CDN trong một `<img>` như đã trình bày ở trên.
+
+## Node.js
+
+Bạn có thể nhập Solar Icons dưới dạng chuỗi SVG trực tiếp trong các dự án Node.js. `@solar-icons/static` là một gói chỉ dùng ESM.
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// Per-icon import for lighter resolution
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    Mọi tên export biểu tượng đều viết PascalCase và bao gồm hậu tố phong cách (ví dụ
+    `HeartBoldIcon`, `HeartLinearIcon`), bất kể được nhập từ cấp cao nhất hay từ một đường
+    dẫn con theo phong cách.
+</Callout>
+
+#### Ví dụ với Node.js [#example-with-nodejs]
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>This is a Solar icon:</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## Siêu dữ liệu và bộ sưu tập [#metadata--collections]
+
+Nếu bạn đang xây dựng một trình chọn biểu tượng hoặc cần một danh sách có thể tìm kiếm, hãy nhập các file JSON siêu dữ liệu.
+
+```ts
+// Complete metadata with tags and categories
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// Just the list of icon names and styles
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

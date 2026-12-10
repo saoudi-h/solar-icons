@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: Solar Icons cho Vue. Hỗ trợ kiểu dáng động và cấu hình toàn cục.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sử dụng `@solar-icons/vue` trong các ứng dụng Vue 3. Gói hỗ trợ kiểu dáng động, cấu hình toàn cục và hoạt động với Vue 3 cũng như Nuxt.
+
+```package-install
+@solar-icons/vue
+```
+
+## Tính năng [#features]
+
+- **Kiểu dáng động**: Thay đổi kiểu trong thời gian chạy bằng prop `weight`.
+- **Định kiểu toàn cục**: Đặt kiểu mặc định bằng `SolarProvider` hoặc plugin.
+- **Tree-shakeable**: Bundle chỉ chứa những biểu tượng bạn import.
+- **Sẵn sàng cho TypeScript**: Bao gồm đầy đủ định nghĩa kiểu.
+
+## Cách sử dụng [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+Các thành phần biểu tượng chấp nhận các thuộc tính SVG tiêu chuẩn cùng với các prop sau:
+
+| Prop       | Kiểu                                                                            | Mặc định       | Mô tả                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Đặt màu của biểu tượng. Kế thừa từ provider.    |
+| `size`     | `string \| number`                                                              | `24`           | Đặt chiều rộng và chiều cao. Kế thừa từ provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Đặt kiểu dáng của biểu tượng. Kế thừa từ provider. |
+| `mirrored` | `boolean`                                                                       | `false`        | Lật biểu tượng theo chiều ngang nếu `true`.     |
+| `alt`      | `string`                                                                        | `undefined`    | Nhãn khả năng tiếp cận.                         |
+
+---
+
+## Cách sử dụng nâng cao [#advanced-usage]
+
+### Cấu hình toàn cục với `SolarProvider` [#global-configuration-with-solarprovider]
+
+Bọc các thành phần trong `SolarProvider` để áp dụng cài đặt mặc định:
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Plugin Vue [#vue-plugin]
+
+Ngoài ra, bạn có thể cấu hình mặc định toàn cục bằng plugin Vue:
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API [#composition-api]
+
+Truy cập và thay đổi cài đặt một cách động bằng `useSolar`:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Increase Size</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### Import theo danh mục [#category-imports]
+
+Import các tập hợp theo danh mục thành một đối tượng duy nhất:
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## Tích hợp Nuxt [#nuxt-integration]
+
+Đối với dự án Nuxt 3, hãy dùng gói chuyên dụng `@solar-icons/nuxt` để hỗ trợ auto-import.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

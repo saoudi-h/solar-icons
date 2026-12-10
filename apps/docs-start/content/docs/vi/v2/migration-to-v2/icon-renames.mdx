@@ -1,0 +1,103 @@
+---
+title: Đổi tên biểu tượng
+description: Các biểu tượng được đổi tên trong v2. Tên cũ không còn được xuất.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+V2 đã loại bỏ 37 tên biểu tượng mà không giữ lại bí danh đã ngừng hỗ trợ. Mã import một trong các tên cũ sẽ không biên dịch được.
+
+## Đổi tên từ issue #493 [#renames-from-issue-493]
+
+Đây là các lỗi chính tả và cách đặt tên không nhất quán trong mã nguồn Figma, đã được sửa trong V2.
+
+| Tên cũ                      | Tên mới                    |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## Đổi tên từ shim tương thích ngược của V2 [#renames-from-the-v2-backward-compat-shim]
+
+Đây là các bí danh đã ngừng hỗ trợ trong V2 (các export `@deprecated` trỏ tới tên đúng). V2 loại bỏ các bí danh này.
+
+| Tên cũ          | Tên mới        |
+| --------------- | -------------- |
+| `magnifer`      | `magnifier`    |
+| `infinity`      | `infinite`     |
+| `condicioner`   | `conditioner`  |
+| `siderbar`      | `sidebar`      |
+| `plaaylist`     | `playlist`     |
+| `pallete`       | `palette`      |
+| `tuneing`       | `tuning`       |
+| `horizontall`   | `horizontal`   |
+| `minimlistic`   | `minimalistic` |
+| `spedometer`    | `speedometer`  |
+| `happly`        | `happy`        |
+| `clound`        | `cloud`        |
+| `recive`        | `receive`      |
+| `essentional`   | `essential`    |
+
+## Đổi tên do xung đột barrel [#barrel-collision-renames]
+
+Các biểu tượng này có tên kết thúc bằng từ chỉ phong cách (`bold`, `broken`), gây xung đột tên giữa barrel chính và barrel động trong auto-import của Nuxt. Chúng được đổi tên để loại bỏ mơ hồ.
+
+| Tên cũ                      | Tên mới               |
+| --------------------------- | --------------------- |
+| `bone-broken`               | `bone-fracture`       |
+| `heart-broken`              | `heart-crack`         |
+| `link-broken`               | `unlink`              |
+| `link-broken-minimalistic`  | `unlink-minimalistic` |
+| `text`                      | `text-format`         |
+
+## Chuẩn hóa danh mục hiện tại [#current-catalogue-normalizations]
+
+Danh mục sau đó đã chuẩn hóa một vài tên họ mà không loại bỏ ngay các export cũ. Các bản phát hành gói hiện tại vẫn giữ các tên cũ này dưới dạng bí danh đã ngừng hỗ trợ, trong khi codemod chuẩn hóa chúng khi chuyển đổi mã ứng dụng:
+
+| Tên đã ngừng hỗ trợ | Tên chuẩn            |
+| ------------------- | -------------------- |
+| `code-file`         | `file-code`          |
+| `cloud-file`        | `file-cloud`         |
+| `figma-file`        | `file-figma`         |
+| `chat-dots`         | `chat-square-dots`   |
+| `chat-line`         | `chat-square-line`   |
+| `chat-unread`       | `chat-square-unread` |
+
+## Chuyển đổi
+
+Trong mã nguồn, hãy thay mỗi tên cũ bằng tên mới ở cả đường dẫn import và tên thành phần.
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

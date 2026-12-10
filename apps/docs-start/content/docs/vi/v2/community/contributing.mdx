@@ -1,0 +1,67 @@
+---
+title: Đóng góp
+description: Đóng góp mã nguồn, yêu cầu một biểu tượng hoặc đề xuất tác phẩm biểu tượng có thể chỉnh sửa.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Chúng tôi hoan nghênh các đóng góp cho mã nguồn, tài liệu và danh mục biểu tượng.
+
+## Yêu cầu một biểu tượng [#request-an-icon]
+
+Bạn không cần tự vẽ gì để đề xuất thêm một biểu tượng hữu ích. Hãy [yêu cầu một biểu tượng](/docs/v2/community/request-an-icon) và giải thích bạn sẽ dùng biểu tượng đó ở đâu.
+
+## Đóng góp mã nguồn hoặc tài liệu [#contribute-code-or-documentation]
+
+1. Với những thay đổi lớn hoặc một gói mới, hãy mở một issue và thống nhất phạm vi trước. Các bản sửa lỗi cụ thể và chỉnh sửa tài liệu không cần một cuộc thảo luận riêng về phạm vi.
+2. Hãy fork repository và tạo một nhánh từ `main`.
+3. Cài đặt các thư viện phụ thuộc bằng `pnpm install`, rồi build các gói cần thiết cho thay đổi của bạn. Phần [thiết lập môi trường phát triển](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) của repository sẽ giải thích toàn bộ quá trình thiết lập.
+4. Hãy chỉnh sửa các tệp nguồn thay vì các thành phần biểu tượng được tạo tự động. Thêm các kiểm thử có ý nghĩa cho các thay đổi về hành vi và chạy các kiểm tra cho gói bị ảnh hưởng.
+5. Mở một pull request tập trung, liên kết với issue liên quan, mô tả vấn đề, hành vi sau thay đổi và cách bạn đã kiểm chứng. Đính kèm ảnh chụp màn hình cho các thay đổi về giao diện và một Changeset khi hành vi của gói đã phát hành thay đổi.
+
+## Đóng góp một biểu tượng [#contribute-an-icon]
+
+1. Hãy mở một [yêu cầu biểu tượng hoặc đề xuất thiết kế](/docs/v2/community/request-an-icon) trước khi vẽ hoặc gửi pull request. Giải thích nhu cầu, các lựa chọn thay thế hiện có và bất kỳ biểu tượng liên quan nào bạn muốn đóng góp.
+2. Chờ thống nhất về phạm vi.
+3. Trước tiên, hãy vẽ một phiên bản **Linear** có thể chỉnh sửa, dựa trên [thư viện Figma được bảo trì](/docs/v2/figma-library) làm tài liệu tham khảo.
+4. Chia sẻ bản vẽ Linear có thể chỉnh sửa cùng một bản xem trước trong cùng một GitHub issue, bằng một trong các cách dưới đây.
+5. Sau khi Linear được duyệt, hãy chuẩn bị Broken, Line Duotone, Outline, Bold và Bold Duotone. Xem xét cả sáu phong cách cùng nhau.
+6. Tác phẩm được chấp nhận sẽ được tích hợp vào nguồn Figma được bảo trì, rồi được xuất ra và kiểm chứng cho các gói. Một pull request chỉ chứa SVG sẽ không hoàn tất quá trình tích hợp này.
+
+### Chia sẻ tác phẩm có thể chỉnh sửa [#share-editable-artwork]
+
+GitHub là nơi chúng ta thảo luận nhu cầu, xem xét bản vẽ và theo dõi các quyết định. Figma là nguồn sự thật cho danh mục của chúng ta; bạn không cần quyền chỉnh sửa Figma hay gói Figma trả phí để đóng góp.
+
+**Nếu bạn dùng Figma:**
+
+1. Làm việc trong bản nháp của riêng bạn. Bạn có thể sao chép các thành phần và keyline liên quan từ [thư viện Figma](/docs/v2/figma-library) để làm tham khảo.
+2. Giữ biểu tượng đề xuất trong một khung hoặc thành phần 24 × 24 có tên rõ ràng.
+3. Chia sẻ liên kết đến khung đó trong GitHub issue, cho phép xem và sao chép. Chúng tôi cần hình học vector, không chỉ một nguyên mẫu hay ảnh chụp màn hình.
+4. Đính kèm một bản xem trước trong issue để bản vẽ có thể được thảo luận mà không cần mở tệp mỗi lần. Cập nhật cùng một đề xuất khi chúng ta xem xét.
+
+**Nếu bạn dùng một trình soạn thảo vector khác:**
+
+Hãy chia sẻ mã nguồn SVG trong một khối mã `svg` trong issue, kèm theo một bản xem trước trực quan. Giữ các nét vẽ ở dạng có thể chỉnh sửa và nêu rõ bất kỳ tác phẩm tham khảo nào. Chúng tôi có thể nhập các vector vào Figma để xem xét; thêm SVG trực tiếp vào repository sẽ không hoàn tất quá trình tích hợp vào danh mục.
+
+Dù dùng cách nào, hãy bắt đầu với Linear. Sau khi được duyệt, hãy thêm năm phong cách còn lại vào cùng một đề xuất. Chúng tôi sẽ tích hợp các vector được chấp nhận vào tệp Figma được bảo trì, rồi xuất và kiểm chứng tài sản của các gói.
+
+### Các kỳ vọng kỹ thuật tối thiểu [#minimum-technical-expectations]
+
+- Một thành phần 24 × 24 với tỉ lệ và cân bằng thị giác nhất quán với toàn bộ bộ.
+- Các nét vẽ có thể chỉnh sửa cho Linear, Broken và Line Duotone; 1,5 px là độ dày tiêu chuẩn, kể cả các dấu chấm.
+- Các đầu mút hở tròn, với các giao điểm sạch sẽ. Các đường dẫn khép kín không có đầu mút hở.
+- Hình học được tô đầy cho Outline, Bold và Bold Duotone.
+- Các phần tử duotone sử dụng độ mờ 100% và 50%. Đừng thêm hình học ẩn chỉ để đạt một kiểm tra.
+- Đặt tên rõ ràng, chọn danh mục phù hợp và không trùng lặp với biểu tượng hiện có.
+
+Các keyline là tài liệu tham khảo hữu ích, không phải yêu cầu bắt dính phổ quát. Việc xem xét trực quan vẫn cần thiết; việc đạt các kiểm tra tự động một mình không chứng minh rằng một biểu tượng phù hợp với Solar.
+
+### Tính nguyên bản và ghi công [#originality-and-attribution]
+
+Chúng tôi mong muốn những tác phẩm nguyên bản phù hợp với ngôn ngữ thị giác của Solar. Hãy công bố bất kỳ bản vẽ hiện có nào bạn đã chuyển thể và nêu rõ nguồn tham khảo. Việc sao chép không được công bố được phát hiện sau khi chấp nhận có thể khiến biểu tượng bị gỡ bỏ và thay bằng một thiết kế nguyên bản.
+
+Tác phẩm gốc của 480 Design, bao gồm cả các chỉnh sửa, vẫn thuộc CC BY 4.0. Các biểu tượng nguyên bản mới được cấp phép MIT và tác giả của chúng được ghi công. Tác phẩm được chấp nhận có thể được bảo trì, chỉnh sửa, thay thế hoặc gỡ bỏ theo giấy phép của nó; việc đóng góp không trao quyền quản trị.
+
+Xem [chính sách đóng góp](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md), [Quy tắc ứng xử](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) và [hướng dẫn cấp phép](/docs/v2/community/license) của repository.

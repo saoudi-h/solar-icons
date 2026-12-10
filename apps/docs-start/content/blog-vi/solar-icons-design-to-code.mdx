@@ -1,6 +1,6 @@
 ---
-title: 'Solar Icons: from Figma to web and mobile'
-description: Explore a maintained icon family across design files, web frameworks, server-rendered views and mobile applications.
+title: 'Solar Icons: từ Figma đến web và thiết bị di động'
+description: Khám phá một họ biểu tượng được duy trì liên tục qua các tệp thiết kế, framework web, view được kết xuất ở phía máy chủ và ứng dụng di động.
 author: saoudi-h
 date: 2026-11-14
 tags:
@@ -13,70 +13,76 @@ imageWidth: 1600
 imageHeight: 900
 featured: true
 status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
 ---
 
-Choosing an icon library involves more than finding a few symbols for a toolbar.
-Designers need an editable source. Developers need a package that fits their
-application. Both need to find the same subjects and agree on their appearance.
+Chọn một thư viện biểu tượng đòi hỏi nhiều hơn việc tìm vài ký hiệu cho thanh
+công cụ. Nhà thiết kế cần một nguồn có thể chỉnh sửa. Lập trình viên cần một gói
+phù hợp với ứng dụng của họ. Cả hai bên đều cần tìm thấy cùng những chủ đề và
+thống nhất về hình thức của chúng.
 
-Solar Icons brings the Solar artwork by 480 Design into a maintained library
-with six visual styles, an icon explorer, a Figma file and packages for web,
-server-rendered and mobile applications. This guide walks through those entry
-points so you can evaluate the library against a screen you need to build.
+Solar Icons đưa các tác phẩm Solar của 480 Design vào một thư viện được duy trì
+liên tục, với sáu phong cách trực quan, một trình khám phá biểu tượng, một tệp
+Figma và các gói dành cho ứng dụng web, ứng dụng được kết xuất ở phía máy chủ và
+ứng dụng di động. Hướng dẫn này đi qua những điểm khởi đầu đó để bạn có thể đánh
+giá thư viện dựa trên một màn hình mà bạn thực sự cần xây dựng.
 
-## Compare the visual family
+## So sánh họ biểu tượng [#compare-the-visual-family]
 
-Solar provides Linear, Outline, Broken, Bold, LineDuotone and BoldDuotone. The
-specimen below shows the same subject in each style, making the differences in
-geometry and visual weight visible together.
+Solar cung cấp Linear, Outline, Broken, Bold, LineDuotone và BoldDuotone. Bản
+mẫu đối chiếu bên dưới cho thấy cùng một chủ đề ở từng phong cách, giúp thấy rõ
+cùng lúc sự khác biệt về hình học và trọng lượng trực quan.
 
 <img
     src="/images/blog/solar-icons-design-to-code/six-styles.png"
-    alt="The Solar planet icon in Linear, Outline, Broken, Bold, LineDuotone and BoldDuotone."
+    alt="Biểu tượng hành tinh Solar ở các phong cách Linear, Outline, Broken, Bold, LineDuotone và BoldDuotone."
     width={1200}
     height={675}
     loading="lazy"
 />
 
-Linear uses open strokes. Bold fills more of the shape. The duotone treatments
-introduce a secondary opacity level. These choices let a team use the same icon
-family in interfaces with different visual needs.
+Linear dùng nét mở. Bold tô đầy phần lớn hình dạng. Các kiểu xử lý duotone tạo
+thêm một mức độ mờ thứ cấp. Những lựa chọn này cho phép một đội ngũ dùng cùng một
+họ biểu tượng trong các giao diện có nhu cầu trực quan khác nhau.
 
-Choose a treatment against a small inventory from your own product. A settings
-screen might need `user-circle`, `bell`, `shield-check`, `wallet` and `monitor`.
-Look for those subjects together, then check them beside their labels at the
-sizes you intend to ship. For Appearance, a monitor suggests display preferences;
-a moon would suggest a narrower dark-mode control.
+Hãy chọn một kiểu xử lý dựa trên một danh mục nhỏ lấy từ chính sản phẩm của bạn.
+Một màn hình cài đặt có thể cần `user-circle`, `bell`, `shield-check`, `wallet`
+và `monitor`. Hãy tìm những chủ đề đó cùng nhau, rồi kiểm tra chúng bên cạnh nhãn
+của chúng ở các kích thước bạn dự định phát hành. Với mục Appearance, một màn
+hình gợi ý tùy chọn hiển thị; còn mặt trăng sẽ gợi ý một control chế độ tối hẹp hơn.
 
-You do not need to use all six styles in one interface. Start with a default,
-and introduce another treatment when it serves a clear role. A specimen helps
-compare the drawings; the screen you are building is where you judge the fit.
+Bạn không cần dùng cả sáu phong cách trong một giao diện. Hãy bắt đầu với một
+phong cách mặc định, và chỉ đưa thêm một kiểu xử lý khác khi nó phục vụ một vai
+trò rõ ràng. Bản mẫu đối chiếu giúp so sánh các hình vẽ; màn hình bạn đang xây
+mới là nơi để đánh giá mức độ phù hợp.
 
-## Use the maintained Figma file
+## Dùng tệp Figma được duy trì liên tục [#use-the-maintained-figma-file]
 
-The [Solar Figma library](/docs/v2/figma-library) puts the
-styles beside one another and provides main components you can use through
-instances in your copy. Local variables control icon color, live stroke width
-and duotone opacity.
+[Thư viện Figma Solar](/docs/v2/figma-library) đặt các phong cách cạnh nhau và
+cung cấp những component chính mà bạn có thể dùng qua instance trong bản sao của
+mình. Các biến cục bộ điều khiển màu biểu tượng, độ dày nét vẽ trực tiếp và độ mờ
+duotone.
 
-Linear, Broken and LineDuotone retain editable strokes. Outline, Bold and
-BoldDuotone use filled geometry, so increasing stroke width does not apply to
-those shapes in the same way. Choosing Bold means choosing a different drawing,
-rather than thickening the Linear version.
+Linear, Broken và LineDuotone giữ lại nét vẽ có thể chỉnh sửa. Outline, Bold và
+BoldDuotone dùng hình học dạng tô đầy, nên việc tăng độ dày nét vẽ không áp dụng
+cho những hình dạng đó theo cách tương tự. Chọn Bold nghĩa là chọn một hình vẽ
+khác, chứ không phải làm dày thêm phiên bản Linear.
 
-Keep the icon's name and style in the handoff. For example, `shield-check` in
-BoldDuotone identifies both the subject and the treatment.
-The developer can then locate that combination in the package documentation.
+Hãy giữ tên và phong cách của biểu tượng trong phần bàn giao. Ví dụ,
+`shield-check` ở BoldDuotone xác định cả chủ đề lẫn kiểu xử lý. Lập trình viên
+sau đó có thể tìm thấy tổ hợp đó trong tài liệu của gói.
 
-A Community copy is a snapshot: it does not receive updates automatically.
-Return to the published file when you need the current library.
+Một bản sao Community là một bản chụp tĩnh: nó không tự động nhận các bản cập
+nhật. Hãy quay lại tệp đã xuất bản khi bạn cần thư viện hiện hành.
 
-## Pick the integration for your application
+## Chọn cách tích hợp phù hợp cho ứng dụng của bạn [#pick-the-integration-for-your-application]
 
-Solar provides framework packages rather than requiring a React layer for every
-project. The right starting point depends on where the interface renders.
+Solar cung cấp các gói theo từng framework thay vì bắt mọi dự án phải dùng một lớp
+React. Điểm khởi đầu đúng phụ thuộc vào nơi giao diện được kết xuất.
 
-For a React application, styles have their own import paths:
+Với một ứng dụng React, mỗi phong cách đều có đường dẫn import riêng:
 
 ```tsx
 import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
@@ -90,56 +96,56 @@ export function SecurityLabel() {
 }
 ```
 
-The [React guide](/docs/v2/packages/react) covers shared
-defaults, color, stroke controls and accessible labels. There are also dedicated
-guides for Vue, Nuxt, Svelte, Solid, Angular and React Native.
+[Hướng dẫn React](/docs/v2/packages/react) trình bày các giá trị mặc định dùng
+chung, màu sắc, điều khiển nét vẽ và nhãn hỗ trợ truy cập. Ngoài ra còn có hướng
+dẫn chuyên biệt cho Vue, Nuxt, Svelte, Solid, Angular và React Native.
 
-For a Laravel view, install `solar-icons/blade` through Composer. Blade Icons
-components render inline SVG:
+Với một view Laravel, hãy cài `solar-icons/blade` qua Composer. Các component của
+Blade Icons kết xuất SVG nội tuyến:
 
 ```blade
 <x-solar-bold-duotone-shield-check />
 ```
 
-For a Rails view, the `solar_icons` gem provides a helper:
+Với một view Rails, gem `solar_icons` cung cấp một helper:
 
 ```erb
 <%= solar_icon("shield-check", weight: "bold-duotone") %>
 ```
 
-These server-rendered integrations embed the artwork in the page; you do not
-need to introduce a JavaScript icon renderer for those views. Follow the
-[Blade](/docs/v2/packages/blade) or
-[Rails](/docs/v2/packages/rails) guide for installation,
-sizing and configuration.
+Những tích hợp được kết xuất ở phía máy chủ này nhúng hình vẽ vào trang; bạn
+không cần thêm một trình kết xuất biểu tượng bằng JavaScript cho những view đó.
+Hãy làm theo hướng dẫn [Blade](/docs/v2/packages/blade) hoặc
+[Rails](/docs/v2/packages/rails) để cài đặt, định kích thước và cấu hình.
 
-Flutter applications can use [`flutter_solar_icons`](/docs/v2/packages/flutter).
-Blazor applications can use [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
-For framework-free use, the [static package](/docs/v2/packages/static)
-provides SVG assets and a sprite.
+Ứng dụng Flutter có thể dùng [`flutter_solar_icons`](/docs/v2/packages/flutter).
+Ứng dụng Blazor có thể dùng [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
+Khi không dùng framework, [gói static](/docs/v2/packages/static) cung cấp các
+tài nguyên SVG và một sprite.
 
-The artwork belongs to the same family across these integrations. The APIs
-follow their respective ecosystems: a React prop, a Rails helper option and a
-Flutter widget argument are not interchangeable. Check the target guide instead
-of translating an example by guesswork.
+Hình vẽ thuộc cùng một họ trong tất cả các tích hợp này. API tuân theo hệ sinh
+thái tương ứng của chúng: một prop của React, một tùy chọn helper của Rails và
+một đối số widget của Flutter không thể thay thế cho nhau. Hãy xem hướng dẫn của
+đích đến thay vì đoán mò để dịch một ví dụ.
 
-## Check the fit before adopting it
+## Kiểm tra mức độ phù hợp trước khi áp dụng [#check-the-fit-before-adopting-it]
 
-Use a small inventory from your own product. Include navigation, a few actions
-and the domain-specific subjects you cannot replace with a generic symbol.
-Compare them together at the sizes you plan to ship. Keep visible labels where
-the meaning of a symbol could be ambiguous.
+Hãy dùng một danh mục nhỏ lấy từ chính sản phẩm của bạn. Bao gồm điều hướng, vài
+thao tác và những chủ đề đặc thù của lĩnh vực mà bạn không thể thay bằng một ký
+hiệu chung chung. Hãy so sánh chúng cùng nhau ở các kích thước bạn dự định phát
+hành. Giữ các nhãn hiển thị ở những chỗ ý nghĩa của một ký hiệu có thể mơ hồ.
 
-Then check the integration you will use. Confirm the icon name, the style and
-any customization the design requires. An adjustable stroke is relevant to the
-stroke-based styles; duotone introduces its own color and opacity choices.
-Testing that small set gives you a more concrete basis for adoption than a
-catalogue count alone.
+Sau đó kiểm tra cách tích hợp mà bạn sẽ dùng. Xác nhận tên biểu tượng, phong cách
+và mọi tùy chỉnh mà thiết kế yêu cầu. Nét vẽ có thể điều chỉnh phù hợp với các
+phong cách dựa trên nét vẽ; duotone đưa ra lựa chọn riêng về màu sắc và độ mờ.
+Việc kiểm thử nhóm nhỏ đó mang lại cơ sở cụ thể hơn cho quyết định áp dụng so với
+chỉ đếm số lượng trong danh mục.
 
-Solar credits [480 Design](https://www.figma.com/community/file/1166831539721848736)
-for the original artwork. Those icons and corrections retain CC BY 4.0; new
-original additions and package code use MIT. Read the
-[licensing guide](/docs/v2/community/license) when deciding
-how to use and credit the assets in your project.
+Solar ghi nhận công của [480 Design](https://www.figma.com/community/file/1166831539721848736)
+đối với hình vẽ gốc. Những biểu tượng đó cùng các bản sửa chữa vẫn giữ CC BY 4.0;
+các bổ sung gốc mới và mã của gói dùng MIT. Hãy đọc
+[hướng dẫn cấp phép](/docs/v2/community/license) khi quyết định cách sử dụng và
+ghi công các tài nguyên trong dự án của bạn.
 
-[Explore Solar Icons and find the subjects for your interface.](/icons)
+[Khám phá Solar Icons và tìm những chủ đề cho giao diện của bạn.](/icons)
+

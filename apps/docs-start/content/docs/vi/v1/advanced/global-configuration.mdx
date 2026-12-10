@@ -1,0 +1,71 @@
+---
+title: Cấu hình toàn cục
+description: Cấu hình phong cách biểu tượng mặc định trên toàn cục.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Dùng `SolarProvider` trong `@solar-icons/react` để đặt phong cách mặc định cho các biểu tượng lồng nhau.
+
+<Callout title="Lưu ý">
+    `SolarProvider` và hook `useSolar` chỉ có trong gói `@solar-icons/react`. Chúng không được hỗ trợ trong
+    `@solar-icons/react-perf`.
+</Callout>
+
+## Cách sử dụng [#usage]
+
+Bọc cây component của bạn bằng `SolarProvider` và truyền các giá trị mặc định. Các biểu tượng lồng nhau sẽ dùng các giá trị mặc định này, trừ khi bạn ghi đè prop ngay trên component.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### Thuộc tính được chấp nhận [#accepted-properties]
+
+`SolarProvider` chấp nhận các thuộc tính cấu hình sau:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## Cấu hình tùy chỉnh với `useSolar` [#custom-configurations-with-usesolar]
+
+Dùng hook `useSolar` để đọc hoặc cập nhật ngữ cảnh cấu hình hiện tại một cách động.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>Chuyển đổi phong cách</span>
+        </button>
+    )
+}
+```

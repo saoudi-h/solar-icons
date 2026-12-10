@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider, SolarContext, biến CSS, duotone và độ dày nét vẽ cho Blazor trên .NET 8 trở lên.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Thêm namespace vào `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## Mẫu import [#import-patterns]
+
+Mỗi biểu tượng là một thành phần trong namespace `SolarIcons.Blazor`. Một lần import bao quát toàn bộ danh mục.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Khi một thư viện biểu tượng khác định nghĩa cùng tên, hãy chỉ rõ namespace cho thành phần và enum:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Cách dùng cơ bản [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Mỗi biểu tượng đều có các dạng `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` và `Outline`. Các thành phần tĩnh chỉ giữ lại các biểu tượng bạn dùng, vì việc cắt tỉa của .NET loại bỏ phần còn lại.
+
+## Duotone
+
+Các kiểu `BoldDuotone` và `LineDuotone` kết xuất thêm một đường nhấn phụ. Điều khiển nó bằng `SecondaryColor` và `SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` chấp nhận giá trị từ 0 đến 1, kể cả 0.
+
+## Độ dày nét vẽ [#stroke-width]
+
+Các biểu tượng `Linear`, `Broken` và `LineDuotone` chấp nhận `StrokeWidth`. Giá trị mặc định là `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Bọc một phần ứng dụng của bạn trong `SolarProvider` để đặt giá trị mặc định. Các biểu tượng kế thừa chúng qua CSS cascade.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+Provider đặt các thuộc tính tùy chỉnh CSS lên một `<div>` với `display: contents`. Phần bọc này không thêm hộp nào vào bố cục của bạn. Các thuộc tính phụ như `class` và `style` được đặt trên `<div>` đó.
+
+### Tham số provider [#provider-parameters]
+
+| Tham số            | Biến CSS                    | Giá trị dự phòng |
+| ------------------ | --------------------------- | -------------- |
+| `Color`            | `--solar-color`             | `currentColor` |
+| `Size`             | `--solar-size`              | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider chỉ đặt các giá trị bạn truyền vào. Các biểu tượng dùng cột giá trị dự phòng khi không có provider hay tham số nào cung cấp giá trị. Một `Size` dạng số sẽ thành pixel.
+
+Mỗi tham số đều có callback `Changed` tương ứng, nên `@bind-Color`, `@bind-Size` và các liên kết khác đều hoạt động.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Mọi thành phần nằm trong provider đều có thể đọc và thay đổi các giá trị của provider. Blazor không có hook, nên ngữ cảnh được truyền tới dưới dạng tham số cascading.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` cung cấp `Size`, `Color`, `StrokeWidth`, `SecondaryColor` và `SecondaryOpacity`, với giá trị `null` khi provider không đặt gì. Nó cũng có `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` và `SetSecondaryOpacityAsync`. Truyền `null` để xóa một giá trị. Một setter cập nhật phần bọc, kích hoạt callback `Changed` tương ứng và kết xuất lại các thành phần ở dưới provider.
+
+Một provider lồng nhau sẽ thay thế các giá trị của provider cha. Các biểu tượng với `Isolated="true"` bỏ qua mọi provider.
+
+### Chế độ kết xuất [#render-modes]
+
+Các biến CSS hoạt động ở mọi chế độ kết xuất. Ngữ cảnh và các setter của nó cần một thành phần tương tác.
+
+| Chế độ kết xuất         | Biến | Giá trị ngữ cảnh | Setter |
+| ----------------------- | --------- | -------------- | ------- |
+| Static SSR              | Có       | Có                 | Không      |
+| Interactive Server      | Có       | Có            | Có     |
+| Interactive WebAssembly | Có       | Có                 | Có     |
+| Interactive Auto        | Có       | Có            | Có     |
+
+Một giá trị cascading không vượt qua ranh giới giữa thành phần tĩnh và thành phần tương tác. Hãy đặt provider bên trong thành phần tương tác sử dụng ngữ cảnh, hoặc trong một layout tự nó là tương tác. Một provider trong layout tĩnh vẫn đặt các biến CSS cho mọi thứ ở dưới nó.
+
+## Tham số biểu tượng [#icon-parameters]
+
+Mỗi biểu tượng chấp nhận những tham số này cộng thêm mọi thuộc tính SVG, được Blazor chuyển tới phần tử `<svg>`.
+
+| Tham số            | Kiểu      | Mô tả                                                               |
+| ------------------ | --------- | ------------------------------------------------------------------------- |
+| `Color`            | `string`  | Màu của biểu tượng. Ghi đè provider.                                       |
+| `Size`             | `string`  | Chiều rộng và chiều cao. Các số thành pixel; các độ dài CSS như `2rem` cũng dùng được. |
+| `StrokeWidth`      | `string`  | Độ dày nét vẽ cho Linear, Broken và LineDuotone.                         |
+| `SecondaryColor`   | `string`  | Màu nhấn duotone.                                                     |
+| `SecondaryOpacity` | `double?` | Độ mờ của màu nhấn duotone (từ 0 đến 1).                                          |
+| `Isolated`         | `bool`    | Bỏ qua provider. Dùng `24px`, `currentColor` và `1.5`.             |
+| `Title`            | `string`  | Nhãn trợ năng. Hiển thị `<title>` trong SVG.                           |
+| `Class`            | `string`  | Class CSS, hợp nhất với các class Solar.                               |
+| `Style`            | `string`  | CSS nội tuyến. Áp dụng sau CSS do các tham số khác tạo ra.       |
+
+## Biểu tượng động [#dynamic-icons]
+
+Một thành phần động hỗ trợ cả sáu kiểu của một biểu tượng qua `Weight`, mặc định là `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` có các giá trị `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` và `Outline`. Một biểu tượng động giữ cả sáu kiểu của biểu tượng đó trong ứng dụng đã biên dịch, nên hãy ưu tiên thành phần tĩnh khi kiểu không thay đổi.
+
+## Biến CSS [#css-variables]
+
+Các biểu tượng phân giải kiểu dáng qua các thuộc tính tùy chỉnh CSS. Hãy đặt chúng trên bất kỳ phần tử cha nào.
+
+| Biến                      | Vai trò                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | Màu tô và màu nét vẽ                      |
+| `--solar-size`              | Chiều rộng và chiều cao                           |
+| `--solar-stroke-width`      | Độ dày nét vẽ cho Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Màu phụ cho các kiểu duotone         |
+| `--solar-secondary-opacity` | Độ mờ phụ cho các kiểu duotone       |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## Class CSS [#css-classes]
+
+Mỗi biểu tượng hiển thị với hai class:
+
+| Class                  | Mô tả                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | Có trên mọi biểu tượng. Dùng cho kiểu dáng toàn cục.                   |
+| `solar-{name}-{style}` | Riêng cho biểu tượng và kiểu (ví dụ `solar-heart-bold`). |
+
+Các biểu tượng động dùng `solar-{name}` mà không có hậu tố kiểu.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Trợ năng [#accessibility]
+
+Các biểu tượng không có nhãn mang tính trang trí: chúng hiển thị `aria-hidden="true"`. Hãy truyền `Title`, `aria-label` hoặc `aria-labelledby` để biểu tượng được nhận diện bởi công nghệ hỗ trợ.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+Thư viện mã hóa nội dung title và giữ nguyên mọi thuộc tính `aria-hidden` hoặc `role` bạn đặt. Các tên biểu tượng đã lỗi thời mang thuộc tính C# `[Obsolete]` kèm tên thay thế.
+
+## Lưu trữ [#hosting]
+
+Thư viện kết xuất SVG nội tuyến mà không cần tương tác JavaScript. Nó hoạt động trong static SSR, Interactive Server, Interactive WebAssembly và Interactive Auto, và ứng dụng của bạn chọn chế độ kết xuất. Nó nhắm tới .NET 8, và khả năng kết xuất cũng như đầu ra WebAssembly đã cắt tỉa của nó được kiểm tra trên các ứng dụng .NET 8 và .NET 10.
+
+Tab **Blazor** trong [trình khám phá biểu tượng](/icons) hiển thị mã Razor cho biểu tượng và kiểu đã chọn. Playground trong `apps/blazor-app` chạy các thành phần thật ở mọi chế độ kết xuất:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Giấy phép [#license]
+
+Mã nguồn theo giấy phép MIT. Các biểu tượng theo CC BY 4.0 của [480 Design](https://www.figma.com/community/file/1166831539721848736); cần ghi nguồn. Gói NuGet bao gồm giấy phép mã nguồn và thông báo ghi nguồn của bên thứ ba.

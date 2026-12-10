@@ -1,0 +1,99 @@
+---
+title: Chuyển đổi SolidJS
+description: Nâng cấp @solar-icons/solid lên v2.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) viết lại các import Solid xác định được và báo cáo các trường hợp theo danh mục hoặc namespace cần chọn thủ công. Hãy xem bản xem trước của nó trước khi làm theo hướng dẫn này.
+
+## Đường dẫn import [#import-paths]
+
+**Trước:**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**Sau (theo kiểu):**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## Cách đặt tên component [#component-naming]
+
+Tất cả component giờ đều dùng hậu tố `Icon` (ví dụ: `HomeIcon`, `HeartBoldIcon`). Import từ barrel theo kiểu (`@solar-icons/solid/bold`) dùng tên ngắn (`HomeIcon`), import ở cấp cao nhất dùng tên đã phân biệt (`HomeBoldIcon`).
+
+Import một file đơn lẻ dùng named export: `@solar-icons/solid/bold/home` export `HomeIcon`.
+
+## Ngừng dùng: đã xóa prop `mirrored` [#deprecated-mirrored-prop-removed]
+
+v2 bỏ prop `mirrored`. Thay vào đó, hãy dùng CSS `transform: scaleX(-1)`.
+
+## Đã xóa import theo danh mục [#category-imports-removed]
+
+**Trước:**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Usage:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**Sau:**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Usage:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## Mới: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+Trả về các `Accessor` của Solid. Hãy giữ `solar` thành một đối tượng duy nhất. Gọi `solar.color()` sẽ đánh giá lại signal. Destructuring (`const { color } = useSolar()`) sẽ cố định giá trị và làm mất tính phản ứng.
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>Hiện tại: {solar.color()}</button>
+}
+```
+
+## Mới: Duotone và độ rộng nét [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## Import động (tùy chọn) [#dynamic-imports-optional]
+
+Chỉ dùng `@solar-icons/solid/dynamic` khi bạn đổi kiểu lúc chạy. Với hầu hết ứng dụng, đường dẫn theo kiểu ở các dòng trên là lựa chọn đúng.
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+Component động chứa cả sáu kiểu. Dù bạn render một kiểu hay sáu kiểu, bundle vẫn như nhau.

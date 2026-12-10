@@ -1,0 +1,103 @@
+---
+title: Chuyển đổi React
+description: Chuyển đổi từ @solar-icons/react lên v2. Mặc định chọn đường dẫn import theo từng phong cách, đường dẫn động dùng khi chuyển phong cách lúc chạy.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Phiên bản cũ `@solar-icons/react` đóng gói mọi biểu tượng với cả sáu phong cách và chuyển đổi qua `weight="Bold"`. v2 tách gói thành hai đường dẫn import. Hãy chọn đường dẫn phù hợp với cách dùng của bạn.
+
+- **Đường dẫn theo từng phong cách** (mặc định): một phong cách cho mỗi thành phần, hỗ trợ tree-shaking ở cấp import. Dùng cho đại đa số trường hợp. Hầu hết ứng dụng hiển thị biểu tượng ở một phong cách duy nhất và không bao giờ chuyển lúc chạy.
+- **Đường dẫn động**: một thành phần duy nhất cho mỗi biểu tượng, đóng gói cả sáu phong cách và chuyển đổi qua `weight`. Chỉ dùng khi bạn hoán đổi phong cách lúc chạy.
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) có thể chuyển đổi các import React xác định ở chế độ xem trước và báo cáo các trường hợp mơ hồ. Hãy chạy với `--react-v1-mode static` để nhận đầu ra theo từng phong cách được khuyến nghị, hoặc chọn `dynamic` khi trọng số thay đổi lúc chạy. Hãy làm theo hướng dẫn này để xử lý provider, SSR và các thay đổi thủ công đã báo cáo.
+
+## Đường dẫn import [#import-path]
+
+Cùng một gói, đường dẫn import khác nhau.
+
+**Trước (trước v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**Sau (khuyến nghị — theo từng phong cách):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**Sau (chỉ khi bạn chuyển phong cách lúc chạy — động):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+Toàn bộ tập phong cách là `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`. Import động đóng gói cả sáu phong cách. Bạn hiển thị năm phong cách hay một phong cách thì bundle vẫn như nhau.
+
+## Đặt tên thành phần [#component-naming]
+
+Mọi thành phần v2 đều thêm hậu tố `Icon`.
+
+- Barrel theo từng phong cách (`@solar-icons/react/bold`) xuất `HeartIcon`.
+- Barrel cấp cao nhất (`@solar-icons/react`) xuất `HeartBoldIcon` (đã loại bỏ mơ hồ).
+- Barrel động (`@solar-icons/react/dynamic`) xuất `HeartIcon`.
+
+## Đã loại bỏ xuất namespace mặc định [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+Cách này không còn tồn tại. Hãy import từng biểu tượng theo từng phong cách.
+
+## Đã loại bỏ import theo danh mục [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**Sau (khuyến nghị — theo từng phong cách):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**Sau (chỉ dùng khi chuyển lúc chạy — động):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## Đã loại bỏ đường dẫn con SSR [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+V2 loại bỏ đường dẫn con `/ssr`. Mọi biểu tượng đều được hiển thị phía máy chủ theo mặc định.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## Tính năng mới [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity` và `strokeWidth` giờ đã có trong mọi gói framework web. Xem [trang gói React](/docs/v2/packages/react) để biết API đầy đủ.

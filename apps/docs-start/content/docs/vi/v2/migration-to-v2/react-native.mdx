@@ -1,0 +1,59 @@
+---
+title: Chuyển đổi React Native
+description: Nâng cấp @solar-icons/react-native lên v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) có thể viết lại các import React Native phổ biến và báo cáo các mẫu danh mục, namespace và prop không được hỗ trợ. Hãy xem lại bản xem trước của công cụ trước khi áp dụng các thay đổi gói và API bên dưới.
+
+## Đường dẫn import [#import-paths]
+
+**Sau:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` luôn là số [#size-is-always-number]
+
+**Trước:** `size="32"`  
+**Sau:** `size={32}`
+
+## Đã loại bỏ import theo danh mục [#category-imports-removed]
+
+**Trước:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**Sau:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## Không có biến CSS [#no-css-variables]
+
+Các giá trị được phân giải qua prop hoặc SolarProvider (React Context).
+
+## Mới: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## Mới: Duotone và độ dày nét [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

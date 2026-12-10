@@ -1,0 +1,128 @@
+---
+title: Chuyển đổi Svelte
+description: Nâng cấp @solar-icons/svelte lên v2.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) có thể viết lại các import Svelte phổ biến và báo cáo cú pháp danh mục cũ để chuyển đổi thủ công. Hãy chạy bản xem trước của nó trước khi áp dụng các thay đổi Svelte 5 và API dưới đây.
+
+## Yêu cầu [#requirements]
+
+v2 yêu cầu Svelte 5.0+ (runes). Nếu bạn đang dùng Svelte 4, hãy nâng cấp Svelte trước.
+
+## Đường dẫn import [#import-paths]
+
+Thư mục kebab-case, đuôi `.svelte` trên các import icon đơn lẻ:
+
+**Trước:**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**Sau (icon đơn lẻ):**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**Sau (barrel theo kiểu):**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**Sau (cấp cao nhất):**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## Cách đặt tên component [#component-naming]
+
+Tất cả component giờ đều dùng hậu tố `Icon` (ví dụ: `HomeIcon`, `HeartBoldIcon`). Import từ barrel theo kiểu (`@solar-icons/svelte/bold`) dùng tên ngắn (`HomeIcon`), import ở cấp cao nhất dùng tên đã phân biệt (`HomeBoldIcon`).
+
+Import một file đơn lẻ dùng export mặc định (quy ước của Svelte). Hãy thay PascalCase bằng kebab-case: `@solar-icons/svelte/bold/home` (đuôi `.svelte` được tự động phân giải).
+
+## Đã xóa import theo danh mục [#category-imports-removed]
+
+**Trước:**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**Sau:**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## Ngừng dùng: đã xóa prop `mirrored` [#deprecated-mirrored-prop-removed]
+
+v2 bỏ prop `mirrored`. Thay vào đó, hãy dùng CSS `transform: scaleX(-1)`.
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Đỏ</button>
+```
+
+Phải được gọi bên trong `<SolarProvider>`. Hãy giữ `solar` thành một đối tượng duy nhất; việc đọc `solar.color` vẫn giữ tính phản ứng. Destructuring sẽ cố định giá trị và làm mất tính phản ứng.
+
+## Import động [#dynamic-imports]
+
+Icon chuyển đổi được lúc chạy qua `@solar-icons/svelte/dynamic`. Chỉ dùng cách này khi bạn đổi kiểu lúc chạy. Với hầu hết ứng dụng, đường dẫn theo kiểu ở các dòng trên là lựa chọn đúng.
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+Component động chứa cả sáu kiểu. Dù bạn render một kiểu hay sáu kiểu, bundle vẫn như nhau.
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Các prop của provider là `$bindable()` để liên kết hai chiều.
+
+## Cascade biến CSS [#css-variable-cascade]
+
+`SolarProvider` đặt các thuộc tính tùy chỉnh CSS lên một `<div style="display: contents">`. Icon đọc các giá trị này qua giá trị dự phòng của `var()`. Bạn có thể ghi đè bất kỳ giá trị nào trên phần tử cha:
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## Duotone và độ rộng nét [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

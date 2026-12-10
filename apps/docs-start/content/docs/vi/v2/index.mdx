@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 1.692 biểu tượng SVG trong sáu phong cách, một gói cho mỗi framework, biến CSS và import tree-shakable theo phong cách.
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Solar Icons mang đến cho bạn 1.692 biểu tượng riêng biệt trong sáu phong cách: **Bold**, **Linear**, **Outline**, **BoldDuotone**, **LineDuotone** và **Broken**. Tổng cộng có 10.152 biến thể.
+
+## Gói theo framework [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="Component Blazor gốc với phong cách tĩnh, trọng lượng lúc runtime và tùy chỉnh bằng CSS."
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="React 18+ với SolarProvider, useSolar và biến CSS."
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="Vue 3.0+ với SolarProvider, useSolar và biến CSS."
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="Svelte 5 runes với provider $bindable và export theo tên."
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="Solid 2 (@solar-icons/solid-v2) và Solid 1 (@solar-icons/solid) với useSolar dựa trên signal."
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="Component standalone Angular 17+ với input dựa trên signal."
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="React Native 0.72+ với react-native-svg."
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="Module Nuxt 3+ với auto-import và tiền tố tùy cấu hình."
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="Component Blade cho cả sáu phong cách, kèm component động và enum PHP."
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="View helper cho cả sáu phong cách, với điều khiển duotone và giá trị cấu hình mặc định."
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="Widget cho cả sáu phong cách, kèm theming và điều khiển duotone."
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="SVG, sprite và module chuỗi dùng được với mọi framework. Không cần JS."
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="Chèn trực tiếp vào DOM bằng JavaScript thuần, không tốn chi phí VDOM. Không cần framework."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="Xem trước và áp dụng các thay đổi bảo thủ khi migrate từ Solar Icons v1 lên v2."
+    />
+</Cards>
+
+## Công cụ AI [#ai-tools]
+
+Dùng Solar Icons từ terminal, kết nối với MCP client, hoặc cấp cho coding agent một skill hiểu rõ catalog.
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI, MCP và Skills"
+        description="Tìm kiếm biểu tượng, lấy snippet cho framework và mở catalog cho quy trình có AI hỗ trợ."
+    />
+</Cards>
+
+## Thay đổi gì trong v2 [#what-changed-in-v2]
+
+Bản phát hành v2 hợp nhất thư viện dưới một API duy nhất trên mọi framework.
+
+- **Một gói cho mỗi framework.** `@solar-icons/react`, `@solar-icons/vue`, `@solar-icons/svelte`, `@solar-icons/solid-v2` (Solid 2) và `@solar-icons/solid` (Solid 1), `@solar-icons/angular`, `@solar-icons/react-native` và `@solar-icons/nuxt`. Laravel Blade được phát hành dưới tên `solar-icons/blade` trên Packagist. Rails được phát hành dưới tên `solar_icons` trên RubyGems. Flutter được phát hành dưới tên `flutter_solar_icons` trên pub.dev. Các lựa chọn không dùng framework: `@solar-icons/static` và `@solar-icons/js`. V2 gộp `@solar-icons/react-perf` vào `@solar-icons/react`.
+- **Chế độ cổ điển theo mặc định.** Mỗi biểu tượng có một phong cách duy nhất cho mỗi component, tree-shakable ở cấp import. Chuyển phong cách lúc runtime dùng đường dẫn import `dynamic` riêng.
+- **Cascade biến CSS.** `SolarProvider` đặt `--solar-color`, `--solar-size`, `--solar-stroke-width` và các biến duotone lên một phần tử bao ngoài. Biểu tượng kế thừa các giá trị này qua cascade CSS thông thường, không render lại khi thay đổi.
+- **Duotone tích hợp sẵn.** Prop `secondaryColor` và `secondaryOpacity` điều khiển đường nhấn duotone.
+- **Điều khiển độ dày nét.** Biểu tượng Linear, Broken và LineDuotone nhận `strokeWidth`. Mặc định là `1.5`.
+- **Hậu tố `Icon` trên tên component.** `HomeBoldIcon`, không phải `Home`. Angular dùng tiền tố `Solar` (`SolarHomeBold`) thay thế.
+- **Đường dẫn import kebab-case.** `@solar-icons/react/bold/heart`, không phải `@solar-icons/react/Bold/Heart`.
+
+## Trang biểu tượng [#icons-page]
+
+Duyệt và tìm kiếm tất cả 1.692 biểu tượng với xem trước phong cách trực tiếp, điều khiển màu và cấu hình duotone.
+
+[Khám phá biểu tượng →](/icons)
+
+## Figma
+
+Dùng file Community được duy trì cho các component có thể chỉnh sửa, cả sáu phong cách đặt cạnh nhau và biến cục bộ. Dùng plugin để tìm kiếm và chèn biểu tượng vào thiết kế hiện tại.
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="Thư viện Figma"
+        description="Sao chép toàn bộ thư viện và tùy chỉnh các component có thể chỉnh sửa của nó."
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="Plugin Figma"
+        description="Tìm và chèn biểu tượng mà không cần sao chép toàn bộ file."
+    />
+</Cards>
+
+[Mở thư viện Figma](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[Nhận plugin Figma](https://www.figma.com/community/plugin/1664759238792120976)
+
+## Yêu cầu và đóng góp [#requests-and-contributions]
+
+Bạn cần một biểu tượng chưa có? [Hãy yêu cầu một biểu tượng](/docs/v2/community/request-an-icon) và mô tả trường hợp sử dụng của bạn. Không cần vẽ hay viết code.
+
+Để đóng góp vào mã nguồn, tài liệu hoặc thiết kế biểu tượng, hãy đọc [hướng dẫn đóng góp](/docs/v2/community/contributing).
+
+## Nâng cấp
+
+Nếu bạn đang nâng cấp từ phiên bản cũ hơn, hãy làm theo [hướng dẫn migration](/docs/v2/migration-to-v2) để xem từng thay đổi phá vỡ tương thích theo từng bước.
+
+## Lời cảm ơn [#acknowledgements]
+
+Dự án này bao bọc **Solar Icon Set** do **480 Design** sáng tạo, được cấp phép theo [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736).
+
+Nguồn cảm hứng thiết kế đến từ **Phosphor Icons** và **Lucide Icons**.
