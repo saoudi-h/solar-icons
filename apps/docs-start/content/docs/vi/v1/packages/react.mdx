@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons cho React. Hỗ trợ kiểu dáng động và cấu hình toàn cục.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sử dụng `@solar-icons/react` cho các ứng dụng React tiêu chuẩn. Gói hỗ trợ kiểu dáng động, ngữ cảnh cấu hình toàn cục và hiển thị cả phía máy khách lẫn máy chủ.
+
+```package-install
+@solar-icons/react
+```
+
+## Tính năng [#features]
+
+- **Kiểu dáng động**: Thay đổi kiểu trong thời gian chạy bằng prop `weight`.
+- **Định kiểu toàn cục**: Đặt kiểu mặc định bằng `SolarProvider`.
+- **Tree-shakeable**: Bundle chỉ chứa những biểu tượng bạn import.
+- **Sẵn sàng cho RSC và SSR**: Hoạt động với Server-Side Rendering (SSR) và Server Components.
+
+## Cách sử dụng [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+Các thành phần biểu tượng chấp nhận mọi thuộc tính SVG HTML tiêu chuẩn cùng với các prop sau:
+
+| Prop       | Kiểu                                                                            | Mặc định       | Mô tả                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Đặt màu của biểu tượng. Kế thừa từ provider.    |
+| `size`     | `string \| number`                                                              | `1em`          | Đặt chiều rộng và chiều cao. Kế thừa từ provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Đặt kiểu dáng của biểu tượng. Kế thừa từ provider. |
+| `mirrored` | `boolean`                                                                       | `false`        | Lật biểu tượng theo chiều ngang nếu `true`.     |
+| `alt`      | `string`                                                                        | `undefined`    | Nhãn khả năng tiếp cận.                         |
+
+---
+
+## Import theo danh mục [#category-imports]
+
+Import tất cả biểu tượng trong một danh mục thành một đối tượng duy nhất:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

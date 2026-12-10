@@ -1,0 +1,129 @@
+---
+title: Chuyển đổi Vue
+description: Chuyển từ @solar-icons/vue sang v2. Theo mặc định, hãy chọn đường dẫn import theo từng kiểu; đường dẫn động dành cho việc chuyển kiểu lúc chạy.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 tách gói thành hai đường dẫn import. Hãy chọn đường dẫn phù hợp với cách dùng của bạn.
+
+- **Đường dẫn theo kiểu** (mặc định): một kiểu cho mỗi component, loại bỏ được bằng tree shaking ở cấp import. Hãy dùng đường dẫn này cho hầu hết ứng dụng.
+- **Đường dẫn động**: một component duy nhất chứa cả sáu kiểu và chuyển đổi qua `weight`. Chỉ dùng khi bạn đổi kiểu lúc chạy.
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) có thể chuyển đổi các import và template Vue xác định được ở chế độ xem trước. Dùng `--vue-v1-mode static` cho đầu ra theo kiểu được khuyến nghị, hoặc `dynamic` khi kiểu của component thay đổi lúc chạy. Hãy xử lý provider và các thay đổi thủ công được báo cáo theo hướng dẫn này.
+
+## Đường dẫn import [#import-paths]
+
+Thư mục kiểu dùng kebab-case.
+
+**Trước (trước v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Sau (khuyến nghị — theo kiểu):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Sau (chỉ khi chuyển đổi lúc chạy — động):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+Barrel ở cấp cao nhất export các tên đã được phân biệt rõ:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Cách đặt tên component [#component-naming]
+
+Khi kiểu nằm trong đường dẫn import, tên bỏ hậu tố kiểu và thêm hậu tố `Icon` (`Home` → `HomeIcon`). Xem [Chuyển đổi React](/docs/v2/migration-to-v2/react#component-naming) để biết đầy đủ quy tắc đặt tên. Tên của từng icon riêng lẻ cũng đã được đổi tên trong v2. Xem [trang Đổi tên icon](/docs/v2/migration-to-v2/icon-renames).
+
+## Đã xóa import theo danh mục [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Sau (khuyến nghị — theo kiểu):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Sau (chỉ khi chuyển đổi lúc chạy — động):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## Đã xóa prop `weight` [#weight-prop-removed]
+
+Gói duy nhất trước v2 chứa sáu kiểu cho mỗi component và chuyển đổi qua `weight`. v2 bỏ `weight` khỏi đường dẫn theo kiểu. Đường dẫn động vẫn giữ prop này.
+
+**Trước:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Sau (khuyến nghị — theo kiểu, không có `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Sau (chỉ khi chuyển đổi lúc chạy — động, vẫn giữ `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## Đã xóa prop `mirrored` [#mirrored-prop-removed]
+
+Thay vào đó, hãy dùng CSS `scaleX(-1)`.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Các prop trong template Vue dùng kebab-case: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone và độ rộng nét [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

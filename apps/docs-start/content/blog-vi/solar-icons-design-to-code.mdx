@@ -1,0 +1,151 @@
+---
+title: 'Solar Icons: từ Figma đến web và thiết bị di động'
+description: Khám phá một họ biểu tượng được duy trì liên tục qua các tệp thiết kế, framework web, view được kết xuất ở phía máy chủ và ứng dụng di động.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Chọn một thư viện biểu tượng đòi hỏi nhiều hơn việc tìm vài ký hiệu cho thanh
+công cụ. Nhà thiết kế cần một nguồn có thể chỉnh sửa. Lập trình viên cần một gói
+phù hợp với ứng dụng của họ. Cả hai bên đều cần tìm thấy cùng những chủ đề và
+thống nhất về hình thức của chúng.
+
+Solar Icons đưa các tác phẩm Solar của 480 Design vào một thư viện được duy trì
+liên tục, với sáu phong cách trực quan, một trình khám phá biểu tượng, một tệp
+Figma và các gói dành cho ứng dụng web, ứng dụng được kết xuất ở phía máy chủ và
+ứng dụng di động. Hướng dẫn này đi qua những điểm khởi đầu đó để bạn có thể đánh
+giá thư viện dựa trên một màn hình mà bạn thực sự cần xây dựng.
+
+## So sánh họ biểu tượng [#compare-the-visual-family]
+
+Solar cung cấp Linear, Outline, Broken, Bold, LineDuotone và BoldDuotone. Bản
+mẫu đối chiếu bên dưới cho thấy cùng một chủ đề ở từng phong cách, giúp thấy rõ
+cùng lúc sự khác biệt về hình học và trọng lượng trực quan.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Biểu tượng hành tinh Solar ở các phong cách Linear, Outline, Broken, Bold, LineDuotone và BoldDuotone."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear dùng nét mở. Bold tô đầy phần lớn hình dạng. Các kiểu xử lý duotone tạo
+thêm một mức độ mờ thứ cấp. Những lựa chọn này cho phép một đội ngũ dùng cùng một
+họ biểu tượng trong các giao diện có nhu cầu trực quan khác nhau.
+
+Hãy chọn một kiểu xử lý dựa trên một danh mục nhỏ lấy từ chính sản phẩm của bạn.
+Một màn hình cài đặt có thể cần `user-circle`, `bell`, `shield-check`, `wallet`
+và `monitor`. Hãy tìm những chủ đề đó cùng nhau, rồi kiểm tra chúng bên cạnh nhãn
+của chúng ở các kích thước bạn dự định phát hành. Với mục Appearance, một màn
+hình gợi ý tùy chọn hiển thị; còn mặt trăng sẽ gợi ý một control chế độ tối hẹp hơn.
+
+Bạn không cần dùng cả sáu phong cách trong một giao diện. Hãy bắt đầu với một
+phong cách mặc định, và chỉ đưa thêm một kiểu xử lý khác khi nó phục vụ một vai
+trò rõ ràng. Bản mẫu đối chiếu giúp so sánh các hình vẽ; màn hình bạn đang xây
+mới là nơi để đánh giá mức độ phù hợp.
+
+## Dùng tệp Figma được duy trì liên tục [#use-the-maintained-figma-file]
+
+[Thư viện Figma Solar](/docs/v2/figma-library) đặt các phong cách cạnh nhau và
+cung cấp những component chính mà bạn có thể dùng qua instance trong bản sao của
+mình. Các biến cục bộ điều khiển màu biểu tượng, độ dày nét vẽ trực tiếp và độ mờ
+duotone.
+
+Linear, Broken và LineDuotone giữ lại nét vẽ có thể chỉnh sửa. Outline, Bold và
+BoldDuotone dùng hình học dạng tô đầy, nên việc tăng độ dày nét vẽ không áp dụng
+cho những hình dạng đó theo cách tương tự. Chọn Bold nghĩa là chọn một hình vẽ
+khác, chứ không phải làm dày thêm phiên bản Linear.
+
+Hãy giữ tên và phong cách của biểu tượng trong phần bàn giao. Ví dụ,
+`shield-check` ở BoldDuotone xác định cả chủ đề lẫn kiểu xử lý. Lập trình viên
+sau đó có thể tìm thấy tổ hợp đó trong tài liệu của gói.
+
+Một bản sao Community là một bản chụp tĩnh: nó không tự động nhận các bản cập
+nhật. Hãy quay lại tệp đã xuất bản khi bạn cần thư viện hiện hành.
+
+## Chọn cách tích hợp phù hợp cho ứng dụng của bạn [#pick-the-integration-for-your-application]
+
+Solar cung cấp các gói theo từng framework thay vì bắt mọi dự án phải dùng một lớp
+React. Điểm khởi đầu đúng phụ thuộc vào nơi giao diện được kết xuất.
+
+Với một ứng dụng React, mỗi phong cách đều có đường dẫn import riêng:
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[Hướng dẫn React](/docs/v2/packages/react) trình bày các giá trị mặc định dùng
+chung, màu sắc, điều khiển nét vẽ và nhãn hỗ trợ truy cập. Ngoài ra còn có hướng
+dẫn chuyên biệt cho Vue, Nuxt, Svelte, Solid, Angular và React Native.
+
+Với một view Laravel, hãy cài `solar-icons/blade` qua Composer. Các component của
+Blade Icons kết xuất SVG nội tuyến:
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Với một view Rails, gem `solar_icons` cung cấp một helper:
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+Những tích hợp được kết xuất ở phía máy chủ này nhúng hình vẽ vào trang; bạn
+không cần thêm một trình kết xuất biểu tượng bằng JavaScript cho những view đó.
+Hãy làm theo hướng dẫn [Blade](/docs/v2/packages/blade) hoặc
+[Rails](/docs/v2/packages/rails) để cài đặt, định kích thước và cấu hình.
+
+Ứng dụng Flutter có thể dùng [`flutter_solar_icons`](/docs/v2/packages/flutter).
+Ứng dụng Blazor có thể dùng [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
+Khi không dùng framework, [gói static](/docs/v2/packages/static) cung cấp các
+tài nguyên SVG và một sprite.
+
+Hình vẽ thuộc cùng một họ trong tất cả các tích hợp này. API tuân theo hệ sinh
+thái tương ứng của chúng: một prop của React, một tùy chọn helper của Rails và
+một đối số widget của Flutter không thể thay thế cho nhau. Hãy xem hướng dẫn của
+đích đến thay vì đoán mò để dịch một ví dụ.
+
+## Kiểm tra mức độ phù hợp trước khi áp dụng [#check-the-fit-before-adopting-it]
+
+Hãy dùng một danh mục nhỏ lấy từ chính sản phẩm của bạn. Bao gồm điều hướng, vài
+thao tác và những chủ đề đặc thù của lĩnh vực mà bạn không thể thay bằng một ký
+hiệu chung chung. Hãy so sánh chúng cùng nhau ở các kích thước bạn dự định phát
+hành. Giữ các nhãn hiển thị ở những chỗ ý nghĩa của một ký hiệu có thể mơ hồ.
+
+Sau đó kiểm tra cách tích hợp mà bạn sẽ dùng. Xác nhận tên biểu tượng, phong cách
+và mọi tùy chỉnh mà thiết kế yêu cầu. Nét vẽ có thể điều chỉnh phù hợp với các
+phong cách dựa trên nét vẽ; duotone đưa ra lựa chọn riêng về màu sắc và độ mờ.
+Việc kiểm thử nhóm nhỏ đó mang lại cơ sở cụ thể hơn cho quyết định áp dụng so với
+chỉ đếm số lượng trong danh mục.
+
+Solar ghi nhận công của [480 Design](https://www.figma.com/community/file/1166831539721848736)
+đối với hình vẽ gốc. Những biểu tượng đó cùng các bản sửa chữa vẫn giữ CC BY 4.0;
+các bổ sung gốc mới và mã của gói dùng MIT. Hãy đọc
+[hướng dẫn cấp phép](/docs/v2/community/license) khi quyết định cách sử dụng và
+ghi công các tài nguyên trong dự án của bạn.
+
+[Khám phá Solar Icons và tìm những chủ đề cho giao diện của bạn.](/icons)
+

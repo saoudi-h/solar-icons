@@ -1,0 +1,147 @@
+---
+title: Chuyển đổi Angular
+description: Nâng cấp @solar-icons/angular lên v2.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Thử codemod trước [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) có thể đổi tên các import và selector Angular xác định được trong template inline hoặc template ngoài có thể phân giải. Nó báo cáo các template và thay đổi API mà nó không thể suy luận an toàn; bạn nên hoàn tất chúng theo hướng dẫn này.
+
+## Component standalone [#standalone-components]
+
+Component v2 là standalone. Chúng đã là standalone trước v2. Không cần xóa module nào.
+
+## Tên component [#component-names]
+
+v2 dùng import PascalCase có tiền tố `Solar` với hậu tố kiểu. Trước v2, icon dùng tên có hậu tố kiểu mà không có tiền tố.
+
+**Trước (trước v2):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**Sau (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 thêm `<solar-provider>` để chia sẻ kiểu dáng qua các thuộc tính tùy chỉnh CSS:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+API do component con điều khiển, dành cho các component nằm bên trong `<solar-provider>`:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+Đặt giá trị mặc định bằng các prop của `<solar-provider>`. Trong component con, hãy đọc từ `useSolar()` và chỉ ghi vào đó **đáp lại** các sự kiện của người dùng. Các lần ghi ban đầu trong constructor của component con sẽ bị đầu vào của provider ghi đè. Hãy tránh làm vậy.
+</Callout>
+
+## Duotone và độ rộng nét [#duotone-and-stroke-width]
+
+v2 thêm hỗ trợ duotone và khả năng kiểm soát độ rộng nét cho các kiểu linear:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## Đầu vào bổ sung [#additional-inputs]
+
+Icon v2 chấp nhận thêm các đầu vào:
+
+| Đầu vào           | Kiểu               | Mô tả                                  |
+| ------------------ | ------------------ | -------------------------------------- |
+| `strokeWidth`      | `string \| number` | Độ rộng nét (chỉ các kiểu linear)      |
+| `secondaryColor`   | `string`           | Màu nhấn duotone                       |
+| `secondaryOpacity` | `number`           | Độ mờ của màu nhấn duotone             |
+| `isolated`         | `boolean`          | Bỏ qua các biến CSS của provider       |
+| `alt`              | `string`           | Nhãn trợ năng                          |
+| `ariaLabel`        | `string`           | Thuộc tính `aria-label`                |
+| `titleAttr`        | `string`           | Văn bản `<title>` tường minh           |
+
+Trước v2, chỉ có `size`, `color`, `alt` và `mirrored` là sẵn sàng.
+
+## Render động (trước v2) [#dynamic-rendering-pre-v2]
+
+Directive `SolarDynamicIcon` cũ cùng registry `provideSolarIcons` vẫn còn, được đổi tên thành `SolarIcon`. Cách dùng không đổi. Hãy đăng ký icon theo tên, rồi render theo chuỗi hoặc theo tham chiếu lớp.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## Component động đa kiểu [#multi-style-dynamic-components]
+
+v2 thêm các component đa kiểu chứa cả 6 kiểu trong một component và chuyển đổi qua đầu vào `weight`.
+
+Import chúng từ điểm vào mới `@solar-icons/angular/dynamic`:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+Dùng trực tiếp trong template:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+Các component này độc lập với `SolarIcon`. Không cần directive, không cần registry, không cần provider.
+
+### Chọn cách nào [#which-to-choose]
+
+| Nhu cầu                                                        | Giải pháp                                                |
+| ------------------------------------------------------------- | -------------------------------------------------------- |
+| Một kiểu, một file, bundle tối thiểu                          | Component tĩnh (`SolarHomeBold`)                         |
+| Chuyển kiểu lúc chạy trên một icon đã biết                    | Component đa kiểu (`SolarHome` từ `./dynamic`)           |
+| Icon đến từ API / CMS / cấu hình người dùng                    | Directive `SolarIcon` + `provideSolarIcons`              |
+
+## Lớp CSS [#css-classes]
+
+v2 thêm lớp CSS cơ bản `solar` cùng biến thể theo từng icon `solar-{kebab}-{style}` trên mọi icon:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+Trước v2, icon không có lớp CSS nào.

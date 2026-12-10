@@ -1,0 +1,118 @@
+---
+title: Codemod v2
+description: Xem trước và áp dụng các chuyển đổi mã nguồn thận trọng từ Solar Icons v1 lên v2.
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod` giúp chuyển một dự án từ v1 lên v2. Công cụ viết lại các import và tên thành phần xác định, rồi báo cáo các mẫu cần quyết định thủ công. Đây là công cụ hỗ trợ chuyển đổi, không phải là bảo đảm rằng mọi ứng dụng đều đã chuyển đổi hoàn toàn.
+
+<Callout type="warn" title="Hãy xem lại diff chuyển đổi">
+    Codemod không thể chứng minh rằng một ứng dụng hoạt động đúng. Hãy chạy công cụ từ
+    cây làm việc sạch, kiểm tra diff, rồi chạy kiểm tra kiểu, kiểm thử và bản dựng production.
+</Callout>
+
+## Chuyển đổi một dự án [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### Xem trước chuyển đổi
+
+        Chạy codemod từ thư mục gốc của dự án. Lần chạy đầu tiên chỉ đọc: công cụ in ra các tệp sẽ thay đổi và mọi chẩn đoán.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### Áp dụng các thay đổi đã xem lại
+
+        Chỉ thêm `--write` sau khi đã xem lại bản xem trước. Hãy commit hoặc stash trước để diff được tạo ra vẫn dễ kiểm tra.
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### Cài đặt và xác minh v2
+
+        Cài đặt các phụ thuộc v2, gỡ bỏ các gói như `@solar-icons/react-perf` vốn không còn tồn tại trong v2, và chạy các kiểm tra của dự án.
+    </Step>
+
+</Steps>
+
+Lệnh này quét các tệp mã nguồn của ứng dụng và bỏ qua các thư mục được tạo sẵn cùng các phụ thuộc như `node_modules`, `dist` và `.git`.
+
+## Dùng trợ lý tương tác [#use-the-interactive-assistant]
+
+Khi chuyển đổi thủ công, hãy để trợ lý phát hiện dự án và hướng dẫn các lựa chọn. Trợ lý chỉ hỏi chiến lược React hoặc Vue khi framework đó hiện diện, và xin xác nhận trước khi ghi tệp.
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+Với script và CI, hãy dùng đối số thay thế. Thư mục vị trí là tùy chọn, `--cwd` vẫn khả dụng cho các script hiện có, và `--json` ghi báo cáo có thể đọc bằng máy.
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## Chọn chế độ chuyển đổi [#choose-the-migration-mode]
+
+Các thành phần React và Vue v1 có thể trở thành import v2 theo từng phong cách hoặc import v2 động.
+
+- `--react-v1-mode static` là mặc định. Giá trị `weight` dạng chữ sẽ trở thành import theo từng phong cách, chỉ giữ phong cách đó trong bundle.
+- `--react-v1-mode dynamic` giữ một thành phần biểu tượng động và prop `weight` của nó. Hãy chọn chế độ này khi phong cách thực sự thay đổi lúc chạy.
+- `--vue-v1-mode static` và `--vue-v1-mode dynamic` cung cấp lựa chọn tương tự cho Vue.
+
+Ví dụ, chuyển đổi React tĩnh biến đoạn này:
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+thành đoạn này:
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## Những gì công cụ có thể chuyển đổi [#what-it-can-migrate]
+
+Codemod có bộ điều hợp cho React, React-Perf, React Native, Vue, Nuxt, Svelte, Solid và Angular. Công cụ xử lý các đổi tên biểu tượng đã biết, các đường dẫn import v1 phổ biến, việc gộp gói React-Perf, cấu hình `namePrefix` của Nuxt và các bộ chọn Angular xác định trong template nội tuyến và template ngoài có thể phân giải.
+
+Công cụ cũng cập nhật các khoảng phiên bản v1 tương ứng trong `package.json`. Sau đó hãy cài đặt các gói v2, rồi gỡ bỏ các gói như `@solar-icons/react-perf` vốn không còn tồn tại trong v2.
+
+## Xem lại mọi chẩn đoán [#review-every-diagnostic]
+
+Một số mẫu v1 không có tương đương v2 an toàn duy nhất. Codemod để bạn tự quyết định các trường hợp đó và in cảnh báo kèm tệp, dòng và cột. Hãy đặc biệt chú ý tới:
+
+- các import theo danh mục và theo namespace có thể bao gồm nhiều biểu tượng hơn dự định;
+- các provider và API ngữ cảnh mà thiết kế v2 khác với v1;
+- các phong cách phụ thuộc lúc chạy khi dùng chế độ tĩnh;
+- prop `mirrored` đã bị loại bỏ;
+- các template Angular không thể phân giải từ mã nguồn thành phần của chúng.
+
+Hãy dùng hướng dẫn chuyển đổi theo framework để hoàn tất các trường hợp đó thủ công. Codemod cố ý ưu tiên cảnh báo rõ ràng hơn là đoán mò và âm thầm thay đổi hành vi ứng dụng.
+
+## Xác minh kết quả [#verify-the-result]
+
+Một lần chạy codemod thành công không thay thế được việc xác minh ở cấp ứng dụng. Hãy kiểm tra template, provider, cách dùng thành phần động và kích thước bundle trong dự án sử dụng chúng.
+
+## Hướng dẫn theo framework [#framework-guides]
+
+Hãy làm theo [hướng dẫn chuyển đổi](/docs/v2/migration-to-v2) tương ứng sau bước tự động. Tài liệu này mô tả các thay đổi API và các bước thủ công cho từng framework.

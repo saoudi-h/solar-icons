@@ -1,0 +1,26 @@
+---
+title: MCP
+description: Máy chủ MCP Solar Icons cung cấp các công cụ tìm kiếm, truy xuất, liệt kê, thông tin và tổng quan cho các máy khách tương thích với MCP.
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## Công cụ [#tools]
+
+Máy chủ cung cấp các công cụ `solar_*` để tìm kiếm, truy xuất, liệt kê, hiển thị thông tin và tổng quan thông qua Model Context Protocol. Mọi công cụ đều dùng `@solar-icons/static` làm nguồn dữ liệu chuẩn, vì vậy không cần mạng ngoài lần cài đặt bằng `npx`.
+
+Xem [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp) để tham chiếu đầy đủ về các công cụ.

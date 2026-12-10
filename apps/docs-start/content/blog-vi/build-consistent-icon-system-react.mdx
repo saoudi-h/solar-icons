@@ -1,0 +1,213 @@
+---
+title: Cách xây dựng hệ thống biểu tượng nhất quán trong React với Solar Icons
+description: Dùng các lệnh import theo từng phong cách, giá trị mặc định dùng chung và nhãn SVG hỗ trợ truy cập để giữ biểu tượng nhất quán trên toàn bộ giao diện React.
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Một hệ thống biểu tượng bắt đầu lệch khỏi quy chuẩn khi mỗi component tự quyết định
+theo cách riêng. Một nút hiển thị biểu tượng 16px, nút khác dùng 20px. Nút thứ ba
+chọn một phong cách khác vì lệnh import tiện hơn. Màu sắc đến từ sự kết hợp giữa
+CSS, prop viết cứng và kiểu chữ được kế thừa.
+
+Solar Icons đưa ra một nhóm nhỏ các ranh giới rõ ràng cho những quyết định đó đối
+với ứng dụng React: chọn phong cách trực quan trong đường dẫn import, đặt giá trị
+mặc định dùng chung bằng `SolarProvider`, và chỉ ghi đè một biểu tượng riêng lẻ khi
+component cần một giá trị khác.
+
+Bài viết này đi qua toàn bộ thiết lập đó với API `@solar-icons/react` hiện tại.
+
+## Cài đặt gói React [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+Gói này bao gồm 1.692 biểu tượng khác nhau trong sáu phong cách. Mỗi phong cách có
+đường dẫn import riêng, nên lệnh import cho bạn biết component đang dùng kiểu hiển
+thị nào.
+
+## Chọn phong cách trong đường dẫn import [#choose-the-style-in-the-import-path]
+
+Bắt đầu với một import dành riêng cho từng phong cách:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+Tên biểu tượng đó cũng tồn tại trong đường dẫn của các phong cách còn lại:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+Quy ước import này giữ việc chọn phong cách luôn hiển thị tại điểm gọi. Nó cũng
+giúp gói có thể công bố các entry point riêng cho từng phong cách mà vẫn hỗ trợ
+tree-shaking.
+
+Khi muốn import một biểu tượng qua đường dẫn module hẹp hơn, hãy dùng tên biểu
+tượng viết theo kebab-case:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+Component giữ nguyên hậu tố `Icon` ở cả hai dạng. Phong cách nằm trong đường dẫn,
+không nằm trong tên component.
+
+## Đặt giá trị mặc định cho toàn ứng dụng một lần duy nhất [#set-application-wide-defaults-once]
+
+Khi ứng dụng đã chọn ngôn ngữ trực quan mặc định, hãy đặt các giá trị dùng chung
+tại ranh giới của hệ thống biểu tượng:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` ghi các custom property của CSS lên một wrapper có
+`display: contents`. Các biểu tượng nằm bên dưới sẽ đọc những giá trị này qua
+cascade CSS thông thường. Provider điều khiển màu sắc, kích thước, độ dày nét vẽ,
+cùng màu phụ và độ mờ mà các phong cách duotone sử dụng.
+
+Provider đặt các giá trị mặc định. Một prop tường minh trên biểu tượng sẽ được ưu tiên:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+Biểu tượng đầu tiên đọc giá trị từ provider. Biểu tượng thứ hai dùng màu sắc và
+kích thước riêng mà không làm thay đổi giá trị mặc định cho phần còn lại của cây
+giao diện.
+
+## Chọn chiến lược nét vẽ phù hợp với phong cách [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons cung cấp `strokeWidth` cho các phong cách dùng nét vẽ có thể tùy chỉnh:
+
+| Phong cách                        | Độ dày nét vẽ                                      | Điều khiển duotone                                                   |
+| --------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, với giá trị mặc định `1.5` | `LineDuotone` cũng chấp nhận `secondaryColor` và `secondaryOpacity` |
+| `Bold`, `Outline`, `BoldDuotone`  | Dùng hình học riêng của phong cách                 | `BoldDuotone` chấp nhận `secondaryColor` và `secondaryOpacity`      |
+
+Sự phân biệt này quan trọng khi một design system thay đổi mật độ. Một biểu tượng
+Linear dày hơn có thể dùng độ dày nét vẽ khác, trong khi việc chuyển từ `Linear`
+sang `Bold` sẽ thay đổi hình học của tài nguyên thay vì áp dụng cùng một thiết lập
+nét vẽ.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+Dùng provider khi giá trị thuộc về toàn bộ giao diện. Dùng prop trên biểu tượng khi
+giá trị chỉ thuộc về một component. Cách phân tách đó giúp dễ tìm các ngoại lệ khi
+rà soát thiết kế.
+
+## Để component tận dụng cơ chế kế thừa của CSS [#make-css-inheritance-work-for-the-component]
+
+Các biểu tượng Solar mặc định dùng `currentColor` khi không có prop màu nào và cũng
+không có giá trị từ provider. Nhờ vậy chúng hòa hợp tự nhiên bên trong văn bản,
+liên kết và các control đã định sẵn màu:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+Một `size` tường minh giúp biểu tượng gắn với cỡ chữ xung quanh thông qua `1em`.
+Bạn có thể dùng bất kỳ độ dài CSS nào, chẳng hạn `"1rem"` hoặc `"20px"`, và một con
+số sẽ trở thành giá trị pixel.
+
+Nếu một biểu tượng phải bỏ qua các giá trị từ `SolarProvider` ở cấp tổ tiên, hãy
+truyền `isolated`. Khi đó component dùng `currentColor` cho màu, cùng các giá trị
+mặc định viết cứng `24px` và `1.5` cho kích thước và độ dày nét vẽ. Hãy dùng cách
+này khi chủ ý thoát khỏi theme biểu tượng dùng chung, chứ không phải để thay thế
+các prop thông thường ở cấp component.
+
+## Xử lý khả năng truy cập ở đúng lớp [#handle-accessibility-at-the-right-layer]
+
+Các component biểu tượng Solar mang tính trang trí theo mặc định. Khi bạn bỏ qua
+`alt`, `aria-label` và `title`, component sẽ thêm `aria-hidden="true"` vào SVG.
+
+Đó là hành vi đúng cho một biểu tượng nằm trong nút đã có nhãn:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+Khi bản thân biểu tượng mang ý nghĩa, hãy đặt nhãn cho nó:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+Prop `alt` thêm một phần tử `<title>` bên trong SVG và ngăn thuộc tính
+`aria-hidden` dành cho yếu tố trang trí. Với hành vi tương tác, hãy giữ thao tác
+trên một phần tử ngữ nghĩa như `button` hoặc `a`; biểu tượng nên hỗ trợ control đó
+chứ không thay thế nó.
+
+## Một nhóm nhỏ quy tắc sẽ mở rộng xa hơn một danh sách dài ngoại lệ [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+Bạn có thể giữ hệ thống biểu tượng React luôn dễ đoán với ba quy tắc:
+
+1. Import phong cách trực quan từ đường dẫn riêng cho phong cách đó.
+2. Đặt các giá trị mặc định dùng chung về màu sắc, kích thước và nét vẽ tại ranh giới của ứng dụng.
+3. Chỉ thêm prop cục bộ khi component thực sự có lý do để khác biệt.
+
+Solar Icons cung cấp 1.692 biểu tượng trong sáu phong cách, cùng các gói cho những
+framework khác và cho trường hợp không dùng framework. Sự tách bạch giữa việc chọn
+phong cách và các giá trị mặc định dùng chung đó mang lại cho đội ngũ một điểm khởi
+đầu ổn định khi giao diện lớn dần.
+
+Đọc [hướng dẫn gói React](/docs/v2/packages/react) để xem toàn bộ API, hoặc
+[duyệt danh mục biểu tượng](/icons) để so sánh các phong cách trước khi chọn lệnh import.
+

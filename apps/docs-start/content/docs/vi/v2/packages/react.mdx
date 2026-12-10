@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar, biến CSS, duotone và độ dày nét cho React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## Mẫu nhập [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Sử dụng cơ bản [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Các kiểu BoldDuotone và LineDuotone hiển thị một đường dẫn nhấn phụ. Hãy điều khiển đường dẫn này bằng `secondaryColor` và `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Độ dày nét [#stroke-width]
+
+Các biểu tượng Linear, Broken và LineDuotone chấp nhận `strokeWidth`. Giá trị mặc định là `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Bọc ứng dụng của bạn trong `SolarProvider` để đặt các giá trị mặc định. Các biểu tượng kế thừa qua chuỗi CSS mà không cần hiển thị lại.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Provider đặt các thuộc tính tùy chỉnh CSS trên một `<div>` với `display: contents`. Thay đổi một giá trị chỉ cập nhật phần tử bọc. Các biểu tượng không hiển thị lại.
+
+### Prop của provider [#provider-props]
+
+| Prop               | Biến CSS                    | Giá trị dự phòng |
+| ------------------ | --------------------------- | ---------------- |
+| `color`            | `--solar-color`             | `currentColor`   |
+| `size`             | `--solar-size`              | `24px`           |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`            |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`   |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`            |
+
+Provider không đặt giá trị mặc định. Các biểu tượng quay về các giá trị này qua CSS khi không có provider hay prop nào được chỉ định.
+
+## useSolar
+
+Truy cập và thay đổi các giá trị của provider từ bất kỳ thành phần con nào. Hàm này phải được gọi bên trong một `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Hiện tại: {color}</button>
+}
+```
+
+## Prop của biểu tượng [#icon-props]
+
+Mọi biểu tượng đều chấp nhận các prop này cùng các thuộc tính SVG tiêu chuẩn (`ref`, `className`, `style`, v.v.).
+
+| Prop               | Loại               | Mô tả                                                                 |
+| ------------------ | ------------------ | --------------------------------------------------------------------- |
+| `color`            | `string`           | Màu biểu tượng. Ghi đè provider.                                      |
+| `size`             | `string \| number` | Chiều rộng và chiều cao. Giá trị số trở thành `{n}px`.                |
+| `strokeWidth`      | `string \| number` | Độ dày nét cho Linear/Broken/LineDuotone.                             |
+| `secondaryColor`   | `string`           | Màu nhấn duotone.                                                     |
+| `secondaryOpacity` | `number`           | Độ mờ của màu nhấn duotone (0–1).                                     |
+| `isolated`         | `boolean`          | Bỏ qua provider. Dùng `24px`, `currentColor`, `1.5`.                  |
+| `alt`              | `string`           | Nhãn phục vụ truy cập. Hiển thị `<title>` trong SVG.                  |
+
+## Biểu tượng động [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+Prop `weight` chấp nhận `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## Biến CSS [#css-variables]
+
+Các biểu tượng phân giải định kiểu qua các thuộc tính tùy chỉnh CSS.
+
+| Biến                        | Vai trò                                        |
+| --------------------------- | ---------------------------------------------- |
+| `--solar-color`             | Màu tô và màu nét                              |
+| `--solar-size`              | Chiều rộng và chiều cao                        |
+| `--solar-stroke-width`      | Độ dày nét cho Linear/Broken/LineDuotone       |
+| `--solar-secondary-color`   | Màu nhấn phụ cho các kiểu duotone              |
+| `--solar-secondary-opacity` | Độ mờ của màu nhấn phụ cho các kiểu duotone    |
+
+## Lớp CSS [#css-classes]
+
+Mọi biểu tượng đều hiển thị với hai lớp:
+
+| Lớp                    | Mô tả                                                               |
+| ---------------------- | ------------------------------------------------------------------- |
+| `solar`                | Có trên mọi biểu tượng. Dùng để định kiểu toàn cục.                 |
+| `solar-{name}-{style}` | Cụ thể theo biểu tượng và kiểu (ví dụ `solar-heart-bold`).          |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Chỉ ESM [#esm-only]
+
+`@solar-icons/react` chỉ dùng ESM. `require()` không hoạt động. Hãy dùng cú pháp `import` hoặc `await import()`. Mọi gói V2 đều tuân theo quy ước này.

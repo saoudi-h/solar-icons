@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Module Nuxt cho Solar Icons. Hỗ trợ auto-import và cấu hình toàn cục.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sử dụng `@solar-icons/nuxt` để tích hợp biểu tượng Solar vào các ứng dụng Nuxt 3+. Module này bao bọc `@solar-icons/vue` để bật auto-import, cấu hình toàn cục và tối ưu SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Tính năng [#features]
+
+- **Auto-import**: Các biểu tượng được đăng ký thành thành phần Vue toàn cục với tiền tố tùy chọn.
+- **Định kiểu toàn cục**: Đặt các prop mặc định trực tiếp trong `nuxt.config.ts`.
+- **Tối ưu SSR**: Đã cấu hình sẵn cho hiển thị phía máy chủ của Nuxt 3.
+
+## Cấu hình [#configuration]
+
+Cấu hình các tùy chọn trong `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Cách sử dụng [#usage]
+
+### Thành phần được auto-import [#auto-imported-components]
+
+Khi bật auto-import, hãy hiển thị biểu tượng trực tiếp bằng tên có tiền tố của chúng (mặc định: `Solar` + Danh mục + Tên biểu tượng):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Import thủ công [#manual-imports]
+
+Bạn cũng có thể import thủ công bằng alias đường dẫn:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Các alias khả dụng:
+
+- `#solar-icons` - Xuất các thành phần Vue.
+- `#solar-icons/lib` - Xuất các tiện ích (ví dụ: `SolarProvider`, `useSolar`).
+- `#solar-icons/category` - Xuất các tập biểu tượng theo danh mục.
+
+### Composition API [#composition-api]
+
+Đọc hoặc cập nhật cài đặt mặc định một cách động:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+Các thành phần biểu tượng chấp nhận các thuộc tính SVG tiêu chuẩn cùng với các prop sau:
+
+| Prop       | Kiểu                                                                            | Mặc định       | Mô tả                                  |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Đặt màu của biểu tượng.                |
+| `size`     | `string \| number`                                                              | `24`           | Đặt chiều rộng và chiều cao.           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Đặt kiểu dáng của biểu tượng.          |
+| `mirrored` | `boolean`                                                                       | `false`        | Lật biểu tượng theo chiều ngang nếu `true`. |
+| `alt`      | `string`                                                                        | `undefined`    | Nhãn khả năng tiếp cận.                |

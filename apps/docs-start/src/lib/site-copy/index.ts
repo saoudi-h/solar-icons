@@ -32,6 +32,7 @@ const loaders: Record<Locale, () => Promise<{ default: SiteCopy }>> = {
     ru: () => import('./ru'),
     hi: () => import('./hi'),
     tr: () => import('./tr'),
+    vi: () => import('./vi'),
     zh: () => import('./zh'),
     ar: () => import('./ar'),
 }

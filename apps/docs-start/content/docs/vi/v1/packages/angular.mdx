@@ -1,0 +1,108 @@
+---
+title: 'Angular'
+description: Thành phần dựa trên signals cho Solar Icons. Tối ưu cho Angular 17+ với tree-shaking gốc.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Sử dụng `@solar-icons/angular` để tích hợp biểu tượng Solar vào các ứng dụng Angular 17+. Gói được xây dựng dựa trên Signals và Standalone Components.
+
+## Cài đặt [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## Cách sử dụng [#usage]
+
+### Thành phần [#components]
+
+Import từng thành phần biểu tượng:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## Hiển thị động [#dynamic-rendering]
+
+Để tra cứu trong thời gian chạy hoặc đổi tên động, hãy sử dụng directive `SolarIcon`.
+
+### 1. Đăng ký biểu tượng [#1-register-icons]
+
+Đăng ký các biểu tượng để có thể tra cứu động:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. Hiển thị biểu tượng động [#2-render-dynamic-icons]
+
+Import `SolarIcon` và truyền tên hoặc lớp thành phần vào `solarIcon`:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="Cảnh báo trong IDE">
+    Angular có thể cảnh báo rằng thành phần không được sử dụng (`NG8113`) khi bạn tham chiếu trực tiếp đến lớp. Bạn có thể bỏ qua cảnh báo này một cách an toàn.
+</Callout>
+
+## Inputs và props [#inputs--props]
+
+Các thành phần biểu tượng hỗ trợ các inputs sau:
+
+| Input      | Kiểu               | Mặc định         | Mô tả                                           |
+| ---------- | ------------------ | ---------------- | ----------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | Pixel hoặc đơn vị CSS (ví dụ: `32`, `'2rem'`). |
+| `color`    | `string`           | `'currentColor'` | Giá trị màu CSS.                                |
+| `alt`      | `string`           | `undefined`      | Thêm `<title>` và nhãn khả năng tiếp cận.       |
+| `mirrored` | `boolean`          | `false`          | Lật biểu tượng theo chiều ngang.                |
+
+Khi `alt` được đặt, thành phần sẽ hiển thị thẻ `<title>` cho trình đọc màn hình. Nếu không, thành phần sẽ mặc định dùng `aria-hidden="true"`.
+
+## Bộ chọn thuộc tính [#attribute-selectors]
+
+Gói này nhắm đến các SVG bằng bộ chọn thuộc tính (ví dụ: `solarHeartBold` trên `<svg>`) thay vì dùng thẻ bọc tùy chỉnh.
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+Cách này giúp cây DOM gọn gàng, cho phép nhắm trực tiếp bằng CSS và tránh chi phí của phần tử bọc.

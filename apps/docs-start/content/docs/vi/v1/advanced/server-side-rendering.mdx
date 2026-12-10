@@ -1,0 +1,55 @@
+---
+title: Kết xuất phía máy chủ (SSR)
+description: Dùng Solar Icons trong môi trường SSR như Next.js hoặc Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Gói `@solar-icons/react` hỗ trợ kết xuất phía client và kết xuất phía máy chủ.
+
+<Callout title="Lưu ý">
+    Hướng dẫn này áp dụng cho `@solar-icons/react`. Gói `@solar-icons/react-perf` hoạt động với SSR
+    ngay khi dùng, không cần cấu hình thêm.
+</Callout>
+
+## Điểm vào tiêu chuẩn và SSR [#standard-vs-ssr-entry-points]
+
+Gói `@solar-icons/react` cung cấp hai điểm vào:
+
+1. **`@solar-icons/react`**: Điểm vào tiêu chuẩn. Dùng React Context API (`SolarProvider` và `useSolar`) để quản lý phong cách mặc định. Các component này dùng chỉ thị `"use client"` để tương thích với Next.js App Router.
+2. **`@solar-icons/react/ssr`**: Điểm vào chuyên dụng cho SSR. Các component không dùng React Context API và vẫn là Server Components (không có chỉ thị `"use client"`).
+
+### Vì sao có sự khác biệt? [#why-the-difference]
+
+React Server Components không thể dùng Context API. Điểm vào `/ssr` xuất các component không trạng thái, đọc prop trực tiếp. Nhờ đó bản dựng phía máy chủ gọn nhẹ và dễ dự đoán.
+
+---
+
+## Cách dùng với Next.js App Router [#nextjs-app-router-usage]
+
+Nếu bạn dùng `SolarProvider`, hãy kết xuất nó trong một client component. Với từng biểu tượng riêng lẻ, hãy dùng các lệnh import tiêu chuẩn.
+
+Để kết xuất biểu tượng như Server Components thuần, không cần JavaScript phía client, hãy import từ `/ssr`:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Bảng điều khiển</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### Khi nào dùng `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- Bạn kết xuất biểu tượng trên máy chủ và không dùng `SolarProvider` để định kiểu toàn cục.
+- Bạn muốn giảm thiểu JavaScript phía client.

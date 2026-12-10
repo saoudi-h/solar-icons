@@ -1,0 +1,107 @@
+---
+title: Công cụ AI
+description: Tìm kiếm, kiểm tra và dùng Solar Icons từ terminal, MCP client và coding agent.
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons cung cấp công cụ cục bộ cho cả nhà phát triển và coding agent. CLI và MCP server dùng cùng một catalog tĩnh, nên tên biểu tượng, phong cách và snippet theo framework luôn khớp với các gói.
+
+## CLI
+
+Dùng `@solar-icons/cli` để tìm kiếm trong catalog, kiểm tra một biểu tượng, tạo import hoặc SVG, và liệt kê các danh mục cùng phong cách sẵn có.
+
+Cài đặt nó như một dependency phát triển:
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+Hoặc chạy mà không thêm vào dự án của bạn:
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+Các lệnh hữu ích:
+
+| Lệnh             | Mục đích                                                      |
+| ---------------- | ------------------------------------------------------------- |
+| `search <query>` | Tìm biểu tượng theo tên, từ khóa hoặc danh mục.               |
+| `get <name>`     | Lấy snippet import và đầu ra SVG của một biểu tượng.          |
+| `list`           | Liệt kê biểu tượng, tùy chọn lọc theo danh mục hoặc phong cách. |
+| `info <name>`    | Hiển thị siêu dữ liệu và đường dẫn import của một biểu tượng. |
+| `categories`     | Liệt kê tất cả danh mục trong catalog.                        |
+| `styles`         | Liệt kê sáu phong cách sẵn có và token của provider.          |
+| `overview`       | Hiển thị thông tin về catalog, gói, Figma và tài liệu.         |
+
+Truyền `--framework` để lấy snippet riêng cho một framework và `--json` để có đầu ra dễ đọc bằng máy:
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+Catalog được đọc cục bộ từ `@solar-icons/static`. Sau khi cài gói, việc tìm kiếm không cần khóa API hay yêu cầu mạng.
+
+## MCP
+
+Dùng `@solar-icons/mcp` khi AI client của bạn hỗ trợ Model Context Protocol. Server giao tiếp qua đầu vào và đầu ra chuẩn và mở catalog mà không cần chạy một dịch vụ web.
+
+Thêm server này vào cấu hình MCP client của bạn:
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+Server cung cấp các công cụ sau:
+
+| Công cụ                 | Mục đích                                                       |
+| ----------------------- | -------------------------------------------------------------- |
+| `solar_search_icons`    | Tìm kiếm theo tên, từ khóa hoặc danh mục.                      |
+| `solar_get_icon`        | Trả về snippet import, URL CDN và SVG cho một biểu tượng.      |
+| `solar_list_icons`      | Liệt kê biểu tượng, tùy chọn lọc theo danh mục.                |
+| `solar_info_icon`       | Hiển thị siêu dữ liệu và mọi đường dẫn import theo framework.  |
+| `solar_overview`        | Trả về thông tin về catalog, gói, Figma và tài liệu.            |
+| `solar_list_categories` | Liệt kê 37 danh mục trong catalog.                             |
+| `solar_list_styles`     | Liệt kê sáu phong cách và token của provider.                  |
+
+Chạy trực tiếp server khi kiểm tra một thiết lập MCP cục bộ:
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+Tiến trình cố ý im lặng trên đầu ra chuẩn ngoài các thông điệp MCP. Dùng MCP inspector hoặc client của bạn để gọi các công cụ.
+
+## Skills [#skills]
+
+Cài skill Solar Icons trong môi trường coding agent:
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+Skill dạy cho một agent cách:
+
+- phát hiện framework và chọn gói Solar Icons phù hợp;
+- tìm kiếm trong catalog bằng `npx @solar-icons/cli` thay vì đoán tên biểu tượng;
+- chọn import tĩnh hay động theo phong cách;
+- dùng đúng biến CSS, `SolarProvider`, prop duotone và độ dày nét;
+- tải tài liệu tham khảo riêng theo framework khi import hoặc migration cần thêm chi tiết.
+
+Mã nguồn và chi tiết cài đặt có tại [skills.sh](https://skills.sh/saoudi-h/solar-icons).
+
+## Migrate lên v2 [#migrate-to-v2]
+
+Đối với một dự án v1 hiện có, hãy dùng [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod) trước hướng dẫn migrate của framework. Nó xem trước các thay đổi mang tính xác định, hỗ trợ chế độ tương tác và JSON, và báo cáo những trường hợp vẫn cần quyết định thủ công.

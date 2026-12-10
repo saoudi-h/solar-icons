@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Biểu tượng Solar Icons cho các view Ruby on Rails thông qua helper solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Yêu cầu Ruby 3.1+ và Rails 7+. Railtie đưa helper vào mọi template view và mailer, vì vậy không cần initializer.
+
+## Sử dụng [#usage]
+
+Helper nhúng SVG mà không cần mạng và không cần JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Các tùy chọn:
+
+- `weight:` một trong `linear` (mặc định), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` đặt `width` và `height` cùng nhau
+- `stroke_width:` ghi đè độ dày nét trên các biểu tượng Linear, Broken và Line Duotone
+- `secondary_color:` và `secondary_opacity:` (từ 0 đến 1) định kiểu lớp nhấn của hai kiểu duotone
+- `alt:` hiển thị một `<title>` phục vụ truy cập và loại bỏ thuộc tính `aria-hidden` mặc định
+- mọi từ khóa bổ sung đều trở thành thuộc tính SVG (`style:`, `class:`, ...); `class:` được hợp nhất với các giá trị mặc định đã cấu hình
+
+Tên hoặc weight không xác định sẽ gây ra ngoại lệ thay vì hiển thị kết quả lỗi.
+
+## Hằng số tra cứu [#lookup-constants]
+
+Các hằng số được tạo giúp danh mục và sáu weight dễ khám phá trong trình soạn thảo, và lỗi chính tả sẽ xuất hiện dưới dạng `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` chấp nhận các hằng số này ở mọi nơi nó chấp nhận chuỗi tên hoặc weight. Các hằng số biểu tượng được tự động tải, nên ứng dụng chỉ truyền chuỗi sẽ không bao giờ tải chúng; để liệt kê tại thời điểm chạy, hãy dùng `SolarIcons.icon_names(style)`.
+
+## Cấu hình
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Xem [`solar_icons`](https://rubygems.org/gems/solar_icons) để biết lịch sử phát hành.

@@ -226,6 +226,17 @@ const turkishBlog = defineCollections({
     },
 })
 
+const vietnameseBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-vi',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -328,6 +339,11 @@ const turkishBlogSource = loader({
     source: turkishBlog.toFumadocsSource(),
 })
 
+const vietnameseBlogSource = loader({
+    baseUrl: '/vi/blog',
+    source: vietnameseBlog.toFumadocsSource(),
+})
+
 /**
  * Blog source of a locale.
  *
@@ -352,6 +368,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     ru: russianBlogSource,
     hi: hindiBlogSource,
     tr: turkishBlogSource,
+    vi: vietnameseBlogSource,
 }
 
 export function blogSourceFor(locale: Locale) {

@@ -1,0 +1,81 @@
+---
+title: Trợ năng
+description: Thuộc tính ARIA, văn bản thay thế và cách Solar Icons xử lý trợ năng theo mặc định.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons hiển thị các phần tử `<svg>` với giá trị mặc định hợp lý và cung cấp prop để kiểm soát toàn diện.
+
+## Hành vi mặc định [#default-behavior]
+
+Mỗi biểu tượng đều **mang tính trang trí theo mặc định**. Nếu bạn không truyền nhãn trợ năng, SVG sẽ hiển thị với `aria-hidden="true"`. Trình đọc màn hình sẽ bỏ qua nó.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+Điều này khớp với [khuyến nghị WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) cho hình ảnh trang trí.
+
+## Cung cấp nhãn [#providing-a-label]
+
+Truyền `alt` để biến biểu tượng thành phần tử có ý nghĩa. SVG nhận một phần tử con `<title>` và loại bỏ `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+Trình đọc màn hình thông báo "Add to favorites, image".
+
+### Thuộc tính bổ sung [#additional-attributes]
+
+Dùng `aria-label` hoặc `title` để kiểm soát tinh hơn. Cả hai đều ngăn `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## Tương phản màu sắc [#color-contrast]
+
+Biểu tượng kế thừa màu của chúng từ cascade CSS. Chúng mặc định dùng `currentColor`, nghĩa là biểu tượng khớp với màu văn bản xung quanh. Hãy dùng các kỹ thuật tương phản màu CSS chuẩn cho văn bản, và biểu tượng sẽ theo sau.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Thêm vào mục yêu thích
+</p>
+```
+
+Khi đặt màu rõ ràng bằng prop `color`, hãy kiểm tra tỷ lệ tương phản so với nền:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## Focus và tương tác [#focus-and-interaction]
+
+Biểu tượng không nhận focus theo mặc định. Chúng truyền qua bất kỳ trình xử lý sự kiện nào bạn gắn vào:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+Đối với biểu tượng đóng vai trò phần tử tương tác, hãy bọc chúng trong một nút ngữ nghĩa:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## Thuộc tính SVG [#svg-attributes]
+
+Mỗi biểu tượng chấp nhận các thuộc tính SVG chuẩn (`className`, `style`, `onClick`, `onFocus`, v.v.). Chúng được truyền qua phần tử `<svg>`. Hãy dùng chúng cho mọi nhu cầu ARIA hoặc tạo kiểu bổ sung.

@@ -1,0 +1,155 @@
+---
+title: Cấu hình toàn cục
+description: Cấu hình phong cách biểu tượng mặc định bằng SolarProvider và useSolar.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` đặt các thuộc tính tùy chỉnh CSS lan truyền đến mọi biểu tượng bên trong nó. Biểu tượng kế thừa giá trị mặc định mà không cần render lại.
+
+## Cascade của provider [#provider-cascade]
+
+Đặt `SolarProvider` gần gốc. Lồng các provider để ghi đè cho các cây con.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Biến CSS [#css-variables]
+
+| Prop của provider  | Biến CSS                    | Vai trò                                        |
+| ------------------ | --------------------------- | ---------------------------------------------- |
+| `color`            | `--solar-color`             | Màu tô và màu nét                                |
+| `size`             | `--solar-size`              | Chiều rộng và chiều cao                          |
+| `strokeWidth`      | `--solar-stroke-width`      | Độ dày nét cho Linear/Broken/LineDuotone         |
+| `secondaryColor`   | `--solar-secondary-color`   | Màu nhấn duotone                                 |
+| `secondaryOpacity` | `--solar-secondary-opacity` | Độ mờ của nhấn duotone                           |
+
+Ghi đè một biến trên một biểu tượng riêng lẻ sẽ ưu tiên hơn provider.
+
+## Chủ đề màu động [#dynamic-color-themes]
+
+Xây dựng bộ chuyển chủ đề bằng `useSolar`.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Sáng
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Tối
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Mẫu theo framework [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+Prop của provider là `$bindable()`:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+Dùng React Context thay vì biến CSS.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## Biểu tượng được cô lập [#isolated-icons]
+
+Đặt `isolated` để ngắt kết nối biểu tượng khỏi `SolarProvider`. Khi đó biểu tượng đọc `currentColor` từ phần tử cha CSS của nó và dùng giá trị cố định cho kích thước và nét.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+Xem [trang tạo kiểu toàn cục](/docs/v2/advanced/global-styling#isolated-mode) để biết danh sách đầy đủ các giá trị mà `isolated` thiết lập.

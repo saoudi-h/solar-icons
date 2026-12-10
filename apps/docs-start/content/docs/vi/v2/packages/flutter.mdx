@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Solar Icons dưới dạng widget Flutter, được tạo từ danh mục tĩnh.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Widget tĩnh [#static-widgets]
+
+Mỗi biểu tượng đi kèm một widget cho mỗi kiểu. Kiểu nằm trong đường dẫn import và trong tên widget, và chỉ SVG của kiểu đó được nhúng:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+Các barrel theo kiểu (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) và gốc của gói xuất cùng các widget dưới cùng tên.
+
+## Widget động [#dynamic-widgets]
+
+Một widget bao quát mọi biểu tượng và kiểu cho các tên hoặc kiểu chỉ được biết khi chạy. Nó nhúng cả sáu SVG, nên hãy ưu tiên các widget tĩnh khi kiểu đã biết trước:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Mỗi widget động cũng cung cấp sáu payload của nó. Hãy truyền một payload cho `SolarIcon` khi bạn muốn lấy dữ liệu trực tiếp:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Chủ đề [#theme]
+
+`SolarProvider` đặt giá trị mặc định cho các biểu tượng ở dưới nó. Đối số trên biểu tượng thắng, rồi đến provider, rồi đến `IconTheme` môi trường. Độ dày nét vẽ quay về `1.5`. `style` cũng quay về provider, nên một phần bọc có thể đặt kiểu cho mọi widget động bên trong nó; các widget tĩnh luôn vẽ theo kiểu riêng của chúng:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+Đặt `isolated: true` để bỏ qua `SolarProvider` và `IconTheme` môi trường rồi dùng giá trị mặc định của gói: 24 px, `#1C274C` và nét vẽ 1,5.
+
+## Duotone
+
+`boldDuotone` và `lineDuotone` tô màu thứ hai lên lớp nhấn. `secondaryColor` mặc định theo màu chính, `secondaryOpacity` mặc định là `0.5`:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Tên đã ngừng dùng [#deprecated-names]
+
+Các biểu tượng đã đổi tên vẫn dùng được qua các typedef `@Deprecated` trỏ tới widget chuẩn:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## Trợ năng [#accessibility]
+
+Hãy truyền `semanticLabel` để biểu tượng được đọc lên bởi trình đọc màn hình. Các biểu tượng không có nhãn sẽ bị loại khỏi ngữ nghĩa:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```
