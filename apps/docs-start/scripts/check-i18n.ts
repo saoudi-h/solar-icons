@@ -16,6 +16,14 @@ const GENERATED_PAGES = new Set(['v2/community/changelog.mdx'])
  * to be read again, and an unreviewed page is visibly machine translated.
  *
  * Run with `--strict` where a stale or missing translation must fail the run.
+ *
+ * Beyond page freshness, this reports a coverage table per locale — blog
+ * posts, icon glossary keys, category labels and Fumadocs chrome strings,
+ * each against the French set (the fullest non-English locale). Under
+ * `--strict` a missing blog post, category or chrome string, or a glossary
+ * below 95% of the French keys (the remainder are words the language shares
+ * with English, which need no entry), fails the run. A new locale therefore
+ * shows up here row by row instead of surfacing as a half-translated page.
  */
 import { execFileSync } from 'node:child_process'
 import { readdir, readFile } from 'node:fs/promises'
@@ -85,6 +93,83 @@ async function readFrontmatter(relative: string, locale: string): Promise<Record
     return fields
 }
 
+async function listBlogPosts(locale: string): Promise<string[]> {
+    const dir = path.join(
+        appRoot,
+        'content',
+        locale === defaultLocale ? 'blog' : `blog-${locale}`
+    )
+    try {
+        return (await readdir(dir)).filter(file => file.endsWith('.mdx')).sort()
+    } catch {
+        return []
+    }
+}
+
+function pascal(locale: string): string {
+    return locale
+        .split('-')
+        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('')
+}
+
+async function glossaryKeys(locale: string): Promise<string[]> {
+    try {
+        const mod = (await import(`../src/lib/glossaries/${locale}.ts`)) as Record<
+            string,
+            unknown
+        >
+        const glossary = mod[`tagGlossary${pascal(locale)}`] as
+            | Record<string, unknown>
+            | undefined
+        return glossary ? Object.keys(glossary) : []
+    } catch {
+        return []
+    }
+}
+
+const CATEGORY_SUFFIX: Record<string, string> = {
+    fr: 'FR',
+    es: 'ES',
+    'pt-br': 'PT_BR',
+    it: 'IT',
+    id: 'ID',
+    de: 'DE',
+    nl: 'NL',
+}
+
+async function categoryKeys(locale: string): Promise<string[]> {
+    const suffix = CATEGORY_SUFFIX[locale]
+    if (!suffix) return []
+
+    const source = await readFile(
+        path.join(appRoot, 'src/components/icons-page/copy/categories.ts'),
+        'utf8'
+    )
+    const start = source.indexOf(`const CATEGORY_LABELS_${suffix}:`)
+    if (start === -1) return []
+
+    const end = source.indexOf('\n}\n', start)
+    const block = source.slice(start, end)
+    return [...block.matchAll(/^    (?:'([^']+)'|([\w-]+)):/gm)].map(
+        match => match[1] ?? match[2] ?? ''
+    )
+}
+
+async function chromeKeys(locale: string): Promise<string[]> {
+    try {
+        const { fumadocsTranslations } = (await import('../src/lib/fumadocs-fr.ts')) as {
+            fumadocsTranslations: Record<string, Record<string, string> | undefined>
+        }
+        return Object.keys(fumadocsTranslations[locale] ?? {})
+    } catch {
+        return []
+    }
+}
+
+const pct = (have: number, total: number): number =>
+    total === 0 ? 100 : Math.round((100 * have) / total)
+
 async function main(): Promise<void> {
     const locales = (await readdir(contentDir, { withFileTypes: true }))
         .filter(entry => entry.isDirectory())
@@ -102,6 +187,12 @@ async function main(): Promise<void> {
     }
 
     let problems = 0
+
+    const englishBlog = await listBlogPosts(defaultLocale)
+    const referenceGlossary = new Set(await glossaryKeys('fr'))
+    const referenceCategories = await categoryKeys('fr')
+    const referenceChrome = new Set(await chromeKeys('fr'))
+    const coverageRows: string[] = []
 
     for (const locale of translatedLocales) {
         const pages = new Set(await listPages(locale))
@@ -135,6 +226,33 @@ async function main(): Promise<void> {
         problems += stale.length
         if (strict) problems += missing.length
 
+        const blogPosts = new Set(await listBlogPosts(locale))
+        const blogCovered = englishBlog.filter(file => blogPosts.has(file)).length
+        const glossary = new Set(await glossaryKeys(locale))
+        const glossaryCovered = [...referenceGlossary].filter(key =>
+            glossary.has(key)
+        ).length
+        const categories = new Set(await categoryKeys(locale))
+        const categoriesCovered = referenceCategories.filter(key =>
+            categories.has(key)
+        ).length
+        const chrome = new Set(await chromeKeys(locale))
+        const chromeCovered = [...referenceChrome].filter(key => chrome.has(key)).length
+
+        if (strict) {
+            problems += englishBlog.length - blogCovered
+            if (pct(glossaryCovered, referenceGlossary.size) < 95) problems += 1
+            problems += referenceCategories.length - categoriesCovered
+            problems += referenceChrome.size - chromeCovered
+        }
+
+        const cell = (have: number, total: number) => `${pct(have, total)}%`.padStart(6)
+        coverageRows.push(
+            `${locale.padEnd(8)}${cell(englishPages.length - missing.length, englishPages.length)}` +
+                `${cell(blogCovered, englishBlog.length)}${cell(glossaryCovered, referenceGlossary.size)}` +
+                `${cell(categoriesCovered, referenceCategories.length)}${cell(chromeCovered, referenceChrome.size)}`
+        )
+
         console.log(`\n[${locale}] translated ${pages.size}/${englishPages.length}`)
         if (stale.length > 0) {
             console.log(`  stale (${stale.length}):`)
@@ -150,6 +268,10 @@ async function main(): Promise<void> {
         }
         if (stale.length === 0 && missing.length === 0) console.log('  up to date.')
     }
+
+    console.log('\nCoverage (docs / blog / glossary / categories / chrome):')
+    console.log('locale      docs  blog glossary categories chrome')
+    for (const row of coverageRows) console.log(row)
 
     if (strict && problems > 0) {
         console.error(`\n${problems} translation problem(s).`)
