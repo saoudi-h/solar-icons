@@ -35,6 +35,7 @@ Private package (`"private": true`), single source of truth for icon assets and 
 - **`metadata-descriptions.json` is hand-curated:** never auto-generate; `generate-descriptions` and `fix-descriptions` are manual tools. Validate with `pnpm check:descriptions`.
 - **Deprecated names are metadata-driven:** add `deprecatedAliases` in `metadata-descriptions.json`; `buildDeprecatedAliasMap` feeds all generators (preserving barrel and subpath imports without duplicate implementations).
 - **Extended icon metadata is declarative:** non-upstream icons require `origin: "extended"`, `addedAt`, `author` (enforced by `check:icons-metadata`). Optional `priority` requires `priorityReason`.
+- **Catalogue changes carry into every docs locale:** new name/tag words need entries in the docs site glossaries (French first, then every locale), and a new category needs its label in every locale. `check:i18n --strict` in `apps/docs-start` enforces this by naming each missing word; the pre-existing gaps it waives are frozen in `scripts/i18n-coverage-baseline.json` — never add a new icon's gap there. Procedure: `EXTENDING-ICON-SET.md` step 4b.
 - **Canonical style order:** `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
 - **`Scale` icon collision:** `Scale` exists in `arrows-action` and `devices`; package `generate-assets.ts` scripts must deduplicate `pascalName` with a `seen` Set in style barrels.
 - **`tsdown` `exports: true` rewrites `bin`:** declare binaries via `exports: { bin: { ... } }`.

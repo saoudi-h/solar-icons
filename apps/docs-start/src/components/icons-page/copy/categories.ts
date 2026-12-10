@@ -453,6 +453,46 @@ const CATEGORY_LABELS_PT_PT: Record<string, string> = {
     weather: 'Clima',
 }
 
+const CATEGORY_LABELS_AR: Record<string, string> = {
+    arrows: 'أسهم',
+    'arrows-action': 'أسهم الإجراءات',
+    astronomy: 'علم الفلك',
+    building: 'مبانٍ',
+    business: 'أعمال',
+    call: 'مكالمات',
+    devices: 'أجهزة',
+    faces: 'وجوه',
+    files: 'ملفات',
+    folders: 'مجلدات',
+    food: 'طعام',
+    hands: 'أيدٍ',
+    home: 'المنزل',
+    it: 'تقنية المعلومات',
+    like: 'تفاعلات',
+    list: 'قوائم',
+    map: 'خرائط',
+    medicine: 'طب',
+    messages: 'رسائل',
+    money: 'مال',
+    nature: 'طبيعة',
+    notes: 'ملاحظات',
+    notifications: 'إشعارات',
+    parts: 'أجزاء',
+    school: 'مدرسة',
+    search: 'بحث',
+    security: 'أمان',
+    settings: 'إعدادات',
+    shopping: 'تسوق',
+    sports: 'رياضة',
+    'text-formatting': 'تنسيق النص',
+    time: 'وقت',
+    tools: 'أدوات',
+    ui: 'واجهة المستخدم',
+    users: 'مستخدمون',
+    video: 'فيديو',
+    weather: 'طقس',
+}
+
 const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     en: {},
     fr: CATEGORY_LABELS_FR,
@@ -466,6 +506,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     pl: CATEGORY_LABELS_PL,
     ja: CATEGORY_LABELS_JA,
     zh: CATEGORY_LABELS_ZH,
+    ar: CATEGORY_LABELS_AR,
 }
 
 /** Label of a catalogue category, in the reader's language. */

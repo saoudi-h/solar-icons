@@ -171,6 +171,17 @@ const europeanPortugueseBlog = defineCollections({
     },
 })
 
+const arabicBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-ar',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -248,6 +259,11 @@ const chineseBlogSource = loader({
     source: chineseBlog.toFumadocsSource(),
 })
 
+const arabicBlogSource = loader({
+    baseUrl: '/ar/blog',
+    source: arabicBlog.toFumadocsSource(),
+})
+
 /**
  * Blog source of a locale.
  *
@@ -267,6 +283,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     pl: polishBlogSource,
     ja: japaneseBlogSource,
     zh: chineseBlogSource,
+    ar: arabicBlogSource,
 }
 
 export function blogSourceFor(locale: Locale) {

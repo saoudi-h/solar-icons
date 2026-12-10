@@ -7,7 +7,9 @@
  */
 export interface SiteCopy {
     nav: {
+        documentation: string
         exploreIcons: string
+        blog: string
     }
     header: {
         navigationMenu: string

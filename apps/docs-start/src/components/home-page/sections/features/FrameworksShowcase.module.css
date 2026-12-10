@@ -4,10 +4,20 @@
     }
 }
 
+@keyframes marquee-rtl {
+    to {
+        transform: translateX(50%);
+    }
+}
+
 /* A row holds its content twice; sliding it by half its width loops seamlessly. */
 .row {
     animation: marquee var(--duration) linear infinite;
     animation-direction: var(--direction);
+}
+
+:global([dir='rtl']) .row {
+    animation-name: marquee-rtl;
 }
 
 /* Pause while the pointer is on the wall so a pill can be clicked. */

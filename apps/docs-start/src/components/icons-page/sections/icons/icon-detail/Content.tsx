@@ -167,10 +167,10 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
     }
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col text-left">
+        <div className="flex min-h-0 w-full flex-1 flex-col text-start">
             {/* The name never drives the layout: one line, truncated, with the
                 full value in the tooltip and behind the copy button. */}
-            <header className="flex items-center gap-3 py-3 pr-3 pl-4">
+            <header className="flex items-center gap-3 py-3 pe-3 ps-4">
                 {!isSide && (
                     <div className="flex size-10 shrink-0 items-center justify-center">
                         {IconComponent && <IconComponent weight={weight} size={36} />}

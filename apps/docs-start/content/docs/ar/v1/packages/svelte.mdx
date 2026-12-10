@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: مكونات Svelte 5 لـ Solar Icons.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/svelte` في مشاريع Svelte 5. بُنيت باستخدام runes لأفضل أداء وأصغر حجم للحزمة.
+
+```package-install
+@solar-icons/svelte
+```
+
+## الميزات [#features]
+
+- **جاهز لـ Svelte 5**: بُني باستخدام runes.
+- **قابل لـ tree-shaking**: يُحزم فقط الأيقونات التي تستوردها.
+- **جاهز لـ TypeScript**: تعريفات أنواع كاملة مضمنة.
+
+## الاستخدام [#usage]
+
+استورد الأيقونات من نمط واستخدمها كمكونات Svelte:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+تقبل مكونات الأيقونات سمات SVG القياسية بالإضافة إلى هذه الخصائص:
+
+| Prop       | Type               | الافتراضي      | الوصف                                        |
+| ---------- | ------------------ | -------------- | -------------------------------------------- |
+| `color`    | `string`           | `currentColor` | يحدد لون الأيقونة.                            |
+| `size`     | `string \| number` | `1em`          | يحدد العرض والارتفاع.                         |
+| `mirrored` | `boolean`          | `false`        | يعكس الأيقونة أفقيًا إذا كان `true`.          |
+| `alt`      | `string`           | `undefined`    | عنوان إمكانية الوصول.                         |
+
+---
+
+## أنماط الاستيراد [#import-patterns]
+
+### الاستيراد حسب النمط [#import-by-style]
+
+استورد جميع أيقونات نمط ما:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+الأنماط المتاحة: `Bold` و`Linear` و`Outline` و`BoldDuotone` و`LineDuotone` و`Broken`.
+
+### الاستيراد حسب الفئة [#import-by-category]
+
+استورد أيقونات فئة ما:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### الاستيراد المباشر للمكونات [#direct-component-import]
+
+استورد المكونات المنفردة مباشرة:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## مكون IconBase [#iconbase-component]
+
+استخدم `IconBase` لبناء أيقونات مخصصة:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

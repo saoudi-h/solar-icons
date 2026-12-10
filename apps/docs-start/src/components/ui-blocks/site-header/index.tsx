@@ -23,7 +23,6 @@ import { GitHubStarCountButton } from '~/components/ui/GitHubStarCountButton'
 import { Link } from '~/components/ui/link'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { localizePath } from '~/lib/i18n'
-import { linkLabel } from '~/lib/link-label'
 import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
@@ -32,11 +31,15 @@ import { SITE_HEADER_HEIGHT, SITE_HEADER_OFFSET, SITE_HEADER_RESERVED_HEIGHT } f
 import { LanguageMenu } from './language-menu'
 
 const NAV_LINKS = [
-    { href: '/docs/v2', label: 'Documentation' },
-    { href: '/icons', label: 'Explore Icons', fr: 'Icônes' },
-    { href: '/docs/v2/figma-library', label: 'Figma' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/docs/v2', navKey: 'documentation' },
+    { href: '/icons', navKey: 'exploreIcons' },
+    { href: '/docs/v2/figma-library', navKey: null },
+    { href: '/blog', navKey: 'blog' },
 ] as const
+
+function navLabel(link: (typeof NAV_LINKS)[number], nav: { documentation: string; exploreIcons: string; blog: string }) {
+    return link.navKey ? nav[link.navKey] : 'Figma'
+}
 
 const MOBILE_MENU_CLOSED_CLIP_PATH = 'inset(0 0 100% 0 round 0 0 24px 24px)'
 const MOTION_EASE = [0.23, 1, 0.32, 1] as const
@@ -48,19 +51,19 @@ function MenuToggleIcon({ open, reduceMotion }: { open: boolean; reduceMotion: b
     return (
         <span aria-hidden className="relative block size-5">
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ rotate: open ? 45 : 0, y: open ? 0 : -4 }}
                 transition={transition}
             />
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.4 : 1 }}
                 transition={transition}
             />
             <motion.span
-                className="absolute top-1/2 left-0 h-px w-5 origin-center rounded-full bg-current"
+                className="absolute top-1/2 start-0 h-px w-5 origin-center rounded-full bg-current"
                 initial={false}
                 animate={{ rotate: open ? -45 : 0, y: open ? 0 : 4 }}
                 transition={transition}
@@ -371,7 +374,7 @@ function MobileNavigationPanel({
                                 <DialogClose asChild>
                                     <SiteNavLink
                                         {...link}
-                                        label={linkLabel(link, locale)}
+                                        label={navLabel(link, copy.nav)}
                                         mobile
                                         pathname={pathname}
                                     />
@@ -487,22 +490,22 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                 </Link>
                                 <nav
                                     aria-label={copy.header.primaryNavigation}
-                                    className="ml-2 hidden items-center gap-1 lg:flex">
+                                    className="ms-2 hidden items-center gap-1 lg:flex">
                                     {NAV_LINKS.map(link => (
                                         <SiteNavLink
                                             key={link.href}
                                             {...link}
-                                            label={linkLabel(link, locale)}
+                                            label={navLabel(link, copy.nav)}
                                             pathname={pathname}
                                         />
                                     ))}
                                 </nav>
-                                <div className="ml-auto flex items-center gap-0.5">
+                                <div className="ms-auto flex items-center gap-0.5">
                                     <LanguageMenu />
                                     <div className="hidden items-center gap-0.5 lg:flex">
                                         <SiteSearchTrigger />
                                         <SiteThemeToggle />
-                                        <GitHubStarCountButton className="-mr-3" />
+                                        <GitHubStarCountButton className="-me-3" />
                                     </div>
                                     <div className="flex items-center gap-0.5 lg:hidden">
                                         <SiteSearchTrigger />

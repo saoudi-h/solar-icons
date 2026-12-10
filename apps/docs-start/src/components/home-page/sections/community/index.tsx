@@ -11,6 +11,7 @@ import { StarIcon } from '@solar-icons/react/dynamic/star'
 import { WidgetIcon } from '@solar-icons/react/dynamic/widget'
 import { motion, useReducedMotion } from 'motion/react'
 import React from 'react'
+import { localeDirection } from '~/lib/i18n'
 import { catalogStats } from '~generated/utils'
 
 import { SectionMotion } from '~/components/ui-blocks/animations/SectionMotion'
@@ -56,7 +57,7 @@ export const CommunitySection = () => {
         <SectionMotion
             variants={containerVariants}
             className="w-full max-w-384 self-center px-3 pb-16 md:px-0">
-            <div className={`relative w-full overflow-hidden p-8 text-left md:rounded-4xl md:p-14`}>
+            <div className={`relative w-full overflow-hidden p-8 text-start md:rounded-4xl md:p-14`}>
                 {/* Content Grid */}
                 <div
                     className={`
@@ -178,7 +179,9 @@ const communityIcons = [
 ]
 
 const CommunityIconGrid = ({ stars }: { stars: number }) => {
-    const copy = useHomeCopy(useSiteLocale()).community
+    const locale = useSiteLocale()
+    const copy = useHomeCopy(locale).community
+    const isRtl = localeDirection(locale) === 'rtl'
     const reduceMotion = useReducedMotion()
 
     return (
@@ -188,7 +191,7 @@ const CommunityIconGrid = ({ stars }: { stars: number }) => {
                     <motion.div
                         key={index}
                         className={`absolute ${color}`}
-                        style={{ left: x, top: y, rotate }}
+                        style={{ ...(isRtl ? { right: x } : { left: x }), top: y, rotate }}
                         animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
                         transition={{
                             duration: 5 + index * 0.3,
@@ -202,7 +205,7 @@ const CommunityIconGrid = ({ stars }: { stars: number }) => {
 
             <Link
                 href={projectLinks.requestIcon}
-                className="group absolute top-48 right-0 flex flex-col items-center gap-3 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring">
+                className="group absolute top-48 end-0 flex flex-col items-center gap-3 rounded-xl text-center focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring">
                 <span className="relative flex size-16 items-center justify-center rounded-2xl border border-dashed border-primary/60 bg-primary/5 text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary/10">
                     <span aria-hidden="true" className="flex size-8 items-center justify-center">
                         <svg viewBox="0 0 24 24" fill="none" className="size-8">

@@ -1,0 +1,75 @@
+---
+title: ترحيل React-Perf
+description: الترحيل من @solar-icons/react-perf إلى @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+كانت `@solar-icons/react-perf` حزمة الأداء قبل v2: نمط واحد لكل مكون، قابلة لـ tree-shaking، دون تبديل ديناميكي ودون موفّر. في v2، يصبح هذا النموذج هو الافتراضي. أزل تثبيت `react-perf` وثبّت `react`.
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) إعادة كتابة أنماط استيراد React-Perf الشائعة إلى استيرادات `@solar-icons/react` v2. راجع تشخيصاته قبل إزالة `@solar-icons/react-perf`؛ ما تزال أنماط الفئة ومساحة الاسم غير المعتادة تحتاج إلى قرار يدوي.
+
+## الحزمة [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## تسمية المكونات [#component-naming]
+
+أضف لاحقة `Icon`. تعتمد لاحقة النمط على مسار الاستيراد.
+
+**قبل (المستوى العلوي، لاحقة النمط في الاسم):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**بعد:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**قبل (لكل نمط، دون لاحقة نمط في الاسم):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**بعد:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## مسارات الاستيراد [#import-paths]
+
+تستخدم مجلدات النمط صيغة kebab-case: `Bold` → `bold`، `LineDuotone` → `line-duotone`.
+
+## إزالة `mirrored` [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## تغيير القيمة الافتراضية لـ `size` [#size-default-changed]
+
+كانت القيمة الافتراضية `1em`، وأصبحت الآن `24px`. تعمل الأحجام الصريحة كما كان من قبل.
+
+## الميزات الجديدة [#new-features]
+
+تتوفر الآن `SolarProvider`، و`secondaryColor`/`secondaryOpacity` للدرجات الثنائية، و`strokeWidth`. اطّلع على [صفحة حزمة React](/docs/v2/packages/react).

@@ -53,7 +53,7 @@ export const FrameworksShowcase = () => {
                 {rows.map(row => (
                     <div key={row.offset} className="flex">
                         <div
-                            className={cn('flex w-max shrink-0 gap-3 pr-3', styles.row)}
+                            className={cn('flex w-max shrink-0 gap-3 pe-3', styles.row)}
                             style={
                                 {
                                     '--duration': `${row.duration}s`,

@@ -1,0 +1,56 @@
+---
+title: ترحيل Nuxt
+description: ترقية @solar-icons/nuxt إلى v2.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يحدّث [codemod v2](/docs/v2/migration-to-v2/codemod) إعدادات وحدة Nuxt الحتمية، ويُبلغ عن أنماط الاستيراد القديمة التي تحتاج إلى عمل يدوي. راجع معاينته قبل تطبيق التغييرات أدناه.
+
+## إعدادات الوحدة [#module-config]
+
+**قبل:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**بعد:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## أسماء الاستيراد التلقائي [#auto-import-names]
+
+تتضمن المكونات المستوردة تلقائيًا لاحقة النمط:
+
+**قبل:** `<SolarHome />`  
+**بعد:** `<SolarHomeBoldIcon />`
+
+## السياق المحدّد النطاق [#scoped-context]
+
+يجب استدعاء `useSolar()` داخل شجرة `<SolarProvider>`. لا يوجد سياق عام.
+
+## إزالة استيرادات الفئة ومساحة الاسم [#category-and-namespace-imports-removed]
+
+**قبل:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+لم تعد `#solar-icons/category` ومساحة الاسم `solar.*` موجودتين. استورد الأيقونات بشكل فردي.
+
+## ترحيل Vue [#vue-migration]
+
+تغلّف وحدة Nuxt الحزمة `@solar-icons/vue`. اطّلع على [دليل ترحيل Vue](/docs/v2/migration-to-v2/vue) لمعرفة تغييرات واجهة برمجة المكونات.

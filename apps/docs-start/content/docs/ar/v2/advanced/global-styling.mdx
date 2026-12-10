@@ -1,0 +1,185 @@
+---
+title: التنسيق العام
+description: كيفية تعامل Solar Icons مع التنسيق وتتابع متغيرات CSS وقواعد الأولوية وتعشيش المزوّد والوضع المعزول.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+يستخدم Solar Icons v2 خصائص CSS مخصصة بدلًا من React Context أو خصائص وقت التشغيل لتمرير القيم الافتراضية. لا يتحدّث عنصر الغلاف عند تغيير خاصية. يتولى تتابع CSS الأصلي في المتصفح الانتشار.
+
+## تتابع متغيرات CSS [#css-variable-cascade]
+
+يضبط `SolarProvider` خصائص CSS مخصصة على `<div>` مع `display: contents`. تقرأ كل أيقونة بداخله هذه المتغيرات عبر وراثة CSS العادية.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+يضبط المزوّد `--solar-color: #3b82f6` على الغلاف. تقرأ الأيقونة `var(--solar-color, currentColor)` لملئها وخطها.
+
+## قواعد الأولوية [#priority-rules]
+
+عندما تضبط مصادر متعددة الخاصية نفسها، يتبع الفائز القواعد أدناه.
+
+1. **خاصية صريحة على الأيقونة** (أعلى أولوية). تضبط نمطًا مضمنًا على SVG.
+2. **SolarProvider** (متغيرات CSS). تقرأ الأيقونة `var(--solar-color, currentColor)`. عندما يضبط المزوّد المتغير، يكون محددًا وتستخدمه الأيقونة.
+3. **أب CSS المباشر** (فقط عندما تكون الأيقونة `isolated` أو لا يوجد مزوّد). تفرض خاصية `isolated` قيمة `currentColor` على الأيقونة، والتي تُحلّ إلى خاصية `color` لأقرب سلف CSS.
+4. **افتراضي النظام** (`24px` و`currentColor` و`1.5`).
+
+### مثال [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- تقرأ `ArrowUpIcon` القيمة `var(--solar-color, currentColor)`. يضبط المزوّد `--solar-color: red`. المتغير محدد، لذا تستخدم الأيقونة اللون **الأحمر**.
+- تتخطى `ArrowDownIcon isolated` متغير CSS الخاص بالمزوّد تمامًا. تُضبط سمة `color` في SVG على `currentColor`، والتي تُحلّ إلى `color: blue` الخاصة بالزر. تستخدم الأيقونة اللون **الأزرق**.
+- تضبط `ArrowLeftIcon color="yellow"` القيمة المضمنة `color: yellow` على SVG. النمط المضمن يهزم كل شيء. تستخدم الأيقونة اللون **الأصفر**.
+
+## الوضع المعزول [#isolated-mode]
+
+اضبط `isolated` على أيقونة لفصلها عن `SolarProvider`. عندها تقرأ الأيقونة قيمها من أب CSS الخاص بها (عبر `currentColor` للون) وتستخدم قيمًا افتراضية ثابتة للحجم والخط.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+عندما تكون `isolated` ‏`true`:
+
+- اللون: `currentColor`. يُحلّ إلى خاصية `color` لأقرب سلف CSS
+- الحجم: `24px` (ثابت)
+- عرض الخط: `1.5` (ثابت)
+- متغيرات CSS الخاصة بـ duotone: ‏`initial` (أعيد تهيئتها إلى افتراضي المتصفح)
+
+استخدم `isolated` عندما:
+
+- تجلس أيقونة داخل أب منسّق (زر أو رابط أو بطاقة) وينبغي أن تطابق لون ذلك الأب
+- تُصيَّر أيقونة في بوابة أو shadow DOM حيث تنكسر وراثة متغيرات CSS
+- تريد أن تبتعد شجيرة أيقونات عن السمة العامة
+
+## تعشيش المزوّد [#provider-nesting]
+
+عشّش مكونات `SolarProvider` لتجاوز القيم في شجيرة فرعية.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+يتولى تتابع متغيرات CSS التعشيش. غلاف `<div>` الخاص بالمزوّد الأعمق له خصوصية أعلى للأيقونات بداخله من المزوّد الخارجي، لأنه أقرب في شجرة DOM.
+
+## المزوّد اختياري [#provider-is-optional]
+
+`SolarProvider` غير مطلوب. تحلّ كل أيقونة نمطها من الخصائص أولًا، ثم متغيرات CSS، ثم افتراضيات النظام. اترك المزوّد ومرّر الخصائص مباشرة:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR ومكونات الخادم [#ssr-and-server-components]
+
+لأن المزوّد يستخدم متغيرات CSS، لا يتغير غلاف `<div>` بعد التثبيت. يُصيَّر المزوّد وأيقوناته على الخادم كـ HTML عادي. فقط `useSolar`، الخطاف الذي يقرأ حالة المزوّد ويكتبها، يتطلب مكون عميل.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## افتراضيات duotone [#duotone-defaults]
+
+لأيقونات duotone ‏(`BoldDuotone` و`LineDuotone`) مسار تمييز ثانوي. لمتغيرات CSS الخاصة بهذا التمييز بدائل مدمجة:
+
+- ‏`--solar-secondary-color` افتراضيًا إلى `currentColor`. دون مزوّد، يرث التمييز لون الأيقونة الأساسي.
+- ‏`--solar-secondary-opacity` افتراضيًا إلى `0.5`. هذا هو مظهر duotone القياسي من Solar.
+
+اضبط `secondaryColor` و`secondaryOpacity` على المزوّد أو على أيقونات فردية للتجاوز.
+
+## فئات CSS [#css-classes]
+
+تُصيَّر كل أيقونة بفئتين:
+
+| الفئة                  | تنطبق على                       |
+| ---------------------- | -------------------------------- |
+| `solar`                | كل أيقونة                       |
+| `solar-{name}-{style}` | كل أيقونة (ثابتة أو ديناميكية)   |
+
+**الأيقونات الثابتة** تحمل النمط من مسار الاستيراد: ‏`@solar-icons/react/bold` ينتج `solar solar-heart-bold`.
+
+**الأيقونات الديناميكية** (‏`@solar-icons/react/dynamic`) لا تضيف فئتها الخاصة. داخليًا، تصيّر مكونًا ثابتًا يحمل الفئة المطابقة للوزن النشط. لذا فإن `<HeartIcon weight="Linear" />` ينتج `solar solar-heart-linear`، والتبديل إلى `weight="Bold"` يغيّره إلى `solar solar-heart-bold`.
+
+استخدم `.solar` لتنسيق الأيقونات العام. استخدم `.solar-heart-bold` لاستهداف أيقونة محددة بنمط محدد.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## ملاحظات الأطر [#framework-notes]
+
+### React وVue وSolid
+
+يصيّر `SolarProvider` ‏`<div>` مع `display: contents` ويضبط متغيرات CSS كقيم `style` مضمنة. تعيد `useSolar()` معيّنات تحدّث هذه المتغيرات.
+
+### Svelte
+
+خصائص المزوّد هي `$bindable()`. يتيح الربط ثنائي الاتجاه قيادة المزوّد من حالة خارجية:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` مكون مستقل ذو مدخلات قائمة على الإشارات. يحقن `SolarService` الذي يحمل القيم كـ `signal` في Angular. تعيد دالة `useSolar()` مثيل `SolarService` نفسه.
+
+### React Native
+
+لا توجد متغيرات CSS في React Native. يستخدم `SolarProvider` سياق React و`useState`. تُحلّ القيم عبر `prop → context → default`. لا ينطبق نموذج التتابع. تقرأ كل أيقونة قيمتها صراحةً من أقرب مزوّد سلف.

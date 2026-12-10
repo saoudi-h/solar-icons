@@ -1,0 +1,154 @@
+---
+title: JS
+description: مكتبة JavaScript خالصة لحقن أيقونات Solar ديناميكيًا في DOM باستخدام ASTs خفيفة.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## استخدام CDN (بدون أداة تجميع) [#using-a-cdn-no-bundler]
+
+تحتوي Solar Icons على 10,152 أيقونة بالضبط موزعة على أنماط مختلفة، لذا فإن نصًا شاملًا تقليديًا (UMD) سيكون ضخمًا. بدلًا من ذلك، تُوزَّع الحزمة أصلًا كوحدات ES (ESM).
+
+يمكنك استخدامها مباشرة في المتصفح عبر CDN حديث مثل [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+نوصي بشدة باستخدام `https://esm.sh/@solar-icons/js@<version>` بدلًا من `@latest` لتجنب التغييرات غير المتوافقة المفاجئة في بيئة الإنتاج.
+</Callout>
+
+**ما يمكنك تحقيقه:**
+
+- استبدال عناصر DOM النائبة بأيقونات Solar ديناميكيًا وقت التشغيل
+- تمرير خصائص CSS وأوزان الحدود والألوان ديناميكيًا
+- بناء تطبيقات دون إعدادات معقدة للإطارات ودون عبء DOM الافتراضي
+
+تستخدم هذه الحزمة نهج AST بأسلوب Lucide عالي الأداء لبناء عناصر DOM أصلية عبر `document.createElementNS()`، متجنبةً أي حقن بطيء عبر `DOMParser` أو `innerHTML`.
+
+## الاستخدام الأساسي [#basic-usage]
+
+ضع عناصر نائبة في HTML الخاص بك. استخدم سمة `data-solar` مع اسم الأيقونة بصيغة kebab-case والنمط الخاص بها:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+ثم هيّئها في JavaScript بتمرير الأيقونات المستوردة إلى `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## التصميم والسمات [#styling-and-attributes]
+
+يمكنك تصميم الأيقونات مباشرةً بتمرير سمات إلى عنصر الحجز.
+
+### سمات مخصصة (موصى بها) [#custom-attributes-recommended]
+
+كما هو الحال في حزمتي React وVue، يمكنك تمرير سمات مخصصة مباشرةً إلى العنصر النائب. تُربط هذه تلقائيًا بأنماط مضمنة على SVG المحقون:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### فئات CSS والتصميم الشامل [#css-classes-and-global-styling]
+
+أي فئات تُوضع على عنصر الحجز ستُحفَظ وتُدمج. علاوة على ذلك، يتلقى SVG المحقون تلقائيًا فئة عامة \`solar\` وفئة محددة مثل \`solar-heart-bold\`.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+ينتج عن ذلك:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+يمكنك استهداف فئة \`solar\` في CSS الشامل لتحديد حجم افتراضي أو عرض حدود افتراضي:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## مرجع API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): خريطة من أسماء الأيقونات بصيغة PascalCase إلى بنى AST المستوردة الخاصة بها. **إلزامي**.
+- `nameAttr` (string): سمة HTML المستخدمة لتحديد العناصر النائبة. القيمة الافتراضية `'data-solar'`.
+- `attrs` (Object): سمات إضافية تُطبق على كل SVG محقون. مكتمل النوع ويدعم خصائص Solar المخصصة. **ملاحظة: فئات CSS المقدمة هنا تُدمج ولا تُستبدل. تُحفَظ فئات `solar` الافتراضية.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    ولأن هذه الحزمة تبني عقد DOM ديناميكيًا، فإن tree-shaking مدعوم بالكامل. ستُضمَّن فقط
+    الأيقونات التي تستوردها صراحةً وتمررها إلى `createIcons` في الحزمة النهائية.
+</Callout>

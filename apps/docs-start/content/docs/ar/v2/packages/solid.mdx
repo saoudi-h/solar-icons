@@ -1,0 +1,172 @@
+---
+title: SolidJS
+description: SolarProvider وuseSolar ومتغيرات CSS والثنائي اللون وعرض الحد لـ Solid 2 (@solar-icons/solid-v2) وSolid 1 (@solar-icons/solid).
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+يتطلب `solid-js` و`@solidjs/web` `^2.0.0`، وبناء JSX لـ Solid 2 (`@solidjs/vite-plugin` 3 أو `unplugin-solid` 3 مع `"jsxImportSource": "@solidjs/web"` في `tsconfig.json`).
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+يتطلب `solid-js` `^1.6.0`.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    تشير `v2` في `@solar-icons/solid-v2` إلى **الإصدار الرئيسي لـ Solid**، لا إلى الإصدار الرئيسي لـ Solar
+    Icons. تشترك `@solar-icons/solid-v2` و`@solar-icons/solid` في واجهة Solar Icons v2 نفسها:
+    مسارات استيراد وأسماء مكونات وخصائص ومتغيرات CSS وفئات CSS متطابقة.
+</Callout>
+
+## أنماط الاستيراد [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## الاستخدام الأساسي [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## عرض الحد [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+يستخدم إشارات Solid داخليًا.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+يعيد `Accessor` من Solid. يجب استدعاؤه داخل `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color()}</button>
+}
+```
+
+## خصائص الأيقونة [#icon-props]
+
+| الخاصية            | النوع              | الوصف                    |
+| ------------------ | ------------------ | ------------------------ |
+| `color`            | `string`           | لون الأيقونة               |
+| `size`             | `string \| number` | العرض والارتفاع           |
+| `strokeWidth`      | `string \| number` | عرض الحد                  |
+| `secondaryColor`   | `string`           | لون تمييز الثنائي اللون    |
+| `secondaryOpacity` | `number`           | عتامة تمييز الثنائي اللون  |
+| `isolated`         | `boolean`          | يتجاهل المزوّد              |
+| `alt`              | `string`           | تسمية الوصول               |
+
+تمر جميع سمات SVG القياسية.
+
+## متغيرات CSS [#css-variables]
+
+نفسها كما في [React](/docs/v2/packages/react#css-variables).
+
+## فئات CSS [#css-classes]
+
+تُعرض كل أيقونة بفئة `solar` بالإضافة إلى `solar-{name}-{style}`. راجع [صفحة React](/docs/v2/packages/react#css-classes).
+
+## ESM فقط [#esm-only]
+
+كلا `@solar-icons/solid-v2` و`@solar-icons/solid` بصيغة ESM فقط. `require()` لا يعمل.
+
+## Solid 2 مقابل Solid 1 [#solid-2-vs-solid-1]
+
+يختلف Solid 1 وSolid 2 في مخرجات المترجم وأوقات التشغيل (أصبح `solid-js/web` هو `@solidjs/web`) وقواعد التفاعلية وأنواع JSX. لا يمكن لبناء واحد أن يخدم كليهما دون مقايضات في العرض من جهة الخادم والترطيب (hydration) والكتابة، لذا توجد الحزمتان جنبًا إلى جنب. تبقى `@solar-icons/solid` مُصانة بنشاط لـ Solid 1 وليست مهملة.
+
+| الموضوع              | `@solar-icons/solid-v2` (Solid 2)                                        | `@solar-icons/solid` (Solid 1) |
+| -------------------- | ------------------------------------------------------------------------ | ------------------------------ |
+| اعتمادية نظير        | `solid-js` و`@solidjs/web`، `^2.0.0`                                      | `solid-js` `^1.6.0`            |
+| أنواع JSX            | `JSX` من `@solidjs/web`                                                  | `JSX` من `solid-js`            |
+| `class`              | سلسلة أو مصفوفة أو كائن (قيم فئات Solid 2)                                  | سلسلة                          |
+| مُعيّنات `useSolar`  | مُجمّعة كأي كتابة إشارة في Solid 2: يتحدّث DOM عند التفريغ التالي          | تُطبق فورًا                    |
+| بدون مزوّد           | `useSolar()` يرفع خطأ سياق Solid                                          | `useSolar()` يرفع خطأ          |
+
+راجع ملف README لـ [`@solar-icons/solid-v2`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) وملف README لـ [`@solar-icons/solid`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) لبيانات الحزمة الكاملة.

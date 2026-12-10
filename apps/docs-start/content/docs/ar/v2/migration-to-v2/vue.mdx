@@ -1,0 +1,129 @@
+---
+title: ترحيل Vue
+description: الترحيل من @solar-icons/vue إلى v2. اختر مسار الاستيراد حسب النمط افتراضيًا، والمسار الديناميكي لتبديل النمط وقت التشغيل.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+تقسّم v2 الحزمة إلى مساري استيراد. اختر المسار الذي يناسب استخدامك.
+
+- **مسار النمط الواحد** (الافتراضي): نمط واحد لكل مكون، قابل لـ tree-shaking على مستوى الاستيراد. استخدمه في معظم التطبيقات.
+- **المسار الديناميكي**: مكون واحد يجمع الأنماط الستة كلها ويبدّل عبر `weight`. استخدمه فقط عندما تبدّل الأنماط وقت التشغيل.
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) ترحيل استيرادات Vue وقوالبها الحتمية في وضع المعاينة. استخدم `--vue-v1-mode static` للحصول على مخرجات النمط الواحد الموصى بها، أو `dynamic` عندما يتغير نمط مكون وقت التشغيل. عالج الموفّر والتغييرات اليدوية المُبلغ عنها بهذا الدليل.
+
+## مسارات الاستيراد [#import-paths]
+
+مجلدات نمط بصيغة kebab-case.
+
+**قبل (قبل v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**بعد (الموصى به — النمط الواحد):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**بعد (فقط للتبديل وقت التشغيل — الديناميكي):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+يصدّر البرميل العلوي أسماء مُميّزة:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## تسمية المكونات [#component-naming]
+
+عندما يكون النمط في مسار الاستيراد، يفقد الاسم لاحقة النمط ويكتسب لاحقة `Icon` (`Home` → `HomeIcon`). اطّلع على [ترحيل React](/docs/v2/migration-to-v2/react#component-naming) لمعرفة قواعد التسمية الكاملة. أُعيدت تسمية أسماء أيقونات منفصلة أيضًا في v2. اطّلع على [صفحة إعادة تسمية الأيقونات](/docs/v2/migration-to-v2/icon-renames).
+
+## إزالة استيرادات الفئة [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**بعد (الموصى به — النمط الواحد):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**بعد (فقط للتبديل وقت التشغيل — الديناميكي):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## إزالة خاصية `weight` [#weight-prop-removed]
+
+كانت الحزمة الواحدة قبل v2 تجمع ستة أنماط لكل مكون وتبدّل عبر `weight`. تزيل v2 `weight` من مسار النمط الواحد. يحتفظ بها المسار الديناميكي.
+
+**قبل:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**بعد (الموصى به — النمط الواحد، دون `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**بعد (فقط للتبديل وقت التشغيل — الديناميكي، مع بقاء `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## إزالة خاصية `mirrored` [#mirrored-prop-removed]
+
+استخدم CSS `scaleX(-1)` بدلًا من ذلك.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+تستخدم خصائص قوالب Vue صيغة kebab-case: `stroke-width`، `secondary-color`، `secondary-opacity`.
+
+## الدرجات الثنائية وعرض الخط [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

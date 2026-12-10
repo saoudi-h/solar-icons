@@ -8,7 +8,7 @@ import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { fumadocsTranslations } from '~/lib/fumadocs-fr'
-import { localeFromPath, localizePath } from '~/lib/i18n'
+import { localeDirection, localeFromPath, localizePath } from '~/lib/i18n'
 import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
@@ -87,7 +87,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     }
 
     return (
-        <html lang={lang} suppressHydrationWarning>
+        <html lang={lang} dir={localeDirection(lang)} suppressHydrationWarning>
             <head>
                 <HeadContent />
                 <script

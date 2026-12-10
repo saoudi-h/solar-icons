@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: وحدة Nuxt لـ Solar Icons. تدعم الاستيراد التلقائي والتكوين العام.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/nuxt` لدمج أيقونات Solar في تطبيقات Nuxt 3+. يغلّف `@solar-icons/vue` لتفعيل الاستيراد التلقائي والتكوين العام وتحسين SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## الميزات [#features]
+
+- **الاستيراد التلقائي**: تُسجل الأيقونات كمكونات Vue عامة مع بادئة اختيارية.
+- **أنماط عامة**: عيّن الخصائص الافتراضية مباشرة في `nuxt.config.ts`.
+- **تحسين SSR**: مُعدّ مسبقًا للعرض من جهة الخادم في Nuxt 3.
+
+## التكوين [#configuration]
+
+كوّن الخيارات في `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## الاستخدام [#usage]
+
+### المكونات المستوردة تلقائيًا [#auto-imported-components]
+
+مع تفعيل الاستيراد التلقائي، اعرض الأيقونات مباشرة باستخدام أسمائها ذات البادئة (الافتراضي: `Solar` + الفئة + اسم الأيقونة):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### الاستيرادات اليدوية [#manual-imports]
+
+يمكنك أيضًا الاستيراد يدويًا باستخدام مستعارات المسارات:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+المستعارات المتاحة:
+
+- `#solar-icons`: يُصدّر مكونات Vue.
+- `#solar-icons/lib`: يُصدّر الأدوات المساعدة (مثل `SolarProvider` و`useSolar`).
+- `#solar-icons/category`: يُصدّر مجموعات الأيقونات حسب الفئة.
+
+### واجهة Composition API [#composition-api]
+
+اقرأ الإعدادات الافتراضية أو حدّثها ديناميكيًا:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">تغيير الحجم</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+تقبل مكونات الأيقونات سمات SVG القياسية بالإضافة إلى هذه الخصائص:
+
+| Prop       | Type                                                                            | الافتراضي | الوصف                                        |
+| ---------- | ------------------------------------------------------------------------------- | --------- | -------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | يحدد لون الأيقونة.                            |
+| `size`     | `string \| number`                                                              | `24`      | يحدد العرض والارتفاع.                         |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`  | يحدد نمط الأيقونة.                            |
+| `mirrored` | `boolean`                                                                       | `false`   | يعكس الأيقونة أفقيًا إذا كان `true`.          |
+| `alt`      | `string`                                                                        | `undefined` | عنوان إمكانية الوصول.                         |

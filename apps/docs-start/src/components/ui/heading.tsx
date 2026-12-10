@@ -18,9 +18,9 @@ const headingVariants = cva('font-heading text-foreground', {
             h6: 'text-[clamp(0.8rem,0.6rem+1vw,1rem)] leading-tight font-light',
         },
         justify: {
-            default: 'text-left',
+            default: 'text-start',
             center: 'text-center',
-            right: 'text-right',
+            right: 'text-end',
         },
     },
     defaultVariants: {

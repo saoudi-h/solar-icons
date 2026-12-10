@@ -315,4 +315,28 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Solar Icons 的故事、指南与产品动态。',
         },
     },
+    ar: {
+        home: {
+            title: 'Solar Icons: أيقونات SVG للتطبيقات وFigma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ar)} أيقونة SVG مفتوحة المصدر في ${styles} أنماطًا، لتطبيقاتكم وتصاميم Figma.`,
+        },
+        icons: {
+            title: 'استكشف أيقونات SVG',
+            description: `تصفح ورشّح وانسخ ${catalogStats.iconCount.toLocaleString(numberLocales.ar)} أيقونة SVG في ${styles} أنماطًا، لتطبيقاتكم وFigma.`,
+        },
+        blog: {
+            title: 'المدونة',
+            titlePrefix: 'مدونة Solar Icons',
+            description:
+                'ملاحظات تقنية وأدلة وأخبار عن Solar Icons لأطر الويب والجوال والخادم وFigma وأدوات البرمجة بالذكاء الاصطناعي.',
+        },
+        notFound: {
+            title: 'الصفحة غير موجودة',
+            description: 'هذه الصفحة غير موجودة.',
+        },
+        rss: {
+            title: 'مدونة Solar Icons',
+            description: 'قصص Solar Icons وأدلتها وملاحظات المنتج.',
+        },
+    },
 }

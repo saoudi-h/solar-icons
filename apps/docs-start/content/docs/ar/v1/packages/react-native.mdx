@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons لـ React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/react-native` لدمج أيقونات Solar في تطبيقات React Native وExpo. يتطلب `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## الميزات [#features]
+
+- **7,476 أيقونة**: كل متغير من الأنماط مُجمّع لـ React Native.
+- **متوافق مع Expo**: يعمل جاهزًا من الصندوق في بيئات Expo.
+- **جاهز لـ TypeScript**: تعريفات أنواع كاملة مضمنة.
+
+---
+
+## طرق الاستيراد [#import-methods]
+
+توفر هذه الحزمة ثلاث استراتيجيات للاستيراد. جميع الطرق قابلة لـ tree-shaking.
+
+### 1. الاستيراد حسب النمط [#1-import-by-style]
+
+استورد عدة أيقونات من النمط نفسه:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. الاستيراد العام حسب الاسم [#2-import-globally-by-name]
+
+استورد الأيقونات مع لواحق الأنماط من الجذر:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. الاستيراد حسب الفئة [#3-import-by-category]
+
+استورد من مسار الفئة والنمط المحددين:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+تقبل جميع المكونات الخصائص القياسية الممتدة من `SvgProps` في `react-native-svg` (باستثناء `width` و`height`):
+
+| Prop       | Type               | الافتراضي      | الوصف                                        |
+| :--------- | :----------------- | :------------- | :------------------------------------------- |
+| `size`     | `number \| string` | `24`           | عرض الأيقونة وارتفاعها.                       |
+| `color`    | `string`           | `'currentColor'` | لون تعبئة الأيقونة أو حدّها.                  |
+| `mirrored` | `boolean`          | `false`        | يعكس الأيقونة أفقيًا.                         |
+
+---
+
+## التفاصيل التقنية [#technical-details]
+
+### نقاط دخول الحزمة [#package-entry-points]
+
+| نقطة الدخول   | المحتوى                                                    |
+| :------------ | :--------------------------------------------------------- |
+| `.`           | صادرات عامة وأنواع.                                        |
+| `./[Style]`   | حزم خاصة بنمط معين (مثل `Bold` و`Linear`).                 |
+| `./category/*` | استيرادات مباشرة لأيقونات منفردة.                          |
+| `./lib/*`     | المنطق الأساسي و`IconBase` وأنواع TypeScript.              |

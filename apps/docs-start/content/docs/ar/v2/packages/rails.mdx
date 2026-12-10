@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons لعروض Ruby on Rails عبر مساعد solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+يتطلب Ruby 3.1+ وRails 7+. يضمّن railtie المساعد في كل قالب عرض وبريد، لذا لا حاجة إلى أي مُهيّئ.
+
+## الاستخدام [#usage]
+
+يُضمّن المساعد SVG دون شبكة ودون JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+الخيارات:
+
+- `weight:` إحدى القيم `linear` (الافتراضي)، `broken`، `line-duotone`، `outline`، `bold`، `bold-duotone`
+- `size:` يحدد `width` و`height` معًا
+- `stroke_width:` يتجاوز عرض الحد في أيقونات Linear وBroken وLine Duotone
+- `secondary_color:` و`secondary_opacity:` (من 0 إلى 1) يصمّمان طبقة التمييز في نمطي ثنائية اللون
+- `alt:` يعرض `<title>` متاحًا ويُسقط `aria-hidden` الافتراضي
+- أي كلمة مفتاحية إضافية تصبح سمة SVG (`style:`، `class:`، ...)؛ تُدمج `class:` مع القيم الافتراضية المكّونة
+
+الأسماء أو الأوزان غير المعروفة ترفع استثناءً بدلًا من عرض مخرجات معطوبة.
+
+## ثوابت البحث [#lookup-constants]
+
+تحتفظ الثوابت المولّدة بالكتالوج والأوزان الستة قابلة للاكتشاف في المحررات، وتظهر الأخطاء الإملائية كـ `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+يقبل `solar_icon` الثوابت في أي مكان يقبل فيه نصوص الاسم أو الوزن. تُحمّل ثوابت الأيقونات تلقائيًا، لذا التطبيقات التي تمرر نصوصًا فقط لا تحمّلها أبدًا؛ للتعداد وقت التشغيل استخدم `SolarIcons.icon_names(style)`.
+
+## التهيئة
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+راجع [`solar_icons`](https://rubygems.org/gems/solar_icons) لسجل الإصدارات.

@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: مكونات مبنية على signals لـ Solar Icons. محسّنة لـ Angular 17+ مع tree-shaking أصلي.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+استخدم `@solar-icons/angular` لدمج أيقونات Solar في تطبيقات Angular 17+. بُنيت باستخدام Signals والمكونات المستقلة.
+
+## التثبيت [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## الاستخدام [#usage]
+
+### المكونات [#components]
+
+استورد مكونات الأيقونات منفردة:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## العرض الديناميكي [#dynamic-rendering]
+
+للبحث وقت التشغيل أو تبديل الأسماء ديناميكيًا، استخدم توجيه `SolarIcon`.
+
+### 1. تسجيل الأيقونات [#1-register-icons]
+
+سجّل الأيقونات لإتاحتها للبحث الديناميكي:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. عرض أيقونات ديناميكية [#2-render-dynamic-icons]
+
+استورد `SolarIcon` ومرّر الاسم أو صنف المكون إلى `solarIcon`:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="تحذيرات IDE">
+    قد يحذّر Angular من أن المكون غير مستخدم (`NG8113`) عند الإشارة إلى الأصناف
+    مباشرة. يمكنك تجاهل هذا التحذير بأمان.
+</Callout>
+
+## المدخلات والخصائص [#inputs--props]
+
+تدعم مكونات الأيقونات هذه المدخلات:
+
+| Input      | Type               | الافتراضي      | الوصف                                        |
+| ---------- | ------------------ | -------------- | -------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`        | بكسل أو وحدات CSS (مثل `32` و`'2rem'`).       |
+| `color`    | `string`           | `'currentColor'` | قيمة لون CSS.                                |
+| `alt`      | `string`           | `undefined`    | يضيف `<title>` وتسمية إمكانية الوصول.         |
+| `mirrored` | `boolean`          | `false`        | يعكس الأيقونة أفقيًا.                         |
+
+عند تعيين `alt`، يعرض المكون وسم `<title>` لقارئات الشاشة. وإلا، فإنه يستخدم `aria-hidden="true"` افتراضيًا.
+
+## محددات السمات [#attribute-selectors]
+
+تستهدف هذه الحزمة SVG باستخدام محددات السمات (مثل `solarHeartBold` على `<svg>`) بدلًا من وسوم غلاف مخصصة.
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+يبقي هذا شجرة DOM نظيفة، ويسمح باستهداف CSS مباشر، ويتجنب تكلفة عناصر الغلاف.

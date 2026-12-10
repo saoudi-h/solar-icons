@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: مكونات SolidJS لـ Solar Icons.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+استخدم `@solar-icons/solid` في تطبيقات SolidJS. تتميز بمكونات تفاعلية محسّنة لأصغر حجم للحزمة.
+
+```package-install
+@solar-icons/solid
+```
+
+## الميزات [#features]
+
+- **جاهز لـ SolidJS**: تفاعلية محسّنة.
+- **قابل لـ tree-shaking**: يُحزم فقط الأيقونات التي تستوردها.
+- **جاهز لـ TypeScript**: تعريفات أنواع كاملة مضمنة.
+
+## الاستخدام [#usage]
+
+استورد الأيقونات من نمط واستخدمها كمكونات Solid:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+تقبل مكونات الأيقونات سمات SVG القياسية بالإضافة إلى هذه الخصائص:
+
+| Prop       | Type               | الافتراضي      | الوصف                                        |
+| ---------- | ------------------ | -------------- | -------------------------------------------- |
+| `color`    | `string`           | `currentColor` | يحدد لون الأيقونة.                            |
+| `size`     | `string \| number` | `1em`          | يحدد العرض والارتفاع.                         |
+| `mirrored` | `boolean`          | `false`        | يعكس الأيقونة أفقيًا إذا كان `true`.          |
+| `alt`      | `string`           | `undefined`    | عنوان إمكانية الوصول.                         |
+
+---
+
+## أنماط الاستيراد [#import-patterns]
+
+### الاستيراد حسب النمط [#import-by-style]
+
+استورد جميع أيقونات نمط ما:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+الأنماط المتاحة: `Bold` و`Linear` و`Outline` و`BoldDuotone` و`LineDuotone` و`Broken`.
+
+### الاستيراد حسب الفئة [#import-by-category]
+
+استورد أيقونات فئة ما:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### الاستيراد المباشر للمكونات [#direct-component-import]
+
+استورد المكونات المنفردة مباشرة:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## مكون IconBase [#iconbase-component]
+
+استخدم `IconBase` لبناء أيقونات مخصصة:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

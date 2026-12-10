@@ -141,7 +141,7 @@ export const GeometryControl: React.FC<GeometryControlProps> = ({
                     <div
                         aria-hidden="true"
                         className={cn(
-                            `pointer-events-none absolute bottom-0 left-0 h-0.5 bg-foreground/40`,
+                            `pointer-events-none absolute bottom-0 start-0 h-0.5 bg-foreground/40`,
                             !isDragging && 'transition-[width] duration-150'
                         )}
                         style={{ width: `${fillPercent}%` }}

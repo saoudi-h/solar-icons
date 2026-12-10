@@ -1,0 +1,147 @@
+---
+title: ترحيل Angular
+description: ترقية @solar-icons/angular إلى v2.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## جرّب codemod أولًا [#try-the-codemod-first]
+
+يمكن لـ[codemod v2](/docs/v2/migration-to-v2/codemod) إعادة تسمية استيرادات Angular ومحدداتها الحتمية في القوالب المضمّنة أو الخارجية القابلة للحل. يُبلغ عن القوالب وتغييرات واجهة البرمجة التي لا يمكنه استنتاجها بأمان، والتي ينبغي إكمالها بهذا الدليل.
+
+## المكونات المستقلة [#standalone-components]
+
+مكونات v2 مستقلة. كانت كذلك بالفعل قبل v2. لا حاجة إلى إزالة أي وحدة.
+
+## أسماء المكونات [#component-names]
+
+تستخدم v2 استيرادات PascalCase مسبوقة بـ `Solar` مع لاحقات النمط. قبل v2، كانت الأيقونات تستخدم أسماء ذات لاحقة نمط دون بادئة.
+
+**قبل (قبل v2):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**بعد (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+تضيف v2 `<solar-provider>` لمشاركة التنسيق عبر خصائص CSS المخصصة:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+واجهة برمجة يقودها العنصر الابن للمكونات داخل `<solar-provider>`:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+عيّن القيم الافتراضية بخصائص `<solar-provider>`. في المكونات الابنة، اقرأ من `useSolar()` واكتب فيه **فقط** استجابةً لأحداث المستخدم. تُتجاوز الكتابات الأولية في مُنشئ الابن بمدخلات الموفّر. تجنّبها.
+</Callout>
+
+## الدرجات الثنائية وعرض الخط [#duotone-and-stroke-width]
+
+تضيف v2 دعم الدرجات الثنائية والتحكم في عرض الخط لأنماط الخطية:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## مدخلات إضافية [#additional-inputs]
+
+تقبل أيقونات v2 مدخلات إضافية:
+
+| المدخل            | النوع              | الوصف                                      |
+| ------------------ | ------------------ | ------------------------------------------ |
+| `strokeWidth`      | `string \| number` | عرض الخط (الأنماط الخطية فقط)              |
+| `secondaryColor`   | `string`           | لون تمييز الدرجات الثنائية                 |
+| `secondaryOpacity` | `number`           | عتامة تمييز الدرجات الثنائية               |
+| `isolated`         | `boolean`          | يتجاهل متغيرات CSS للموفّر                 |
+| `alt`              | `string`           | تسمية إمكانية الوصول                       |
+| `ariaLabel`        | `string`           | سمة `aria-label`                           |
+| `titleAttr`        | `string`           | نص `<title>` الصريح                        |
+
+قبل v2، كانت `size` و`color` و`alt` و`mirrored` فقط متاحة.
+
+## العرض الديناميكي (قبل v2) [#dynamic-rendering-pre-v2]
+
+ما تزال توجيهية `SolarDynamicIcon` القديمة وسجل `provideSolarIcons` متاحين، وأُعيدت تسميتهما إلى `SolarIcon`. تعملان بشكل متماثل. سجّل الأيقونات بالاسم، ثم اعرضها بالسلسلة أو بمرجع الفئة.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## مكونات ديناميكية متعددة الأنماط [#multi-style-dynamic-components]
+
+تضيف v2 مكونات متعددة الأنماط تجمع الأنماط الستة كلها في مكون واحد وتبدّل عبر مدخل `weight`.
+
+استورد من نقطة الدخول الجديدة `@solar-icons/angular/dynamic`:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+استخدمها مباشرة في القالب:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+هذه المكونات مستقلة عن `SolarIcon`. لا توجيهية، ولا سجل، ولا موفّر مطلوب.
+
+### أيهما تختار [#which-to-choose]
+
+| الحاجة                                              | الحل                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------- |
+| نمط واحد، ملف واحد، حزمة دنيا                         | مكون ثابت (`SolarHomeBold`)                               |
+| تبديل الأنماط وقت التشغيل لأيقونة معروفة             | مكون متعدد الأنماط (`SolarHome` من `./dynamic`)           |
+| أيقونات من API / CMS / إعدادات المستخدم              | توجيهية `SolarIcon` + `provideSolarIcons`                |
+
+## فئات CSS [#css-classes]
+
+تضيف v2 فئة CSS أساسية `solar` بالإضافة إلى متغير خاص بكل أيقونة `solar-{kebab}-{style}` على كل أيقونة:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+قبل v2، لم يكن للأيقونات أي فئات CSS.

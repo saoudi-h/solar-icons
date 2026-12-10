@@ -101,7 +101,7 @@ export const DocsShowcase = () => {
                                         damping: 15,
                                     }}
                                     className="
-                                      absolute top-full left-0 z-30 w-48 rounded-xl border
+                                      absolute top-full start-0 z-30 w-48 rounded-xl border
                                       border-neutral-200 bg-white p-1.5 shadow-lg
                                       dark:border-neutral-800 dark:bg-neutral-900
                                     ">

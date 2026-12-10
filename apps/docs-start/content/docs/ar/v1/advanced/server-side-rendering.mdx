@@ -1,0 +1,55 @@
+---
+title: العرض من جهة الخادم (SSR)
+description: استخدم Solar Icons في بيئات SSR مثل Next.js أو Remix.
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+تدعم حزمة `@solar-icons/react` العرض من جهة العميل ومن جهة الخادم.
+
+<Callout title="ملاحظة">
+    ينطبق هذا الدليل على `@solar-icons/react`. تعمل حزمة `@solar-icons/react-perf` مع SSR
+    جاهزة من الصندوق.
+</Callout>
+
+## نقاط الدخول القياسية وSSR [#standard-vs-ssr-entry-points]
+
+توفر حزمة `@solar-icons/react` نقطتي دخول:
+
+1. **`@solar-icons/react`**: نقطة الدخول القياسية. تستخدم React Context API (`SolarProvider` و`useSolar`) لإدارة الأنماط الافتراضية. تستخدم هذه المكونات توجيه `"use client"` للتوافق مع App Router في Next.js.
+2. **`@solar-icons/react/ssr`**: نقطة دخول SSR مخصصة. لا تستخدم المكونات React Context API وتبقى مكونات خادم (بدون توجيه `"use client"`).
+
+### لماذا هذا الاختلاف؟ [#why-the-difference]
+
+لا تستطيع مكونات خادم React استخدام Context API. تُصدّر نقطة دخول `/ssr` مكونات عديمة الحالة تقرأ الخصائص مباشرة. هذا يُبقي بناء الخادم خفيفًا ويمكن التنبؤ به.
+
+---
+
+## استخدام App Router في Next.js [#nextjs-app-router-usage]
+
+إذا كنت تستخدم `SolarProvider`، اعرضه في مكون عميل. وللأيقونات المنفردة، استخدم الاستيرادات القياسية.
+
+لعرض الأيقونات كمكونات خادم خالصة بدون JavaScript في جهة العميل، استورد من `/ssr`:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>لوحة التحكم</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### متى تستخدم `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- تعرض الأيقونات على الخادم ولا تستخدم `SolarProvider` للأنماط العامة.
+- تريد تقليل JavaScript في جهة العميل إلى أدنى حد.

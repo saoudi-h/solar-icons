@@ -1,0 +1,155 @@
+---
+title: الإعداد العام
+description: إعداد أنماط الأيقونات الافتراضية باستخدام SolarProvider وuseSolar.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+يضبط `SolarProvider` خصائص CSS مخصصة تتتابع إلى كل أيقونة بداخله. ترث الأيقونات القيم الافتراضية دون إعادة تصيير.
+
+## تتابع المزوّد [#provider-cascade]
+
+ضع `SolarProvider` قرب الجذر. عشّش المزوّدين لتجاوز القيم في الشجيرات الفرعية.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## متغيرات CSS [#css-variables]
+
+| خاصية المزوّد       | متغير CSS                   | الدور                                           |
+| ------------------- | --------------------------- | ----------------------------------------------- |
+| `color`             | `--solar-color`             | لون الملء والخط                                 |
+| `size`              | `--solar-size`              | العرض والارتفاع                                 |
+| `strokeWidth`       | `--solar-stroke-width`      | عرض الخط لـ Linear/Broken/LineDuotone           |
+| `secondaryColor`    | `--solar-secondary-color`   | لون تمييز duotone                               |
+| `secondaryOpacity`  | `--solar-secondary-opacity` | عتامة تمييز duotone                             |
+
+تجاوز متغير على أيقونة فردية يسبق المزوّد.
+
+## سمات ألوان ديناميكية [#dynamic-color-themes]
+
+ابنِ مبدّل سمات باستخدام `useSolar`.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## أنماط الأطر [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+خصائص المزوّد هي `$bindable()`:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+يستخدم React Context بدلًا من متغيرات CSS.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## أيقونات معزولة [#isolated-icons]
+
+اضبط `isolated` لفصل الأيقونة عن `SolarProvider`. عندها تقرأ الأيقونة `currentColor` من أب CSS الخاص بها وتستخدم قيمًا افتراضية ثابتة للحجم والخط.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+انظر [صفحة التنسيق العام](/docs/v2/advanced/global-styling#isolated-mode) للحصول على القائمة الكاملة للقيم التي يضبطها `isolated`.

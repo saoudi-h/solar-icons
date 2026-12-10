@@ -164,6 +164,7 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['pl', 'Jak zbudować'],
         ['ja', 'Solar Icons で React', 'ブログ'],
         ['zh', '如何用 Solar Icons', '博客'],
+        ['ar', 'كيفية بناء نظام أيقونات', 'المدونة'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 
@@ -178,6 +179,7 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
             expect(response.status(), path).toBe(200)
             const html = await response.text()
             expect(html).toContain(`<html lang="${locale}"`)
+            expect(html).toContain(`dir="${locale === 'ar' ? 'rtl' : 'ltr'}"`)
             expect(html).toMatch(new RegExp(`<h1[^>]*>[^<]*${title}`))
             expect(html).not.toContain('[EN]')
             expect(sitemap).toContain(`https://solar-icons.dev${path}`)

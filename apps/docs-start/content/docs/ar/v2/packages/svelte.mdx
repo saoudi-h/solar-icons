@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: SolarProvider وuseSolar ومتغيرات CSS والثنائي اللون وعرض الحد لـ Svelte 5.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+يتطلب Svelte 5.0+. يستخدم runes (`$props` و`$derived` و`$bindable`).
+
+## أنماط الاستيراد [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## الاستخدام الأساسي [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## عرض الحد [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+تدعم خصائص المزوّد الربط ثنائي الاتجاه (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| الخاصية            | متغير CSS                 | القيمة الاحتياطية |
+| ------------------ | ------------------------- | ----------------- |
+| `color`            | `--solar-color`           | `currentColor`    |
+| `size`             | `--solar-size`            | `24px`            |
+| `strokeWidth`      | `--solar-stroke-width`    | `1.5`             |
+| `secondaryColor`   | `--solar-secondary-color` | `currentColor`    |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+لا يحدد المزوّد قيمًا افتراضية. تعود الأيقونات إلى هذه القيم عبر CSS عندما لا يُحدد أي مزوّد أو خاصية.
+
+## الأيقونات الديناميكية [#dynamic-icons]
+
+يصدّر مسار `@solar-icons/svelte/dynamic` أيقونات قابلة للتبديل وقت التشغيل (مكون واحد لكل أيقونة منطقية مع خاصية `weight`):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+الأوزان المتاحة: `Bold` و`BoldDuotone` و`Broken` و`Linear` و`LineDuotone` و`Outline`.
+
+## useSolar
+
+يجب استدعاؤه داخل `<SolarProvider>`.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Current: {solar.color}
+</button>
+```
+
+أبقِ `solar` كائنًا واحدًا. قراءة `solar.color` تفاعلية لأن getter المزوّد يعيد تقييم الخاصية عند كل وصول. التفكيك (`const { color } = useSolar()`) يلتقط القيمة الأولية ويفقد التفاعلية.
+
+## خصائص الأيقونة [#icon-props]
+
+| الخاصية            | النوع              | الوصف                    |
+| ------------------ | ------------------ | ------------------------ |
+| `color`            | `string`           | لون الأيقونة               |
+| `size`             | `string \| number` | العرض والارتفاع           |
+| `strokeWidth`      | `string \| number` | عرض الحد                  |
+| `secondaryColor`   | `string`           | لون تمييز الثنائي اللون    |
+| `secondaryOpacity` | `number`           | عتامة تمييز الثنائي اللون  |
+| `isolated`         | `boolean`          | يتجاهل المزوّد              |
+| `alt`              | `string`           | تسمية الوصول               |
+
+تمر جميع سمات SVG القياسية إلى عنصر `<svg>` (`class` و`style` و`data-*` و`role` و`aria-*`، إلخ).
+
+## متغيرات CSS [#css-variables]
+
+نفسها كما في [React](/docs/v2/packages/react#css-variables).
+
+## فئات CSS [#css-classes]
+
+تُعرض كل أيقونة بفئة `solar` بالإضافة إلى `solar-{name}-{style}`. راجع [صفحة React](/docs/v2/packages/react#css-classes).
+
+## ESM فقط [#esm-only]
+
+`@solar-icons/svelte` بصيغة ESM فقط. `require()` لا يعمل.
