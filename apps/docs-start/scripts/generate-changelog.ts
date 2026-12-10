@@ -239,6 +239,14 @@ const TEXT: Record<
         empty: 'گزارش تغییرات در دسترس نیست.',
         typeLabel: { major: 'تغییرات ناسازگار', minor: 'قابلیت جدید', patch: 'اصلاحیه', other: 'سایر' },
     },
+    ur: {
+        title: 'ریلیز نوٹس',
+        description: 'تمام Solar Icons پیکجز کی مکمل ریلیز تاریخ۔',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'GitHub پر ریلیز →',
+        empty: 'چینج لاگ دستیاب نہیں ہے۔',
+        typeLabel: { major: 'بڑی تبدیلی', minor: 'نئی خصوصیت', patch: 'درست سازی', other: 'دیگر' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',
