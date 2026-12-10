@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider, SolarContext, zmienne CSS, duotone i grubość obrysu dla Blazor w .NET 8 i nowszych.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Dodaj przestrzeń nazw do `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## Wzorce importu
+
+Każda ikona jest komponentem w przestrzeni nazw `SolarIcons.Blazor`. Jeden import obejmuje cały katalog.
+
+```razor
+@* Statyczne: styl jest częścią nazwy *@
+<HeartBoldIcon />
+
+@* Dynamiczne: styl pochodzi z parametru Weight *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Gdy inna biblioteka ikon definiuje tę samą nazwę, zakwalifikuj komponent i wyliczenie:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Podstawowe użycie
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Każda ikona ma formy `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` i `Outline`. Komponenty statyczne zachowują tylko używane ikony, ponieważ przycinanie .NET usuwa pozostałe.
+
+## Duotone
+
+Style `BoldDuotone` i `LineDuotone` renderują drugą ścieżkę akcentu. Steruj nią za pomocą `SecondaryColor` i `SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` przyjmuje wartości od 0 do 1, w tym 0.
+
+## Grubość obrysu
+
+Ikony `Linear`, `Broken` i `LineDuotone` przyjmują `StrokeWidth`. Wartość domyślna to `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Otocz część aplikacji elementem `SolarProvider`, aby ustawić wartości domyślne. Ikony dziedziczą je przez kaskadę CSS.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+Dostawca ustawia niestandardowe właściwości CSS na elemencie `<div>` z `display: contents`. Opakowanie nie dodaje pola do układu. Dodatkowe atrybuty, takie jak `class` i `style`, trafiają na ten element `<div>`.
+
+### Parametry dostawcy
+
+| Parametr           | Zmienna CSS                 | Wartość zapasowa |
+| ------------------ | --------------------------- | ---------------- |
+| `Color`            | `--solar-color`             | `currentColor`   |
+| `Size`             | `--solar-size`              | `24px`           |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`            |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`   |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`            |
+
+Dostawca ustawia tylko przekazane wartości. Ikony używają kolumny wartości zapasowych, gdy żadne dostawca ani parametr nie dostarczy wartości. Liczbowy `Size` staje się pikselami.
+
+Każdy parametr ma pasujące wywołanie zwrotne `Changed`, więc działają `@bind-Color`, `@bind-Size` i pozostałe powiązania.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Każdy komponent wewnątrz dostawcy może odczytywać i zmieniać jego wartości. Blazor nie ma hooków, więc kontekst dociera jako parametr kaskadowy.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` udostępnia `Size`, `Color`, `StrokeWidth`, `SecondaryColor` i `SecondaryOpacity`, które są równe `null`, gdy dostawca nic nie ustawia. Udostępnia także `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync` i `SetSecondaryOpacityAsync`. Przekaż `null`, aby wyczyścić wartość. Setter aktualizuje opakowanie, wywołuje pasujące wywołanie zwrotne `Changed` i ponownie renderuje komponenty poniżej dostawcy.
+
+Zagnieżdżony dostawca zastępuje wartości swojego rodzica. Ikony z `Isolated="true"` ignorują każdego dostawcę.
+
+### Tryby renderowania
+
+Zmienne CSS działają w każdym trybie renderowania. Kontekst i jego settery wymagają komponentu interaktywnego.
+
+| Tryb renderowania       | Zmienne | Wartości kontekstu | Settery |
+| ----------------------- | ------- | ------------------ | ------- |
+| Static SSR              | Tak     | Tak                | Nie     |
+| Interactive Server      | Tak     | Tak                | Tak     |
+| Interactive WebAssembly | Tak     | Tak                | Tak     |
+| Interactive Auto        | Tak     | Tak                | Tak     |
+
+Wartość kaskadowa nie przekracza granicy między komponentem statycznym a interaktywnym. Umieść dostawcę wewnątrz komponentu interaktywnego, który używa kontekstu, lub w układzie, który sam jest interaktywny. Dostawca w statycznym układzie nadal ustawia zmienne CSS dla wszystkiego poniżej niego.
+
+## Parametry ikony
+
+Każda ikona przyjmuje te parametry oraz dowolny atrybut SVG, który Blazor przekazuje do elementu `<svg>`.
+
+| Parametr           | Typ       | Opis                                                                          |
+| ------------------ | --------- | ----------------------------------------------------------------------------- |
+| `Color`            | `string`  | Kolor ikony. Nadpisuje dostawcę.                                              |
+| `Size`             | `string`  | Szerokość i wysokość. Liczby stają się pikselami; działają długości CSS, takie jak `2rem`. |
+| `StrokeWidth`      | `string`  | Grubość obrysu dla Linear, Broken i LineDuotone.                              |
+| `SecondaryColor`   | `string`  | Kolor akcentu duotone.                                                        |
+| `SecondaryOpacity` | `double?` | Krycie akcentu duotone (od 0 do 1).                                           |
+| `Isolated`         | `bool`    | Ignoruje dostawcę. Używa `24px`, `currentColor` i `1.5`.                       |
+| `Title`            | `string`  | Dostępna etykieta. Renderuje `<title>` w SVG.                                  |
+| `Class`            | `string`  | Klasy CSS, łączone z klasami Solar.                                            |
+| `Style`            | `string`  | Osadzony CSS. Stosuje się po CSS wygenerowanym przez pozostałe parametry.     |
+
+## Ikony dynamiczne
+
+Komponent dynamiczny obsługuje wszystkie sześć stylów jednej ikony przez `Weight`, którego wartością domyślną jest `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` ma wartości `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone` i `Outline`. Dynamiczna ikona zachowuje wszystkie sześć stylów tej ikony w skompilowanej aplikacji, więc preferuj komponenty statyczne, gdy styl się nie zmienia.
+
+## Zmienne CSS
+
+Ikony rozwiązują stylowanie przez niestandardowe właściwości CSS. Ustaw je na dowolnym elemencie nadrzędnym.
+
+| Zmienna                     | Rola                                         |
+| --------------------------- | -------------------------------------------- |
+| `--solar-color`             | Kolor wypełnienia i obrysu                   |
+| `--solar-size`              | Szerokość i wysokość                         |
+| `--solar-stroke-width`      | Grubość obrysu dla Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Drugi kolor dla stylów duotone               |
+| `--solar-secondary-opacity` | Drugie krycie dla stylów duotone             |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## Klasy CSS
+
+Każda ikona renderuje się z dwiema klasami:
+
+| Klasa                  | Opis                                                                |
+| ---------------------- | ------------------------------------------------------------------- |
+| `solar`                | Obecna na każdej ikonie. Używaj do globalnego stylowania.           |
+| `solar-{name}-{style}` | Specyficzna dla ikony i stylu (na przykład `solar-heart-bold`).     |
+
+Ikony dynamiczne używają `solar-{name}` bez przyrostka stylu.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Dostępność
+
+Ikony bez etykiety są dekoracyjne: renderują `aria-hidden="true"`. Przekaż `Title`, `aria-label` lub `aria-labelledby`, aby udostępnić ikonę technologii wspierającej.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+Biblioteka koduje tekst tytułu i zachowuje każdy ustawiony atrybut `aria-hidden` lub `role`. Wycofane nazwy ikon niosą atrybut C# `[Obsolete]` z nazwą zastępczą.
+
+## Hosting
+
+Biblioteka renderuje osadzone SVG bez współpracy z JavaScript. Działa w Static SSR, Interactive Server, Interactive WebAssembly i Interactive Auto, a tryb renderowania wybiera aplikacja. Jest przeznaczona dla .NET 8, a jej renderowanie oraz przycięte wyjście WebAssembly są sprawdzane w aplikacjach .NET 8 i .NET 10.
+
+Karta **Blazor** w [eksploratorze ikon](/icons) pokazuje kod Razor dla wybranej ikony i stylu. Poligon w `apps/blazor-app` uruchamia prawdziwe komponenty w każdym trybie renderowania:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Licencja
+
+Kod jest na licencji MIT. Ikony są na licencji CC BY 4.0 od [480 Design](https://www.figma.com/community/file/1166831539721848736); wymagane jest oznaczenie autorstwa. Pakiet NuGet zawiera licencję kodu oraz informację o autorstwie stron trzecich.

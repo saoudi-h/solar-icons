@@ -26,6 +26,7 @@ const loaders: Record<Locale, () => Promise<{ default: HomeCopy }>> = {
     id: () => import('./id'),
     de: () => import('./de'),
     nl: () => import('./nl'),
+    pl: () => import('./pl'),
 }
 
 const pending = new Map<Locale, Promise<HomeCopy>>()

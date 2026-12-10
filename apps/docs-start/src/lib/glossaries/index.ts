@@ -24,6 +24,7 @@ const loaders: Record<Locale, () => Promise<Glossary>> = {
     id: () => import('./id').then(module => module.tagGlossaryId),
     de: () => import('./de').then(module => module.tagGlossaryDe),
     nl: () => import('./nl').then(module => module.tagGlossaryNl),
+    pl: () => import('./pl').then(module => module.tagGlossaryPl),
 }
 
 /** Glossaries already fetched, by locale. */

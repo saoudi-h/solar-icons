@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Moduł Nuxt dla Solar Icons. Obsługuje auto-import i konfigurację globalną.
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Użyj `@solar-icons/nuxt`, aby zintegrować ikony Solar z aplikacjami Nuxt 3+. Opakowuje `@solar-icons/vue`, umożliwiając auto-import, konfigurację globalną i optymalizację SSR.
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## Funkcje [#features]
+
+- **Auto-import**: ikony są rejestrowane jako globalne komponenty Vue z opcjonalnym prefiksem.
+- **Globalne stylowanie**: ustawiaj domyślne propsy bezpośrednio w `nuxt.config.ts`.
+- **Optymalizacja SSR**: wstępnie skonfigurowane dla renderowania po stronie serwera Nuxt 3.
+
+## Konfiguracja [#configuration]
+
+Skonfiguruj opcje w `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## Użycie [#usage]
+
+### Komponenty auto-importowane [#auto-imported-components]
+
+Przy włączonym auto-imporcie renderuj ikony bezpośrednio za pomocą ich nazw z prefiksem (domyślnie: `Solar` + Kategoria + NazwaIkony):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### Importy ręczne [#manual-imports]
+
+Możesz też importować ręcznie za pomocą aliasów ścieżek:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+Dostępne aliasy:
+
+- `#solar-icons` - eksportuje komponenty Vue.
+- `#solar-icons/lib` - eksportuje narzędzia (np. `SolarProvider`, `useSolar`).
+- `#solar-icons/category` - eksportuje zestawy ikon według kategorii.
+
+### Composition API [#composition-api]
+
+Odczytuj lub aktualizuj ustawienia domyślne dynamicznie:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Zmień rozmiar</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Propsy [#props]
+
+Komponenty ikon akceptują standardowe atrybuty SVG obok tych propsów:
+
+| Prop       | Typ                                                                             | Domyślnie      | Opis                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | Ustawia kolor ikony.                           |
+| `size`     | `string \| number`                                                              | `24`           | Ustawia szerokość i wysokość.                 |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | Ustawia styl ikony.                            |
+| `mirrored` | `boolean`                                                                       | `false`        | Odwraca ikonę w poziomie, jeśli `true`.        |
+| `alt`      | `string`                                                                        | `undefined`    | Tytuł dostępności.                             |

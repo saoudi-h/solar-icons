@@ -1,0 +1,59 @@
+---
+title: Migracja React Native
+description: Zaktualizuj pakiet @solar-icons/react-native do v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Najpierw wypróbuj codemod [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) potrafi przepisywać popularne importy React Native i zgłaszać nieobsługiwane wzorce według kategorii, przestrzeni nazw i propów. Przejrzyj jego podgląd przed zastosowaniem zmian pakietów i API poniżej.
+
+## Ścieżki importu [#import-paths]
+
+**Po:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` jest zawsze liczbą [#size-is-always-number]
+
+**Przed:** `size="32"`  
+**Po:** `size={32}`
+
+## Usunięte importy według kategorii [#category-imports-removed]
+
+**Przed:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**Po:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## Brak zmiennych CSS [#no-css-variables]
+
+Wartości są rozwiązywane przez propy lub SolarProvider (React Context).
+
+## Nowość: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## Nowość: Duotone i szerokość kreski [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

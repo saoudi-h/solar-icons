@@ -1,0 +1,81 @@
+---
+title: Dostępność
+description: Atrybuty ARIA, tekst alternatywny i to, jak Solar Icons domyślnie obsługuje dostępność.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons renderuje elementy `<svg>` z rozsądnymi wartościami domyślnymi i udostępnia właściwości do pełnej kontroli.
+
+## Zachowanie domyślne [#default-behavior]
+
+Każda ikona jest **domyślnie dekoracyjna**. Jeśli nie przekażesz etykiety dostępności, SVG renderuje się z `aria-hidden="true"`. Czytniki ekranu je pomijają.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renderuje: <svg aria-hidden="true" ...>
+```
+
+Odpowiada to [zaleceniu WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) dla obrazów dekoracyjnych.
+
+## Podawanie etykiety [#providing-a-label]
+
+Przekaż `alt`, aby zamienić ikonę w znaczący element. SVG otrzymuje element podrzędny `<title>` i usuwa `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renderuje: <svg><title>Add to favorites</title>...</svg>
+```
+
+Czytniki ekranu ogłaszają „Add to favorites, image”.
+
+### Dodatkowe atrybuty [#additional-attributes]
+
+Używaj `aria-label` lub `title`, aby dokładniej sterować. Oba zapobiegają `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## Kontrast kolorów [#color-contrast]
+
+Ikony dziedziczą swój kolor z kaskady CSS. Domyślnie używają `currentColor`, co oznacza, że ikona dopasowuje się do koloru otaczającego tekstu. Stosuj standardowe techniki kontrastu kolorów CSS dla tekstu, a ikony podążą za nim.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+Przy ustawianiu jawnych kolorów za pomocą właściwości `color` sprawdź współczynnik kontrastu względem tła:
+
+```jsx
+// Dobry: blue-500 na białym = współczynnik kontrastu 4.5:1
+<HeartIcon color="#3b82f6" />
+
+// Zły: yellow-200 na białym = niewystarczający kontrast
+<HeartIcon color="#fef08a" />
+```
+
+## Fokus i interakcja [#focus-and-interaction]
+
+Ikony domyślnie nie są fokusowalne. Przekazują wszelkie dołączone do nich obsługi zdarzeń:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+W przypadku ikon pełniących rolę elementów interaktywnych owiń je w semantyczny przycisk:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## Atrybuty SVG [#svg-attributes]
+
+Każda ikona przyjmuje standardowe atrybuty SVG (`className`, `style`, `onClick`, `onFocus` itd.). Są one przekazywane do elementu `<svg>`. Używaj ich do wszelkich dodatkowych potrzeb związanych z ARIA lub stylowaniem.

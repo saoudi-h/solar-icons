@@ -135,7 +135,7 @@ test('the Spanish site prerenders its pages and searches Spanish documentation',
     await expect(page).toHaveURL(/\/es\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
 
-test('the pt-BR, Italian, Indonesian, German and Dutch sites prerender and are in the sitemap', async ({
+test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender and are in the sitemap', async ({
     request,
 }) => {
     const cases = [
@@ -144,6 +144,7 @@ test('the pt-BR, Italian, Indonesian, German and Dutch sites prerender and are i
         ['id', 'Cara Membangun'],
         ['de', 'Ein konsistentes Icon-System'],
         ['nl', 'Zo bouw je'],
+        ['pl', 'Jak zbudować'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 

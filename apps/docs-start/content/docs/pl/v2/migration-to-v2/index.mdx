@@ -1,0 +1,62 @@
+---
+title: Migracja do v2
+description: Przewodniki krok po kroku dotyczące przejścia z v1 do v2 dla każdego obsługiwanego frameworka.
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 wprowadza ujednolicone API we wszystkich frameworkach, kaskadę zmiennych CSS, obsługę duotone oraz ścieżki importu w kebab-case. Wybierz swój framework poniżej, aby zapoznać się ze szczegółowym przewodnikiem migracji.
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod v2"
+        description="Podglądaj zautomatyzowane zmiany i przeglądaj diagnostykę ręcznej migracji."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+, sufiks Icon, domyślnie tryb klasyczny."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+, importy nazwane, wstrzykiwanie Symbol."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5, runes, provider $bindable."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+, useSolar oparty na sygnałach."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+, standalone, wejścia sygnałowe."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+, react-native-svg."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+, moduł auto-importu."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="Konsolidacja react-perf w głównym pakiecie."
+    />
+</Cards>
+
+Zobacz także dokumentację [zmian nazw ikon](/docs/v2/migration-to-v2/icon-renames) dla każdej zmiany nazwy ikony między wersją przed v2 a v2.

@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons dla widoków Ruby on Rails poprzez helper solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Wymaga Ruby 3.1+ i Rails 7+. Railtie dodaje helper do każdego szablonu widoku i mailera, więc inicjalizator nie jest potrzebny.
+
+## Użycie [#usage]
+
+Helper osadza SVG bez sieci i bez JavaScriptu:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Opcje:
+
+- `weight:` jedna z `linear` (domyślna), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` ustawia razem `width` i `height`
+- `stroke_width:` zastępuje grubość kreski ikon Linear, Broken i Line Duotone
+- `secondary_color:` i `secondary_opacity:` (od 0 do 1) stylują warstwę akcentu w obu stylach duotone
+- `alt:` dodaje dostępny `<title>` i usuwa domyślny `aria-hidden`
+- każdy inny argument kluczowy staje się atrybutem SVG (`style:`, `class:`, ...); `class:` łączy się ze skonfigurowanymi wartościami domyślnymi
+
+Nieznana nazwa lub waga zgłasza wyjątek zamiast renderować zepsuty wynik.
+
+## Stałe do wyszukiwania [#lookup-constants]
+
+Wygenerowane stałe sprawiają, że katalog i sześć wag można przeglądać w edytorze, a literówki kończą się błędem `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` przyjmuje te stałe wszędzie tam, gdzie przyjmuje ciągi znaków nazw lub wag. Stałe ikon są ładowane automatycznie: aplikacja, która przekazuje tylko ciągi znaków, nigdy ich nie ładuje. Aby wyliczać nazwy w czasie działania, użyj `SolarIcons.icon_names(style)`.
+
+## Konfiguracja
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Historię wersji znajdziesz w [`solar_icons`](https://rubygems.org/gems/solar_icons).

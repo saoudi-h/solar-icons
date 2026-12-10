@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: Komponenty SolidJS dla Solar Icons.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Użyj `@solar-icons/solid` w aplikacjach SolidJS. Zawiera reaktywne komponenty zoptymalizowane pod kątem minimalnego rozmiaru pakietu.
+
+```package-install
+@solar-icons/solid
+```
+
+## Funkcje [#features]
+
+- **Gotowe na SolidJS**: zoptymalizowana reaktywność.
+- **Obsługa tree-shakingu**: do pakietu trafiają tylko importowane ikony.
+- **Gotowe na TypeScript**: dołączone pełne definicje typów.
+
+## Użycie [#usage]
+
+Importuj ikony z danego stylu i używaj ich jako komponentów Solid:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Propsy [#props]
+
+Komponenty ikon akceptują standardowe atrybuty SVG obok tych propsów:
+
+| Prop       | Typ                | Domyślnie      | Opis                                           |
+| ---------- | ------------------ | -------------- | ---------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Ustawia kolor ikony.                           |
+| `size`     | `string \| number` | `1em`          | Ustawia szerokość i wysokość.                 |
+| `mirrored` | `boolean`          | `false`        | Odwraca ikonę w poziomie, jeśli `true`.        |
+| `alt`      | `string`           | `undefined`    | Tytuł dostępności.                             |
+
+---
+
+## Wzorce importowania [#import-patterns]
+
+### Importowanie według stylu [#import-by-style]
+
+Importuj wszystkie ikony w danym stylu:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+Dostępne style: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Importowanie według kategorii [#import-by-category]
+
+Importuj ikony z danej kategorii:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### Bezpośrednie importowanie komponentów [#direct-component-import]
+
+Importuj pojedyncze komponenty bezpośrednio:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## Komponent IconBase [#iconbase-component]
+
+Użyj `IconBase`, aby zbudować własne ikony:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

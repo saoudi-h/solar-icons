@@ -219,4 +219,28 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Verhalen, gidsen en productnotities van Solar Icons.',
         },
     },
+    pl: {
+        home: {
+            title: 'Solar Icons: ikony SVG dla aplikacji i Figmy',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.pl)} otwartych ikon SVG w ${styles} stylach dla aplikacji i projektów Figmy.`,
+        },
+        icons: {
+            title: 'Przeglądaj ikony SVG',
+            description: `Przeglądaj, filtruj i kopiuj ${catalogStats.iconCount.toLocaleString(numberLocales.pl)} ikon SVG w ${styles} stylach dla aplikacji i Figmy.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog Solar Icons',
+            description:
+                'Notatki techniczne, przewodniki i nowości Solar Icons dla weba, mobile, frameworków serwerowych, Figmy i narzędzi AI.',
+        },
+        notFound: {
+            title: 'Nie znaleziono strony',
+            description: 'Ta strona nie istnieje.',
+        },
+        rss: {
+            title: 'Blog Solar Icons',
+            description: 'Historie, przewodniki i notatki produktowe Solar Icons.',
+        },
+    },
 }

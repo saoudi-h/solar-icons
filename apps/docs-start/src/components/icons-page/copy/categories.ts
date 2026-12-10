@@ -293,6 +293,46 @@ const CATEGORY_LABELS_NL: Record<string, string> = {
     weather: 'Weer',
 }
 
+const CATEGORY_LABELS_PL: Record<string, string> = {
+    arrows: 'Strzałki',
+    'arrows-action': 'Strzałki akcji',
+    astronomy: 'Astronomia',
+    building: 'Budynki',
+    business: 'Biznes',
+    call: 'Połączenia',
+    devices: 'Urządzenia',
+    faces: 'Twarze',
+    files: 'Pliki',
+    folders: 'Foldery',
+    food: 'Jedzenie',
+    hands: 'Dłonie',
+    home: 'Dom',
+    it: 'Informatyka',
+    like: 'Reakcje',
+    list: 'Listy',
+    map: 'Mapy',
+    medicine: 'Medycyna',
+    messages: 'Wiadomości',
+    money: 'Pieniądze',
+    nature: 'Przyroda',
+    notes: 'Notatki',
+    notifications: 'Powiadomienia',
+    parts: 'Elementy',
+    school: 'Szkoła',
+    search: 'Wyszukiwanie',
+    security: 'Bezpieczeństwo',
+    settings: 'Ustawienia',
+    shopping: 'Zakupy',
+    sports: 'Sport',
+    'text-formatting': 'Formatowanie tekstu',
+    time: 'Czas',
+    tools: 'Narzędzia',
+    ui: 'Interfejs',
+    users: 'Użytkownicy',
+    video: 'Wideo',
+    weather: 'Pogoda',
+}
+
 const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     en: {},
     fr: CATEGORY_LABELS_FR,
@@ -302,6 +342,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     id: CATEGORY_LABELS_ID,
     de: CATEGORY_LABELS_DE,
     nl: CATEGORY_LABELS_NL,
+    pl: CATEGORY_LABELS_PL,
 }
 
 /** Label of a catalogue category, in the reader's language. */

@@ -1,0 +1,147 @@
+---
+title: 'Solar Icons: z Figma na web i urządzenia mobilne'
+description: Poznaj utrzymywaną rodzinę ikon w plikach projektowych, frameworkach webowych, widokach renderowanych po stronie serwera i aplikacjach mobilnych.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Wybór biblioteki ikon to coś więcej niż znalezienie kilku symboli na pasek narzędzi.
+Projektanci potrzebują edytowalnego źródła. Programiści potrzebują pakietu dopasowanego do swojej
+aplikacji. Obie strony potrzebują znaleźć te same tematy i uzgodnić ich wygląd.
+
+Solar Icons wprowadza prace Solar autorstwa 480 Design do utrzymywanej biblioteki
+z sześcioma stylami wizualnymi, eksploratorem ikon, plikiem Figma oraz pakietami dla aplikacji webowych,
+renderowanych po stronie serwera i mobilnych. Ten przewodnik omawia te punkty wejścia,
+abyś mógł ocenić bibliotekę względem ekranu, który musisz zbudować.
+
+## Porównaj rodzinę wizualną
+
+Solar zapewnia style Linear, Outline, Broken, Bold, LineDuotone i BoldDuotone. Poniższy
+próbnik pokazuje ten sam temat w każdym stylu, dzięki czemu różnice w
+geometrii i wadze wizualnej są widoczne razem.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Ikona planety Solar w stylach Linear, Outline, Broken, Bold, LineDuotone i BoldDuotone."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear używa otwartych obrysów. Bold wypełnia większą część kształtu. Potraktowania duotone
+wprowadzają wtórny poziom krycia. Te wybory pozwalają zespołowi używać tej samej rodziny ikon
+w interfejsach o różnych potrzebach wizualnych.
+
+Wybierz potraktowanie, testując je na małym zapasie tematów z własnego produktu. Ekran ustawień
+może potrzebować `user-circle`, `bell`, `shield-check`, `wallet` i `monitor`.
+Poszukaj tych tematów razem, a następnie sprawdź je obok ich etykiet w
+rozmiarach, które zamierzasz wdrożyć. Dla „Wygląd” monitor sugeruje preferencje wyświetlania;
+księżyc sugerowałby węższą kontrolkę trybu ciemnego.
+
+Nie musisz używać wszystkich sześciu stylów w jednym interfejsie. Zacznij od wartości domyślnej
+i wprowadź kolejne potraktowanie, gdy będzie pełniło jasną rolę. Próbnik pomaga
+porównać rysunki; to ekran, który budujesz, decyduje o dopasowaniu.
+
+## Użyj utrzymywanego pliku Figma
+
+[Biblioteka Solar w Figma](/docs/v2/figma-library) umieszcza
+style obok siebie i dostarcza komponenty główne, z których możesz korzystać poprzez instancje we własnej kopii. Lokalne zmienne kontrolują kolor ikony, żywą szerokość obrysu
+i krycie duotone.
+
+Linear, Broken i LineDuotone zachowują edytowalne obrysy. Outline, Bold i
+BoldDuotone używają wypełnionej geometrii, więc zwiększenie szerokości obrysu nie odnosi się do
+tych kształtów w ten sam sposób. Wybór Bold oznacza wybór innego rysunku,
+a nie pogrubienie wersji Linear.
+
+Zachowaj nazwę i styl ikony przy przekazywaniu. Na przykład `shield-check` w
+stylu BoldDuotone identyfikuje zarówno temat, jak i potraktowanie.
+Programista może wtedy znaleźć tę kombinację w dokumentacji pakietu.
+
+Kopia w Community jest migawką: nie otrzymuje aktualizacji automatycznie.
+Wróć do opublikowanego pliku, gdy potrzebujesz aktualnej biblioteki.
+
+## Wybierz integrację dla swojej aplikacji
+
+Solar dostarcza pakiety dla frameworków, zamiast wymagać warstwy React w każdym
+projekcie. Właściwy punkt wyjścia zależy od tego, gdzie interfejs jest renderowany.
+
+Dla aplikacji React style mają własne ścieżki importu:
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[Przewodnik React](/docs/v2/packages/react) omawia współdzielone
+wartości domyślne, kolor, kontrolki obrysu i dostępne etykiety. Dostępne są także dedykowane
+przewodniki dla Vue, Nuxt, Svelte, Solid, Angular i React Native.
+
+Dla widoku Laravel zainstaluj `solar-icons/blade` przez Composer. Komponenty Blade Icons
+renderują osadzone SVG:
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Dla widoku Rails gem `solar_icons` dostarcza pomocnika:
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+Te integracje renderowane po stronie serwera osadzają prace na stronie; nie musisz
+wprowadzać renderera ikon w JavaScript dla tych widoków. Postępuj zgodnie z
+przewodnikiem [Blade](/docs/v2/packages/blade) lub
+[Rails](/docs/v2/packages/rails), aby poznać instalację,
+rozmiary i konfigurację.
+
+Aplikacje Flutter mogą używać [`flutter_solar_icons`](/docs/v2/packages/flutter).
+Aplikacje Blazor mogą używać [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
+Do użycia bez frameworka [pakiet statyczny](/docs/v2/packages/static)
+dostarcza zasoby SVG i sprite.
+
+Prace należą do tej samej rodziny we wszystkich tych integracjach. API
+podążają za swoimi ekosystemami: właściwość React, opcja pomocnika Rails i
+argument widżetu Flutter nie są wymienne. Sprawdź przewodnik docelowy, zamiast
+tłumaczyć przykład metodą zgadywania.
+
+## Sprawdź dopasowanie przed przyjęciem
+
+Użyj małego zapasu tematów z własnego produktu. Uwzględnij nawigację, kilka akcji
+i tematy specyficzne dla domeny, których nie możesz zastąpić generycznym symbolem.
+Porównaj je razem w rozmiarach, które planujesz wdrożyć. Zachowaj widoczne etykiety tam, gdzie
+znaczenie symbolu mogłoby być niejednoznaczne.
+
+Następnie sprawdź integrację, której będziesz używać. Potwierdź nazwę ikony, styl i
+wszystkie dostosowania wymagane przez projekt. Regulowany obrys dotyczy
+stylów opartych na obrysie; duotone wprowadza własne wybory koloru i krycia.
+Przetestowanie tego małego zestawu daje bardziej konkretne podstawy do przyjęcia niż
+sam licznik katalogu.
+
+Solar przypisuje [480 Design](https://www.figma.com/community/file/1166831539721848736)
+oryginalne prace. Te ikony i poprawki zachowują licencję CC BY 4.0; nowe
+oryginalne dodatki i kod pakietów używają licencji MIT. Przeczytaj
+[przewodnik licencyjny](/docs/v2/community/license), decydując,
+jak używać zasobów w swoim projekcie i jak je przypisywać.
+
+[Odkryj Solar Icons i znajdź tematy dla swojego interfejsu.](/icons)
