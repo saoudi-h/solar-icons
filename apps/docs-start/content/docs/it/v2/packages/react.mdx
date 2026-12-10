@@ -1,0 +1,169 @@
+---
+title: React
+description: SolarProvider, useSolar, variabili CSS, duotone e spessore del tratto per React 18+.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+
+```package-install
+@solar-icons/react
+```
+
+## Modelli di import [#import-patterns]
+
+```jsx
+// Per stile (nessun suffisso di stile nel nome: lo stile è nel percorso)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Singola icona (più leggera sul dev server: evita di risolvere circa 8.000 moduli)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Di livello superiore (suffisso di stile nel nome, il percorso non lo specifica)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dinamico (cambio di stile a runtime)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## Utilizzo base [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartColore dell'icona="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+Gli stili BoldDuotone e LineDuotone mostrano un percorso di accento secondario. Lo controlli con `secondaryColor` e `secondaryOpacity`.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartColore dell'icona="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Spessore del tratto [#stroke-width]
+
+Le icone Linear, Broken e LineDuotone accettano `strokeWidth`. Il valore predefinito è `1.5`.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Avvolgi la tua app in `SolarProvider` per impostare i valori predefiniti. Le icone ereditano tramite la cascata CSS senza nuovi render.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Il provider imposta le proprietà CSS personalizzate su un `<div>` con `display: contents`. Cambiare un valore aggiorna solo il wrapper. Le icone non vengono renderizzate di nuovo.
+
+### Prop del provider [#provider-props]
+
+| Prop               | CSS Variable                | Fallback       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Il provider non imposta valori predefiniti. Le icone usano questi valori tramite CSS quando non specifichi provider o prop.
+
+## useSolar
+
+Accedi ai valori del provider e modificali da qualsiasi componente discendente. Devi chiamarlo dentro un `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Attuale: {color}</button>
+}
+```
+
+## Prop delle icone
+
+Ogni icona accetta queste prop più gli attributi SVG standard (`ref`, `className`, `style`, ecc.).
+
+| Prop               | Type               | Description                                           |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | Colore dell'icona. Sostituisce il provider.           |
+| `size`             | `string \| number` | Larghezza e altezza. I numeri diventano `{n}px`.      |
+| `strokeWidth`      | `string \| number` | Spessore del tratto per Linear/Broken/LineDuotone.    |
+| `secondaryColor`   | `string`           | Colore di accento duotone.                            |
+| `secondaryOpacity` | `number`           | Opacità dell'accento duotone (0–1).                   |
+| `isolated`         | `boolean`          | Ignora il provider. Usa `24px`, `currentColor`, `1.5`.|
+| `alt`              | `string`           | Etichetta di accessibilità. Mostra `<title>` nell'SVG.|
+
+## Icone dinamiche
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+La prop `weight` accetta `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`.
+
+## Variabili CSS
+
+Le icone risolvono lo stile tramite proprietà CSS personalizzate.
+
+| Variable                    | Role                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | Colore di riempimento e del tratto         |
+| `--solar-size`              | Larghezza e altezza                        |
+| `--solar-stroke-width`      | Spessore del tratto per Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | Colore secondario per gli stili duotone    |
+| `--solar-secondary-opacity` | Opacità secondaria per gli stili duotone   |
+
+## Classi CSS
+
+Ogni icona viene renderizzata con due classi:
+
+| Class                  | Description                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar`                | Presente su ogni icona. Usala per lo stile globale.       |
+| `solar-{name}-{style}` | Specifica dell'icona e dello stile (es. `solar-heart-bold`). |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Solo ESM
+
+`@solar-icons/react` è disponibile solo in ESM. `require()` non funziona. Usa la sintassi `import` o `await import()`. Tutti i pacchetti V2 seguono questa convenzione.

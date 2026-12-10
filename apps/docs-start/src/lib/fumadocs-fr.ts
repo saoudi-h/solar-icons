@@ -1,6 +1,9 @@
 import type { Translations } from 'fumadocs-ui/i18n'
 
 import { fumadocsSpanish } from './fumadocs-es'
+import { fumadocsIndonesian } from './fumadocs-id'
+import { fumadocsItalian } from './fumadocs-it'
+import { fumadocsPortuguese } from './fumadocs-pt-br'
 import type { Locale } from './i18n'
 
 export const fumadocsFrench: Partial<Translations> = {
@@ -67,4 +70,7 @@ export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefi
     en: undefined,
     fr: fumadocsFrench,
     es: fumadocsSpanish,
+    'pt-br': fumadocsPortuguese,
+    it: fumadocsItalian,
+    id: fumadocsIndonesian,
 }

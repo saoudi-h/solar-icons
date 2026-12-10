@@ -1,0 +1,75 @@
+---
+title: React Native
+description: Solar Icons untuk React Native.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/react-native` untuk mengintegrasikan ikon Solar ke dalam aplikasi React Native dan Expo. Memerlukan `react-native-svg`.
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## Fitur
+
+- **7.476 ikon**: Setiap varian gaya dikompilasi untuk React Native.
+- **Kompatibel dengan Expo**: Berfungsi langsung dalam lingkungan Expo.
+- **Siap TypeScript**: Definisi tipe lengkap disertakan.
+
+---
+
+## Metode Impor
+
+Paket ini menawarkan tiga strategi impor. Semua metode dapat di-tree-shake.
+
+### 1. Impor Berdasarkan Gaya
+
+Impor beberapa ikon dengan gaya yang sama:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. Impor Global Berdasarkan Nama
+
+Impor ikon dengan akhiran gaya dari root:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. Impor Berdasarkan Kategori
+
+Impor dari kategori dan jalur gaya tertentu:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props
+
+Semua komponen menerima prop standar yang memperluas `SvgProps` dari `react-native-svg` (kecuali `width` dan `height`):
+
+| Prop       | Tipe               | Default          | Keterangan                   |
+| :--------- | :----------------- | :--------------- | :--------------------------- |
+| `size`     | `number \| string` | `24`             | Lebar dan tinggi ikon.       |
+| `color`    | `string`           | `'currentColor'` | Warna isian atau goresan ikon. |
+| `mirrored` | `boolean`          | `false`          | Membalik ikon secara horizontal. |
+
+---
+
+## Detail Teknis
+
+### Titik Masuk Paket
+
+| Titik Masuk    | Isi                                              |
+| :------------- | :----------------------------------------------- |
+| `.`            | Ekspor global dan tipe.                          |
+| `./[Style]`    | Bundel khusus gaya (misalnya `Bold`, `Linear`).  |
+| `./category/*` | Impor langsung untuk ikon individual.            |
+| `./lib/*`      | Logika inti, `IconBase`, dan tipe TypeScript.    |

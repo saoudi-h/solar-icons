@@ -1,0 +1,170 @@
+---
+title: SolidJS
+description: SolarProvider, useSolar, variabel CSS, duotone, dan lebar goresan untuk Solid 2 (@solar-icons/solid-v2) dan Solid 1 (@solar-icons/solid).
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+Memerlukan `solid-js` dan `@solidjs/web` `^2.0.0`, serta build JSX Solid 2 (`@solidjs/vite-plugin` 3 atau `unplugin-solid` 3 dengan `"jsxImportSource": "@solidjs/web"` dalam `tsconfig.json`).
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+Memerlukan `solid-js` `^1.6.0`.
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `v2` dalam `@solar-icons/solid-v2` merujuk pada **versi mayor Solid**, bukan versi mayor Solar Icons. Baik `@solar-icons/solid-v2` maupun `@solar-icons/solid` menggunakan API Solar Icons v2 yang sama: jalur impor, nama komponen, prop, variabel CSS, dan kelas CSS yang identik.
+</Callout>
+
+## Pola impor [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per gaya (tanpa akhiran gaya - gaya ada dalam jalur)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Ikon tunggal
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Tingkat atas (akhiran gaya dalam nama)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per gaya (tanpa akhiran gaya - gaya ada dalam jalur)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Ikon tunggal
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Tingkat atas (akhiran gaya dalam nama)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## Penggunaan dasar [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartWarna ikon="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartWarna ikon="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Lebar goresan [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Menggunakan signal Solid secara internal.
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Mengembalikan `Accessor` Solid. Harus dipanggil di dalam `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color()}</button>
+}
+```
+
+## Prop ikon [#icon-props]
+
+| Prop               | Tipe               | Deskripsi            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | Warna ikon             |
+| `size`             | `string \| number` | Lebar dan tinggi       |
+| `strokeWidth`      | `string \| number` | Lebar goresan           |
+| `secondaryColor`   | `string`           | Warna aksen duotone   |
+| `secondaryOpacity` | `number`           | Opasitas aksen duotone |
+| `isolated`         | `boolean`          | Mengabaikan provider       |
+| `alt`              | `string`           | Label aksesibilitas    |
+
+Semua atribut SVG standar diteruskan apa adanya.
+
+## Variabel CSS [#css-variables]
+
+Sama seperti [React](/docs/v2/packages/react#css-variables).
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon ditampilkan dengan kelas `solar` ditambah `solar-{name}-{style}`. Lihat [halaman React](/docs/v2/packages/react#css-classes).
+
+## Khusus ESM [#esm-only]
+
+Baik `@solar-icons/solid-v2` maupun `@solar-icons/solid` khusus ESM. `require()` tidak berfungsi.
+
+## Solid 2 atau Solid 1 [#solid-2-vs-solid-1]
+
+Solid 1 dan Solid 2 berbeda dalam output kompiler, runtime (`solid-js/web` menjadi `@solidjs/web`), aturan reaktivitas, dan tipe JSX. Satu build tidak dapat melayani keduanya tanpa kompromi dalam rendering server, hidrasi, dan pengetikan, sehingga kedua paket ini ada berdampingan. `@solar-icons/solid` tetap dipelihara aktif untuk Solid 1 dan tidak usang.
+
+| Topic              | `@solar-icons/solid-v2` (Solid 2)                                        | `@solar-icons/solid` (Solid 1) |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------ |
+| Dependensi peer    | `solid-js` and `@solidjs/web`, `^2.0.0`                                  | `solid-js` `^1.6.0`            |
+| Tipe JSX          | `JSX` dari `@solidjs/web`                                                | `JSX` dari `solid-js`          |
+| `class`            | String, array, atau objek (nilai kelas Solid 2)                          | String                         |
+| `useSolar` setters | Dikelompokkan seperti penulisan signal Solid 2 lainnya: DOM diperbarui pada flush berikutnya | Langsung diterapkan               |
+| Tanpa provider        | `useSolar()` memunculkan error konteks Solid                                | `useSolar()` memunculkan error            |
+
+Lihat [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) dan [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) untuk metadata paket lengkap.

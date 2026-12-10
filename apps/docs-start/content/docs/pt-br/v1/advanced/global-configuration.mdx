@@ -1,0 +1,71 @@
+---
+title: Configuração global
+description: Configure os estilos de ícone padrão em toda a aplicação.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Use `SolarProvider` de `@solar-icons/react` para definir os estilos padrão dos ícones aninhados.
+
+<Callout title="Note">
+    `SolarProvider` e o hook `useSolar` existem apenas no pacote `@solar-icons/react`. Eles não
+    são compatíveis com `@solar-icons/react-perf`.
+</Callout>
+
+## Uso [#usage]
+
+Envolva sua árvore de componentes com `SolarProvider` e passe os valores padrão. Os ícones aninhados usam esses valores, a menos que você sobrescreva as props no próprio componente.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### Propriedades aceitas [#accepted-properties]
+
+`SolarProvider` aceita as seguintes propriedades de configuração:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## Configurações personalizadas com `useSolar` [#custom-configurations-with-usesolar]
+
+O hook `useSolar` permite ler ou atualizar dinamicamente o contexto de configuração atual.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>Alternar estilo</span>
+        </button>
+    )
+}
+```

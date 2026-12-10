@@ -1,0 +1,30 @@
+---
+title: CLI
+description: Antarmuka baris perintah Solar Icons untuk mencari, memeriksa, dan mengekspor ikon dari terminal.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## Cari [#search]
+
+CLI mencari katalog yang terpelihara secara luring, dengan `@solar-icons/static` sebagai sumber kebenarannya:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## Periksa dan ekspor [#inspect-and-export]
+
+Cantumkan gaya, kategori, dan metadata, serta ekspor badan SVG persis yang dibutuhkan build Anda. Untuk penggunaan terprogram, sertakan `--json`:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+Lihat [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli) untuk referensi perintah lengkap.

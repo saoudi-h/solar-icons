@@ -1,0 +1,173 @@
+---
+title: Cara Membangun Sistem Ikon yang Konsisten di React dengan Solar Icons
+description: Gunakan impor khusus gaya, nilai bawaan bersama, dan label SVG yang aksesibel untuk menjaga ikon tetap dapat diprediksi di seluruh antarmuka React.
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Sistem ikon mulai menyimpang ketika setiap komponen mengambil keputusannya sendiri. Satu tombol merender ikon 16px, tombol lain menggunakan 20px. Tombol ketiga memilih gaya yang berbeda karena impornya lebih mudah. Warna berasal dari campuran CSS, prop yang ditulis secara tetap, dan gaya teks yang diwariskan.
+
+Solar Icons memberi aplikasi React sekumpulan batasan kecil untuk keputusan-keputusan tersebut: pilih gaya visual dalam jalur impor, tetapkan nilai bawaan bersama dengan `SolarProvider`, dan timpa ikon individual hanya ketika komponen memerlukan nilai yang berbeda.
+
+Artikel ini menelusuri penyiapan tersebut dengan API `@solar-icons/react` saat ini.
+
+## Pasang paket React [#install-the-react-package]
+
+```bash
+pnpm add @solar-icons/react
+```
+
+Paket ini mencakup 1.692 ikon berbeda dalam enam gaya. Setiap gaya memiliki jalur impornya sendiri, sehingga impor memberitahu Anda perlakuan visual mana yang digunakan komponen.
+
+## Pilih gaya dalam jalur impor [#choose-the-style-in-the-import-path]
+
+Mulailah dengan impor khusus gaya:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+Nama ikon yang sama ada dalam jalur gaya lainnya:
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+Konvensi impor ini menjaga pemilihan gaya tetap terlihat di titik pemanggilan. Konvensi ini juga memungkinkan paket mengekspos titik masuk khusus gaya yang dapat digoyangkan dari pohon (tree-shakeable).
+
+Ketika Anda ingin mengimpor satu ikon melalui jalur modul yang lebih sempit, gunakan nama ikon dalam huruf kecil dengan tanda hubung (kebab case):
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+Komponen tetap mempertahankan akhiran `Icon` dalam kedua bentuk. Gaya berada dalam jalur, bukan dalam nama komponen.
+
+## Tetapkan nilai bawaan untuk seluruh aplikasi satu kali [#set-application-wide-defaults-once]
+
+Setelah aplikasi memilih bahasa visual bawaannya, tetapkan nilai-nilai umum di batas sistem ikon:
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` menulis properti kustom CSS ke pembungkus dengan `display: contents`. Ikon di bawahnya membaca nilai-nilai tersebut melalui kaskade CSS normal. Penyedia ini mengendalikan warna, ukuran, lebar guratan, dan warna sekunder serta opasitas yang digunakan oleh gaya duotone.
+
+Penyedia menetapkan nilai bawaan. Prop yang eksplisit pada sebuah ikon mengambil prioritas:
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+Ikon pertama membaca nilai-nilai penyedia. Ikon kedua menggunakan warna dan ukurannya sendiri tanpa mengubah nilai bawaan untuk sisa pohon.
+
+## Pilih strategi guratan yang cocok dengan gaya [#pick-a-stroke-strategy-that-matches-the-style]
+
+Solar Icons mengekspos `strokeWidth` untuk gaya-gaya yang menggunakan guratan yang dapat dikonfigurasi:
+
+| Gaya                              | Lebar guratan                         | Kontrol duotone                                                    |
+| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, dengan bawaan `1.5` | `LineDuotone` juga menerima `secondaryColor` dan `secondaryOpacity` |
+| `Bold`, `Outline`, `BoldDuotone`  | Gunakan geometri gaya itu sendiri     | `BoldDuotone` menerima `secondaryColor` dan `secondaryOpacity`      |
+
+Perbedaan tersebut penting ketika sistem desain mengubah kepadatan. Ikon linear yang lebih tebal dapat menggunakan lebar guratan yang berbeda, sementara beralih dari `Linear` ke `Bold` mengubah geometri aset alih-alih menerapkan pengaturan guratan yang sama.
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+Gunakan penyedia ketika nilai tersebut milik seluruh antarmuka. Gunakan prop ikon ketika nilai tersebut milik satu komponen. Pembagian tersebut menjaga pengecualian mudah ditemukan selama peninjauan desain.
+
+## Buat pewarisan CSS bekerja untuk komponen [#make-css-inheritance-work-for-the-component]
+
+Ikon Solar secara bawaan menggunakan `currentColor` ketika tidak ada prop warna atau nilai penyedia. Hal ini membuat ikon tersebut cocok secara alami di dalam teks, tautan, dan kontrol yang telah menetapkan warna:
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+`size` yang eksplisit menjaga ikon tetap terikat pada ukuran teks di sekitarnya melalui `1em`. Anda dapat menggunakan panjang CSS apa pun, seperti `"1rem"` atau `"20px"`, dan angka menjadi nilai piksel.
+
+Jika satu ikon harus mengabaikan nilai-nilai dari `SolarProvider` leluhur, teruskan `isolated`. Komponen kemudian menggunakan `currentColor` untuk warnanya dan nilai tetap bawaan `24px` dan `1.5` untuk ukuran dan lebar guratan. Gunakan ini untuk jalan keluar yang disengaja dari tema ikon bersama, bukan sebagai pengganti prop tingkat komponen yang normal.
+
+## Tangani aksesibilitas pada lapisan yang tepat [#handle-accessibility-at-the-right-layer]
+
+Komponen ikon Solar bersifat dekoratif secara bawaan. Ketika Anda menghilangkan `alt`, `aria-label`, dan `title`, komponen menambahkan `aria-hidden="true"` pada SVG.
+
+Itulah perilaku yang tepat untuk ikon di dalam tombol berlabel:
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+Ketika ikon itu sendiri membawa makna, berilah label:
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+Prop `alt` menambahkan elemen `<title>` di dalam SVG dan mencegah atribut dekoratif `aria-hidden`. Untuk perilaku interaktif, pertahankan tindakan pada elemen semantik seperti `button` atau `a`; ikon harus mendukung kontrol tersebut alih-alih menggantikannya.
+
+## Sekumpulan aturan kecil berskala lebih jauh daripada sekumpulan besar pengecualian [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
+
+Anda dapat menjaga sistem ikon React tetap dapat diprediksi dengan tiga aturan:
+
+1. Impor gaya visual dari jalur khusus gaya.
+2. Tetapkan bawaan warna, ukuran, dan guratan bersama di batas aplikasi.
+3. Tambahkan prop lokal hanya ketika komponen memiliki alasan nyata untuk berbeda.
+
+Solar Icons menyediakan 1.692 ikon di enam gaya, ditambah paket untuk framework lain dan penggunaan tanpa framework. Pemisahan yang sama antara pilihan gaya dan nilai bawaan bersama memberi tim titik awal yang stabil seiring pertumbuhan antarmuka.
+
+Baca [panduan paket React](/docs/v2/packages/react) untuk API lengkapnya, atau [telusuri katalog ikon](/icons) untuk membandingkan gaya sebelum Anda memilih impor.

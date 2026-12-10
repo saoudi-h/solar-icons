@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons untuk tampilan Ruby on Rails melalui helper solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Memerlukan Ruby 3.1+ dan Rails 7+. Railtie menyertakan helper ini di setiap templat tampilan dan mailer, sehingga tidak diperlukan initializer.
+
+## Penggunaan [#usage]
+
+Helper ini menyematkan SVG tanpa jaringan dan tanpa JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Pilihan:
+
+- `weight:` salah satu dari `linear` (bawaan), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` menetapkan `width` dan `height` sekaligus
+- `stroke_width:` menimpa goresan pada ikon Linear, Broken, dan LineDuotone
+- `secondary_color:` dan `secondary_opacity:` (0 sampai 1) menata lapisan aksen dari kedua gaya duotone
+- `alt:` menampilkan `<title>` yang dapat diakses dan menghapus `aria-hidden` bawaan
+- kata kunci tambahan apa pun menjadi atribut SVG (`style:`, `class:`, ...); `class:` digabungkan dengan nilai bawaan yang dikonfigurasi
+
+Nama atau bobot yang tidak dikenal akan memunculkan pengecualian, bukan menampilkan hasil yang rusak.
+
+## Konstanta pencarian [#lookup-constants]
+
+Konstanta yang dihasilkan menjaga katalog dan keenam bobot tetap dapat ditemukan di editor, dan kesalahan ketik muncul sebagai `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` menerima konstanta ini di mana pun ia menerima string nama atau bobot. Konstanta ikon dimuat otomatis, sehingga aplikasi yang hanya meneruskan string tidak pernah memuatnya; untuk enumerasi saat runtime gunakan `SolarIcons.icon_names(style)`.
+
+## Konfigurasi
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Lihat [`solar_icons`](https://rubygems.org/gems/solar_icons) untuk riwayat rilisnya.

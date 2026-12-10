@@ -99,4 +99,76 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Historias, guías y notas de producto de Solar Icons.',
         },
     },
+    'pt-br': {
+        home: {
+            title: 'Solar Icons: ícones SVG para seus aplicativos e Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales['pt-br'])} ícones SVG de código aberto em ${styles} estilos para seus aplicativos e designs no Figma.`,
+        },
+        icons: {
+            title: 'Explorar os ícones SVG',
+            description: `Navegue, filtre e copie ${catalogStats.iconCount.toLocaleString(numberLocales['pt-br'])} ícones SVG em ${styles} estilos para seus aplicativos e Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog do Solar Icons',
+            description:
+                'Notas de engenharia, guias e novidades do Solar Icons para web, mobile, frameworks de servidor, Figma e ferramentas de codificação com IA.',
+        },
+        notFound: {
+            title: 'Página não encontrada',
+            description: 'Esta página não existe.',
+        },
+        rss: {
+            title: 'Blog do Solar Icons',
+            description: 'Histórias, guias e notas de produto do Solar Icons.',
+        },
+    },
+    it: {
+        home: {
+            title: 'Solar Icons: icone SVG per le tue app e Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.it)} icone SVG open source in ${styles} stili per le tue app e i tuoi design Figma.`,
+        },
+        icons: {
+            title: 'Esplora le icone SVG',
+            description: `Sfoglia, filtra e copia ${catalogStats.iconCount.toLocaleString(numberLocales.it)} icone SVG in ${styles} stili per le tue app e Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog di Solar Icons',
+            description:
+                'Note di ingegneria, guide e novità di Solar Icons per web, mobile, framework server, Figma e strumenti di coding con IA.',
+        },
+        notFound: {
+            title: 'Pagina non trovata',
+            description: 'Questa pagina non esiste.',
+        },
+        rss: {
+            title: 'Blog di Solar Icons',
+            description: 'Storie, guide e note di prodotto di Solar Icons.',
+        },
+    },
+    id: {
+        home: {
+            title: 'Solar Icons: ikon SVG untuk aplikasi dan Figma Anda',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.id)} ikon SVG sumber terbuka dalam ${styles} gaya untuk aplikasi dan desain Figma Anda.`,
+        },
+        icons: {
+            title: 'Jelajahi ikon SVG',
+            description: `Jelajahi, filter, dan salin ${catalogStats.iconCount.toLocaleString(numberLocales.id)} ikon SVG dalam ${styles} gaya untuk aplikasi dan Figma Anda.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog Solar Icons',
+            description:
+                'Catatan teknik, panduan, dan rilis Solar Icons untuk web, mobile, framework server, Figma, dan alat coding AI.',
+        },
+        notFound: {
+            title: 'Halaman tidak ditemukan',
+            description: 'Halaman ini tidak ada.',
+        },
+        rss: {
+            title: 'Blog Solar Icons',
+            description: 'Cerita, panduan, dan catatan produk Solar Icons.',
+        },
+    },
 }

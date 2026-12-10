@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: SolarProvider, SolarContext, variabel CSS, duotone, dan lebar goresan untuk Blazor pada .NET 8 dan yang lebih baru.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+Tambahkan namespace ke `_Imports.razor`:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## Pola impor [#import-patterns]
+
+Setiap ikon adalah komponen dalam namespace `SolarIcons.Blazor`. Satu impor mencakup seluruh katalog.
+
+```razor
+@* Statis: gaya adalah bagian dari nama *@
+<HeartBoldIcon />
+
+@* Dinamis: gaya berasal dari parameter Weight *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+Bila pustaka ikon lain mendefinisikan nama yang sama, kualifikasikan komponen dan enum-nya:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## Penggunaan dasar [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+Setiap ikon memiliki bentuk `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, dan `Outline`. Komponen statis hanya menyimpan ikon yang Anda gunakan, karena pemangkasan .NET menghilangkan sisanya.
+
+## Duotone
+
+Gaya `BoldDuotone` dan `LineDuotone` merender jalur aksen sekunder. Kendalikanlah dengan `SecondaryColor` dan `SecondaryOpacity`.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` menerima nilai dari 0 sampai 1, termasuk 0.
+
+## Lebar goresan [#stroke-width]
+
+Ikon `Linear`, `Broken`, dan `LineDuotone` menerima `StrokeWidth`. Nilai bawaannya adalah `1.5`.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+Bungkus sebagian aplikasi Anda dalam `SolarProvider` untuk menetapkan nilai bawaan. Ikon mewarisinya melalui kaskade CSS.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+Provider menetapkan properti kustom CSS pada `<div>` dengan `display: contents`. Pembungkus tidak menambahkan kotak ke tata letak Anda. Atribut tambahan seperti `class` dan `style` ditempatkan pada `<div>` tersebut.
+
+### Parameter provider [#provider-parameters]
+
+| Parameter          | Variabel CSS                | Cadangan        |
+| ------------------ | --------------------------- | --------------- |
+| `Color`            | `--solar-color`             | `currentColor`  |
+| `Size`             | `--solar-size`              | `24px`          |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+Provider hanya menetapkan nilai yang Anda serahkan. Ikon menggunakan kolom cadangan bila tidak ada provider atau parameter yang menyediakan nilai. `Size` numerik menjadi piksel.
+
+Setiap parameter memiliki callback `Changed` yang sesuai, sehingga `@bind-Color`, `@bind-Size`, dan pengikatan lainnya berfungsi.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+Komponen apa pun di dalam provider dapat membaca dan mengubah nilai provider. Blazor tidak memiliki hooks, sehingga konteks tiba sebagai parameter kaskading.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` mengekspos `Size`, `Color`, `StrokeWidth`, `SecondaryColor`, dan `SecondaryOpacity`, yang bernilai `null` bila provider tidak menetapkan apa pun. Konteks ini juga memiliki `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync`, dan `SetSecondaryOpacityAsync`. Serahkan `null` untuk menghapus nilai. Setter memperbarui pembungkus, memicu callback `Changed` yang sesuai, dan merender ulang komponen di bawah provider.
+
+Provider bersarang menggantikan nilai induknya. Ikon dengan `Isolated="true"` mengabaikan setiap provider.
+
+### Mode render [#render-modes]
+
+Variabel CSS berfungsi dalam setiap mode render. Konteks dan setter-nya memerlukan komponen interaktif.
+
+| Mode render             | Variabel | Nilai konteks | Setter |
+| ----------------------- | -------- | ------------- | ------ |
+| Static SSR              | Ya       | Ya            | Tidak  |
+| Interactive Server      | Ya       | Ya            | Ya     |
+| Interactive WebAssembly | Ya       | Ya            | Ya     |
+| Interactive Auto        | Ya       | Ya            | Ya     |
+
+Nilai kaskading tidak melintasi batas antara komponen statis dan komponen interaktif. Tempatkan provider di dalam komponen interaktif yang menggunakan konteks, atau dalam tata letak yang interaktif itu sendiri. Provider dalam tata letak statis tetap menetapkan variabel CSS untuk segala sesuatu di bawahnya.
+
+## Parameter ikon [#icon-parameters]
+
+Setiap ikon menerima parameter-parameter ini ditambah atribut SVG apa pun, yang diteruskan Blazor ke elemen `<svg>`.
+
+| Parameter          | Tipe      | Keterangan                                                              |
+| ------------------ | --------- | ----------------------------------------------------------------------- |
+| `Color`            | `string`  | Warna ikon. Menggantikan provider.                                      |
+| `Size`             | `string`  | Lebar dan tinggi. Angka menjadi piksel; panjang CSS seperti `2rem` berfungsi. |
+| `StrokeWidth`      | `string`  | Lebar goresan untuk Linear, Broken, dan LineDuotone.                    |
+| `SecondaryColor`   | `string`  | Warna aksen duotone.                                                    |
+| `SecondaryOpacity` | `double?` | Opasitas aksen duotone (0 sampai 1).                                    |
+| `Isolated`         | `bool`    | Mengabaikan provider. Menggunakan `24px`, `currentColor`, dan `1.5`.    |
+| `Title`            | `string`  | Label aksesibel. Merender `<title>` dalam SVG.                          |
+| `Class`            | `string`  | Kelas CSS, digabungkan dengan kelas Solar.                              |
+| `Style`            | `string`  | CSS sebaris. Diterapkan setelah CSS yang dihasilkan parameter lainnya.  |
+
+## Ikon dinamis [#dynamic-icons]
+
+Komponen dinamis mendukung keenam gaya satu ikon melalui `Weight`, yang secara bawaan bernilai `Linear`.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` memiliki nilai-nilai `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, dan `Outline`. Ikon dinamis menyimpan keenam gaya ikon tersebut dalam aplikasi terkompilasi, jadi utamakan komponen statis bila gayanya tidak berubah.
+
+## Variabel CSS [#css-variables]
+
+Ikon menyelesaikan gaya melalui properti kustom CSS. Tetapkanlah pada elemen induk mana pun.
+
+| Variabel                    | Peran                                          |
+| --------------------------- | ---------------------------------------------- |
+| `--solar-color`             | Warna isian dan goresan                        |
+| `--solar-size`              | Lebar dan tinggi                               |
+| `--solar-stroke-width`      | Lebar goresan untuk Linear/Broken/LineDuotone  |
+| `--solar-secondary-color`   | Warna sekunder untuk gaya duotone              |
+| `--solar-secondary-opacity` | Opasitas sekunder untuk gaya duotone           |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon dirender dengan dua kelas:
+
+| Kelas                  | Keterangan                                                         |
+| ---------------------- | ------------------------------------------------------------------ |
+| `solar`                | Terdapat pada setiap ikon. Gunakan untuk gaya global.              |
+| `solar-{name}-{style}` | Khusus untuk ikon dan gaya tersebut (misalnya `solar-heart-bold`). |
+
+Ikon dinamis menggunakan `solar-{name}` tanpa sufiks gaya.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Aksesibilitas [#accessibility]
+
+Ikon tanpa label bersifat dekoratif: ikon tersebut merender `aria-hidden="true"`. Serahkan `Title`, `aria-label`, atau `aria-labelledby` untuk mengekspos ikon kepada teknologi bantu.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+Pustaka ini mengkodekan teks judul dan mempertahankan atribut `aria-hidden` atau `role` apa pun yang Anda tetapkan. Nama ikon yang usang membawa atribut C# `[Obsolete]` dengan nama penggantinya.
+
+## Hosting [#hosting]
+
+Pustaka ini merender SVG sebaris tanpa interop JavaScript. Pustaka ini berfungsi dalam Static SSR, Interactive Server, Interactive WebAssembly, dan Interactive Auto, dan aplikasi Anda memilih mode rendernya. Pustaka ini menyasar .NET 8, dan rendering serta keluaran WebAssembly yang dipangkasnya diperiksa terhadap aplikasi .NET 8 dan .NET 10.
+
+Tab **Blazor** di [penjelajah ikon](/icons) menampilkan kode Razor untuk ikon dan gaya yang dipilih. Playground di `apps/blazor-app` menjalankan komponen nyata dalam setiap mode render:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## Lisensi [#license]
+
+Kode berlisensi MIT. Ikon adalah CC BY 4.0 oleh [480 Design](https://www.figma.com/community/file/1166831539721848736); atribusi diperlukan. Paket NuGet mencakup lisensi kode dan pemberitahuan atribusi pihak ketiga.

@@ -1,0 +1,129 @@
+---
+title: Migrazione Vue
+description: Passa da @solar-icons/vue alla v2. Usa di default il percorso di import per stile, quello dinamico quando cambi stile a runtime.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+La v2 divide il pacchetto in due percorsi di import. Scegli quello più adatto al tuo uso.
+
+- **Percorso per stile** (predefinito): uno stile per componente, eliminabile con il tree shaking a livello di import. Usalo per la maggior parte delle app.
+- **Percorso dinamico**: un singolo componente che include tutti e sei gli stili e cambia stile tramite `weight`. Usalo solo quando cambi stile a runtime.
+
+## Prova prima il codemod [#try-the-codemod-first]
+
+Il [codemod v2](/docs/v2/migration-to-v2/codemod) può migrare in modalità anteprima gli import e i template Vue deterministici. Usa `--vue-v1-mode static` per l'output consigliato per stile, oppure `dynamic` quando lo stile di un componente cambia a runtime. Risolvi provider e modifiche manuali segnalate con questa guida.
+
+## Percorsi di import [#import-paths]
+
+Cartelle degli stili in kebab-case.
+
+**Prima (prima della v2):**
+
+```js
+import { Home } from '@solar-icons/vue/Bold'
+```
+
+**Dopo (consigliato — per stile):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/bold'
+```
+
+**Dopo (solo per cambiare stile a runtime — dinamico):**
+
+```js
+import { HomeIcon } from '@solar-icons/vue/dynamic'
+```
+
+Il barrel principale esporta nomi disambiguati:
+
+```js
+import { HomeBoldIcon } from '@solar-icons/vue'
+```
+
+## Nomenclatura dei componenti [#component-naming]
+
+Quando lo stile è nel percorso di import, il nome perde il suffisso dello stile e guadagna un suffisso `Icon` (`Home` → `HomeIcon`). Vedi la [migrazione React](/docs/v2/migration-to-v2/react#component-naming) per le regole complete di nomenclatura. Nella v2 sono stati rinominati anche nomi di icone separati. Vedi la [pagina delle rinominazioni delle icone](/docs/v2/migration-to-v2/icon-renames).
+
+## Import per categoria rimossi [#category-imports-removed]
+
+```js
+// Before — imports the entire category
+import { Arrows } from '@solar-icons/vue/category'
+```
+
+**Dopo (consigliato — per stile):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/bold/arrow-up'
+```
+
+**Dopo (solo per cambiare stile a runtime — dinamico):**
+
+```js
+import { ArrowUpIcon } from '@solar-icons/vue/dynamic/arrow-up'
+```
+
+## Prop `weight` rimossa [#weight-prop-removed]
+
+Prima della v2, il singolo pacchetto includeva sei stili per componente e cambiava stile tramite `weight`. La v2 rimuove `weight` dal percorso per stile. Il percorso dinamico la mantiene.
+
+**Prima:**
+
+```vue
+<script setup>
+import { Heart } from '@solar-icons/vue'
+</script>
+
+<template>
+    <Heart weight="Bold" />
+</template>
+```
+
+**Dopo (consigliato — per stile, senza `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon />
+</template>
+```
+
+**Dopo (solo per cambiare stile a runtime — dinamico, con `weight`):**
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="Bold" />
+</template>
+```
+
+## Prop `mirrored` rimossa [#mirrored-prop-removed]
+
+Usa invece il CSS `scaleX(-1)`.
+
+## SolarProvider
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <App />
+</SolarProvider>
+```
+
+Le prop nei template Vue usano il kebab-case: `stroke-width`, `secondary-color`, `secondary-opacity`.
+
+## Duotone e spessore del tratto [#duotone-and-stroke-width]
+
+```vue
+<HeartIcon secondary-color="#f59e0b" :secondary-opacity="0.4" />
+<SettingsIcon :stroke-width="2" />
+```

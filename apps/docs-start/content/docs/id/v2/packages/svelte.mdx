@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: SolarProvider, useSolar, variabel CSS, duotone, dan lebar goresan untuk Svelte 5.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+Memerlukan Svelte 5.0+. Menggunakan rune (`$props`, `$derived`, `$bindable`).
+
+## Pola impor [#import-patterns]
+
+```ts
+// Per gaya (named, tanpa akhiran gaya - gaya ada dalam jalur)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Ikon tunggal (ekspor default, lebih ringan di server dev)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Tingkat atas (named, akhiran gaya dalam nama)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## Penggunaan dasar [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartWarna ikon="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## Lebar goresan [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Prop provider mendukung binding dua arah (`$bindable`).
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | Variabel CSS                | Nilai cadangan       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider tidak menetapkan nilai bawaan. Ikon menggunakan nilai cadangan ini melalui CSS ketika tidak ada provider atau prop yang ditentukan.
+
+## Ikon dinamis [#dynamic-icons]
+
+Jalur `@solar-icons/svelte/dynamic` mengekspor ikon yang dapat diganti saat runtime (satu komponen per ikon logis dengan prop `weight`):
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+Bobot yang tersedia: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`.
+
+## useSolar
+
+Harus dipanggil di dalam `<SolarProvider>`.
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Current: {solar.color}
+</button>
+```
+
+Pertahankan `solar` sebagai satu objek. Membaca `solar.color` bersifat reaktif karena getter provider mengevaluasi ulang prop pada setiap akses. Destrukturisasi (`const { color } = useSolar()`) mengambil snapshot nilai awal dan kehilangan reaktivitas.
+
+## Prop ikon [#icon-props]
+
+| Prop               | Tipe               | Deskripsi            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | Warna ikon             |
+| `size`             | `string \| number` | Lebar dan tinggi       |
+| `strokeWidth`      | `string \| number` | Lebar goresan           |
+| `secondaryColor`   | `string`           | Warna aksen duotone   |
+| `secondaryOpacity` | `number`           | Opasitas aksen duotone |
+| `isolated`         | `boolean`          | Mengabaikan provider       |
+| `alt`              | `string`           | Label aksesibilitas    |
+
+Semua atribut SVG standar diteruskan ke elemen `<svg>` (`class`, `style`, `data-*`, `role`, `aria-*`, dll.).
+
+## Variabel CSS [#css-variables]
+
+Sama seperti [React](/docs/v2/packages/react#css-variables).
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon ditampilkan dengan kelas `solar` ditambah `solar-{name}-{style}`. Lihat [halaman React](/docs/v2/packages/react#css-classes).
+
+## Khusus ESM [#esm-only]
+
+`@solar-icons/svelte` khusus ESM. `require()` tidak berfungsi.

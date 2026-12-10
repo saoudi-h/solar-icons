@@ -1,0 +1,185 @@
+---
+title: Penataan Gaya Global
+description: Cara Solar Icons menangani penataan gaya, kaskade variabel CSS, aturan prioritas, penyusunan provider, dan mode terisolasi.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 menggunakan properti kustom CSS, bukan React Context atau prop saat runtime, untuk meneruskan nilai default. Elemen pembungkus tidak diperbarui saat prop berubah: kaskade CSS bawaan browserlah yang menyebarkan nilai.
+
+## Kaskade variabel CSS [#css-variable-cascade]
+
+`SolarProvider` menetapkan properti kustom CSS pada `<div>` dengan `display: contents`. Setiap ikon di dalamnya membaca variabel ini melalui pewarisan CSS normal.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+Provider menetapkan `--solar-color: #3b82f6` pada pembungkus. Ikon membaca `var(--solar-color, currentColor)` untuk isi dan goresannya.
+
+## Aturan prioritas [#priority-rules]
+
+Ketika beberapa sumber menetapkan properti yang sama, pemenangnya mengikuti aturan berikut.
+
+1. **Prop eksplisit pada ikon** (prioritas tertinggi). Menetapkan gaya inline pada SVG.
+2. **SolarProvider** (variabel CSS). Ikon membaca `var(--solar-color, currentColor)`. Ketika provider menetapkan var, var tersebut terdefinisi dan ikon menggunakannya.
+3. **Induk CSS langsung** (hanya ketika ikon bersifat `isolated` atau tidak ada provider). Prop `isolated` memaksa `currentColor` pada ikon, yang diselesaikan ke properti `color` leluhur CSS terdekat.
+4. **Default sistem** (`24px`, `currentColor`, `1.5`).
+
+### Contoh [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → merah (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → biru (isolated mereset var, mewarisi currentColor dari tombol) */}
+        <ArrowLeftIcon color="yellow" /> {/* → kuning (prop mengalahkan segalanya) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` membaca `var(--solar-color, currentColor)`. Provider menetapkan `--solar-color: red`. Var terdefinisi, sehingga ikon menggunakan **merah**.
+- `ArrowDownIcon isolated` melewatkan var CSS provider sepenuhnya. Atribut `color` pada SVG ditetapkan ke `currentColor`, yang diselesaikan ke `color: blue` pada tombol. Ikon menggunakan **biru**.
+- `ArrowLeftIcon color="yellow"` menetapkan inline `color: yellow` pada SVG. Gaya inline mengalahkan segalanya. Ikon menggunakan **kuning**.
+
+## Mode terisolasi [#isolated-mode]
+
+Tetapkan `isolated` pada ikon untuk memutuskan ikon dari `SolarProvider`. Ikon kemudian membaca nilainya dari induk CSS-nya (melalui `currentColor` untuk warna) dan menggunakan default hardcoded untuk ukuran dan goresan.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+Ketika `isolated` adalah `true`:
+
+- Warna: `currentColor`. Diselesaikan ke properti `color` leluhur CSS terdekat
+- Ukuran: `24px` (hardcoded)
+- Lebar goresan: `1.5` (hardcoded)
+- Variabel CSS duotone: `initial` (diinisialisasi ulang ke default browser)
+
+Gunakan `isolated` ketika:
+
+- Ikon berada di dalam induk bergaya (tombol, tautan, kartu) dan harus cocok dengan warna induk tersebut
+- Ikon dirender dalam portal atau shadow DOM tempat pewarisan variabel CSS rusak
+- Anda ingin subpohon ikon menyimpang dari tema global
+
+## Penyusunan provider [#provider-nesting]
+
+Sarang komponen `SolarProvider` untuk menimpa nilai untuk subpohon.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Ikon di sini: biru, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Ikon di sini: merah, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Ikon di sini: biru, 24px — kembali ke provider luar */}
+</SolarProvider>
+```
+
+Kaskade variabel CSS menangani penyusunan. `<div>` pembungkus provider terdalam memiliki spesifisitas lebih tinggi untuk ikon di dalamnya daripada provider luar, karena posisinya lebih dekat dalam pohon DOM.
+
+## Provider bersifat opsional [#provider-is-optional]
+
+`SolarProvider` tidak wajib. Setiap ikon menyelesaikan gayanya dari prop terlebih dahulu, lalu variabel CSS, lalu default sistem. Tinggalkan provider dan teruskan prop secara langsung:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR dan Server Components [#ssr-and-server-components]
+
+Karena provider menggunakan variabel CSS, `<div>` pembungkus tidak berubah setelah mount. Provider dan ikonnya dirender di server sebagai HTML biasa. Hanya `useSolar`, hook yang membaca dan menulis state provider, yang memerlukan komponen klien.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (hanya jika Anda membutuhkan useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Merah</button>
+}
+```
+
+## Default duotone [#duotone-defaults]
+
+Ikon duotone (`BoldDuotone`, `LineDuotone`) memiliki jalur aksen sekunder. Variabel CSS untuk aksen ini memiliki fallback bawaan:
+
+- `--solar-secondary-color` secara default ke `currentColor`. Tanpa provider, aksen mewarisi warna utama ikon.
+- `--solar-secondary-opacity` secara default ke `0.5`. Ini adalah tampilan duotone Solar standar.
+
+Tetapkan `secondaryColor` dan `secondaryOpacity` pada provider atau ikon individual untuk menimpa.
+
+## Kelas CSS [#css-classes]
+
+Setiap ikon dirender dengan dua kelas:
+
+| Kelas                  | Berlaku untuk                     |
+| ---------------------- | --------------------------------- |
+| `solar`                | Setiap ikon                       |
+| `solar-{name}-{style}` | Setiap ikon (statis atau dinamis) |
+
+**Ikon statis** membawa gaya dari jalur impor: `@solar-icons/react/bold` menghasilkan `solar solar-heart-bold`.
+
+**Ikon dinamis** (`@solar-icons/react/dynamic`) tidak menambahkan kelas sendiri. Secara internal, ikon merender komponen statis yang membawa kelas yang cocok dengan bobot aktif. Jadi `<HeartIcon weight="Linear" />` menghasilkan `solar solar-heart-linear`, dan beralih ke `weight="Bold"` mengubahnya menjadi `solar solar-heart-bold`.
+
+Gunakan `.solar` untuk penataan gaya ikon global. Gunakan `.solar-heart-bold` untuk menargetkan ikon tertentu dalam gaya tertentu.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Catatan framework [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` merender `<div>` dengan `display: contents` dan menetapkan variabel CSS sebagai nilai `style` inline. `useSolar()` mengembalikan setter yang memperbarui variabel ini.
+
+### Svelte
+
+Prop provider bersifat `$bindable()`. Pengikatan dua arah memungkinkan Anda menggerakkan provider dari state eksternal:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` adalah komponen mandiri dengan masukan berbasis sinyal. Komponen menyuntikkan `SolarService` yang menyimpan nilai sebagai `signal` Angular. Fungsi `useSolar()` mengembalikan instans `SolarService` yang sama.
+
+### React Native
+
+React Native tidak memiliki variabel CSS. `SolarProvider` menggunakan React Context dan `useState`. Nilai diselesaikan melalui `prop → context → default`. Model kaskade tidak berlaku. Setiap ikon membaca nilainya secara eksplisit dari provider leluhur terdekat.

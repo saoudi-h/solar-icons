@@ -1,0 +1,67 @@
+---
+title: Berkontribusi
+description: Berkontribusi kode, meminta ikon, atau mengusulkan karya ikon yang dapat diedit.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Kami menyambut kontribusi pada kode, dokumentasi, dan katalog ikon.
+
+## Minta ikon [#request-an-icon]
+
+Anda tidak perlu menggambar apa pun untuk mengusulkan penambahan yang berguna. [Minta ikon](/docs/v2/community/request-an-icon) dan jelaskan di mana Anda akan menggunakannya.
+
+## Berkontribusi kode atau dokumentasi [#contribute-code-or-documentation]
+
+1. Untuk perubahan substansial atau paket baru, buka isu dan sepakati ruang lingkupnya terlebih dahulu. Perbaikan bug yang terfokus dan koreksi dokumentasi tidak memerlukan diskusi ruang lingkup terpisah.
+2. Fork repositori dan buat cabang dari `main`.
+3. Pasang dependensi dengan `pnpm install`, lalu bangun paket yang diperlukan untuk perubahan Anda. [Pengaturan pengembangan](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) repositori menjelaskan pengaturan lengkapnya.
+4. Edit file sumber, bukan komponen ikon hasil generasi. Tambahkan pengujian yang bermakna untuk perubahan perilaku dan jalankan pemeriksaan untuk paket yang terdampak.
+5. Buka pull request yang terfokus dan tertaut ke isu yang relevan, yang menjelaskan masalah, perilaku hasil, dan cara Anda memverifikasinya. Sertakan tangkapan layar untuk perubahan visual dan Changeset ketika perilaku paket terbitan berubah.
+
+## Berkontribusi ikon [#contribute-an-icon]
+
+1. Buka [permintaan ikon atau usulan desain](/docs/v2/community/request-an-icon) sebelum menggambar atau mengirimkan pull request. Jelaskan kebutuhan, alternatif yang ada, dan ikon terkait apa pun yang ingin Anda kontribusikan.
+2. Tunggu kesepakatan mengenai ruang lingkup.
+3. Gambar versi **Linear** yang dapat diedit terlebih dahulu, dengan menggunakan [pustaka Figma yang terpelihara](/docs/v2/figma-library) sebagai referensi.
+4. Bagikan gambar Linear Anda yang dapat diedit dan pratinjau dalam isu GitHub yang sama, dengan menggunakan salah satu metode di bawah ini.
+5. Setelah Linear disetujui, siapkan Broken, Line Duotone, Outline, Bold, dan Bold Duotone. Tinjau keenamnya bersama-sama.
+6. Karya yang diterima diintegrasikan ke dalam sumber Figma yang terpelihara, lalu diekspor dan divalidasi untuk paket-paketnya. Pull request yang hanya berisi SVG tidak menyelesaikan integrasi ini.
+
+### Bagikan karya yang dapat diedit [#share-editable-artwork]
+
+GitHub adalah tempat kami membahas kebutuhan, meninjau gambar, dan melacak keputusan. Figma adalah sumber kebenaran katalog kami; Anda tidak memerlukan akses edit ke sana atau paket Figma berbayar untuk berkontribusi.
+
+**Jika Anda menggunakan Figma:**
+
+1. Berkerjalah dalam draf Anda sendiri. Anda dapat menyalin komponen dan keyline yang relevan dari [pustaka Figma](/docs/v2/figma-library) sebagai referensi.
+2. Pertahankan ikon usulan dalam bingkai atau komponen 24 × 24 yang diberi nama dengan jelas.
+3. Bagikan tautan ke bingkai tersebut dalam isu GitHub, dengan izin melihat dan menyalin diizinkan. Kami memerlukan geometri vektornya, bukan hanya prototipe atau tangkapan layar.
+4. Sertakan pratinjau dalam isu agar gambar dapat dibahas tanpa membuka file setiap kali. Perbarui usulan yang sama saat kami meninjaunya.
+
+**Jika Anda menggunakan editor vektor lain:**
+
+Bagikan sumber SVG dalam blok kode `svg` dalam isu, disertai pratinjau visual. Pertahankan goresan aktif tetap dapat diedit dan identifikasi karya referensi apa pun. Kami dapat mengimpor vektor ke Figma untuk ditinjau; menambahkan SVG secara langsung ke repositori tidak menyelesaikan integrasi katalog.
+
+Mulailah dengan Linear dalam kedua kasus. Setelah kami menyetujuinya, tambahkan lima gaya lainnya ke usulan yang sama. Kami mengintegrasikan vektor yang diterima ke dalam file Figma yang terpelihara, lalu mengekspor dan memvalidasi aset paket.
+
+### Ekspektasi teknis minimum [#minimum-technical-expectations]
+
+- Komponen 24 × 24 dengan proporsi dan keseimbangan optik yang konsisten dengan set-nya.
+- Goresan yang dapat diedit untuk Linear, Broken, dan Line Duotone; 1,5 px adalah bobot standar, termasuk titik.
+- Ujung terbuka yang membulat, dengan persilangan yang baik. Jalur tertutup tidak memiliki ujung terbuka.
+- Geometri terisi untuk Outline, Bold, dan Bold Duotone.
+- Elemen duotone menggunakan opasitas 100% dan 50%. Jangan tambahkan geometri tersembunyi hanya untuk memenuhi pemeriksaan.
+- Penamaan yang jelas, kategori yang sesuai, dan tidak menduplikasi ikon yang sudah ada.
+
+Keyline adalah referensi yang berguna, bukan persyaratan penyelarasan universal. Tinjauan visual tetap diperlukan; lulus pemeriksaan otomatis saja tidak menetapkan bahwa suatu ikon cocok dengan Solar.
+
+### Orisinalitas dan atribusi [#originality-and-attribution]
+
+Kami menginginkan karya orisinal yang sesuai dengan bahasa visual Solar. Ungkapkan gambar existing apa pun yang Anda adaptasi dan identifikasi sumber referensinya. Penyalinan yang tidak diungkapkan yang ditemukan setelah penerimaan dapat mengakibatkan ikon dihapus dan diganti dengan desain orisinal.
+
+Karya asli 480 Design, termasuk koreksi, tetap CC BY 4.0. Ikon orisinal baru dilisensikan di bawah MIT dan penulisnya diberi kredit. Karya yang diterima dapat dipelihara, dimodifikasi, diganti, atau dihapus di bawah lisensinya; kontribusi tidak memberikan peran tata kelola.
+
+Lihat [kebijakan kontribusi](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md) repositori, [Kode Etik](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md), dan [panduan lisensi](/docs/v2/community/license).

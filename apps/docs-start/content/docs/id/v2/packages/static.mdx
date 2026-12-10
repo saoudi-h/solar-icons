@@ -1,0 +1,212 @@
+---
+title: Static
+description: File SVG statis, sprite SVG, dan utilitas Node.js untuk menggunakan Solar Icons tanpa framework JavaScript.
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/static
+```
+
+**Yang dapat Anda lakukan:**
+
+- Sematkan SVG mentah atau sprite SVG langsung dalam HTML
+- Impor string SVG dalam aplikasi Node.js dan rendering sisi server
+- Bangun situs web dan aplikasi statis tanpa dependensi framework JavaScript
+
+Paket ini mencakup implementasi Solar Icons berikut:
+
+- File SVG individual
+- Sprite SVG
+- Pustaka JavaScript yang mengekspor string SVG
+- Metadata JSON
+
+## Sprite SVG [#svg-sprite]
+
+Paket ini mencakup sprite yang telah dibangun sebelumnya dan memuat semua ikon. Simbol dinamai `{kebab-name}-{style}` (mis. `heart-bold`). Sprite adalah file simbol eksternal: sematkan secara inline pada halaman, lalu rujuk simbol dengan `<use>`.
+
+#### Penggunaan sprite dasar: [#basic-sprite-usage]
+
+```html
+<!-- Sematkan sprite di suatu tempat dalam halaman, lalu rujuk simbol -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script>
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### Menggunakan CDN [#using-a-cdn]
+
+Karena `@solar-icons/static` diterbitkan di npm, Anda dapat memuat SVG individual atau sprite langsung dari CDN seperti jsDelivr atau unpkg:
+
+```html
+<!-- Muat SVG individual dalam <img> -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- Muat SVG individual dalam <figure> -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Ikon hati Solar</figcaption>
+</figure>
+```
+
+`<img>` tidak dapat menavigasi ke simbol di dalam sprite eksternal. Gunakan pola inline `<svg><use>` di atas untuk simbol.
+
+#### Inline dengan kelas bantu CSS [#inline-with-css-helper-class]
+
+Jika Anda lebih suka, Anda dapat menggunakan CSS untuk menyimpan properti dasar SVG Anda. Berbeda dengan properti SVG standar, Solar Icons mengandalkan variabel CSS khusus untuk mengendalikan rendernya, terutama untuk gaya duotone.
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* Variabel bawaan */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* Untuk Linear, Broken dan LineDuotone */
+        --solar-stroke-width: 1.5;
+
+        /* Untuk gaya duotone */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- Gunakan kelas bantu CSS bersama kelas khusus ikon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- Suntikkan sprite di sini -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // Dengan bundler seperti Vite, impor string SVG mentah
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## File SVG sebagai string [#svg-file-as-string]
+
+Untuk mengimpor SVG sebagai string (mis. untuk templating). Berfungsi di Node.js dan dalam bundler seperti Vite dan Webpack:
+
+```js
+// Impor per ikon: gaya ada dalam jalur, ekspor mempertahankan akhiran gaya
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// Impor tingkat atas: nama ekspor yang sama
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+File `.svg` mentah itu sendiri tidak dapat diimpor dari paket (hanya sub-jalur yang diekspor yang diselesaikan). Untuk menyematkan file SVG secara langsung, gunakan URL CDN dalam `<img>` seperti ditunjukkan di atas.
+
+## Node.js
+
+Anda dapat mengimpor Solar Icons sebagai string SVG langsung dalam proyek Node.js. `@solar-icons/static` adalah paket khusus ESM.
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// Impor per ikon untuk penyelesaian yang lebih ringan
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    Setiap nama ekspor ikon berbentuk PascalCase dan menyertakan akhiran gaya (mis. `HeartBoldIcon`, `HeartLinearIcon`), baik diimpor dari tingkat atas maupun dari sub-jalur gaya.
+</Callout>
+
+#### Contoh dengan Node.js [#example-with-nodejs]
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Konten-Tipe', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>Ini adalah ikon Solar:</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## Metadata dan koleksi [#metadata--collections]
+
+Jika Anda membangun pemilih ikon atau memerlukan daftar yang dapat dicari, Anda dapat mengimpor file JSON metadata.
+
+```ts
+// Metadata lengkap dengan tag dan kategori
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// Hanya daftar nama ikon dan gaya
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

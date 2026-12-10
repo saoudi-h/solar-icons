@@ -1,0 +1,99 @@
+---
+title: 'Solar Icons: dari Figma ke web dan seluler'
+description: Jelajahi keluarga ikon yang terpelihara di seluruh berkas desain, framework web, tampilan yang dirender di server, dan aplikasi seluler.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Memilih pustaka ikon melibatkan lebih dari sekadar menemukan beberapa simbol untuk bilah alat. Desainer memerlukan sumber yang dapat diedit. Pengembang memerlukan paket yang cocok dengan aplikasi mereka. Keduanya perlu menemukan subjek yang sama dan menyepakati penampilannya.
+
+Solar Icons menghadirkan karya Solar oleh 480 Design ke dalam pustaka yang terpelihara dengan enam gaya visual, penjelajah ikon, berkas Figma, dan paket untuk aplikasi web, yang dirender di server, dan seluler. Panduan ini menelusuri titik-titik masuk tersebut agar Anda dapat mengevaluasi pustaka terhadap layar yang perlu Anda bangun.
+
+## Bandingkan keluarga visual [#compare-the-visual-family]
+
+Solar menyediakan Linear, Outline, Broken, Bold, LineDuotone, dan BoldDuotone. Contoh di bawah ini menunjukkan subjek yang sama dalam setiap gaya, sehingga perbedaan dalam geometri dan bobot visual terlihat bersamaan.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Ikon planet Solar dalam Linear, Outline, Broken, Bold, LineDuotone, dan BoldDuotone."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear menggunakan guratan terbuka. Bold mengisi lebih banyak bentuk. Perlakuan duotone memperkenalkan tingkat opasitas sekunder. Pilihan-pilihan ini memungkinkan tim menggunakan keluarga ikon yang sama dalam antarmuka dengan kebutuhan visual yang berbeda.
+
+Pilih perlakuan terhadap inventaris kecil dari produk Anda sendiri. Layar pengaturan mungkin memerlukan `user-circle`, `bell`, `shield-check`, `wallet`, dan `monitor`. Carilah subjek-subjek tersebut bersamaan, kemudian periksa di samping labelnya pada ukuran yang akan Anda rilis. Untuk Tampilan, monitor menyiratkan preferensi tampilan; bulan menyiratkan kontrol mode gelap yang lebih sempit.
+
+Anda tidak perlu menggunakan keenam gaya dalam satu antarmuka. Mulailah dengan bawaan, dan perkenalkan perlakuan lain ketika ia melayani peran yang jelas. Contoh membantu membandingkan gambar; layar yang Anda bangun adalah tempat Anda menilai kesesuaiannya.
+
+## Gunakan berkas Figma yang terpelihara [#use-the-maintained-figma-file]
+
+[Pustaka Figma Solar](/docs/v2/figma-library) menempatkan gaya-gaya berdampingan dan menyediakan komponen utama yang dapat Anda gunakan melalui instance dalam salinan Anda. Variabel lokal mengendalikan warna ikon, lebar guratan langsung, dan opasitas duotone.
+
+Linear, Broken, dan LineDuotone mempertahankan guratan yang dapat diedit. Outline, Bold, dan BoldDuotone menggunakan geometri terisi, sehingga menaikkan lebar guratan tidak berlaku pada bentuk-bentuk tersebut dengan cara yang sama. Memilih Bold berarti memilih gambar yang berbeda, alih-alih menebalkan versi Linear.
+
+Pertahankan nama dan gaya ikon dalam serah terima. Misalnya, `shield-check` dalam BoldDuotone mengidentifikasi subjek sekaligus perlakuannya. Pengembang kemudian dapat menemukan kombinasi tersebut dalam dokumentasi paket.
+
+Salinan Community adalah cuplikan: salinan tersebut tidak menerima pembaruan secara otomatis. Kembalilah ke berkas yang diterbitkan ketika Anda memerlukan pustaka saat ini.
+
+## Pilih integrasi untuk aplikasi Anda [#pick-the-integration-for-your-application]
+
+Solar menyediakan paket framework alih-alih mewajibkan lapisan React untuk setiap proyek. Titik awal yang tepat bergantung pada tempat antarmuka dirender.
+
+Untuk aplikasi React, gaya memiliki jalur impornya sendiri:
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[Panduan React](/docs/v2/packages/react) mencakup nilai bawaan bersama, warna, kontrol guratan, dan label yang aksesibel. Ada juga panduan khusus untuk Vue, Nuxt, Svelte, Solid, Angular, dan React Native.
+
+Untuk tampilan Laravel, pasang `solar-icons/blade` melalui Composer. Komponen Blade Icons merender SVG sebaris:
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Untuk tampilan Rails, gem `solar_icons` menyediakan pembantu:
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+Integrasi yang dirender di server ini menyematkan karya dalam halaman; Anda tidak perlu memperkenalkan perender ikon JavaScript untuk tampilan-tampilan tersebut. Ikuti [panduan Blade](/docs/v2/packages/blade) atau [panduan Rails](/docs/v2/packages/rails) untuk pemasangan, penentuan ukuran, dan konfigurasi.
+
+Aplikasi Flutter dapat menggunakan [`flutter_solar_icons`](/docs/v2/packages/flutter). Aplikasi Blazor dapat menggunakan [`SolarIcons.Blazor`](/docs/v2/packages/blazor). Untuk penggunaan tanpa framework, [paket statis](/docs/v2/packages/static) menyediakan aset SVG dan sprite.
+
+Karya tersebut termasuk dalam keluarga yang sama di seluruh integrasi ini. API mengikuti ekosistem masing-masing: prop React, opsi pembantu Rails, dan argumen widget Flutter tidak dapat dipertukarkan. Periksalah panduan target alih-alih menerjemahkan contoh berdasarkan tebakan.
+
+## Periksa kesesuaian sebelum mengadopsinya [#check-the-fit-before-adopting-it]
+
+Gunakan inventaris kecil dari produk Anda sendiri. Sertakan navigasi, beberapa tindakan, dan subjek khusus domain yang tidak dapat Anda ganti dengan simbol generik. Bandingkan bersama pada ukuran yang akan Anda rilis. Pertahankan label yang terlihat ketika makna sebuah simbol dapat ambigu.
+
+Kemudian periksa integrasi yang akan Anda gunakan. Konfirmasikan nama ikon, gaya, dan setiap penyesuaian yang diperlukan desain. Guratan yang dapat disesuaikan relevan dengan gaya berbasis guratan; duotone memperkenalkan pilihan warna dan opasitasnya sendiri. Menguji kumpulan kecil tersebut memberi Anda dasar yang lebih konkret untuk adopsi daripada jumlah katalog saja.
+
+Solar mengkreditkan [480 Design](https://www.figma.com/community/file/1166831539721848736) untuk karya aslinya. Ikon-ikon dan koreksi tersebut mempertahankan CC BY 4.0; tambahan asli baru dan kode paket menggunakan MIT. Baca [panduan lisensi](/docs/v2/community/license) ketika memutuskan cara menggunakan dan mengkreditkan aset dalam proyek Anda.
+
+[Jelajahi Solar Icons dan temukan subjek untuk antarmuka Anda.](/icons)

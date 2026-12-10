@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Solar Icons sebagai widget Flutter, dibuat dari katalog statis.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## Widget statis [#static-widgets]
+
+Setiap ikon menyediakan satu widget per gaya. Gaya terdapat dalam jalur impor dan nama widget, dan hanya SVG gaya tersebut yang disematkan:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+Barel gaya (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) dan akar paket mengekspor widget yang sama dengan nama yang sama.
+
+## Widget dinamis [#dynamic-widgets]
+
+Satu widget mencakup setiap ikon dan gaya untuk nama atau gaya yang hanya diketahui pada waktu runtime. Widget ini menyematkan keenam SVG, jadi utamakan widget statis bila gayanya sudah diketahui di awal:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+Setiap widget dinamis juga mengekspos keenam payloadnya. Serahkan salah satunya kepada `SolarIcon` bila Anda ingin datanya secara langsung:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## Tema [#theme]
+
+`SolarProvider` menetapkan nilai bawaan untuk ikon di bawahnya. Argumen pada ikon menang, kemudian provider, lalu `IconTheme` ambien. Lebar goresan kembali ke `1.5`. `style` juga kembali ke provider, sehingga satu pembungkus dapat menetapkan gaya untuk setiap widget dinamis di dalamnya; widget statis selalu menggambar gayanya sendiri:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+Tetapkan `isolated: true` untuk mengabaikan `SolarProvider` dan `IconTheme` ambien serta menggunakan nilai bawaan paket: 24px, `#1C274C`, dan goresan 1,5.
+
+## Duotone
+
+`boldDuotone` dan `lineDuotone` menggambar warna kedua pada lapisan aksen. `secondaryColor` secara bawaan mengikuti warna utama, `secondaryOpacity` secara bawaan bernilai `0.5`:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## Nama yang usang [#deprecated-names]
+
+Ikon yang diganti namanya tetap berfungsi melalui typedef `@Deprecated` yang menunjuk ke widget kanonis:
+
+```dart
+// Usang: gunakan ChatSquareUnreadLinearIcon sebagai gantinya.
+ChatUnreadLinearIcon()
+```
+
+## Aksesibilitas [#accessibility]
+
+Sertakan `semanticLabel` agar ikon diumumkan kepada pembaca layar. Ikon tanpa label dikecualikan dari semantik:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

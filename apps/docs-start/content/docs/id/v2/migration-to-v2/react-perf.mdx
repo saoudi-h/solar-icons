@@ -1,0 +1,75 @@
+---
+title: Migrasi React-Perf
+description: Migrasi dari @solar-icons/react-perf ke @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` adalah paket performa pra-v2: satu gaya per komponen, dapat di-tree-shake, tanpa pergantian dinamis, tanpa penyedia. Di v2, model ini menjadi default. Copot pemasangan `react-perf` dan pasang `react`.
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat menulis ulang pola impor React-Perf yang umum menjadi impor `@solar-icons/react` v2. Tinjau diagnostiknya sebelum menghapus `@solar-icons/react-perf`; pola kategori dan namespace yang tidak biasa masih memerlukan keputusan manual.
+
+## Paket [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Penamaan komponen [#component-naming]
+
+Tambahkan sufiks `Icon`. Sufiks gaya bergantung pada jalur impor.
+
+**Sebelum (tingkat atas, sufiks gaya dalam nama):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Sesudah:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Sebelum (per gaya, tanpa sufiks gaya dalam nama):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Sesudah:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Jalur impor [#import-paths]
+
+Direktori gaya menggunakan kebab-case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` dihapus [#mirrored-removed]
+
+```jsx
+// Sebelum
+<ArrowRight mirrored />
+
+// Sesudah
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Default `size` berubah [#size-default-changed]
+
+Default sebelumnya adalah `1em`, sekarang `24px`. Ukuran eksplisit berfungsi seperti sebelumnya.
+
+## Fitur baru [#new-features]
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` untuk duotone, dan `strokeWidth` sekarang tersedia. Lihat [halaman paket React](/docs/v2/packages/react).

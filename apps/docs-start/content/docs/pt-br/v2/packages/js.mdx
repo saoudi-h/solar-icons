@@ -1,0 +1,155 @@
+---
+title: JS
+description: Biblioteca JavaScript vanilla para injetar dinamicamente ícones Solar no DOM usando ASTs leves.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## Usando um CDN (sem bundler) [#using-a-cdn-no-bundler]
+
+Como o Solar Icons contém exatamente 10.152 ícones em diferentes estilos, um script global tradicional (UMD) seria enorme. Em vez disso, o pacote é distribuído nativamente como ES Modules (ESM).
+
+Você pode usá-lo diretamente no navegador com um CDN moderno como [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+Recomendamos fortemente usar `https://esm.sh/@solar-icons/js@<version>` em vez de `@latest` para evitar mudanças incompatíveis inesperadas em produção.
+</Callout>
+
+**O que você pode fazer:**
+
+- Substituir marcadores no DOM por ícones Solar dinamicamente em tempo de execução
+- Passar propriedades CSS, larguras de traço e cores dinamicamente
+- Criar aplicações sem configurações complexas de framework ou sobrecarga de VDOM
+
+Este pacote usa uma abordagem por AST altamente performática, no estilo Lucide, para criar elementos do DOM nativamente via `document.createElementNS()`, evitando qualquer injeção lenta com `DOMParser` ou `innerHTML`.
+
+## Uso básico [#basic-usage]
+
+Inclua marcadores no seu HTML. Use o atributo `data-solar` com o nome do ícone em kebab-case e o estilo:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+Em seguida, inicialize-os no seu JavaScript passando os ícones importados para `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## Estilos e atributos [#styling-and-attributes]
+
+Você pode estilizar os ícones diretamente passando atributos para o elemento marcador.
+
+### Atributos personalizados (recomendado) [#custom-attributes-recommended]
+
+Assim como nos nossos pacotes React ou Vue, você pode passar atributos personalizados diretamente para o marcador. Eles são mapeados automaticamente para estilos inline no SVG injetado:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### Classes CSS e estilo global [#css-classes-and-global-styling]
+
+Todas as classes colocadas no elemento marcador serão preservadas e mescladas. Além disso, o SVG injetado recebe automaticamente tanto uma classe genérica \`solar\` quanto uma classe específica como \`solar-heart-bold\`.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+Isso gera:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+Você pode direcionar a classe \`solar\` no seu CSS global para definir um tamanho padrão ou larguras de traço:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## Referência da API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): Mapa de nomes de ícones em PascalCase para suas estruturas AST importadas. **Obrigatório**.
+- `nameAttr` (string): O atributo HTML usado para identificar os marcadores. O padrão é `'data-solar'`.
+- `attrs` (Object): Atributos adicionais a aplicar a _todos_ os SVGs injetados. Totalmente tipado e com suporte a propriedades personalizadas do Solar. **Observação: as classes CSS fornecidas aqui são mescladas, não substituídas. As classes `solar` padrão são preservadas.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    Como este pacote constrói nós do DOM dinamicamente, o tree-shaking é totalmente suportado.
+    Apenas os ícones que você importar explicitamente e passar para `createIcons` serão incluídos
+    no seu bundle final.
+</Callout>

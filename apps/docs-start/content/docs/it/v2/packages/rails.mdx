@@ -1,0 +1,59 @@
+---
+title: Rails
+description: Solar Icons per le viste Ruby on Rails tramite l'helper solar_icon.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Richiede Ruby 3.1+ e Rails 7+. Il railtie include l'helper in ogni vista e template di mailer, quindi non serve nessun initializer.
+
+## Utilizzo [#usage]
+
+L'helper incorpora l'SVG senza rete e senza JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+Opzioni:
+
+- `weight:` uno tra `linear` (predefinito), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` imposta insieme `width` e `height`
+- `stroke_width:` sostituisce il tratto sulle icone Linear, Broken e LineDuotone
+- `secondary_color:` e `secondary_opacity:` (da 0 a 1) definiscono lo stile del livello di accento dei due stili duotone
+- `alt:` mostra un `<title>` accessibile e rimuove il `aria-hidden` predefinito
+- ogni parola chiave extra diventa un attributo SVG (`style:`, `class:`, ...); `class:` si unisce ai valori predefiniti configurati
+
+Nomi o pesi sconosciuti sollevano un'eccezione invece di produrre un output rotto.
+
+## Costanti di ricerca [#lookup-constants]
+
+Le costanti generate rendono il catalogo e i sei pesi individuabili negli editor, e gli errori di battitura compaiono come `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` accetta le costanti ovunque accetti stringhe per nome o peso. Le costanti delle icone sono caricate automaticamente, quindi le app che passano solo stringhe non le caricano mai; per elencare i nomi a runtime usa `SolarIcons.icon_names(style)`.
+
+## Configurazione
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+Consulta [`solar_icons`](https://rubygems.org/gems/solar_icons) per la cronologia delle versioni.

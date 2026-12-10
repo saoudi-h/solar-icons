@@ -1,0 +1,155 @@
+---
+title: Konfigurasi Global
+description: Konfigurasikan gaya ikon default dengan SolarProvider dan useSolar.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` menetapkan properti kustom CSS yang mengalir ke setiap ikon di dalamnya. Ikon mewarisi default tanpa render ulang.
+
+## Kaskade provider [#provider-cascade]
+
+Tempatkan `SolarProvider` di dekat akar. Sarangkan provider untuk menimpa untuk subpohon.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Variabel CSS [#css-variables]
+
+| Prop provider      | Variabel CSS                | Peran                                      |
+| ------------------ | --------------------------- | ------------------------------------------ |
+| `color`            | `--solar-color`             | Warna isi dan goresan                      |
+| `size`             | `--solar-size`              | Lebar dan tinggi                           |
+| `strokeWidth`      | `--solar-stroke-width`      | Lebar goresan untuk Linear/Broken/LineDuotone |
+| `secondaryColor`   | `--solar-secondary-color`   | Warna aksen duotone                        |
+| `secondaryOpacity` | `--solar-secondary-opacity` | Opasitas aksen duotone                     |
+
+Menimpa variabel pada ikon individual didahulukan daripada provider.
+
+## Tema warna dinamis [#dynamic-color-themes]
+
+Bangun pengalih tema dengan `useSolar`.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Terang
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Gelap
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Pola framework [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+Prop provider bersifat `$bindable()`:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+Menggunakan React Context alih-alih variabel CSS.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## Ikon terisolasi [#isolated-icons]
+
+Tetapkan `isolated` untuk memutuskan ikon dari `SolarProvider`. Ikon kemudian membaca `currentColor` dari induk CSS-nya dan menggunakan default hardcoded untuk ukuran dan goresan.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+Lihat [halaman Penataan Gaya Global](/docs/v2/advanced/global-styling#isolated-mode) untuk daftar lengkap nilai yang ditetapkan `isolated`.

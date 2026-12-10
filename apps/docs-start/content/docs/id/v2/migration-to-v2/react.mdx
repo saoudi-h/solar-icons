@@ -1,0 +1,103 @@
+---
+title: Migrasi React
+description: Migrasi dari @solar-icons/react ke v2. Pilih jalur impor per gaya secara default, jalur dinamis untuk pergantian gaya pada saat runtime.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react` lama membundel setiap ikon dengan keenam gaya dan beralih melalui `weight="Bold"`. v2 memisahkan paket ini menjadi dua jalur impor. Pilih jalur yang sesuai dengan penggunaan Anda.
+
+- **Jalur per gaya** (default): satu gaya per komponen, dapat di-tree-shake pada tingkat impor. Gunakan ini untuk sebagian besar kasus. Sebagian besar aplikasi merender ikon dalam satu gaya dan tidak pernah beralih pada saat runtime.
+- **Jalur dinamis**: satu komponen per ikon yang membundel keenam gaya dan beralih melalui `weight`. Gunakan hanya ketika Anda mengganti gaya pada saat runtime.
+
+## Coba codemod terlebih dahulu [#try-the-codemod-first]
+
+[Codemod v2](/docs/v2/migration-to-v2/codemod) dapat memigrasi impor React yang deterministik dalam mode pratinjau dan melaporkan kasus yang ambigu. Jalankan dengan `--react-v1-mode static` untuk keluaran per gaya yang direkomendasikan, atau pilih `dynamic` ketika bobot berubah pada saat runtime. Lengkapi panduan ini untuk penyedia, SSR, dan perubahan manual yang dilaporkan.
+
+## Jalur impor [#import-path]
+
+Paket yang sama, jalur impor yang berbeda.
+
+**Sebelum (pra-v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**Sesudah (direkomendasikan — per gaya):**
+
+```jsx
+// Satu komponen, satu gaya. Bundle teringan yang dapat Anda peroleh.
+// Tambahkan sufiks `Icon` pada nama komponen (penggantian nama API, berlaku di mana-mana).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**Sesudah (hanya jika Anda mengganti gaya pada saat runtime — dinamis):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+Set lengkap gaya adalah `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`. Impor dinamis membundel keenamnya. Jika Anda merender lima di antaranya atau satu, bundlenya sama.
+
+## Penamaan komponen [#component-naming]
+
+Semua komponen v2 memperoleh sufiks `Icon`.
+
+- Barrel per gaya (`@solar-icons/react/bold`) mengekspor `HeartIcon`.
+- Barrel tingkat atas (`@solar-icons/react`) mengekspor `HeartBoldIcon` (dibedakan).
+- Barrel dinamis (`@solar-icons/react/dynamic`) mengekspor `HeartIcon`.
+
+## Ekspor namespace default dihapus [#default-namespace-export-removed]
+
+```jsx
+// Sebelum — menarik semua 7.000+ ikon ke dalam bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+Ini tidak lagi ada. Impor ikon secara individual per gaya.
+
+## Impor kategori dihapus [#category-imports-removed]
+
+```jsx
+// Sebelum — mengimpor seluruh kategori arrows, menggagalkan tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**Sesudah (direkomendasikan — per gaya):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**Sesudah (hanya untuk pergantian saat runtime — dinamis):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## Subjalur SSR dihapus [#ssr-subpath-removed]
+
+```jsx
+// Sebelum
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 menghapus subjalur `/ssr`. Semua ikon dirender di server secara default.
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## Fitur baru [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity`, dan `strokeWidth` sekarang menjadi bagian dari setiap paket framework web. Lihat [halaman paket React](/docs/v2/packages/react) untuk API lengkapnya.

@@ -1,0 +1,98 @@
+---
+title: Penggunaan Dasar
+description: Impor dan gunakan Solar Icons di React.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Paket Standar (`@solar-icons/react`)
+
+Komponen paket standar membundel keenam gaya. Ganti gaya menggunakan prop `weight`.
+
+### Impor dan Gunakan
+
+Impor ikon apa saja secara langsung:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Gaya (Weight)
+
+Gunakan prop `weight` untuk mengubah gaya. Pilihannya adalah: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, dan `Broken` (default: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props
+
+Komponen standar menerima prop berikut selain properti SVG HTML standar:
+
+| Prop       | Tipe               | Default        | Keterangan                             |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number` | `1em`          | Menetapkan lebar dan tinggi.           |
+| `weight`   | `IconWeight`       | `Linear`       | Menetapkan gaya ikon.                  |
+| `mirrored` | `boolean`          | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`           | `undefined`    | Label aksesibilitas.                   |
+
+---
+
+## Paket Performa (`@solar-icons/react-perf`)
+
+Komponen paket performa hanya membundel satu gaya.
+
+### Impor dan Gunakan
+
+Impor ikon khusus gaya. Nama komponen menggabungkan nama ikon dan gaya (misalnya `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Anda juga dapat mengimpor dari titik masuk khusus gaya untuk menggunakan nama ikon dasar:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props
+
+Komponen-komponen ini menerima rangkaian prop yang lebih sederhana:
+
+| Prop       | Tipe               | Default        | Keterangan                             |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number` | `1em`          | Menetapkan lebar dan tinggi.           |
+| `mirrored` | `boolean`          | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`           | `undefined`    | Label aksesibilitas.                   |

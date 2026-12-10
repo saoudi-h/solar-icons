@@ -1,0 +1,98 @@
+---
+title: Utilizzo di base
+description: Importa e usa Solar Icons in React.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Pacchetto standard (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+I componenti del pacchetto standard includono tutti e sei gli stili. Cambia stile con la prop `weight`.
+
+### Importa e usa [#import-and-use]
+
+Importa un’icona direttamente:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Stile (`weight`) [#style-weight]
+
+Usa la prop `weight` per cambiare stile. Le opzioni sono: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone` e `Broken` (valore predefinito: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+I componenti standard accettano le seguenti props, oltre alle proprietà HTML SVG standard:
+
+| Prop       | Tipo               | Valore predefinito        | Descrizione                            |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Imposta il colore dell'icona.                   |
+| `size`     | `string \| number` | `1em`          | Imposta larghezza e altezza.                 |
+| `weight`   | `IconWeight`       | `Linear`       | Imposta lo stile dell'icona.                   |
+| `mirrored` | `boolean`          | `false`        | Specchia l'icona in orizzontale se `true`. |
+| `alt`      | `string`           | `undefined`    | Etichetta per l'accessibilità.                   |
+
+---
+
+## Pacchetto performance (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+I componenti del pacchetto performance includono un solo stile.
+
+### Importa e usa [#import-and-use-1]
+
+Importa icone specifiche per stile. Il nome del componente combina nome dell’icona e stile (ad esempio `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Puoi anche importare dai punti di ingresso specifici per stile per usare i nomi base delle icone:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+Questi componenti accettano un insieme più semplice di props:
+
+| Prop       | Tipo               | Valore predefinito        | Descrizione                            |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Imposta il colore dell'icona.                   |
+| `size`     | `string \| number` | `1em`          | Imposta larghezza e altezza.                 |
+| `mirrored` | `boolean`          | `false`        | Specchia l'icona in orizzontale se `true`. |
+| `alt`      | `string`           | `undefined`    | Etichetta per l'accessibilità.                   |

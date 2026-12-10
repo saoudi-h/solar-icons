@@ -127,6 +127,30 @@ const TEXT: Record<
         empty: 'Sin registro disponible.',
         typeLabel: { major: 'Ruptura', minor: 'Novedad', patch: 'Corrección', other: 'Otro' },
     },
+    'pt-br': {
+        title: 'Notas de versão',
+        description: 'Histórico completo de versões de todos os pacotes Solar Icons.',
+        onGitHub: 'no GitHub →',
+        releaseOnGitHub: 'Versão no GitHub →',
+        empty: 'Nenhum registro disponível.',
+        typeLabel: { major: 'Ruptura', minor: 'Novidade', patch: 'Correção', other: 'Outro' },
+    },
+    it: {
+        title: 'Note di versione',
+        description: 'Cronologia completa delle versioni di tutti i pacchetti Solar Icons.',
+        onGitHub: 'su GitHub →',
+        releaseOnGitHub: 'Versione su GitHub →',
+        empty: 'Nessun registro disponibile.',
+        typeLabel: { major: 'Rottura', minor: 'Novità', patch: 'Correzione', other: 'Altro' },
+    },
+    id: {
+        title: 'Catatan rilis',
+        description: 'Riwayat rilis lengkap untuk semua paket Solar Icons.',
+        onGitHub: 'di GitHub →',
+        releaseOnGitHub: 'Rilis di GitHub →',
+        empty: 'Tidak ada catatan tersedia.',
+        typeLabel: { major: 'Perubahan besar', minor: 'Fitur', patch: 'Perbaikan', other: 'Lainnya' },
+    },
 }
 
 function render(locale: Locale): string {

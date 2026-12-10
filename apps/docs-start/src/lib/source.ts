@@ -72,6 +72,39 @@ const spanishBlog = defineCollections({
     },
 })
 
+const portugueseBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-pt-br',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
+const italianBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-it',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
+const indonesianBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-id',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -104,6 +137,21 @@ const spanishBlogSource = loader({
     source: spanishBlog.toFumadocsSource(),
 })
 
+const portugueseBlogSource = loader({
+    baseUrl: '/pt-br/blog',
+    source: portugueseBlog.toFumadocsSource(),
+})
+
+const italianBlogSource = loader({
+    baseUrl: '/it/blog',
+    source: italianBlog.toFumadocsSource(),
+})
+
+const indonesianBlogSource = loader({
+    baseUrl: '/id/blog',
+    source: indonesianBlog.toFumadocsSource(),
+})
+
 /**
  * Blog source of a locale.
  *
@@ -114,6 +162,9 @@ const blogSources: Record<Locale, typeof blogSource> = {
     en: blogSource,
     fr: frenchBlogSource,
     es: spanishBlogSource,
+    'pt-br': portugueseBlogSource,
+    it: italianBlogSource,
+    id: indonesianBlogSource,
 }
 
 export function blogSourceFor(locale: Locale) {

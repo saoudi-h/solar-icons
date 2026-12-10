@@ -1,0 +1,81 @@
+---
+title: Aksesibilitas
+description: Atribut ARIA, teks alternatif, dan cara Solar Icons menangani aksesibilitas secara default.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons merender elemen `<svg>` dengan default yang wajar dan menyediakan prop untuk kontrol penuh.
+
+## Perilaku default [#default-behavior]
+
+Setiap ikon bersifat **dekoratif secara default**. Jika Anda tidak meneruskan label aksesibilitas, SVG dirender dengan `aria-hidden="true"`. Pembaca layar melewatkannya.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Render: <svg aria-hidden="true" ...>
+```
+
+Ini sesuai dengan [rekomendasi WAI-ARIA](https://www.w3.org/WAI/tutorials/images/decorative/) untuk gambar dekoratif.
+
+## Menyediakan label [#providing-a-label]
+
+Teruskan `alt` agar ikon menjadi elemen yang bermakna. SVG mendapatkan anak `<title>` dan menghapus `aria-hidden`.
+
+```jsx
+<HeartIcon alt="Tambahkan ke favorit" color="#ef4444" />
+// Render: <svg><title>Tambahkan ke favorit</title>...</svg>
+```
+
+Pembaca layar mengumumkan "Tambahkan ke favorit, gambar".
+
+### Atribut tambahan [#additional-attributes]
+
+Gunakan `aria-label` atau `title` untuk kontrol yang lebih halus. Keduanya mencegah `aria-hidden`:
+
+```jsx
+<HeartIcon aria-label="Favoritkan item ini" />
+<HeartIcon title="Favorit" />
+```
+
+## Kontras warna [#color-contrast]
+
+Ikon mewarisi warnanya dari kaskade CSS. Ikon secara default menggunakan `currentColor`, yang berarti ikon cocok dengan warna teks di sekitarnya. Gunakan teknik kontras warna CSS standar untuk teks, dan ikon akan mengikutinya.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Tambahkan ke favorit
+</p>
+```
+
+Saat menetapkan warna eksplisit dengan prop `color`, verifikasi rasio kontras terhadap latar belakang:
+
+```jsx
+// Baik: blue-500 pada putih = rasio kontras 4,5:1
+<HeartIcon color="#3b82f6" />
+
+// Buruk: yellow-200 pada putih = kontras tidak cukup
+<HeartIcon color="#fef08a" />
+```
+
+## Fokus dan interaksi [#focus-and-interaction]
+
+Ikon tidak dapat difokuskan secara default. Ikon meneruskan penangan acara (event handler) apa pun yang Anda lampirkan:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorit" />
+```
+
+Untuk ikon yang berfungsi sebagai elemen interaktif, bungkus dalam tombol semantik:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Tambahkan ke favorit">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## Atribut SVG [#svg-attributes]
+
+Setiap ikon menerima atribut SVG standar (`className`, `style`, `onClick`, `onFocus`, dll.). Atribut tersebut diteruskan ke elemen `<svg>`. Gunakan untuk kebutuhan ARIA atau penataan gaya tambahan apa pun.

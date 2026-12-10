@@ -1,0 +1,99 @@
+---
+title: Migrazione SolidJS
+description: Aggiorna @solar-icons/solid alla v2.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Prova prima il codemod [#try-the-codemod-first]
+
+Il [codemod v2](/docs/v2/migration-to-v2/codemod) riscrive gli import Solid deterministici e segnala i casi per categoria o namespace che richiedono una scelta manuale. Controlla la sua anteprima prima di seguire questa guida.
+
+## Percorsi di import [#import-paths]
+
+**Prima:**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**Dopo (per stile):**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## Nomenclatura dei componenti [#component-naming]
+
+Tutti i componenti ora usano un suffisso `Icon` (ad esempio `HomeIcon`, `HeartBoldIcon`). Gli import dal barrel per stile (`@solar-icons/solid/bold`) usano il nome breve (`HomeIcon`), gli import principali usano il nome disambiguato (`HomeBoldIcon`).
+
+Gli import da singolo file usano l'export denominato: `@solar-icons/solid/bold/home` esporta `HomeIcon`.
+
+## Deprecato: rimozione della prop `mirrored` [#deprecated-mirrored-prop-removed]
+
+La v2 rimuove la prop `mirrored`. Usa invece il CSS `transform: scaleX(-1)`.
+
+## Rimozione degli import per categoria [#category-imports-removed]
+
+**Prima:**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Usage:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**Dopo:**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Usage:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## Novità: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+Restituisce degli `Accessor` di Solid. Mantieni `solar` come un unico oggetto. Chiamare `solar.color()` rivaluta il segnale. La destrutturazione (`const { color } = useSolar()`) blocca il valore e fa perdere la reattività.
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>Current: {solar.color()}</button>
+}
+```
+
+## Novità: duotone e spessore del tratto [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## Import dinamici (opzionale) [#dynamic-imports-optional]
+
+Usa `@solar-icons/solid/dynamic` solo se scambi gli stili a runtime. Per la maggior parte delle app, il percorso per stile delle righe precedenti è la scelta giusta.
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+Il componente dinamico include tutti e sei gli stili. Che tu ne mostri uno o sei, il bundle è lo stesso.

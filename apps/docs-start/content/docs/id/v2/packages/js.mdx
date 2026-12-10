@@ -1,0 +1,153 @@
+---
+title: JS
+description: Pustaka JavaScript vanilla untuk injeksi DOM dinamis Solar Icons menggunakan AST ringan.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## Menggunakan CDN (tanpa bundler) [#using-a-cdn-no-bundler]
+
+Karena Solar Icons memuat tepat 10.152 ikon dalam berbagai gaya, skrip global tradisional (UMD) akan sangat besar. Oleh karena itu, paket ini didistribusikan secara native sebagai ES Modules (ESM).
+
+Anda dapat menggunakannya langsung di browser melalui CDN modern seperti [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Impor hanya ikon yang Anda butuhkan, langsung dari CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+Kami sangat menyarankan menggunakan `https://esm.sh/@solar-icons/js@<version>` daripada `@latest` untuk mencegah perubahan breaking yang tidak terduga di produksi.
+</Callout>
+
+**Yang dapat Anda lakukan:**
+
+- Mengganti placeholder DOM dengan Solar Icons secara dinamis saat runtime
+- Meneruskan properti CSS, bobot goresan, dan warna secara dinamis
+- Membangun aplikasi tanpa pengaturan framework yang kompleks atau overhead VDOM
+
+Paket ini menggunakan pendekatan AST bergaya Lucide yang sangat efisien untuk membangun elemen DOM secara native melalui `document.createElementNS()`, sehingga menghindari injeksi `DOMParser` atau `innerHTML` yang lambat.
+
+## Penggunaan dasar [#basic-usage]
+
+Sertakan placeholder dalam HTML Anda. Gunakan atribut `data-solar` dengan nama ikon dalam kebab-case beserta gayanya:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+Kemudian, inisialisasi dalam JavaScript Anda dengan meneruskan ikon yang diimpor ke `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// Ini mengganti tag <i> dan <span> dengan elemen <svg> yang ter-render penuh
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## Gaya dan atribut [#styling-and-attributes]
+
+Anda dapat menata ikon secara langsung dengan meneruskan atribut ke elemen placeholder.
+
+### Atribut khusus (disarankan) [#custom-attributes-recommended]
+
+Sama seperti paket React atau Vue kami, Anda dapat meneruskan atribut khusus langsung ke placeholder. Atribut ini secara otomatis dipetakan ke gaya inline pada SVG yang disuntikkan:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### Kelas CSS dan penataan global [#css-classes-and-global-styling]
+
+Kelas apa pun yang ditempatkan pada elemen placeholder akan dipertahankan dan digabungkan. Selain itu, SVG yang disuntikkan secara otomatis menerima kelas generik \`solar\` dan kelas khusus seperti \`solar-heart-bold\`.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+Hasilnya:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+Anda dapat menargetkan kelas \`solar\` dalam CSS global Anda untuk menentukan ukuran bawaan atau lebar goresan:
+
+```css
+.solar {
+    /* Gaya bawaan untuk semua Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## Referensi API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): Peta nama ikon PascalCase ke struktur AST yang diimpor. **Wajib**.
+- `nameAttr` (string): Atribut HTML yang digunakan untuk mengidentifikasi placeholder. Bawaannya `'data-solar'`.
+- `attrs` (Object): Atribut tambahan yang diterapkan ke _setiap_ SVG yang disuntikkan. Ini sepenuhnya bertipe dan mendukung properti Solar khusus. **Catatan: Kelas CSS yang diberikan di sini digabungkan, bukan ditimpa. Kelas `solar` bawaan tetap dipertahankan.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Opsional
+    attrs: {
+        // Kelas ditambahkan dengan aman di samping "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Properti bertipe penuh yang langsung dipetakan ke gaya inline SVG
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    Karena paket ini membangun node DOM secara dinamis, tree-shaking sepenuhnya didukung. Hanya ikon yang Anda impor secara eksplisit dan teruskan ke `createIcons` yang akan disertakan dalam bundel akhir Anda.
+</Callout>

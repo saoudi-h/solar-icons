@@ -1,0 +1,104 @@
+---
+title: Svelte
+description: Komponen Svelte 5 untuk Solar Icons.
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Gunakan `@solar-icons/svelte` dalam proyek Svelte 5. Dibangun dengan runes untuk performa optimal dan ukuran bundel minimal.
+
+```package-install
+@solar-icons/svelte
+```
+
+## Fitur
+
+- **Siap Svelte 5**: Dibangun dengan runes.
+- **Dapat di-tree-shake**: Hanya membundel ikon yang Anda impor.
+- **Siap TypeScript**: Definisi tipe lengkap disertakan.
+
+## Penggunaan
+
+Impor ikon dari suatu gaya dan gunakan sebagai komponen Svelte:
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props
+
+Komponen ikon menerima atribut SVG standar di samping prop berikut:
+
+| Prop       | Tipe               | Default        | Keterangan                             |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | Menetapkan warna ikon.                 |
+| `size`     | `string \| number` | `1em`          | Menetapkan lebar dan tinggi.           |
+| `mirrored` | `boolean`          | `false`        | Membalik ikon secara horizontal jika `true`. |
+| `alt`      | `string`           | `undefined`    | Judul aksesibilitas.                   |
+
+---
+
+## Pola Impor
+
+### Impor Berdasarkan Gaya
+
+Impor semua ikon dalam suatu gaya:
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+Gaya yang tersedia: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### Impor Berdasarkan Kategori
+
+Impor ikon dalam sebuah kategori:
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### Impor Komponen Langsung
+
+Impor komponen individual secara langsung:
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## Komponen IconBase
+
+Gunakan `IconBase` untuk membuat ikon khusus:
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

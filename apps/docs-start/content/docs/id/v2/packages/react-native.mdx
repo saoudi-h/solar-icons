@@ -1,0 +1,130 @@
+---
+title: React Native
+description: SolarProvider berbasis React Context, duotone, dan lebar goresan untuk React Native 0.72+. Memerlukan react-native-svg.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` adalah dependensi peer. Instal secara manual jika proyek Anda belum menggunakannya.
+
+Menampilkan `<Svg>` dari `react-native-svg`. Tanpa variabel CSS. Nilai diselesaikan dalam JavaScript.
+
+## Pola impor [#import-patterns]
+
+```jsx
+// Per gaya (tanpa akhiran gaya dalam nama)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Ikon tunggal
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Tingkat atas (akhiran gaya dalam nama)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## Penggunaan dasar [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartWarna ikon="#ef4444" size={32} />
+}
+```
+
+`size` selalu berupa angka (piksel).
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartWarna ikon="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Lebar goresan [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Menggunakan React Context.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | Nilai cadangan         | Deskripsi             |
+| ------------------ | ---------------- | ----------------------- |
+| `color`            | `'currentColor'` | Warna ikon              |
+| `size`             | `24`             | Ukuran dalam piksel (angka) |
+| `strokeWidth`      | `1.5`            | Lebar goresan            |
+| `secondaryColor`   | `'currentColor'` | Warna aksen duotone    |
+| `secondaryOpacity` | `0.5`            | Opasitas aksen duotone  |
+
+Provider tidak menetapkan nilai bawaan. Ikon menggunakan nilai cadangan ini ketika tidak ada provider atau prop yang ditentukan.
+
+## useSolar
+
+Harus dipanggil di dalam `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## Prop ikon [#icon-props]
+
+| Prop               | Tipe               | Nilai cadangan       | Deskripsi                                                                 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------------- |
+| `color`            | `string`           | `currentColor` | Warna ikon                                                                  |
+| `size`             | `number`           | `24`           | Ukuran dalam piksel (hanya angka)                                                |
+| `strokeWidth`      | `number \| string` | `1.5`          | Lebar goresan                                                                |
+| `secondaryColor`   | `string`           | `currentColor` | Warna aksen duotone                                                        |
+| `secondaryOpacity` | `number`           | `0.5`          | Opasitas aksen duotone                                                      |
+| `isolated`         | `boolean`          | `false`        | Mengabaikan provider                                                            |
+| `alt`              | `string`           | —              | Label aksesibilitas. Dipetakan ke `accessible` + `accessibilityLabel` pada SVG |
+
+Hilangkan sebuah prop untuk menggunakan nilai `SolarProvider`, lalu nilai cadangan yang tercantum di atas.
+
+## Perbedaan dengan React web [#differences-from-web-react]
+
+- Tanpa variabel CSS. Penyelesaian: `prop → context → default`.
+- `size` hanya berupa `number` (piksel).
+- Menampilkan `<Svg>` dari `react-native-svg`.
+
+## Kelas CSS [#css-classes]
+
+React Native tidak menggunakan kelas CSS. Penataan dilakukan melalui prop (`color`, `size`, `strokeWidth`) dan konteks `SolarProvider`.
+
+## Khusus ESM [#esm-only]
+
+`@solar-icons/react-native` khusus ESM.
