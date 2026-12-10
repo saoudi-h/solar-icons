@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons para React, otimizado para o mínimo tamanho de bundle.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Usa `@solar-icons/react-perf` em builds de produção onde o tamanho do bundle é crítico. Cada componente inclui apenas um estilo de ícone.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Recursos [#features]
+
+- **Focado em performance**: cada variação de estilo é um componente separado (por exemplo, `HomeBold`).
+- **Bundle mínimo**: o tree-shaking remove todos os estilos não usados do build.
+- **Pronto para TypeScript**: definições completas de tipos incluídas.
+
+## Uso [#usage]
+
+Importa os componentes usando o nome combinado do ícone e do estilo:
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Importar pelo caminho do estilo [#import-by-style-path]
+
+Para nomes de componentes mais limpos, importe do ponto de entrada específico do estilo:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Os componentes de ícone aceitam os atributos SVG HTML padrão, além das seguintes props:
+
+| Prop       | Type               | Padrão         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Define a cor do ícone.              |
+| `size`     | `string \| number` | `1em`          | Define a largura e a altura.           |
+| `mirrored` | `boolean`          | `false`        | Espelha o ícone horizontalmente se `true`. |
+| `alt`      | `string`           | `undefined`    | Título de acessibilidade.                      |

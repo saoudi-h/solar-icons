@@ -123,6 +123,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Histórias, guias e notas de produto do Solar Icons.',
         },
     },
+    'pt-pt': {
+        home: {
+            title: 'Solar Icons: ícones SVG para seus aplicativos e Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales['pt-br'])} ícones SVG de código aberto em ${styles} estilos para seus aplicativos e designs no Figma.`,
+        },
+        icons: {
+            title: 'Explorar os ícones SVG',
+            description: `Navegue, filtre e copie ${catalogStats.iconCount.toLocaleString(numberLocales['pt-br'])} ícones SVG em ${styles} estilos para seus aplicativos e Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog do Solar Icons',
+            description:
+                'Notas de engenharia, guias e novidades do Solar Icons para web, mobile, frameworks de servidor, Figma e ferramentas de codificação com IA.',
+        },
+        notFound: {
+            title: 'Página não encontrada',
+            description: 'Esta página não existe.',
+        },
+        rss: {
+            title: 'Blog do Solar Icons',
+            description: 'Histórias, guias e notas de produto do Solar Icons.',
+        },
+    },
     it: {
         home: {
             title: 'Solar Icons: icone SVG per le tue app e Figma',

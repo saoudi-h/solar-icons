@@ -1,0 +1,185 @@
+---
+title: Estilo global
+description: Como o Solar Icons trata do estilo, cascata de variáveis CSS, regras de prioridade, aninhamento de providers e modo isolado.
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+O Solar Icons v2 usa propriedades personalizadas CSS em vez de React Context ou props em tempo de execução para passar valores padrão. O elemento envolvente não muda quando uma prop muda. A cascata nativa do CSS do navegador trata da propagação.
+
+## Cascata de variáveis CSS
+
+`SolarProvider` define propriedades personalizadas CSS em um `<div>` com `display: contents`. Cada ícone dentro lê essas variáveis pela herança normal do CSS.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+O provider define `--solar-color: #3b82f6` no envolvente. O ícone lê `var(--solar-color, currentColor)` para o respetivo preenchimento e traço.
+
+## Regras de prioridade
+
+Quando várias fontes definem a mesma propriedade, o valor vencedor segue as regras abaixo.
+
+1. **Prop explícita no ícone** (maior prioridade). Define estilo inline no SVG.
+2. **SolarProvider** (variáveis CSS). O ícone lê `var(--solar-color, currentColor)`. Quando o provider define a variável, ela está definida e o ícone a usa.
+3. **Pai direto em CSS** (somente quando o ícone é `isolated` ou não existe provider). A prop `isolated` força `currentColor` no ícone, que resolve para a propriedade `color` do ancestral CSS mais próximo.
+4. **Padrão do sistema** (`24px`, `currentColor`, `1.5`).
+
+### Exemplo
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → vermelho (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → azul (isolado redefine a variável, herda currentColor do botão) */}
+        <ArrowLeftIcon color="yellow" /> {/* → amarelo (prop vence tudo) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` lê `var(--solar-color, currentColor)`. O provider define `--solar-color: red`. A variável está definida, então o ícone usa **vermelho**.
+- `ArrowDownIcon isolated` ignora completamente a variável CSS do provider. O atributo `color` do SVG é definido como `currentColor`, que resolve para `color: blue` do botão. O ícone usa **azul**.
+- `ArrowLeftIcon color="yellow"` define `color: yellow` inline no SVG. O estilo inline vence tudo. O ícone usa **amarelo**.
+
+## Modo isolado
+
+Define `isolated` em um ícone para desconectá-lo do `SolarProvider`. O ícone então lê os respetivos valores do elemento-pai em CSS (via `currentColor` para a cor) e usa padrões fixos para tamanho e traço.
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+Quando `isolated` é `true`:
+
+- Cor: `currentColor`. Resolve para a propriedade `color` do ancestral CSS mais próximo
+- Tamanho: `24px` (fixo)
+- Largura do traço: `1.5` (fixo)
+- Variáveis CSS de duotone: `initial` (redefinidas para o padrão do navegador)
+
+Use `isolated` quando:
+
+- Um ícone está dentro de um elemento-pai estilizado (botão, link, card) e deve acompanhar a cor desse elemento-pai
+- Um ícone é renderizado em um portal ou shadow DOM onde a herança de variáveis CSS falha
+- Queres que uma subárvore de ícones divirja do tema global
+
+## Aninhamento de providers
+
+Aninhe componentes `SolarProvider` para substituir valores em uma subárvore.
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Ícones aqui: azul, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Ícones aqui: vermelho, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Ícones aqui: azul, 24px — de volta ao provider externo */}
+</SolarProvider>
+```
+
+A cascata de variáveis CSS trata do aninhamento. O `<div>` envolvente do provider mais interno tem maior especificidade para os ícones dentro dele do que o provider externo, porque está mais perto na árvore DOM.
+
+## O provider é opcional
+
+`SolarProvider` não é obrigatório. Cada ícone resolve o respetivo estilo primeiro pelas props, depois por variáveis CSS, depois pelos padrões do sistema. Omite o provider e passa props diretamente:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR e Server Components
+
+Como o provider usa variáveis CSS, o `<div>` envolvente não muda após a montagem. O provider e os respetivos ícones são renderizados no servidor como HTML puro. Apenas `useSolar`, o hook que lê e escreve o estado do provider, exige um componente cliente.
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (somente se você precisar de useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Vermelho</button>
+}
+```
+
+## Padrões de duotone
+
+Ícones duotone (`BoldDuotone`, `LineDuotone`) têm um caminho de destaque secundário. As variáveis CSS para esse destaque têm fallbacks integrados:
+
+- `--solar-secondary-color` tem padrão `currentColor`. Sem provider, o destaque herda a cor primária do ícone.
+- `--solar-secondary-opacity` tem padrão `0.5`. É a aparência padrão do duotone do Solar.
+
+Define `secondaryColor` e `secondaryOpacity` no provider ou em ícones individuais para substituir.
+
+## Classes CSS
+
+Cada ícone é renderizado com duas classes:
+
+| Classe                 | Aplica-se a                      |
+| ---------------------- | -------------------------------- |
+| `solar`                | Cada ícone                       |
+| `solar-{name}-{style}` | Cada ícone (estático ou dinâmico)|
+
+**Ícones estáticos** carregam o estilo do caminho de import: `@solar-icons/react/bold` produz `solar solar-heart-bold`.
+
+**Ícones dinâmicos** (`@solar-icons/react/dynamic`) não adicionam classe própria. Internamente, eles renderizam um componente estático que carrega a classe correspondente ao peso ativo. Assim, `<HeartIcon weight="Linear" />` produz `solar solar-heart-linear`, e mudar para `weight="Bold"` altera para `solar solar-heart-bold`.
+
+Use `.solar` para estilo global de ícones. Use `.solar-heart-bold` para mirar um ícone específico em um estilo específico.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## Notas por framework
+
+### React, Vue, Solid
+
+`SolarProvider` renderiza um `<div>` com `display: contents` e define variáveis CSS como valores inline de `style`. `useSolar()` retorna setters que atualizam essas variáveis.
+
+### Svelte
+
+As props do provider são `$bindable()`. O binding bidirecional permite controlar o provider a partir de estado externo:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` é um componente standalone com inputs baseados em signals. Ele injeta `SolarService`, que mantém os valores como `signal`s do Angular. A função `useSolar()` retorna a mesma instância de `SolarService`.
+
+### React Native
+
+O React Native não tem variáveis CSS. `SolarProvider` usa React Context e `useState`. Os valores resolvem via `prop → context → default`. O modelo de cascata não se aplica. Cada ícone lê o respetivo valor explicitamente do provider ancestral mais próximo.

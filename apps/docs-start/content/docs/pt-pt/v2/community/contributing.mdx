@@ -1,0 +1,67 @@
+---
+title: Contribuindo
+description: Contribua com código, solicite um ícone ou proponha arte de ícone editável.
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Recebemos contribuições para o código, a documentação e o catálogo de ícones.
+
+## Solicitar um ícone
+
+Não precisas desenhar nada para sugerir uma adição útil. [Solicita um ícone](/docs/v2/community/request-an-icon) e explique onde o usarias.
+
+## Contribuir com código ou documentação
+
+1. Para mudanças substanciais ou um novo pacote, abre uma issue e combina o escopo primeiro. Correções focadas de bugs e correções de documentação não precisam de uma discussão separada de escopo.
+2. Faz um fork do repositório e cria uma branch a partir de `main`.
+3. Instala as dependências com `pnpm install` e depois constrói os pacotes necessários para a tua alteração. A [configuração de desenvolvimento](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup) do repositório explica toda a configuração.
+4. Edita os ficheiros-fonte, e não os componentes de ícone gerados. Adiciona testes significativos para mudanças de comportamento e executa as verificações do pacote afetado.
+5. Abre um pull request focado, vinculado à issue relevante, descrevendo o problema, o comportamento resultante e como o verificaste. Inclui capturas de ecrã para mudanças visuais e um Changeset quando o comportamento de um pacote publicado mudar.
+
+## Contribuir com um ícone
+
+1. Abre uma [solicitação de ícone ou proposta de design](/docs/v2/community/request-an-icon) antes de desenhareses ou enviares um pull request. Explica a necessidade, as alternativas existentes e quaisquer ícones relacionados que queiras contribuir.
+2. Aguarda o acordo sobre o escopo.
+3. Desenha primeiro uma versão **Linear** editável, usando a [biblioteca Figma mantida](/docs/v2/figma-library) como referência.
+4. Compartilhe o teu desenho Linear editável e uma pré-visualização na mesma issue do GitHub, usando um dos métodos abaixo.
+5. Depois que o Linear for aprovado, prepara Broken, Line Duotone, Outline, Bold e Bold Duotone. Revê os seis juntos.
+6. A arte aceita é integrada à fonte Figma mantida, depois exportada e validada para os pacotes. Um pull request apenas com SVG não completa essa integração.
+
+### Partilhar arte editável
+
+O GitHub é onde discutimos a necessidade, revisamos o desenho e acompanhamos as decisões. O Figma é a fonte da verdade do nosso catálogo; não precisas de acesso de edição a ele nem de um plano pago do Figma para contribuir.
+
+**Se usas o Figma:**
+
+1. Trabalhe no o teu próprio rascunho. Podes copiar componentes e keylines relevantes da [biblioteca Figma](/docs/v2/figma-library) como referências.
+2. Mantém o ícone proposto num frame ou componente de 24 × 24 claramente nomeado.
+3. Partilha um link para esse frame na issue do GitHub, com visualização e cópia permitidas. Precisamos da geometria vetorial, não apenas de um protótipo ou captura de ecrã.
+4. Inclui uma pré-visualização na issue para que o desenho possa ser discutido sem abrir o ficheiro a cada vez. Atualiza a mesma proposta conforme revisamos.
+
+**Se usas outro editor vetorial:**
+
+Partilha o fonte SVG num bloco de código `svg` na issue, junto de uma pré-visualização visual. Mantém os traços editáveis e identifica qualquer arte de referência. Podemos importar os vetores para o Figma para revisão; adicionar SVGs diretamente ao repositório não completa a integração ao catálogo.
+
+Começa com o Linear em qualquer caso. Depois que aprovarmos, adiciona os cinco estilos restantes à mesma proposta. Integramos os vetores aceitos ao ficheiro Figma mantido, depois exportamos e validamos os ativos dos pacotes.
+
+### Expectativas técnicas mínimas
+
+- Um componente de 24 × 24 com proporções e equilíbrio óptico consistentes com o conjunto.
+- Traços editáveis para Linear, Broken e Line Duotone; 1,5 px é o peso padrão, incluindo os pontos.
+- Pontas expostas arredondadas, com interseções bem formadas. Caminhos fechados não têm pontas expostas.
+- Geometria preenchida para Outline, Bold e Bold Duotone.
+- Elementos duotone usam opacidade de 100% e 50%. Não adiciones geometria oculta só para passar numa verificação.
+- Nomenclatura clara, categoria apropriada e nenhuma duplicata de um ícone existente.
+
+As keylines são referências úteis, não requisitos universais de ajuste. A revisão visual continua necessária; passar apenas nas verificações automatizadas não significa que um ícone se encaixa no Solar.
+
+### Originalidade e atribuição
+
+Queremos trabalho original que se encaixe na linguagem visual do Solar. Divulga qualquer desenho existente que adaptaste e identifica as fontes de referência. Cópia não divulgada descoberta após a aceitação pode resultar na remoção do ícone e sua substituição por um design original.
+
+A arte original da 480 Design, incluindo correções, permanece CC BY 4.0. Novos ícones originais são licenciados sob MIT e seus autores recebem crédito. Trabalho aceito pode ser mantido, modificado, substituído ou removido sob a sua licença; contribuir não concede um papel de governança.
+
+Veja a [política de contribuição](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md), o [Código de Conduta](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md) e o [guia de licenciamento](/docs/v2/community/license) do repositório.

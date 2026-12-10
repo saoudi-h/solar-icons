@@ -9,6 +9,7 @@ import { fumadocsChinese } from './fumadocs-zh'
 import { fumadocsIndonesian } from './fumadocs-id'
 import { fumadocsItalian } from './fumadocs-it'
 import { fumadocsPortuguese } from './fumadocs-pt-br'
+import { fumadocsEuropeanPortuguese } from './fumadocs-pt-pt'
 import type { Locale } from './i18n'
 
 export const fumadocsFrench: Partial<Translations> = {
@@ -76,6 +77,7 @@ export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefi
     fr: fumadocsFrench,
     es: fumadocsSpanish,
     'pt-br': fumadocsPortuguese,
+    'pt-pt': fumadocsEuropeanPortuguese,
     it: fumadocsItalian,
     id: fumadocsIndonesian,
     de: fumadocsGerman,

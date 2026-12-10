@@ -24,6 +24,7 @@ const loaders: Record<Locale, () => Promise<{ default: IconsCopy }>> = {
     fr: () => import('./fr'),
     es: () => import('./es'),
     'pt-br': () => import('./pt-br'),
+    'pt-pt': () => import('./pt-pt'),
     it: () => import('./it'),
     id: () => import('./id'),
     de: () => import('./de'),

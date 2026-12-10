@@ -160,6 +160,17 @@ const chineseBlog = defineCollections({
     },
 })
 
+const europeanPortugueseBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-pt-pt',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 export const source = loader({
     baseUrl: '/docs',
     i18n,
@@ -185,6 +196,11 @@ export const blogSource = loader({
 const frenchBlogSource = loader({
     baseUrl: '/fr/blog',
     source: frenchBlog.toFumadocsSource(),
+})
+
+const europeanPortugueseBlogSource = loader({
+    baseUrl: '/pt-pt/blog',
+    source: europeanPortugueseBlog.toFumadocsSource(),
 })
 
 const spanishBlogSource = loader({
@@ -243,6 +259,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     fr: frenchBlogSource,
     es: spanishBlogSource,
     'pt-br': portugueseBlogSource,
+    'pt-pt': europeanPortugueseBlogSource,
     it: italianBlogSource,
     id: indonesianBlogSource,
     de: germanBlogSource,

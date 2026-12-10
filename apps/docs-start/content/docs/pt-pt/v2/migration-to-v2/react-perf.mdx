@@ -1,0 +1,75 @@
+---
+title: Migração do React-Perf
+description: Migre de @solar-icons/react-perf para @solar-icons/react v2.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+O `@solar-icons/react-perf` era o pacote de desempenho pré-v2: um estilo por componente, tree-shakable, sem troca dinâmica, sem provider. Na v2, esse modelo vira o padrão. Desinstala o `react-perf` e instala o `react`.
+
+## Experimenta o codemod primeiro
+
+O [Codemod v2](/docs/v2/migration-to-v2/codemod) pode reescrever os padrões comuns de importação do React-Perf para imports da v2 do `@solar-icons/react`. Revê os teus diagnósticos antes de removeres `@solar-icons/react-perf`; padrões incomuns de categoria e namespace ainda precisam de uma decisão manual.
+
+## Pacote
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## Nomenclatura de componentes
+
+Adiciona o sufixo `Icon`. O sufixo de estilo depende do caminho de importação.
+
+**Antes (top-level, sufixo de estilo no nome):**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**Depois:**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**Antes (por estilo, sem sufixo de estilo no nome):**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**Depois:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## Caminhos de importação
+
+Diretórios de estilo usam kebab-case: `Bold` → `bold`, `LineDuotone` → `line-duotone`.
+
+## `mirrored` removido
+
+```jsx
+// Antes
+<ArrowRight mirrored />
+
+// Depois
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## Padrão de `size` alterado
+
+O padrão era `1em`, agora é `24px`. Tamanhos explícitos funcionam como antes.
+
+## Novos recursos
+
+`SolarProvider`, `secondaryColor`/`secondaryOpacity` para duotone e `strokeWidth` estão disponíveis agora. Vê a [página do pacote React](/docs/v2/packages/react).

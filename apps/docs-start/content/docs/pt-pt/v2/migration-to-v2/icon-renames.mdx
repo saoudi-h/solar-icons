@@ -1,0 +1,103 @@
+---
+title: Renomeações de ícones
+description: Ícones renomeados na v2. Os nomes antigos não são mais exportados.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+A v2 removeu 37 nomes de ícones sem manter aliases obsoletos. Código que importa um dos nomes antigos falhará na compilação.
+
+## Renomeações da issue #493
+
+Estes eram erros de digitação e nomenclatura inconsistente no fonte do Figma, corrigidos na v2.
+
+| Nome antigo                 | Novo nome                    |
+| --------------------------- | ---------------------------- |
+| `plain`                     | `plane`                      |
+| `plain-2`                   | `plane-2`                    |
+| `plain-3`                   | `plane-3`                    |
+| `file-favourite`            | `file-favorite`              |
+| `folder-favourite-star`     | `folder-favorite-star`       |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark`   |
+| `gallery-favourite`         | `gallery-favorite`           |
+| `map-point-favourite`       | `map-point-favorite`         |
+| `magic-stick`               | `magic-wand`                 |
+| `magic-stick-2`             | `magic-wand-2`               |
+| `magic-stick-3`             | `magic-wand-3`               |
+| `weigher`                   | `scale`                      |
+| `sort-by-alphabet`          | `sort-alphabetically`        |
+| `wad-of-money`              | `money-roll`                 |
+| `globus`                    | `globe`                      |
+| `trellis`                   | `vanity`                     |
+| `accumulator`               | `car-battery`                |
+| `bell-bing`                 | `bell-ring`                  |
+
+## Renomeações do shim de compatibilidade retroativa da v2
+
+Estes eram aliases obsoletos na v2 (exports `@deprecated` apontando para o nome correto). A v2 remove os aliases.
+
+| Nome antigo   | Novo nome      |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Renomeações por colisão no barrel
+
+Estes ícones tinham nomes terminados em uma palavra de estilo (`bold`, `broken`), o que causava colisões de nomenclatura entre o barrel principal e o barrel dinâmico nos auto-imports do Nuxt. Renomeados para eliminar a ambiguidade.
+
+| Nome antigo                | Novo nome               |
+| -------------------------- | ----------------------- |
+| `bone-broken`              | `bone-fracture`         |
+| `heart-broken`             | `heart-crack`           |
+| `link-broken`              | `unlink`                |
+| `link-broken-minimalistic` | `unlink-minimalistic`   |
+| `text`                     | `text-format`           |
+
+## Normalizações atuais do catálogo
+
+O catálogo padronizou depois alguns nomes de família sem remover os exports antigos imediatamente. As versões atuais dos pacotes mantêm esses nomes antigos como aliases obsoletos, enquanto o codemod os normaliza ao migrar o código da aplicação:
+
+| Nome obsoleto | Nome canônico      |
+| ------------- | ------------------ |
+| `code-file`     | `file-code`        |
+| `cloud-file`    | `file-cloud`       |
+| `figma-file`    | `file-figma`       |
+| `chat-dots`     | `chat-square-dots` |
+| `chat-line`     | `chat-square-line` |
+| `chat-unread`   | `chat-square-unread` |
+
+## Migração
+
+No seu código, substitua cada nome antigo pelo novo tanto no caminho de importação quanto no nome do componente.
+
+```jsx
+// Antes
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// Depois
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Antes
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// Depois
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

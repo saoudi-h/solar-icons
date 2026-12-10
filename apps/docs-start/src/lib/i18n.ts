@@ -1,6 +1,6 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-export const languages = ['en', 'fr', 'es', 'pt-br', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh'] as const
+export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh'] as const
 
 export type Locale = (typeof languages)[number]
 
@@ -24,6 +24,7 @@ export const languageNames: Record<Locale, string> = {
     fr: 'Français',
     es: 'Español',
     'pt-br': 'Português (Brasil)',
+    'pt-pt': 'Português',
     it: 'Italiano',
     id: 'Bahasa Indonesia',
     de: 'Deutsch',
@@ -45,6 +46,7 @@ export const numberLocales: Record<Locale, string> = {
     fr: 'fr-FR',
     es: 'es-ES',
     'pt-br': 'pt-BR',
+    'pt-pt': 'pt-PT',
     it: 'it-IT',
     id: 'id-ID',
     de: 'de-DE',
