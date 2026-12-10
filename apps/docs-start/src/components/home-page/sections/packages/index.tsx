@@ -12,8 +12,13 @@ import { Heading } from '~/components/ui/heading'
 import { MotionHeading } from '~/components/ui/motion'
 import { NoiseSvg } from '~/components/ui/noise-svg'
 import { useNavigateTo } from '~/hooks/use-navigate-to'
+import { localizePath } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
+import { linkLabel } from '~/lib/link-label'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
+
+import { useHomeCopy } from '../../copy'
 
 export type PackageStatus =
     | 'released'
@@ -34,6 +39,7 @@ export interface PackageVariant {
     showcaseLabel?: string
     status?: PackageStatus
     content?: string
+    contentFr?: string
     link?: string
     githubLink?: string
     npmLink?: string
@@ -51,6 +57,7 @@ export interface PackageCardProps {
     registryTooltip?: string
     registryIcon?: string
     content?: string
+    contentFr?: string
     iconify: string
     hovered?: boolean
     status: PackageStatus
@@ -62,6 +69,7 @@ export interface PackageSectionProps {
 }
 
 export const PackagesSection: React.FC<PackageSectionProps> = ({ packages }) => {
+    const copy = useHomeCopy(useSiteLocale()).packages
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
     const itemVariants = {
         hidden: { opacity: 0, y: 100 },
@@ -116,8 +124,10 @@ export const PackagesSection: React.FC<PackageSectionProps> = ({ packages }) => 
                         className="max-w-4xl font-light"
                         viewport={{ once: true, amount: 0.5 }}
                         custom={0}>
-                        Integrate{' '}
-                        <span className="font-body text-muted-foreground">Solar Icons.</span>
+                        {copy.heading.lead}{' '}
+                        <span className="font-body text-muted-foreground">
+                            {copy.heading.accent}
+                        </span>
                     </MotionHeading>
                     <p
                         className="
@@ -125,7 +135,7 @@ export const PackagesSection: React.FC<PackageSectionProps> = ({ packages }) => 
                           select-none
                           md:text-base
                         ">
-                        Choose a framework package, standalone asset, or workflow tool.
+                        {copy.intro}
                     </p>
                     <div
                         className={`
@@ -178,17 +188,20 @@ export const PackagesSection: React.FC<PackageSectionProps> = ({ packages }) => 
 export const PackageCard: React.FC<PackageCardProps> = ({
     title,
     content,
+    contentFr,
     iconify,
     hovered = false,
     npmLink,
     registryLink,
-    registryTooltip = 'NPM Package',
+    registryTooltip,
     registryIcon = 'devicon:npm',
     link,
     githubLink,
     status,
     variants,
 }) => {
+    const locale = useSiteLocale()
+    const copy = useHomeCopy(locale).packages
     const navigateTo = useNavigateTo()
     const [selectedVariantIndex, setSelectedVariantIndex] = useState(0)
     const activeVariant =
@@ -196,15 +209,24 @@ export const PackageCard: React.FC<PackageCardProps> = ({
             ? (variants[selectedVariantIndex] ?? variants[0])
             : undefined
     const effectiveStatus = activeVariant?.status ?? status
-    const effectiveContent = activeVariant?.content ?? content
+    // A card carries its English description and, per locale, a translated one:
+    // a language without one falls back to English rather than to nothing.
+    const effectiveContent = linkLabel(
+        {
+            label: activeVariant?.content ?? content,
+            fr: activeVariant?.contentFr ?? contentFr,
+        },
+        locale
+    )
     const effectiveLink = activeVariant?.link ?? link
     const effectiveGithubLink = activeVariant?.githubLink ?? githubLink
     const effectiveRegistryLink = activeVariant?.registryLink ?? registryLink
     const effectiveNpmLink = activeVariant?.npmLink ?? npmLink
-    const effectiveRegistryTooltip = activeVariant?.registryTooltip ?? registryTooltip
+    const registryLabel = activeVariant?.registryTooltip ?? registryTooltip
+    const effectiveRegistryTooltip = registryLabel ? copy.registryTooltip(registryLabel) : copy.npm
     const effectiveRegistryIcon = activeVariant?.registryIcon ?? registryIcon
     const packageLink = effectiveRegistryLink ?? effectiveNpmLink
-    const linksLabel = activeVariant ? `${title} (${activeVariant.label}) links` : `${title} links`
+    const linksLabel = copy.links(activeVariant ? `${title} (${activeVariant.label})` : title)
 
     return (
         <Card
@@ -243,7 +265,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                         {title}
                         {effectiveStatus !== 'released' && (
                             <Badge variant="default" colors="default" size="sm">
-                                {effectiveStatus}
+                                {copy.status[effectiveStatus]}
                             </Badge>
                         )}
                     </Heading>
@@ -251,7 +273,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                 {variants && variants.length > 0 && (
                     <div
                         role="group"
-                        aria-label={`${title} package versions`}
+                        aria-label={copy.versions(title)}
                         className="mt-2 inline-flex w-fit items-center gap-1 rounded-md border border-foreground/10 bg-secondary/50 p-0.5">
                         {variants.map((variant, idx) => {
                             const isSelected = idx === selectedVariantIndex
@@ -299,10 +321,10 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                     aria-label={linksLabel}
                     className="overflow-hidden rounded-md bg-secondary/80">
                     <ButtonWithTooltip
-                        tooltip="Documentation"
-                        aria-label="Documentation"
+                        tooltip={copy.documentation}
+                        aria-label={copy.documentation}
                         onClick={() => {
-                            if (effectiveLink) navigateTo(effectiveLink)
+                            if (effectiveLink) navigateTo(localizePath(effectiveLink, locale))
                         }}
                         disabled={!effectiveLink}
                         size="icon-sm"
@@ -312,8 +334,8 @@ export const PackageCard: React.FC<PackageCardProps> = ({
                         <ArrowRightUpIcon />
                     </ButtonWithTooltip>
                     <ButtonWithTooltip
-                        tooltip="GitHub Repository"
-                        aria-label="GitHub Repository"
+                        tooltip={copy.github}
+                        aria-label={copy.github}
                         onClick={() => {
                             if (effectiveGithubLink) navigateTo(effectiveGithubLink)
                         }}

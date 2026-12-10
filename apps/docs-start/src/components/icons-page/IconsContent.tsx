@@ -2,10 +2,16 @@
 import { catalogStats } from '~generated/utils'
 
 import { NoiseSvg } from '~/components/ui/noise-svg'
+import { numberLocales } from '~/lib/i18n'
+import { useSiteLocale } from '~/lib/use-site-locale'
 
+import { useIconsCopy } from './copy'
 import { IconShowcase } from './sections/icons'
 
 export function IconsContent() {
+    const locale = useSiteLocale()
+    const copy = useIconsCopy(locale)
+
     return (
         // `flex-1` (in a flex-col parent — the HomeLayout) plus
         // `overflow-hidden` pins the page to exactly its parent
@@ -26,8 +32,10 @@ export function IconsContent() {
               lg:px-10
             ">
             <h1 className="sr-only">
-                Explore {catalogStats.formattedIconCount} Solar Icons Across{' '}
-                {catalogStats.styleCount} Styles
+                {copy.heading(
+                    catalogStats.iconCount.toLocaleString(numberLocales[locale]),
+                    catalogStats.styleCount
+                )}
             </h1>
             <div
                 className={`

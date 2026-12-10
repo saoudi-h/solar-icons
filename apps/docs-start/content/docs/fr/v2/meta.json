@@ -1,0 +1,17 @@
+{
+    "title": "V2",
+    "description": "Version actuelle avec variables CSS, duotone et un paquet par framework.",
+    "icon": "solar:info-square-bold-duotone",
+    "root": true,
+    "pages": [
+        "index",
+        "figma-library",
+        "figma-plugin",
+        "packages",
+        "ai-tools",
+        "migration-to-v2",
+        "icon-reference",
+        "advanced",
+        "community"
+    ]
+}

@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { languages } from '~/lib/i18n'
+import { languages, localizePath } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
-import { blogSource, source } from '~/lib/source'
+import { blogSourceFor, source } from '~/lib/source'
 import { siteUrl } from '~/utils/site'
 
 /**
@@ -14,13 +14,9 @@ export const Route = createFileRoute('/sitemap-xml')({
             GET: async () => {
                 const url = (path: string) => new URL(path, siteUrl).toString()
 
-                // One pass per locale, filtered on the folder each file really
-                // lives in: `getPages(locale)` also returns the English pages it
-                // falls back to, and those must not be advertised as translations.
                 const docsEntries = languages.flatMap(locale =>
                     source
                         .getPages(locale)
-                        .filter(page => page.path.split('/')[0] === locale)
                         .filter(page => page.slugs[0] !== 'v1')
                         .map(page => ({
                             url: url(page.url),
@@ -36,19 +32,33 @@ export const Route = createFileRoute('/sitemap-xml')({
                     changeFrequency: string
                     priority: number
                 }[] = [
-                    { url: url('/'), changeFrequency: 'monthly', priority: 1 },
-                    { url: url('/icons'), changeFrequency: 'monthly', priority: 0.8 },
-                    { url: url('/blog'), changeFrequency: 'weekly', priority: 0.8 },
+                    ...languages.flatMap(locale => [
+                        {
+                            url: url(localizePath('/', locale)),
+                            changeFrequency: 'monthly',
+                            priority: 1,
+                        },
+                        {
+                            url: url(localizePath('/icons', locale)),
+                            changeFrequency: 'monthly',
+                            priority: 0.8,
+                        },
+                        {
+                            url: url(localizePath('/blog', locale)),
+                            changeFrequency: 'weekly',
+                            priority: 0.8,
+                        },
+                        ...blogSourceFor(locale)
+                            .getPages()
+                            .filter(page => page.data.status !== 'draft')
+                            .map(page => ({
+                                url: url(page.url),
+                                lastModified: new Date(page.data.date),
+                                changeFrequency: 'weekly',
+                                priority: 0.6,
+                            })),
+                    ]),
                     ...docsEntries,
-                    ...blogSource.getPages().map(page => ({
-                        url: url(page.url),
-                        lastModified:
-                            page.data.date instanceof Date
-                                ? page.data.date
-                                : new Date(page.data.date as string),
-                        changeFrequency: 'weekly',
-                        priority: 0.6,
-                    })),
                 ]
 
                 const body = `<?xml version="1.0" encoding="UTF-8"?>

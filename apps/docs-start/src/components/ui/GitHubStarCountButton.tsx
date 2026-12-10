@@ -4,7 +4,9 @@ import { StarIcon } from '@solar-icons/react/dynamic/star'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { Icon } from '~/lib/icons'
+import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteStats } from '~/lib/site-stats-context'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
 export interface GitHubStarCountButtonProps {
@@ -22,7 +24,8 @@ export interface GitHubStarCountButtonProps {
  */
 export const GitHubStarCountButton: React.FC<GitHubStarCountButtonProps> = ({ className }) => {
     const { stars } = useSiteStats()
-    const label = `Solar Icons on GitHub, ${stars} stars`
+    const locale = useSiteLocale()
+    const label = useSiteCopy(locale).github.label(stars)
 
     return (
         <Tooltip>

@@ -3,8 +3,10 @@ import { CATEGORIES } from '@solar-icons/core/runtime'
 import { useAtom, useAtomValue } from 'jotai'
 import { useMemo } from 'react'
 
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { categoryLabel, useIconsCopy } from '../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -18,6 +20,8 @@ interface CategoryNavProps {
 }
 
 export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
+    const locale = useSiteLocale()
+    const copy = useIconsCopy(locale).categories
     const [viewMode, setViewMode] = useViewModeURL()
     const [activeCategory, setActiveCategory] = useAtom(activeCategoryAtom)
     const filteredIcons = useAtomValue(filteredIconsAtom)
@@ -42,7 +46,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
     const categories = CATEGORIES as string[]
 
     return (
-        <nav className={cn('flex flex-col gap-px text-sm', className)} aria-label="Categories">
+        <nav className={cn('flex flex-col gap-px text-sm', className)} aria-label={copy.label}>
             <ExtendedFilterToggle />
             <span aria-hidden="true" className="mx-2.5 my-1.5 h-px bg-foreground/10" />
             {categories.map(category => {
@@ -68,7 +72,9 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
                                   hover:bg-foreground/[0.06] hover:text-foreground
                                 `
                         )}>
-                        <span className="truncate capitalize">{category.replace(/-/g, ' ')}</span>
+                        <span className="truncate capitalize">
+                            {categoryLabel(category, locale)}
+                        </span>
                         <span
                             className={cn(
                                 'shrink-0 font-mono text-xs tabular-nums',

@@ -8,11 +8,17 @@ import { Button } from '~/components/ui/button'
 import { Heading } from '~/components/ui/heading'
 import { Link } from '~/components/ui/link'
 import { NoiseSvg } from '~/components/ui/noise-svg'
+import { localizePath } from '~/lib/i18n'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { useHomeCopy } from '../../copy'
 import { AiToolsCards } from './AiToolsCards'
 
 export const AiToolsSection = () => {
+    const locale = useSiteLocale()
+    const copy = useHomeCopy(locale).aiTools
+
     return (
         <SectionMotion
             id="ai-tools"
@@ -48,14 +54,13 @@ export const AiToolsSection = () => {
                     )}>
                     <div className="flex flex-col items-start gap-5 md:col-span-5">
                         <Heading size="h1" className="max-w-xl text-3xl font-light md:text-5xl">
-                            Give your agent <br className="hidden md:inline" />
+                            {copy.heading.lead} <br className="hidden md:inline" />
                             <span className="font-body text-muted-foreground">
-                                the right icons.
+                                {copy.heading.accent}
                             </span>
                         </Heading>
                         <p className="max-w-xl text-sm/relaxed text-muted-foreground md:text-base">
-                            Install the package for your framework, then use MCP, Skill, or CLI to
-                            find exact names and imports.
+                            {copy.intro}
                         </p>
                         <Button
                             asChild
@@ -63,8 +68,8 @@ export const AiToolsSection = () => {
                             variant="outline"
                             colors="secondary"
                             className="rounded-full">
-                            <Link href="/docs/v2/ai-tools">
-                                Explore AI tools
+                            <Link href={localizePath('/docs/v2/ai-tools', locale)}>
+                                {copy.action}
                                 <ArrowRightIcon />
                             </Link>
                         </Button>

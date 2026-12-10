@@ -2,8 +2,10 @@
 import { useState } from 'react'
 
 import { useMediaQuery } from '~/hooks/use-media-query'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { useIconsCopy } from '../../copy'
 import { CategoryNav } from './CategoryNav'
 import { ShowcaseProvider } from './context'
 import { FilterBar } from './FilterBar'
@@ -22,6 +24,7 @@ import { IconNameTooltipProvider } from './IconNameTooltip'
  * and the grid gives up the sheet's height instead.
  */
 export const IconShowcase: React.FC<{ className?: string }> = ({ className }) => {
+    const copy = useIconsCopy(useSiteLocale())
     // Match the grid during SSR so the category list cannot stretch the row.
     const [gridHeight, setGridHeight] = useState(INITIAL_GRID_HEIGHT)
     const [sheetHeight, setSheetHeight] = useState(0)
@@ -40,10 +43,10 @@ export const IconShowcase: React.FC<{ className?: string }> = ({ className }) =>
                         <>
                             <div
                                 className="
-                                  mt-3 mb-1 px-1 text-[11px] font-semibold tracking-widest
-                                  text-muted-foreground uppercase
-                                ">
-                                Categories
+                                      mt-3 mb-1 px-1 text-[11px] font-semibold tracking-widest
+                                      text-muted-foreground uppercase
+                                    ">
+                                {copy.categories.label}
                             </div>
                             <CategoryNav />
                         </>
@@ -53,7 +56,7 @@ export const IconShowcase: React.FC<{ className?: string }> = ({ className }) =>
                     className="flex min-h-0 gap-3"
                     style={{ height: gridHeight > 0 ? `${gridHeight}px` : undefined }}>
                     <aside
-                        aria-label="Categories navigation"
+                        aria-label={copy.categories.navigation}
                         className="hidden w-44 shrink-0 overflow-y-auto md:block">
                         <CategoryNav />
                     </aside>

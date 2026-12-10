@@ -19,8 +19,12 @@ import { Heading } from '~/components/ui/heading'
 import { Link } from '~/components/ui/link'
 import { projectLinks } from '~/lib/project-links'
 import { useSiteStats } from '~/lib/site-stats-context'
+import { useSiteLocale } from '~/lib/use-site-locale'
+
+import { useHomeCopy } from '../../copy'
 
 export const CommunitySection = () => {
+    const copy = useHomeCopy(useSiteLocale()).community
     const { stars, weeklyDownloads } = useSiteStats()
 
     // Stagger animation variants
@@ -65,9 +69,9 @@ export const CommunitySection = () => {
                         <motion.div variants={itemVariants} className="flex flex-col gap-4">
                             <Heading asChild size="h1" className="text-3xl font-light md:text-4xl">
                                 <h2>
-                                    Built for developers. <br className="hidden md:inline" />
+                                    {copy.heading.lead} <br className="hidden md:inline" />
                                     <span className="font-body text-muted-foreground">
-                                        Maintained with care.
+                                        {copy.heading.accent}
                                     </span>
                                 </h2>
                             </Heading>
@@ -76,9 +80,7 @@ export const CommunitySection = () => {
                                   max-w-[540px] text-sm/relaxed text-muted-foreground
                                   md:text-base
                                 `}>
-                                Clean packages, improved search, and developer-friendly tools to
-                                make Solar Icons easier to use in your projects. If you find it
-                                useful, a GitHub star helps the project grow.
+                                {copy.intro}
                             </p>
                         </motion.div>
 
@@ -86,16 +88,19 @@ export const CommunitySection = () => {
                         <div className="mt-2 grid max-w-2xl grid-cols-3 gap-2 sm:gap-4">
                             {/* Stat Card 1: Downloads */}
                             <motion.div variants={itemVariants} className="flex-1">
-                                <StatCard title="Weekly npm downloads" value={weeklyDownloads} />
+                                <StatCard title={copy.stats.downloads} value={weeklyDownloads} />
                             </motion.div>
                             {/* Stat Card 2: Total Icons */}
                             <motion.div variants={itemVariants} className="flex-1">
-                                <StatCard title="Total Icons" value={catalogStats.variationCount} />
+                                <StatCard
+                                    title={copy.stats.icons}
+                                    value={catalogStats.variationCount}
+                                />
                             </motion.div>
                             {/* Stat Card 3: Total Packages */}
                             <motion.div variants={itemVariants} className="flex-1">
                                 <StatCard
-                                    title="Total Packages"
+                                    title={copy.stats.packages}
                                     value={catalogStats.packageCount}
                                 />
                             </motion.div>
@@ -173,6 +178,7 @@ const communityIcons = [
 ]
 
 const CommunityIconGrid = ({ stars }: { stars: number }) => {
+    const copy = useHomeCopy(useSiteLocale()).community
     const reduceMotion = useReducedMotion()
 
     return (
@@ -210,9 +216,10 @@ const CommunityIconGrid = ({ stars }: { stars: number }) => {
                     </span>
                 </span>
                 <span className="flex flex-col gap-1">
-                    <span className="text-sm font-medium text-foreground">Missing an icon?</span>
+                    <span className="text-sm font-medium text-foreground">{copy.missingIcon}</span>
                     <span className="flex items-center justify-center gap-1 text-xs text-primary">
-                        Request it <ArrowRightUpIcon size={14} weight="Linear" aria-hidden="true" />
+                        {copy.requestIt}{' '}
+                        <ArrowRightUpIcon size={14} weight="Linear" aria-hidden="true" />
                     </span>
                 </span>
             </Link>

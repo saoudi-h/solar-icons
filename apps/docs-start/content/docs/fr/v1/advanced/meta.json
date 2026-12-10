@@ -1,0 +1,7 @@
+{
+    "title": "Utilisation avancée",
+    "description": "Apprenez à utiliser Solar Icons dans vos projets React.",
+    "icon": "solar:mouse-circle-bold-duotone",
+    "defaultOpen": false,
+    "pages": ["server-side-rendering", "global-configuration"]
+}

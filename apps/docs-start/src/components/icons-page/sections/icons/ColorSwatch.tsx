@@ -13,6 +13,10 @@ import { CONTROL_FOCUS, CONTROL_SURFACE } from './surface'
 interface ColorSwatchProps {
     /** Accessible name and tooltip, for example "Primary color". */
     label: string
+    /** Accessible name of the hex field, for example "Primary color hex value". */
+    hexLabel: string
+    /** Accessible name of the copy button, for example "Copy primary color". */
+    copyLabel: string
     color: string
     setColor: (color: string) => void
     disabled?: boolean
@@ -27,6 +31,8 @@ const HEX = /^#[0-9A-F]{3}(?:[0-9A-F]{3})?$/i
  */
 export const ColorSwatch: React.FC<ColorSwatchProps> = ({
     label,
+    hexLabel,
+    copyLabel,
     color,
     setColor,
     disabled,
@@ -89,7 +95,7 @@ export const ColorSwatch: React.FC<ColorSwatchProps> = ({
                     <Input
                         type="text"
                         value={inputColor}
-                        aria-label={`${label} hex value`}
+                        aria-label={hexLabel}
                         placeholder="#000000"
                         maxLength={7}
                         onChange={event => {
@@ -110,7 +116,7 @@ export const ColorSwatch: React.FC<ColorSwatchProps> = ({
                         value={color}
                         size="icon"
                         variant="ghost"
-                        aria-label={`Copy ${label.toLowerCase()}`}
+                        aria-label={copyLabel}
                         className="size-9 shrink-0 rounded-lg"
                     />
                 </div>

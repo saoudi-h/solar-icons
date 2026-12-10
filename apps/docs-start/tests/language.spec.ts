@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test'
+
+test('the header language menu keeps the current page and explorer query', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 })
+    await page.goto('/icons?search=heart')
+
+    const trigger = page.getByRole('button', { name: /Change language/ })
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+    await expect(page).toHaveURL(/\/fr\/icons\?search=heart$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    const localizedTrigger = page.getByRole('button', { name: /Changer de langue/ })
+    await expect(localizedTrigger.locator('svg.iconify--circle-flags')).toBeVisible()
+    await expect(localizedTrigger).toHaveText('')
+    await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeInViewport({ ratio: 1 })
+
+    await localizedTrigger.click()
+    const activeLanguage = page.getByRole('link', { name: 'Français', exact: true })
+    await expect(activeLanguage).toHaveAttribute('aria-current', 'page')
+    await expect(activeLanguage).toHaveText('Français')
+    await expect(activeLanguage).toHaveCSS('font-weight', '600')
+
+    const flagMasks = await page
+        .locator('svg.iconify--circle-flags mask')
+        .evaluateAll(masks => masks.map(mask => mask.id))
+    expect(flagMasks).toHaveLength(3)
+    expect(new Set(flagMasks).size).toBe(flagMasks.length)
+
+    // The documentation keeps its own layout: no site header above it, and the
+    // menu sits in the sidebar footer, next to GitHub and the theme switch.
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/fr/docs/v2/packages/react#import-patterns')
+    await expect(page.locator('[data-site-header]')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Changer de langue/ })).toHaveCount(1)
+    await page.getByRole('button', { name: /Changer de langue/ }).click()
+    await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveAttribute(
+        'href',
+        '/docs/v2/packages/react#import-patterns'
+    )
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('link', { name: 'English', exact: true })).toBeHidden()
+})
+
+test('the French site prerenders its pages and searches French documentation', async ({
+    page,
+    request,
+}) => {
+    for (const [path, title] of [
+        ['/fr', 'Solar Icons'],
+        ['/fr/blog', 'Blog'],
+        ['/fr/blog/build-consistent-icon-system-react', 'Construire un système'],
+        ['/fr/docs/v2/packages/react', 'React'],
+    ] as const) {
+        const response = await request.get(path)
+        expect(response.status(), path).toBe(200)
+        const html = await response.text()
+        expect(html).toContain('<html lang="fr"')
+        expect(html).toMatch(new RegExp(`<h1[^>]*>[^<]*${title}`))
+        expect(html).not.toContain('[EN]')
+        expect(html).not.toContain('traduction automatique')
+    }
+
+    const markdown = await request.get('/fr/docs/v2/packages/react.mdx')
+    expect(markdown.headers()['content-type']).toContain('text/markdown')
+    expect(await markdown.text()).toContain('/fr/docs/v2/packages/react')
+
+    await page.goto('/fr/docs/v2')
+    await expect(page.getByRole('link', { name: /Composants Blazor avec/ })).toHaveAttribute(
+        'href',
+        '/fr/docs/v2/packages/blazor'
+    )
+    const search = page.getByRole('combobox', { name: 'Rechercher' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page
+                .getByRole('button', { name: /Rechercher/ })
+                .first()
+                .click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('accessibilité')
+    const result = page.getByRole('option', { name: /Accessibilité/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/fr\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})

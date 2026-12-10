@@ -2,8 +2,12 @@ import { AnimatePresence, motion, useInView } from 'motion/react'
 import React from 'react'
 
 import { Icon } from '~/lib/icons'
+import { useSiteLocale } from '~/lib/use-site-locale'
+
+import { useHomeCopy } from '../../copy'
 
 export const DocsShowcase = () => {
+    const copy = useHomeCopy(useSiteLocale()).features.docsPreview
     const [isOpen, setIsOpen] = React.useState(false)
     const containerRef = React.useRef<HTMLDivElement>(null)
     const isInView = useInView(containerRef, { once: true, margin: '-50px' })
@@ -18,12 +22,12 @@ export const DocsShowcase = () => {
     }, [isInView])
 
     const options = [
-        { name: 'Open in GitHub', icon: 'mdi:github' },
-        { name: 'View as Markdown', icon: 'mdi:markdown' },
-        { name: 'Open in Scira AI', icon: 'material-symbols:psychology' },
-        { name: 'Open in ChatGPT', icon: 'simple-icons:openai' },
-        { name: 'Open in Claude', icon: 'simple-icons:anthropic' },
-        { name: 'Open in Cursor', icon: 'material-symbols:code' },
+        { name: copy.openInGithub, icon: 'mdi:github' },
+        { name: copy.viewAsMarkdown, icon: 'mdi:markdown' },
+        { name: copy.openInScira, icon: 'material-symbols:psychology' },
+        { name: copy.openInChatgpt, icon: 'simple-icons:openai' },
+        { name: copy.openInClaude, icon: 'simple-icons:anthropic' },
+        { name: copy.openInCursor, icon: 'material-symbols:code' },
     ] as const
 
     return (
@@ -60,7 +64,7 @@ export const DocsShowcase = () => {
                           dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300
                         ">
                         <Icon icon="mdi:content-copy" className="size-3.5 text-neutral-400" />
-                        Copy Markdown
+                        {copy.copyMarkdown}
                     </motion.button>
 
                     <div className="relative">
@@ -76,7 +80,7 @@ export const DocsShowcase = () => {
                               shadow-2xs select-none
                               dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300
                             ">
-                            Open
+                            {copy.open}
                             <Icon
                                 icon="material-symbols:keyboard-arrow-down"
                                 className="size-3.5 text-neutral-400"

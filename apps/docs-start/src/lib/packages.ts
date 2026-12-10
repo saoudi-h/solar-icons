@@ -11,6 +11,8 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/react',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/react',
         content: 'Recommended React package. CSS custom properties, SolarProvider, unit-per-style.',
+        contentFr:
+            'Package React recommandé, avec variables CSS, SolarProvider et imports par style.',
         iconify: 'devicon:react',
         status: 'released',
         kind: 'framework',
@@ -21,6 +23,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/react-native',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/react-native',
         content: 'React Native and Expo SVG components.',
+        contentFr: 'Composants SVG pour React Native et Expo.',
         iconify: 'devicon:react',
         status: 'released',
         kind: 'framework',
@@ -31,6 +34,8 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/vue',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/vue',
         content: 'Vue 3 package. Supports global configuration and dynamic weights.',
+        contentFr:
+            'Composants Vue 3 avec configuration globale et changement de style à l’exécution.',
         iconify: 'devicon:vuejs',
         status: 'released',
         kind: 'framework',
@@ -41,6 +46,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/nuxt',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/nuxt',
         content: 'Nuxt 3 module with auto-import and configuration support.',
+        contentFr: 'Module Nuxt 3 avec imports automatiques et options de configuration.',
         iconify: 'devicon:nuxtjs',
         status: 'released',
         kind: 'framework',
@@ -51,6 +57,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/svelte',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/svelte',
         content: 'Svelte 5 components using runes.',
+        contentFr: 'Composants Svelte 5 qui utilisent les runes.',
         iconify: 'devicon:svelte',
         status: 'released',
         kind: 'framework',
@@ -61,6 +68,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/solid-v2',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2',
         content: 'Solar Icons for Solid 2 (^2.0.0) with native signals and SSR.',
+        contentFr: 'Solar Icons pour Solid 2 (^2.0.0), avec signaux natifs et rendu côté serveur.',
         iconify: 'devicon:solidjs',
         status: 'new',
         kind: 'framework',
@@ -71,6 +79,8 @@ export const packages: PackageCatalogEntry[] = [
                 showcaseLabel: 'Solid 2',
                 status: 'new',
                 content: 'Solar Icons for Solid 2 (^2.0.0) with native signals and SSR.',
+                contentFr:
+                    'Solar Icons pour Solid 2 (^2.0.0), avec signaux natifs et rendu côté serveur.',
                 link: '/docs/v2/packages/solid',
                 npmLink: 'https://www.npmjs.com/package/@solar-icons/solid-v2',
                 githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2',
@@ -81,6 +91,8 @@ export const packages: PackageCatalogEntry[] = [
                 showcaseLabel: 'Solid 1',
                 status: 'released',
                 content: 'Solar Icons for Solid 1.6+ with signal-based SolarProvider.',
+                contentFr:
+                    'Solar Icons pour Solid 1.6+, avec un SolarProvider fondé sur les signaux.',
                 link: '/docs/v2/packages/solid',
                 npmLink: 'https://www.npmjs.com/package/@solar-icons/solid',
                 githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/solid',
@@ -93,6 +105,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/angular',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/angular',
         content: 'Angular 17+ standalone components using Signals.',
+        contentFr: 'Composants autonomes pour Angular 17+, avec prise en charge des signaux.',
         iconify: 'devicon:angular',
         status: 'released',
         kind: 'framework',
@@ -105,6 +118,8 @@ export const packages: PackageCatalogEntry[] = [
         registryTooltip: 'Packagist Package',
         registryIcon: 'mdi:package-variant',
         content: 'Blade components for all six styles, plus a dynamic component and a PHP enum.',
+        contentFr:
+            'Composants Blade pour les six styles, avec un composant dynamique et une énumération PHP.',
         iconify: 'devicon:laravel',
         status: 'released',
         kind: 'framework',
@@ -118,6 +133,8 @@ export const packages: PackageCatalogEntry[] = [
         registryIcon: 'mdi:package-variant',
         content:
             'View helper for all six styles, with duotone controls and configuration defaults.',
+        contentFr:
+            'Helper de vue pour les six styles, avec réglages bicolores et valeurs de configuration par défaut.',
         iconify: 'thesvg-color:ruby-on-rails',
         status: 'released',
         kind: 'framework',
@@ -130,6 +147,8 @@ export const packages: PackageCatalogEntry[] = [
         registryTooltip: 'NuGet Package',
         registryIcon: 'mdi:package-variant',
         content: 'Blazor components with static styles, runtime weights, and CSS theming.',
+        contentFr:
+            'Composants Blazor avec imports par style, changement de style à l’exécution et personnalisation en CSS.',
         iconify: 'devicon:blazor',
         status: 'released',
         kind: 'framework',
@@ -142,6 +161,7 @@ export const packages: PackageCatalogEntry[] = [
         registryTooltip: 'pub.dev Package',
         registryIcon: 'mdi:package-variant',
         content: 'Widgets for all six styles, plus theming and duotone controls.',
+        contentFr: 'Widgets pour les six styles, avec thèmes et réglages bicolores.',
         iconify: 'devicon:flutter',
         status: 'released',
         kind: 'framework',
@@ -153,6 +173,7 @@ export const packages: PackageCatalogEntry[] = [
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/static',
         content:
             'Framework-agnostic SVGs, sprites, and string templates. Drop icons anywhere, zero JS required.',
+        contentFr: 'SVG, sprites et gabarits de chaîne utilisables sans framework ni JavaScript.',
         iconify: 'vscode-icons:file-type-svg',
         status: 'new',
         kind: 'tool',
@@ -163,6 +184,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/js',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/js',
         content: 'Native DOM injection with zero VDOM overhead. Just SVG, no framework required.',
+        contentFr: 'Insérez des SVG directement dans le DOM, sans DOM virtuel ni framework.',
         iconify: 'devicon:javascript',
         status: 'new',
         kind: 'tool',
@@ -173,6 +195,8 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/codemod',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/codemod',
         content: 'Move a Solar Icons v1 project to v2 with a preview before any files change.',
+        contentFr:
+            'Prévisualisez les modifications avant de migrer un projet Solar Icons de la v1 vers la v2.',
         iconify: 'glyphs-poly:code',
         status: 'new',
         kind: 'tool',
@@ -183,6 +207,7 @@ export const packages: PackageCatalogEntry[] = [
         npmLink: 'https://www.npmjs.com/package/@solar-icons/cli',
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/cli',
         content: 'Find icons and get ready-to-use code from the terminal.',
+        contentFr: 'Cherchez des icônes et obtenez du code prêt à l’emploi depuis le terminal.',
         iconify: 'grommet-icons:cli',
         status: 'new',
         kind: 'tool',
@@ -194,6 +219,8 @@ export const packages: PackageCatalogEntry[] = [
         githubLink: 'https://github.com/saoudi-h/solar-icons/tree/main/packages/mcp',
         content:
             'Let your AI assistant search the icon catalog and find the right code for your project.',
+        contentFr:
+            'Permettez à votre assistant IA de chercher des icônes et de trouver le code adapté à votre projet.',
         iconify: 'bxl:mcp',
         status: 'new',
         kind: 'tool',

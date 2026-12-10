@@ -4,8 +4,10 @@ import { TagIcon } from '@solar-icons/react/linear/tag'
 import { Widget4Icon } from '@solar-icons/react/linear/widget-4'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { useIconsCopy } from '../../copy'
 import { useShowNamesURL, useViewModeURL } from './context'
 import { CONTROL_FOCUS, CONTROL_SURFACE } from './surface'
 
@@ -14,12 +16,13 @@ const SEGMENT_ON = 'bg-background text-foreground shadow-xs dark:bg-foreground/1
 const SEGMENT_OFF = 'text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground'
 
 const VIEW_MODES = [
-    { value: 'flat', label: 'Flat', tip: 'One continuous grid', Icon: Widget4Icon },
-    { value: 'grouped', label: 'Grouped', tip: 'Grouped by category', Icon: ListIcon },
+    { value: 'flat', Icon: Widget4Icon },
+    { value: 'grouped', Icon: ListIcon },
 ] as const
 
 /** How the grid is laid out: flat or by category, with or without names. */
 export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) => {
+    const copy = useIconsCopy(useSiteLocale()).view
     const [viewMode, setViewMode] = useViewModeURL()
     const [showNames, setShowNames] = useShowNamesURL()
 
@@ -30,8 +33,8 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) 
                 CONTROL_SURFACE,
                 className
             )}>
-            <div role="radiogroup" aria-label="View mode" className="flex items-center gap-0.5">
-                {VIEW_MODES.map(({ value, label, tip, Icon }) => {
+            <div role="radiogroup" aria-label={copy.group} className="flex items-center gap-0.5">
+                {VIEW_MODES.map(({ value, Icon }) => {
                     const isActive = viewMode === value
                     return (
                         <Tooltip key={value}>
@@ -40,7 +43,7 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) 
                                     type="button"
                                     role="radio"
                                     aria-checked={isActive}
-                                    aria-label={label}
+                                    aria-label={value === 'flat' ? copy.flat : copy.grouped}
                                     data-vaul-no-drag
                                     onClick={() => setViewMode(value)}
                                     className={cn(
@@ -52,7 +55,7 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) 
                                 </button>
                             </TooltipTrigger>
                             <TooltipContent>
-                                <p>{tip}</p>
+                                <p>{value === 'flat' ? copy.flatTip : copy.groupedTip}</p>
                             </TooltipContent>
                         </Tooltip>
                     )
@@ -64,7 +67,7 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) 
                     <button
                         type="button"
                         aria-pressed={showNames}
-                        aria-label="Show icon names"
+                        aria-label={showNames ? copy.hideNames : copy.showNames}
                         data-vaul-no-drag
                         onClick={() => setShowNames(!showNames)}
                         className={cn(
@@ -76,7 +79,7 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className }) 
                     </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>{showNames ? 'Hide icon names' : 'Show icon names'}</p>
+                    <p>{showNames ? copy.hideNames : copy.showNames}</p>
                 </TooltipContent>
             </Tooltip>
         </div>

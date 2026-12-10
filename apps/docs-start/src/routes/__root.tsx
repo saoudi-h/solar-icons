@@ -7,7 +7,10 @@ import type { ReactNode } from 'react'
 import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
-import { localeFromPath } from '~/lib/i18n'
+import { fumadocsTranslations } from '~/lib/fumadocs-fr'
+import { localeFromPath, localizePath } from '~/lib/i18n'
+import { useSiteCopy } from '~/lib/site-copy'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
 import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
 
@@ -57,7 +60,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                 url: site.url,
                 name: site.name,
                 description: site.description,
-                inLanguage: 'en-US',
+                inLanguage: lang,
             },
             {
                 '@type': 'SoftwareApplication',
@@ -98,12 +101,22 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <JotaiProvider>
                     <RootProvider
                         components={{ Link: FrameworkLink }}
+                        i18n={{
+                            locale: lang,
+                            translations: fumadocsTranslations[lang],
+                        }}
                         search={{
                             options: {
-                                // The index is prerendered to `/api/search` and read
-                                // by the browser, so no server is involved.
+                                // The index is prerendered and read by the browser, so no
+                                // server is involved. In production it is split per
+                                // locale, so a reader downloads only the language they
+                                // read; the dev server keeps the aggregated export.
                                 type: 'static',
-                                api: '/api/search',
+                                // The dev server serves the route at its own
+                                // path; the build prerenders it to the split files.
+                                api: import.meta.env.DEV
+                                    ? '/api-search'
+                                    : `/search-index/${lang}.json`,
                             },
                         }}>
                         <TooltipProvider>
@@ -146,14 +159,16 @@ function RootDocument({ children }: { children: ReactNode }) {
     )
 }
 
-function NotFound() {
+export function NotFound() {
+    const locale = useSiteLocale()
+    const copy = useSiteCopy(locale).notFound
     return (
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6">
             <h1 className="text-3xl font-semibold">404</h1>
             <p className="text-muted-foreground">
-                This page does not exist.{' '}
-                <Link to="/" className="underline underline-offset-4">
-                    Back to the home page
+                {copy.body}{' '}
+                <Link to={localizePath('/', locale)} className="underline underline-offset-4">
+                    {copy.back}
                 </Link>
                 .
             </p>

@@ -22,13 +22,18 @@ import {
 import { GitHubStarCountButton } from '~/components/ui/GitHubStarCountButton'
 import { Link } from '~/components/ui/link'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
+import { localizePath } from '~/lib/i18n'
+import { linkLabel } from '~/lib/link-label'
+import { useSiteCopy } from '~/lib/site-copy'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
 import { SITE_HEADER_HEIGHT, SITE_HEADER_OFFSET, SITE_HEADER_RESERVED_HEIGHT } from './constants'
+import { LanguageMenu } from './language-menu'
 
 const NAV_LINKS = [
     { href: '/docs/v2', label: 'Documentation' },
-    { href: '/icons', label: 'Explore Icons' },
+    { href: '/icons', label: 'Explore Icons', fr: 'Icônes' },
     { href: '/docs/v2/figma-library', label: 'Figma' },
     { href: '/blog', label: 'Blog' },
 ] as const
@@ -82,11 +87,12 @@ function SiteNavLink({
     mobile?: boolean
     pathname: string
 }) {
-    const active = isNavLinkActive(pathname, href)
+    const locale = useSiteLocale()
+    const active = isNavLinkActive(localizePath(pathname, 'en'), href)
 
     return (
         <Link
-            href={href}
+            href={localizePath(href, locale)}
             aria-current={active ? 'page' : undefined}
             className={cn(
                 mobile
@@ -121,6 +127,7 @@ function SiteNavLink({
 }
 
 function SiteThemeToggle() {
+    const label = useSiteCopy(useSiteLocale()).header.toggleTheme
     const { resolvedTheme, setTheme } = useTheme()
 
     // The icon follows the `dark` class of the document, which the theme
@@ -133,7 +140,7 @@ function SiteThemeToggle() {
                 <button
                     type="button"
                     data-theme-toggle
-                    aria-label="Toggle theme"
+                    aria-label={label}
                     onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
                     className="
                       inline-flex size-11 shrink-0 items-center justify-center rounded-full
@@ -145,7 +152,7 @@ function SiteThemeToggle() {
                     <MoonIcon aria-hidden weight="Linear" className="block size-5 dark:hidden" />
                 </button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">Toggle theme</TooltipContent>
+            <TooltipContent side="bottom">{label}</TooltipContent>
         </Tooltip>
     )
 }
@@ -154,6 +161,7 @@ function SiteThemeToggle() {
  * Search button of the header. It opens the Fumadocs search dialog.
  */
 function SiteSearchTrigger({ className }: { className?: string }) {
+    const label = useSiteCopy(useSiteLocale()).header.search
     const { setOpenSearch } = useSearchContext()
 
     return (
@@ -162,7 +170,7 @@ function SiteSearchTrigger({ className }: { className?: string }) {
                 <button
                     type="button"
                     data-search
-                    aria-label="Open search"
+                    aria-label={label === 'Search' ? 'Open search' : label}
                     onClick={() => setOpenSearch(true)}
                     className={cn(
                         `
@@ -176,18 +184,19 @@ function SiteSearchTrigger({ className }: { className?: string }) {
                     <MagnifierIcon aria-hidden className="size-4.5" />
                 </button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">Search</TooltipContent>
+            <TooltipContent side="bottom">{label}</TooltipContent>
         </Tooltip>
     )
 }
 
 function MobileNavigationTrigger({ open, reduceMotion }: { open: boolean; reduceMotion: boolean }) {
+    const copy = useSiteCopy(useSiteLocale())
     return (
         <DialogTrigger asChild>
             <Button
                 variant="ghost"
                 size="icon"
-                aria-label={open ? 'Close navigation' : 'Open navigation'}
+                aria-label={open ? copy.header.closeNavigation : copy.header.openNavigation}
                 aria-expanded={open}
                 aria-controls="mobile-navigation-panel"
                 className="
@@ -209,6 +218,8 @@ function MobileNavigationPanel({
     open: boolean
     onOpenChange: (open: boolean) => void
 }) {
+    const locale = useSiteLocale()
+    const copy = useSiteCopy(locale)
     const lenis = useLenis()
     const shouldReduceMotion = useReducedMotion() ?? false
 
@@ -348,9 +359,9 @@ function MobileNavigationPanel({
                 <div
                     className="relative flex min-h-full flex-col"
                     style={{ paddingTop: `calc(${SITE_HEADER_HEIGHT}px + 1rem)` }}>
-                    <DialogTitle className="sr-only">Navigation menu</DialogTitle>
+                    <DialogTitle className="sr-only">{copy.header.navigationMenu}</DialogTitle>
                     <motion.nav
-                        aria-label="Primary navigation"
+                        aria-label={copy.header.primaryNavigation}
                         variants={navigationVariants}
                         initial="closed"
                         animate={open ? 'open' : 'closed'}
@@ -358,7 +369,12 @@ function MobileNavigationPanel({
                         {NAV_LINKS.map(link => (
                             <motion.div key={link.href} variants={navigationItemVariants}>
                                 <DialogClose asChild>
-                                    <SiteNavLink {...link} mobile pathname={pathname} />
+                                    <SiteNavLink
+                                        {...link}
+                                        label={linkLabel(link, locale)}
+                                        mobile
+                                        pathname={pathname}
+                                    />
                                 </DialogClose>
                             </motion.div>
                         ))}
@@ -381,6 +397,8 @@ function MobileNavigationPanel({
 }
 
 export function SiteHeader({ className, ...props }: React.ComponentProps<'header'>) {
+    const locale = useSiteLocale()
+    const copy = useSiteCopy(locale)
     const pathname = useRouterState({ select: state => state.location.pathname })
     const shouldReduceMotion = useReducedMotion() ?? false
     const [isScrolled, setIsScrolled] = useState(false)
@@ -429,7 +447,7 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                           },
                                       }
                             }
-                            className="relative mx-4 flex flex-col overflow-hidden"
+                            className="relative mx-4 flex flex-col overflow-hidden max-[359px]:mx-2"
                             style={{ height: SITE_HEADER_HEIGHT, borderRadius: 999 }}>
                             <div
                                 data-site-header-backdrop
@@ -449,40 +467,47 @@ export function SiteHeader({ className, ...props }: React.ComponentProps<'header
                                     opacity: isScrolled || isMobileMenuOpen ? 1 : 0,
                                 }}></motion.div>
                             <div
-                                className="relative z-10 flex shrink-0 items-center px-3 md:px-5"
+                                className="relative z-10 flex shrink-0 items-center px-3 max-[359px]:px-2 md:px-5"
                                 style={{ height: SITE_HEADER_HEIGHT }}>
                                 <Link
-                                    href="/"
-                                    aria-label="Solar Icons home"
+                                    href={localizePath('/', locale)}
+                                    aria-label={copy.header.home}
                                     className="
                                       shrink-0 rounded-xl
+                                      max-[379px]:[&>div]:gap-2 max-[379px]:[&>div]:px-1
+                                      max-[359px]:[&>div]:gap-1
+                                      max-[359px]:[&_svg]:size-7 max-[359px]:[&_span]:text-base
                                       focus-visible:ring-2 focus-visible:ring-ring
                                       focus-visible:outline-none
                                     ">
                                     <Logo />
                                 </Link>
                                 <nav
-                                    aria-label="Primary navigation"
+                                    aria-label={copy.header.primaryNavigation}
                                     className="ml-2 hidden items-center gap-1 lg:flex">
                                     {NAV_LINKS.map(link => (
                                         <SiteNavLink
                                             key={link.href}
                                             {...link}
+                                            label={linkLabel(link, locale)}
                                             pathname={pathname}
                                         />
                                     ))}
                                 </nav>
-                                <div className="ml-auto hidden items-center gap-0.5 lg:flex">
-                                    <SiteSearchTrigger />
-                                    <SiteThemeToggle />
-                                    <GitHubStarCountButton className="-mr-3" />
-                                </div>
-                                <div className="ml-auto flex items-center gap-0.5 lg:hidden">
-                                    <SiteSearchTrigger />
-                                    <MobileNavigationTrigger
-                                        open={isMobileMenuOpen}
-                                        reduceMotion={shouldReduceMotion}
-                                    />
+                                <div className="ml-auto flex items-center gap-0.5">
+                                    <LanguageMenu />
+                                    <div className="hidden items-center gap-0.5 lg:flex">
+                                        <SiteSearchTrigger />
+                                        <SiteThemeToggle />
+                                        <GitHubStarCountButton className="-mr-3" />
+                                    </div>
+                                    <div className="flex items-center gap-0.5 lg:hidden">
+                                        <SiteSearchTrigger />
+                                        <MobileNavigationTrigger
+                                            open={isMobileMenuOpen}
+                                            reduceMotion={shouldReduceMotion}
+                                        />
+                                    </div>
                                 </div>
                             </div>
                             <div className="lg:hidden">

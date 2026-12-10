@@ -1,4 +1,13 @@
 /**
+ * Pages a script writes at every build, for both locales at once.
+ *
+ * Their French version is never behind: it is produced from the same source as
+ * the English one, on the spot. Asking them for `translatedFrom` would report a
+ * staleness that cannot happen.
+ */
+const GENERATED_PAGES = new Set(['v2/community/changelog.mdx'])
+
+/**
  * Translation freshness for the documentation.
  *
  * A translated page carries `translatedFrom` (the English commit it was made
@@ -105,6 +114,8 @@ async function main(): Promise<void> {
                 missing.push(relative)
                 continue
             }
+
+            if (GENERATED_PAGES.has(relative)) continue
 
             const fields = await readFrontmatter(relative, locale)
             const from = fields.translatedFrom ?? ''

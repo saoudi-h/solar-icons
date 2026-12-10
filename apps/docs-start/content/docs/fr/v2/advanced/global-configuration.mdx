@@ -1,0 +1,155 @@
+---
+title: Configuration globale
+description: Configurer les styles d'icônes par défaut avec SolarProvider et useSolar.
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` définit des propriétés CSS personnalisées qui se propagent à chaque icône qu'il contient. Les icônes héritent des valeurs par défaut sans nouveau rendu.
+
+## Cascade du provider [#provider-cascade]
+
+Placez `SolarProvider` près de la racine. Imbriquez des providers pour remplacer les valeurs d'un sous-arbre.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Variables CSS [#css-variables]
+
+| Prop du provider   | Variable CSS                | Rôle                                            |
+| ------------------ | --------------------------- | ----------------------------------------------- |
+| `color`            | `--solar-color`             | Couleur de remplissage et de trait              |
+| `size`             | `--solar-size`              | Largeur et hauteur                              |
+| `strokeWidth`      | `--solar-stroke-width`      | Largeur de trait pour Linear/Broken/LineDuotone |
+| `secondaryColor`   | `--solar-secondary-color`   | Couleur d'accent du duotone                     |
+| `secondaryOpacity` | `--solar-secondary-opacity` | Opacité de l'accent duotone                     |
+
+Remplacer une variable sur une icône individuelle prend le dessus sur le provider.
+
+## Thèmes de couleurs dynamiques [#dynamic-color-themes]
+
+Construisez un sélecteur de thème avec `useSolar`.
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## Motifs par framework [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+Les props du provider sont `$bindable()` :
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+Utilise le contexte React plutôt que des variables CSS.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## Icônes isolées [#isolated-icons]
+
+Posez `isolated` pour déconnecter l'icône du `SolarProvider`. L'icône lit alors `currentColor` sur son parent CSS et utilise des valeurs figées pour la taille et le trait.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+Voir la [page du style global](/docs/v2/advanced/global-styling#isolated-mode) pour la liste complète des valeurs que pose `isolated`.

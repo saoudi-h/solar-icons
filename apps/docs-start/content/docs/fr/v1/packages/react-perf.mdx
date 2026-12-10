@@ -1,0 +1,66 @@
+---
+title: 'React Performance'
+description: Solar Icons pour React, optimisé pour une taille de bundle minimale.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Utilisez `@solar-icons/react-perf` pour les builds de production où la taille du bundle est critique. Chaque composant n'embarque qu'un seul style d'icône.
+
+```package-install
+@solar-icons/react-perf
+```
+
+## Fonctionnalités [#features]
+
+- **Pensé pour la performance** : chaque variante de style est un composant distinct (par exemple, `HomeBold`).
+- **Bundle minimal** : le tree-shaking retire du build tous les styles inutilisés.
+- **Prêt pour TypeScript** : définitions de types complètes incluses.
+
+## Utilisation [#usage]
+
+Importez les composants avec leur nom combinant celui de l'icône et celui du style :
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+
+function App() {
+    return (
+        <div>
+            <HomeBold color="green" size={24} />
+            <SettingsLinear color="orange" size={24} />
+        </div>
+    )
+}
+```
+
+### Importer par chemin de style [#import-by-style-path]
+
+Pour des noms de composants plus sobres, importez depuis le point d'entrée propre au style :
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+function App() {
+    return (
+        <div>
+            <Home size={24} />
+            <Settings size={24} />
+        </div>
+    )
+}
+```
+
+## Props [#props]
+
+Les composants d'icône acceptent les attributs SVG HTML habituels, en plus des props suivantes :
+
+| Prop       | Type               | Défaut         | Description                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Définit la couleur de l'icône.              |
+| `size`     | `string \| number` | `1em`          | Définit la largeur et la hauteur.           |
+| `mirrored` | `boolean`          | `false`        | Retourne l'icône horizontalement si `true`. |
+| `alt`      | `string`           | `undefined`    | Titre d'accessibilité.                      |

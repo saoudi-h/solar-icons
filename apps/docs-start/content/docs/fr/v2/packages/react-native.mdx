@@ -1,0 +1,130 @@
+---
+title: React Native
+description: SolarProvider à base de contexte React, duotone et largeur de trait pour React Native 0.72+. Nécessite react-native-svg.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` est une dépendance pair. Installez-la à la main si votre projet ne l'utilise pas déjà.
+
+Rend un `<Svg>` de `react-native-svg`. Pas de variables CSS : les valeurs sont résolues en JavaScript.
+
+## Schémas d'import [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## Utilisation de base [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` est toujours un nombre (en pixels).
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## Largeur de trait [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+Utilise le contexte React.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | Valeur de repli  | Description                 |
+| ------------------ | ---------------- | --------------------------- |
+| `color`            | `'currentColor'` | Couleur de l'icône          |
+| `size`             | `24`             | Taille en pixels (nombre)   |
+| `strokeWidth`      | `1.5`            | Largeur de trait            |
+| `secondaryColor`   | `'currentColor'` | Couleur d'accent du duotone |
+| `secondaryOpacity` | `0.5`            | Opacité de l'accent duotone |
+
+Le provider ne fixe aucune valeur par défaut. Les icônes retombent sur ces valeurs lorsqu'aucun provider ni aucune prop n'est précisé.
+
+## useSolar
+
+Doit être appelé à l'intérieur d'un `<SolarProvider>`.
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## Props des icônes [#icon-props]
+
+| Prop               | Type               | Valeur de repli | Description                                                                          |
+| ------------------ | ------------------ | --------------- | ------------------------------------------------------------------------------------ |
+| `color`            | `string`           | `currentColor`  | Couleur de l'icône                                                                   |
+| `size`             | `number`           | `24`            | Taille en pixels (nombre uniquement)                                                 |
+| `strokeWidth`      | `number \| string` | `1.5`           | Largeur de trait                                                                     |
+| `secondaryColor`   | `string`           | `currentColor`  | Couleur d'accent du duotone                                                          |
+| `secondaryOpacity` | `number`           | `0.5`           | Opacité de l'accent duotone                                                          |
+| `isolated`         | `boolean`          | `false`         | Ignore le provider                                                                   |
+| `alt`              | `string`           | —               | Libellé d'accessibilité. Correspond à `accessible` + `accessibilityLabel` sur le SVG |
+
+Omettre une prop fait retomber sur la valeur du `SolarProvider`, puis sur la valeur de repli ci-dessus.
+
+## Différences avec React web [#differences-from-web-react]
+
+- Pas de variables CSS. Résolution : `prop → context → default`.
+- `size` est un `number` uniquement (pixels).
+- Rend un `<Svg>` de `react-native-svg`.
+
+## Classes CSS [#css-classes]
+
+React Native n'utilise pas de classes CSS. Le style passe par les props (`color`, `size`, `strokeWidth`) et le contexte du `SolarProvider`.
+
+## ESM uniquement [#esm-only]
+
+`@solar-icons/react-native` est ESM uniquement.

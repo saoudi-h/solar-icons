@@ -1,0 +1,157 @@
+---
+title: 'Solar Icons : de Figma au web et au mobile'
+description: Parcourez une famille d'icônes maintenue, des fichiers de design aux frameworks web, aux vues rendues côté serveur et aux applications mobiles.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Choisir une bibliothèque d'icônes va au-delà de trouver quelques symboles pour une
+barre d'outils. Les designers ont besoin d'une source modifiable. Les développeurs
+ont besoin d'un paquet qui s'intègre à leur application. Les deux doivent trouver
+les mêmes sujets et s'accorder sur leur apparence.
+
+Solar Icons rassemble les dessins Solar de 480 Design dans une bibliothèque
+maintenue : six styles visuels, un explorateur d'icônes, un fichier Figma et des
+paquets pour le web, les vues rendues côté serveur et le mobile. Ce guide parcourt
+ces points d'entrée pour vous permettre d'évaluer la bibliothèque sur un écran
+que vous devez réellement construire.
+
+## Comparer la famille visuelle [#compare-the-visual-family]
+
+Solar propose Linear, Outline, Broken, Bold, LineDuotone et BoldDuotone. Le
+spécimen ci-dessous montre le même sujet dans chaque style, ce qui rend visibles
+d'un coup les écarts de géométrie et de poids visuel.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="L'icône planète de Solar en Linear, Outline, Broken, Bold, LineDuotone et BoldDuotone."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear travaille en traits ouverts. Bold remplit davantage la forme. Les
+traitements duotone ajoutent un second niveau d'opacité. Ces choix permettent à
+une équipe d'employer la même famille d'icônes dans des interfaces aux besoins
+visuels différents.
+
+Jugez un traitement sur un petit inventaire tiré de votre propre produit. Un écran
+de réglages peut demander `user-circle`, `bell`, `shield-check`, `wallet` et
+`monitor`. Regardez ces sujets ensemble, puis vérifiez-les à côté de leurs
+libellés, aux tailles que vous comptez livrer. Pour Appearance, un écran suggère
+des préférences d'affichage ; une lune suggérerait un contrôle plus étroit, limité
+au mode sombre.
+
+Vous n'avez pas besoin d'employer les six styles dans une même interface. Partez
+d'un style par défaut et n'introduisez un autre traitement que s'il remplit un
+rôle clair. Un spécimen aide à comparer les dessins ; c'est sur l'écran que vous
+construisez que vous jugez si l'ensemble tient.
+
+## Utiliser le fichier Figma maintenu [#use-the-maintained-figma-file]
+
+La [bibliothèque Figma Solar](/docs/v2/figma-library) place les
+styles côte à côte et fournit des composants principaux que vous utilisez
+ensuite par instances dans votre copie. Les variables locales contrôlent la
+couleur de l'icône, l'épaisseur de trait active et l'opacité du duotone.
+
+Linear, Broken et LineDuotone gardent des traits modifiables. Outline, Bold et
+BoldDuotone reposent sur une géométrie pleine : augmenter l'épaisseur de trait ne
+s'applique donc pas de la même façon à ces formes. Choisir Bold, c'est choisir un
+autre dessin, pas épaissir la version Linear.
+
+Conservez le nom et le style de l'icône dans la passation. Par exemple,
+`shield-check` en BoldDuotone identifie à la fois le sujet et le traitement.
+Le développeur retrouve ensuite cette combinaison dans la documentation du paquet.
+
+Une copie Community est un instantané : elle ne reçoit pas de mises à jour
+automatiquement. Revenez au fichier publié lorsque vous avez besoin de la
+bibliothèque à jour.
+
+## Choisir l'intégration adaptée à votre application [#pick-the-integration-for-your-application]
+
+Solar fournit des paquets par framework plutôt que d'imposer une couche React à
+tous les projets. Le bon point de départ dépend de l'endroit où l'interface est
+rendue.
+
+Pour une application React, chaque style a son propre chemin d'import :
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+Le [guide React](/docs/v2/packages/react) traite des valeurs
+partagées, de la couleur, du contrôle du trait et des libellés accessibles. Des
+guides dédiés existent aussi pour Vue, Nuxt, Svelte, Solid, Angular et React
+Native.
+
+Pour une vue Laravel, installez `solar-icons/blade` avec Composer. Les composants
+Blade Icons rendent un SVG en ligne :
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Pour une vue Rails, la gem `solar_icons` fournit un helper :
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+Ces intégrations rendues côté serveur insèrent le dessin dans la page : vous
+n'avez pas à ajouter de moteur d'icônes JavaScript pour ces vues. Suivez le guide
+[Blade](/docs/v2/packages/blade) ou
+[Rails](/docs/v2/packages/rails) pour l'installation,
+le dimensionnement et la configuration.
+
+Les applications Flutter peuvent utiliser [`flutter_solar_icons`](/docs/v2/packages/flutter).
+Les applications Blazor peuvent utiliser [`SolarIcons.Blazor`](/docs/v2/packages/blazor).
+Sans framework, le [paquet static](/docs/v2/packages/static)
+fournit des fichiers SVG et un sprite.
+
+Le dessin appartient à la même famille dans toutes ces intégrations. Les API
+suivent en revanche leur écosystème : une prop React, une option de helper Rails
+et un argument de widget Flutter ne sont pas interchangeables. Consultez le guide
+de la cible plutôt que de traduire un exemple au hasard.
+
+## Vérifier l'adéquation avant d'adopter [#check-the-fit-before-adopting-it]
+
+Partez d'un petit inventaire tiré de votre propre produit. Incluez la navigation,
+quelques actions et les sujets propres à votre domaine, ceux qu'un symbole
+générique ne peut pas remplacer. Comparez-les ensemble, aux tailles que vous
+prévoyez de livrer. Gardez des libellés visibles là où le sens d'un symbole peut
+rester ambigu.
+
+Vérifiez ensuite l'intégration que vous allez utiliser. Confirmez le nom de
+l'icône, le style et les personnalisations exigées par la maquette. Un trait
+réglable concerne les styles à base de trait ; le duotone apporte ses propres
+choix de couleur et d'opacité. Tester ce petit ensemble vous donne une base plus
+concrète qu'un simple comptage d'icônes.
+
+Solar crédite [480 Design](https://www.figma.com/community/file/1166831539721848736)
+pour les dessins d'origine. Ces icônes et leurs corrections restent sous CC BY
+4.0 ; les ajouts inédits et le code des paquets sont sous MIT. Lisez le
+[guide des licences](/docs/v2/community/license) avant de décider
+comment utiliser et créditer les fichiers dans votre projet.
+
+[Explorer Solar Icons et trouver les sujets de votre interface.](/icons)

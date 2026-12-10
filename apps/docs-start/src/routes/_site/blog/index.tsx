@@ -1,17 +1,23 @@
 import { ArrowRightIcon } from '@solar-icons/react/dynamic/arrow-right'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useSearch } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 
 import { PostCover } from '~/components/blog/post-cover'
-import { TagPill } from '~/components/blog/tag-pill'
-import { blogSource } from '~/lib/source'
+import { TagPill, blogTagLabel } from '~/components/blog/tag-pill'
+import { localeAlternates, localizePath, type Locale } from '~/lib/i18n'
+import { numberLocales } from '~/lib/i18n'
+import { blogIndexRoute } from '~/lib/locale-route'
+import { siteSeo } from '~/lib/seo-copy'
+import { useSiteCopy } from '~/lib/site-copy'
+import { blogSourceFor } from '~/lib/source'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { seo } from '~/utils/seo'
 
 type BlogSearch = {
     tag?: string
 }
 
-type BlogPost = ReturnType<typeof blogSource.getPages>[number]
+type BlogPost = ReturnType<ReturnType<typeof blogSourceFor>['getPages']>[number]
 
 function isDraft(page: BlogPost) {
     return (page.data.status as string | undefined) === 'draft'
@@ -21,32 +27,44 @@ function isVisible(page: BlogPost) {
     return !isDraft(page) || !import.meta.env.PROD
 }
 
+export function validateBlogSearch(search: Record<string, unknown>): BlogSearch {
+    return { tag: typeof search.tag === 'string' ? search.tag : undefined }
+}
+
+export function blogIndexHead(locale: Locale) {
+    return seo({
+        title: siteSeo[locale].blog.title,
+        description: siteSeo[locale].blog.description,
+        path: localizePath('/blog', locale),
+        image: '/og/blog/image.png',
+        alternates: localeAlternates('/blog'),
+    })
+}
+
 export const Route = createFileRoute('/_site/blog/')({
-    validateSearch: (search: Record<string, unknown>): BlogSearch => ({
-        tag: typeof search.tag === 'string' ? search.tag : undefined,
-    }),
-    head: () =>
-        seo({
-            title: 'Blog',
-            description:
-                'Engineering notes, guides, and releases for Solar Icons across web, mobile, server frameworks, Figma, and AI coding tools.',
-            path: '/blog',
-            image: '/og/blog/image.png',
-        }),
+    validateSearch: validateBlogSearch,
+    head: () => blogIndexHead('en'),
     component: BlogIndex,
 })
 
-function formatDate(value: Date | string) {
+function formatDate(value: Date | string, locale: Locale) {
     const date = value instanceof Date ? value : new Date(value)
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(numberLocales[locale], {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
     })
 }
 
-function BlogIndex() {
-    const query = Route.useSearch()
+export function BlogIndex() {
+    const locale = useSiteLocale()
+    const copy = useSiteCopy(locale)
+    const blogSource = blogSourceFor(locale)
+    const blogRoute = blogIndexRoute(locale)
+    const tag = useSearch({
+        strict: false,
+        select: search => (typeof search.tag === 'string' ? search.tag : undefined),
+    })
     const [hydrated, setHydrated] = useState(false)
 
     useEffect(() => setHydrated(true), [])
@@ -64,7 +82,7 @@ function BlogIndex() {
                         : new Date(b.data.date as string).getTime()
                 return second - first
             }),
-        []
+        [blogSource]
     )
 
     const tags = useMemo(
@@ -77,7 +95,7 @@ function BlogIndex() {
 
     // The tag filter applies after hydration so the prerendered HTML never
     // depends on the query string.
-    const activeTag = hydrated ? query.tag?.toLowerCase() : undefined
+    const activeTag = hydrated ? tag?.toLowerCase() : undefined
     const filteredPosts = activeTag
         ? posts.filter(post =>
               (post.data.tags as string[] | undefined)?.some(
@@ -96,15 +114,16 @@ function BlogIndex() {
             <header>
                 <h1 className="font-heading text-4xl font-light md:text-5xl">Blog</h1>
                 <p className="mt-4 max-w-2xl text-base/relaxed text-muted-foreground">
-                    Articles about Solar Icons, interface design, and development.
+                    {copy.blog.description}
                 </p>
                 <div className="mt-5 flex items-center gap-4 text-sm">
-                    <a href="/blog/rss.xml" className="font-medium hover:text-primary">
+                    <a
+                        href={localizePath('/blog/rss.xml', locale)}
+                        className="font-medium hover:text-primary">
                         RSS
                     </a>
                     <Link
-                        to="/docs/$"
-                        params={{ _splat: 'v2' }}
+                        to={localizePath('/docs/v2', locale)}
                         className="font-medium hover:text-primary">
                         Documentation
                     </Link>
@@ -113,22 +132,22 @@ function BlogIndex() {
 
             {tags.length > 0 && (
                 <nav
-                    aria-label="Filter articles"
+                    aria-label={copy.blog.filterArticles}
                     className="mt-8 flex flex-wrap items-center gap-2 border-y border-border py-3">
                     <Link
-                        to="/blog"
+                        {...blogRoute}
                         search={{}}
                         className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                             !activeTag
                                 ? 'bg-foreground text-background'
                                 : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                         }`}>
-                        All
+                        {copy.blog.all}
                     </Link>
                     {tags.map(postTag => (
                         <Link
                             key={postTag}
-                            to="/blog"
+                            {...blogRoute}
                             search={{ tag: postTag }}
                             className={`
                               rounded-full px-3 py-1.5 text-sm font-medium transition-colors
@@ -140,7 +159,7 @@ function BlogIndex() {
                                         hover:bg-accent hover:text-foreground
                                       `
                               }`}>
-                            {postTag}
+                            {blogTagLabel(postTag, copy.blog.tags)}
                         </Link>
                     ))}
                 </nav>
@@ -148,12 +167,12 @@ function BlogIndex() {
 
             {filteredPosts.length === 0 && (
                 <div className="py-12 text-center">
-                    <p className="text-sm text-muted-foreground">No articles found.</p>
+                    <p className="text-sm text-muted-foreground">{copy.blog.noArticles}</p>
                     <Link
-                        to="/blog"
+                        {...blogRoute}
                         search={{}}
                         className="mt-3 inline-block text-sm font-medium text-primary">
-                        View all articles
+                        {copy.blog.viewAll}
                     </Link>
                 </div>
             )}
@@ -171,11 +190,11 @@ function BlogIndex() {
                                             dateTime={new Date(
                                                 featuredPost.data.date as Date
                                             ).toISOString()}>
-                                            {formatDate(featuredPost.data.date as Date)}
+                                            {formatDate(featuredPost.data.date as Date, locale)}
                                         </time>
                                         {isDraft(featuredPost) && (
                                             <span className="rounded-full bg-warning/15 px-2.5 py-1 font-medium text-warning">
-                                                Draft
+                                                {copy.blog.draftBadge}
                                             </span>
                                         )}
                                     </div>
@@ -196,7 +215,7 @@ function BlogIndex() {
                                     </div>
 
                                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                                        Read article
+                                        {copy.blog.readArticle}
                                         <ArrowRightIcon
                                             size={16}
                                             weight="Linear"
@@ -217,7 +236,7 @@ function BlogIndex() {
 
                     {restPosts.length > 0 && (
                         <section className="mt-14 border-t border-border pt-10">
-                            <h2 className="text-sm font-semibold">Latest articles</h2>
+                            <h2 className="text-sm font-semibold">{copy.blog.latestArticles}</h2>
                             <div className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2">
                                 {restPosts.map(post => (
                                     <article key={post.url} className="group flex flex-col">
@@ -233,11 +252,11 @@ function BlogIndex() {
                                                     dateTime={new Date(
                                                         post.data.date as Date
                                                     ).toISOString()}>
-                                                    {formatDate(post.data.date as Date)}
+                                                    {formatDate(post.data.date as Date, locale)}
                                                 </time>
                                                 {isDraft(post) && (
                                                     <span className="rounded-full bg-warning/15 px-2.5 py-1 font-medium text-warning">
-                                                        Draft
+                                                        {copy.blog.draftBadge}
                                                     </span>
                                                 )}
                                             </div>

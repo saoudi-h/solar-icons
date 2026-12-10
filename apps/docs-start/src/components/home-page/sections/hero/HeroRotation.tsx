@@ -19,7 +19,10 @@ import React, { forwardRef, useEffect, useMemo, useRef, useState } from 'react'
 
 import heroCategories from '~/generated/hero-categories.json'
 import heroInitial from '~/generated/hero-initial.json'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
+
+import { useHomeCopy } from '../../copy'
 
 type ControlDirection = 'up' | 'down'
 type HeroTheme = 'light' | 'dark'
@@ -580,43 +583,48 @@ const HeroStrokeReadout: FC<HeroStrokeReadoutProps> = ({
     visual,
     shouldReduceMotion,
     className,
-}) => (
-    <div
-        data-hero-rotation-stroke-readout
-        className={cn('flex w-60 shrink-0 flex-col gap-3 whitespace-nowrap', className)}>
-        <div className="flex items-baseline gap-3">
-            <span className="text-base font-semibold text-foreground">Stroke width</span>
-            <AnimatedReadoutValue
-                value={visual.strokeWidth.toFixed(1)}
-                shouldReduceMotion={shouldReduceMotion}
-                widthClass="w-[5ch]"
-                className="
-                  font-mono text-2xl leading-none font-medium tracking-tight text-foreground
-                "
-            />
-        </div>
-        <div className="flex h-7 items-end gap-1" aria-hidden="true">
-            {HERO_ICON_STROKE_WIDTHS.map(strokeWidth => (
-                <span
-                    key={strokeWidth}
-                    className={cn(
-                        'w-1 rounded-full transition-[height,background-color] duration-300',
-                        strokeWidth === visual.strokeWidth
-                            ? 'bg-primary'
-                            : 'bg-foreground/25 dark:bg-foreground/30'
-                    )}
-                    style={{ height: `${Math.max(3, strokeWidth * 6)}px` }}
+}) => {
+    const copy = useHomeCopy(useSiteLocale()).heroRotation
+
+    return (
+        <div
+            data-hero-rotation-stroke-readout
+            className={cn('flex w-60 shrink-0 flex-col gap-3 whitespace-nowrap', className)}>
+            <div className="flex items-baseline gap-3">
+                <span className="text-base font-semibold text-foreground">{copy.strokeWidth}</span>
+                <AnimatedReadoutValue
+                    value={visual.strokeWidth.toFixed(1)}
+                    shouldReduceMotion={shouldReduceMotion}
+                    widthClass="w-[5ch]"
+                    className="
+                      font-mono text-2xl leading-none font-medium tracking-tight text-foreground
+                    "
                 />
-            ))}
+            </div>
+            <div className="flex h-7 items-end gap-1" aria-hidden="true">
+                {HERO_ICON_STROKE_WIDTHS.map(strokeWidth => (
+                    <span
+                        key={strokeWidth}
+                        className={cn(
+                            'w-1 rounded-full transition-[height,background-color] duration-300',
+                            strokeWidth === visual.strokeWidth
+                                ? 'bg-primary'
+                                : 'bg-foreground/25 dark:bg-foreground/30'
+                        )}
+                        style={{ height: `${Math.max(3, strokeWidth * 6)}px` }}
+                    />
+                ))}
+            </div>
         </div>
-    </div>
-)
+    )
+}
 
 interface HeroRotationReadoutsProps {
     visual: HeroIconVisualConfig
 }
 
 const HeroRotationReadouts: FC<HeroRotationReadoutsProps> = ({ visual }) => {
+    const copy = useHomeCopy(useSiteLocale()).heroRotation
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -644,12 +652,12 @@ const HeroRotationReadouts: FC<HeroRotationReadoutsProps> = ({ visual }) => {
                 />
                 <div className="flex w-60 shrink-0 rotate-3 flex-col items-end gap-3">
                     <HeroColorReadout
-                        label="Primary"
+                        label={copy.primary}
                         color={colors.color}
                         shouldReduceMotion={shouldReduceMotion}
                     />
                     <HeroColorReadout
-                        label="Duotone"
+                        label={copy.duotone}
                         color={colors.secondaryColor}
                         shouldReduceMotion={shouldReduceMotion}
                     />
@@ -666,14 +674,14 @@ const HeroRotationReadouts: FC<HeroRotationReadoutsProps> = ({ visual }) => {
                 </div>
                 <div data-hero-rotation-orbit-item="primary">
                     <HeroColorReadout
-                        label="Primary"
+                        label={copy.primary}
                         color={colors.color}
                         shouldReduceMotion={shouldReduceMotion}
                     />
                 </div>
                 <div data-hero-rotation-orbit-item="duotone">
                     <HeroColorReadout
-                        label="Duotone"
+                        label={copy.duotone}
                         color={colors.secondaryColor}
                         shouldReduceMotion={shouldReduceMotion}
                     />

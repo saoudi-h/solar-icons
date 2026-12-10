@@ -56,10 +56,15 @@ test('the static files are served with the expected content type', async ({ requ
     expect(sitemap.headers()['content-type']).toContain('application/xml')
     expect(await sitemap.text()).toContain('https://solar-icons.dev/docs/v2/packages/react')
 
-    const search = await request.get('/api/search')
+    // The index is split per locale: a reader downloads the language they read,
+    // and the aggregated export that held every language is not published.
+    const search = await request.get('/search-index/fr.json')
     expect(search.status()).toBe(200)
     expect(search.headers()['content-type']).toContain('application/json')
     expect(await search.text()).toContain('page_id')
+
+    const aggregated = await request.get('/api/search')
+    expect(aggregated.status()).toBe(404)
 
     const rss = await request.get('/blog/rss.xml')
     expect(rss.status()).toBe(200)

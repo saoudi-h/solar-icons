@@ -6,7 +6,7 @@
     "sideEffects": false,
     "scripts": {
         "dev": "vite dev",
-        "build": "pnpm ensure:icon-package && pnpm sync:umami && pnpm generate:icons && pnpm check:icons && pnpm generate:catalog && pnpm generate:og-assets && pnpm generate:changelog && pnpm generate:og-images && pnpm fetch:avatar && pnpm optimize:images && pnpm generate:static-config && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats && pnpm generate:last-modified && vite build",
+        "build": "pnpm ensure:icon-package && pnpm sync:umami && pnpm generate:icons && pnpm check:icons && pnpm generate:catalog && pnpm generate:og-assets && pnpm generate:changelog && pnpm generate:og-images && pnpm fetch:avatar && pnpm optimize:images && pnpm generate:static-config && pnpm generate:icon-catalog && pnpm generate:hero-icons && pnpm generate:site-stats && pnpm generate:last-modified && vite build && pnpm generate:search-index",
         "preview": "vite preview",
         "test": "vitest run && playwright test && pnpm test:e2e:dev",
         "test:ui": "playwright test --ui",
@@ -21,6 +21,7 @@
         "deploy:dry": "pnpm build && wrangler deploy --dry-run",
         "cf-typegen": "wrangler types",
         "generate:static-config": "tsx ./scripts/generate-static-config.ts",
+        "generate:search-index": "tsx ./scripts/generate-search-index.ts",
         "generate:og-images": "tsx ./scripts/generate-og-images.tsx",
         "generate:icon-catalog": "tsx ./scripts/generate-icon-catalog.ts",
         "ensure:icon-package": "tsx ./scripts/ensure-icon-package.ts",

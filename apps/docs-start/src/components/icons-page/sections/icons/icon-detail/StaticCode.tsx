@@ -1,12 +1,10 @@
-import { ArrowRightUpIcon } from '@solar-icons/react/linear/arrow-right-up'
 import type { FC } from 'react'
 
-import { Button } from '~/components/ui/button'
-import { Link } from '~/components/ui/link'
 import { toPascalCase } from '~/lib/utils'
 
 import { useSelectedIcon, useStyleURL, weightToStyleSlug } from '../context'
 import { CodeBlockTemplate } from './CodeBlockTemplate'
+import { PackageDocsLink } from './PackageDocsLink'
 
 export const StaticCode: FC = () => {
     const selectedIcon = useSelectedIcon()
@@ -19,16 +17,7 @@ export const StaticCode: FC = () => {
 
     return (
         <>
-            <Button
-                variant="link"
-                size="default"
-                className="h-auto justify-start self-start p-0 text-xs"
-                asChild>
-                <Link href="/docs/packages/static">
-                    Get started with <span className="font-heading">Static</span>{' '}
-                    <ArrowRightUpIcon size={16} />
-                </Link>
-            </Button>
+            <PackageDocsLink href="/docs/packages/static" name="Static" />
             <CodeBlockTemplate
                 lang="js"
                 code={`// ESM (Node.js)

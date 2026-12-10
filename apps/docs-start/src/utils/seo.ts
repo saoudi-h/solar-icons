@@ -1,3 +1,5 @@
+import { localeFromPath, numberLocales } from '~/lib/i18n'
+
 import { absoluteUrl, site } from './site'
 
 export interface SeoOptions {
@@ -50,7 +52,10 @@ export function seo({
             { property: 'og:title', content: fullTitle },
             { property: 'og:description', content: description },
             { property: 'og:url', content: url },
-            { property: 'og:locale', content: site.locale },
+            {
+                property: 'og:locale',
+                content: numberLocales[localeFromPath(path)].replace('-', '_'),
+            },
             ...(imageUrl
                 ? [
                       { property: 'og:image', content: imageUrl },
@@ -68,7 +73,7 @@ export function seo({
             { rel: 'canonical', href: url },
             ...(alternates ?? []).map(alternate => ({
                 rel: 'alternate',
-                hreflang: alternate.hreflang,
+                hrefLang: alternate.hreflang,
                 href: absoluteUrl(alternate.path),
             })),
         ],

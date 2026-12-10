@@ -8,8 +8,10 @@ import { toast } from 'sonner'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
 import { Icon } from '~/lib/icons'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { categoryLabel, useIconsCopy } from '../../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -112,6 +114,8 @@ interface ContentProps {
 }
 
 export const Content: FC<ContentProps> = ({ onClose, placement }) => {
+    const locale = useSiteLocale()
+    const copy = useIconsCopy(locale).detail
     const isSide = placement === 'side'
     const ready = useShowcaseReady()
     const selectedIcon = useSelectedIcon()
@@ -137,9 +141,9 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
     const copyName = async () => {
         try {
             await navigator.clipboard.writeText(selectedIcon.name)
-            toast.success('Name copied to clipboard')
+            toast.success(copy.nameCopied)
         } catch {
-            toast.error('Failed to copy the name')
+            toast.error(copy.nameCopyFailed)
         }
     }
 
@@ -185,7 +189,9 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
                         <button
                             type="button"
                             onClick={goToCategory}
-                            aria-label={`Show the ${selectedIcon.category.replace(/-/g, ' ')} category`}
+                            aria-label={copy.categoryLink(
+                                categoryLabel(selectedIcon.category, locale)
+                            )}
                             className="
                               truncate rounded-sm capitalize underline decoration-foreground/25
                               underline-offset-2 transition-colors
@@ -193,7 +199,7 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
                               focus-visible:ring-2 focus-visible:ring-primary/70
                               focus-visible:outline-hidden
                             ">
-                            {selectedIcon.category.replace(/-/g, ' ')}
+                            {categoryLabel(selectedIcon.category, locale)}
                         </button>
                     </p>
                 </div>
@@ -202,17 +208,17 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
                         <button
                             type="button"
                             onClick={() => void copyName()}
-                            aria-label="Copy icon name"
+                            aria-label={copy.copyNameButton}
                             className={HEADER_BUTTON}>
                             <CopyIcon size={16} isolated />
                         </button>
                     </TooltipTrigger>
-                    <TooltipContent>Copy name</TooltipContent>
+                    <TooltipContent>{copy.copyName}</TooltipContent>
                 </Tooltip>
                 <button
                     type="button"
                     onClick={onClose}
-                    aria-label="Close icon details"
+                    aria-label={copy.close}
                     className={HEADER_BUTTON}>
                     <CloseIcon size={18} isolated />
                 </button>
@@ -250,11 +256,11 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
 
                     <section
                         className={cn('flex min-w-0 flex-col gap-2', !isSide && '@3xl:row-span-2')}>
-                        <SectionLabel>Use it with</SectionLabel>
+                        <SectionLabel>{copy.useWith}</SectionLabel>
                         <div
                             ref={tabsRef}
                             role="tablist"
-                            aria-label="Package"
+                            aria-label={copy.package}
                             onKeyDown={handleTabKeyDown}
                             className="flex flex-wrap gap-1">
                             {FRAMEWORKS.map(item => {
@@ -317,7 +323,7 @@ export const Content: FC<ContentProps> = ({ onClose, placement }) => {
                     </section>
 
                     <section className="flex min-w-0 flex-col gap-2">
-                        <SectionLabel>Tags</SectionLabel>
+                        <SectionLabel>{copy.tags}</SectionLabel>
                         <Tags />
                     </section>
                 </div>

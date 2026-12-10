@@ -1,6 +1,8 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/ui/tooltip'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { useIconsCopy } from '../../copy'
 import { useOriginFilter } from './context'
 
 const RECENT_MONTHS = 3
@@ -19,20 +21,22 @@ export function isRecentExtension(addedAt?: string, now = new Date()): boolean {
 
 /** Small semantic marker for an extension added within the recent window. */
 export function RecentIconDot() {
+    const copy = useIconsCopy(useSiteLocale()).origin
     return (
         <Tooltip>
             <TooltipTrigger asChild>
-                <span className={RECENT_DOT_CLASS} aria-label="Recently added icon">
-                    <span className="sr-only">Recently added</span>
+                <span className={RECENT_DOT_CLASS} aria-label={copy.recentlyAdded}>
+                    <span className="sr-only">{copy.recentlyAdded}</span>
                 </span>
             </TooltipTrigger>
-            <TooltipContent>Recently added</TooltipContent>
+            <TooltipContent>{copy.recentlyAdded}</TooltipContent>
         </Tooltip>
     )
 }
 
 /** Narrows the catalogue to the icons added by the project. */
 export function ExtendedFilterToggle({ className }: { className?: string }) {
+    const copy = useIconsCopy(useSiteLocale()).origin
     const [origin, setOrigin] = useOriginFilter()
     const active = origin === 'extended'
 
@@ -63,11 +67,11 @@ export function ExtendedFilterToggle({ className }: { className?: string }) {
                             active ? 'bg-primary' : 'bg-muted-foreground/50'
                         )}
                     />
-                    Extended
+                    {copy.extended}
                 </button>
             </TooltipTrigger>
             <TooltipContent side="right">
-                <p>Only the icons added to the original set</p>
+                <p>{copy.extendedTip}</p>
             </TooltipContent>
         </Tooltip>
     )

@@ -1,0 +1,105 @@
+import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
+import { useRouterState } from '@tanstack/react-router'
+
+import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover'
+import { languageNames, languages, localizePath, type Locale } from '~/lib/i18n'
+import { Icon } from '~/lib/icons'
+import { useSiteCopy } from '~/lib/site-copy'
+import { useSiteLocale } from '~/lib/use-site-locale'
+import { cn } from '~/lib/utils'
+
+const languageFlags = {
+    en: 'circle-flags:gb',
+    fr: 'circle-flags:fr',
+} satisfies Record<Locale, string>
+
+function LanguageFlag({ language, className }: { language: Locale; className: string }) {
+    return (
+        <Icon
+            icon={languageFlags[language]}
+            focusable="false"
+            className={cn('shrink-0 rounded-full ring-1 ring-foreground/10', className)}
+        />
+    )
+}
+
+export function LanguageMenu({
+    className,
+    showLabel = false,
+}: {
+    className?: string
+    showLabel?: boolean
+}) {
+    const locale = useSiteLocale()
+    const href = useRouterState({ select: state => state.location.href })
+    const label = useSiteCopy(locale).languageMenu.label
+
+    return (
+        <Popover>
+            <PopoverTrigger
+                type="button"
+                aria-label={`${label} · ${languageNames[locale]}`}
+                className={cn(
+                    `
+                  group flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5
+                  rounded-full bg-accent/50 px-2 text-foreground
+                  hover:bg-accent
+                  focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none
+                  data-[state=open]:bg-accent
+                  sm:gap-2 sm:px-3
+                `,
+                    className
+                )}>
+                <LanguageFlag language={locale} className="size-5" />
+                {showLabel ? (
+                    <span lang={locale} className="truncate font-medium">
+                        {languageNames[locale]}
+                    </span>
+                ) : null}
+                <AltArrowDownIcon
+                    aria-hidden
+                    className={cn(
+                        `
+                      hidden size-3.5 text-muted-foreground transition-transform duration-200
+                      ease-out
+                      group-data-[state=open]:rotate-180
+                      motion-reduce:transition-none
+                      min-[360px]:block
+                    `,
+                        showLabel && 'ms-auto'
+                    )}
+                />
+            </PopoverTrigger>
+            <PopoverContent
+                aria-label={label}
+                align="end"
+                sideOffset={10}
+                collisionPadding={16}
+                className="
+                  z-[70] w-56 rounded-2xl border-0 bg-popover p-1.5
+                  shadow-[0_6px_24px_rgb(0_0_0/0.18)]
+                  motion-reduce:animate-none
+                ">
+                {languages.map(language => (
+                    <a
+                        key={language}
+                        href={localizePath(href, language)}
+                        hrefLang={language}
+                        aria-current={language === locale ? 'page' : undefined}
+                        className="
+                          flex min-h-12 items-center gap-3 rounded-xl px-2.5 text-sm font-medium
+                          text-muted-foreground
+                          hover:bg-accent/70
+                          focus-visible:ring-2 focus-visible:ring-ring
+                          focus-visible:ring-inset focus-visible:outline-none
+                          aria-[current=page]:bg-accent aria-[current=page]:font-semibold
+                          aria-[current=page]:text-foreground
+                        ">
+                        <LanguageFlag language={language} className="size-7" />
+                        <span lang={language}>{languageNames[language]}</span>
+                    </a>
+                ))}
+            </PopoverContent>
+        </Popover>
+    )
+}

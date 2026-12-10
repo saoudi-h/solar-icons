@@ -2,8 +2,13 @@
 import { motion } from 'motion/react'
 
 import { OptimizedImage } from '~/components/ui/image'
+import { useSiteLocale } from '~/lib/use-site-locale'
+
+import { useHomeCopy } from '../../copy'
 
 export const ExplorerShowcase = () => {
+    const copy = useHomeCopy(useSiteLocale()).features.explorerPreview
+
     return (
         <div className="relative mt-auto flex h-72 w-full flex-col">
             {/* Browser Viewport with screenshots */}
@@ -26,7 +31,7 @@ export const ExplorerShowcase = () => {
                     width={1000}
                     height={1000}
                     src="/icons-explorer-light.webp"
-                    alt="Solar Icons Explorer Light Mode"
+                    alt={copy.lightAlt}
                     className="w-full object-cover object-top dark:hidden"
                 />
                 {/* Dark Mode Screenshot */}
@@ -34,7 +39,7 @@ export const ExplorerShowcase = () => {
                     width={1200}
                     height={1200}
                     src="/icons-explorer-dark.webp"
-                    alt="Solar Icons Explorer Dark Mode"
+                    alt={copy.darkAlt}
                     className="hidden w-full object-cover object-top dark:block"
                 />
 

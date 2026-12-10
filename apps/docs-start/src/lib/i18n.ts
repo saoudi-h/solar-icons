@@ -1,14 +1,5 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-/**
- * Locale list of the documentation. English is the source of truth, so a locale
- * is added here once its pages exist, never before: an untranslated page can
- * never be published under a foreign URL.
- *
- * French is the pilot. Its pages carry `translatedFrom`, the English commit they
- * were made from, and `reviewed`, which stays `false` until a native speaker
- * reads the page.
- */
 export const languages = ['en', 'fr'] as const
 
 export type Locale = (typeof languages)[number]
@@ -20,7 +11,6 @@ export const i18n: I18nConfig<Locale> = {
     hideLocale: 'default-locale',
     // `content/docs/<locale>/…`, so a new locale adds a folder, not a suffix.
     parser: 'dir',
-    fallbackLanguage: 'en',
 }
 
 /**
@@ -34,8 +24,43 @@ export const languageNames: Record<Locale, string> = {
     fr: 'Français',
 }
 
+/**
+ * BCP 47 tag of each locale, for `Intl` number, date and list formatting.
+ *
+ * Kept apart from the locale code: `fr` and `fr-FR` are not interchangeable when
+ * formatting a date, and a regional variant (`pt-BR`, `pt-PT`) picks its own tag
+ * while sharing the language.
+ */
+export const numberLocales: Record<Locale, string> = {
+    en: 'en-US',
+    fr: 'fr-FR',
+}
+
 /** Locale of a pathname, falling back to the default language. */
 export function localeFromPath(pathname: string): Locale {
     const [first] = pathname.split('/').filter(Boolean)
     return languages.find(language => language === first) ?? i18n.defaultLanguage
+}
+
+/** Changes the locale of a site URL while preserving its query and fragment. */
+export function localizePath(url: string, locale: Locale): string {
+    if (!url.startsWith('/') || url.startsWith('//')) return url
+    const end = url.search(/[?#]/)
+    const pathname = end === -1 ? url : url.slice(0, end)
+    const suffix = end === -1 ? '' : url.slice(end)
+    const currentLocale = localeFromPath(pathname)
+    const unprefixed =
+        currentLocale === i18n.defaultLanguage
+            ? pathname
+            : pathname.slice(currentLocale.length + 1) || '/'
+
+    if (locale === i18n.defaultLanguage) return unprefixed + suffix
+    return `/${locale}${unprefixed === '/' ? '' : unprefixed}${suffix}`
+}
+
+export function localeAlternates(path: string) {
+    return [
+        ...languages.map(locale => ({ hreflang: locale, path: localizePath(path, locale) })),
+        { hreflang: 'x-default', path: localizePath(path, 'en') },
+    ]
 }

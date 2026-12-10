@@ -23,8 +23,10 @@ import type { IconData } from '~generated/descriptions'
 import { Button } from '~/components/ui/button'
 import { Link } from '~/components/ui/link'
 import { projectLinks } from '~/lib/project-links'
+import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
+import { categoryLabel, useIconsCopy } from '../../copy'
 import {
     activeCategoryAtom,
     categoryNavigationAtom,
@@ -42,6 +44,7 @@ import {
     useViewModeURL,
 } from './context'
 import { IconCard } from './IconCard'
+import { useGlossaryReady } from './use-glossary'
 import { searchIcons } from './utils'
 
 export const INITIAL_GRID_HEIGHT = 1024
@@ -70,6 +73,9 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     onHeightChange,
     detailHeight = 0,
 }) => {
+    const locale = useSiteLocale()
+    const copy = useIconsCopy(locale)
+    const glossaryReady = useGlossaryReady(locale)
     const gridRef = useRef<GridImperativeAPI>(null)
     const listRef = useRef<ListImperativeAPI>(null)
     const wrapperRef = useRef<HTMLDivElement>(null)
@@ -78,8 +84,11 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     const [, setDisplayedIcons] = useAtom<IconData[]>(displayedIconsAtom)
     const setFilteredIcons = useSetAtom(filteredIconsAtom)
     const filteredIcons = useMemo(
-        () => searchIcons({ keyword, categories: [], origin }),
-        [keyword, origin]
+        () => searchIcons({ keyword, categories: [], origin, locale }),
+        // `glossaryReady` rebuilds the index once the words of the language are
+        // in memory; before that the search only answers in English.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [keyword, origin, locale, glossaryReady]
     )
     const [viewMode, setViewMode] = useViewModeURL()
     const [urlCategory] = useCategoryURL()
@@ -317,12 +326,12 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
                 ref={wrapperRef}
                 style={{ width: '100%', height }}
                 className="flex flex-col items-center justify-center gap-4 px-4 text-center">
-                <h2 className="font-heading text-xl">No icons found</h2>
+                <h2 className="font-heading text-xl">{copy.grid.emptyTitle}</h2>
                 <p className="max-w-sm text-sm/relaxed text-muted-foreground">
-                    Try another search or request an icon for your use case. No drawing is required.
+                    {copy.grid.emptyDescription}
                 </p>
                 <Button asChild className="rounded-full">
-                    <Link href={projectLinks.requestIcon}>Request an icon</Link>
+                    <Link href={projectLinks.requestIcon}>{copy.grid.emptyAction}</Link>
                 </Button>
             </div>
         )
@@ -332,7 +341,7 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
         return (
             <div ref={wrapperRef} style={{ width: '100%', height }}>
                 <List
-                    aria-label="Icons"
+                    aria-label={copy.grid.label}
                     role="grid"
                     containerProps={SCROLLER_PROPS}
                     ref={listRef}
@@ -370,7 +379,7 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
                                             : 'text-muted-foreground'
                                     )}>
                                     <span className="uppercase">
-                                        {row.category.replace(/-/g, ' ')}
+                                        {categoryLabel(row.category, locale)}
                                     </span>
                                     <span
                                         className="
@@ -423,7 +432,7 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     return (
         <div ref={wrapperRef} style={{ width: '100%', height }}>
             <Grid
-                aria-label="Icons"
+                aria-label={copy.grid.label}
                 role="grid"
                 containerProps={SCROLLER_PROPS}
                 ref={gridRef}

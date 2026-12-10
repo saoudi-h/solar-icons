@@ -2,7 +2,10 @@ import type { ReactNode } from 'react'
 import { categoryCards } from '~generated/categories'
 import { categoryIcons } from '~generated/categoryIcons'
 
+import { categoryLabel } from '~/components/icons-page/copy'
 import { Link } from '~/components/ui/link'
+import { i18n, localizePath } from '~/lib/i18n'
+import { useSiteLocale } from '~/lib/use-site-locale'
 
 /**
  * Category index of the icon reference. Each card shows a
@@ -20,6 +23,7 @@ import { Link } from '~/components/ui/link'
  * expose, since both read the page source.
  */
 export function CategoryGrid({ children: _children }: { children?: ReactNode }) {
+    const locale = useSiteLocale()
     return (
         <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {categoryCards.map(category => {
@@ -28,7 +32,7 @@ export function CategoryGrid({ children: _children }: { children?: ReactNode }) 
                 return (
                     <Link
                         key={category.slug}
-                        href={`/icons?view=grouped&category=${category.slug}`}
+                        href={localizePath(`/icons?view=grouped&category=${category.slug}`, locale)}
                         className={`
                           group flex items-center gap-3 rounded-xl border border-border bg-card p-3
                           text-foreground no-underline transition-colors
@@ -44,7 +48,11 @@ export function CategoryGrid({ children: _children }: { children?: ReactNode }) 
                             `}
                         />
                         <span className="flex min-w-0 flex-col">
-                            <span className="truncate text-sm font-medium">{category.label}</span>
+                            <span className="truncate text-sm font-medium">
+                                {locale === i18n.defaultLanguage
+                                    ? category.label
+                                    : categoryLabel(category.slug, locale)}
+                            </span>
                             <span className="font-mono text-xs text-muted-foreground tabular-nums">
                                 {category.count}
                             </span>

@@ -1,3 +1,5 @@
+import { i18n, languages, localizePath } from '~/lib/i18n'
+
 export type TanStackLocation = {
     to: string
     params?: Record<string, string>
@@ -17,6 +19,41 @@ export function toTanStackLocation(href: string): TanStackLocation | null {
         ...(hash ? { hash } : {}),
     }
 
+    // A link inside Markdown can point at a localized page. The prefix is read
+    // from `languages` rather than spelled out, so a new language needs no change
+    // here.
+    for (const locale of languages) {
+        if (locale === i18n.defaultLanguage) continue
+
+        const docsRoot = localizePath('/docs', locale)
+        if (path === docsRoot || path.startsWith(`${docsRoot}/`)) {
+            return {
+                to: '/$lang/docs/$',
+                params: {
+                    lang: locale,
+                    _splat: decodeURIComponent(path.slice(`${docsRoot}/`.length) || 'v2'),
+                },
+                ...extras,
+            }
+        }
+
+        const blogRoot = localizePath('/blog', locale)
+        if (path === blogRoot || path === `${blogRoot}/`) {
+            return { to: '/$lang/blog', params: { lang: locale }, ...extras }
+        }
+
+        if (path.startsWith(`${blogRoot}/`)) {
+            return {
+                to: '/$lang/blog/$',
+                params: {
+                    lang: locale,
+                    _splat: decodeURIComponent(path.slice(`${blogRoot}/`.length)),
+                },
+                ...extras,
+            }
+        }
+    }
+
     if (path === '/docs' || path.startsWith('/docs/')) {
         const splat = path.slice('/docs/'.length) || 'v2'
         return {
@@ -27,7 +64,7 @@ export function toTanStackLocation(href: string): TanStackLocation | null {
     }
 
     if (path === '/blog' || path === '/blog/') {
-        return { to: '/blog/', ...extras }
+        return { to: '/blog', ...extras }
     }
 
     if (path.startsWith('/blog/')) {

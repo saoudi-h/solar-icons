@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { catalogStats, categories } from '~generated/utils'
 
+import { preloadIconsCopy } from '~/components/icons-page/copy'
 import { IconsContent } from '~/components/icons-page/IconsContent'
+import { localeAlternates, localeFromPath } from '~/lib/i18n'
 import { seo } from '~/utils/seo'
 
 const styles = ['bold', 'bold-duotone', 'broken', 'linear', 'line-duotone', 'outline'] as const
@@ -16,7 +18,7 @@ type IconSearch = {
     origin?: 'all' | 'extended'
 }
 
-function validateSearch(search: Record<string, unknown>): IconSearch {
+export function validateSearch(search: Record<string, unknown>): IconSearch {
     return {
         ...search,
         icon: typeof search.icon === 'string' ? search.icon : undefined,
@@ -36,12 +38,17 @@ function validateSearch(search: Record<string, unknown>): IconSearch {
 
 export const Route = createFileRoute('/_site/icons')({
     validateSearch,
+    /** Resolved before the render, so the explorer text lands in the HTML. */
+    loader: async ({ location }) => {
+        await preloadIconsCopy(localeFromPath(location.pathname))
+    },
     head: () =>
         seo({
             title: `Explore ${catalogStats.formattedIconCount} SVG Icons in ${catalogStats.styleCount} Styles`,
             description: `Browse, filter, and copy ${catalogStats.formattedIconCount} SVG icons across ${catalogStats.styleCount} styles for React, Vue, Svelte, Flutter, Blade, Rails, Blazor, and Figma.`,
             path: '/icons',
             image: '/og/icons/image.png',
+            alternates: localeAlternates('/icons'),
         }),
     component: IconsPage,
 })

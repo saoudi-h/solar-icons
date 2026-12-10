@@ -1,0 +1,78 @@
+import { catalogStats } from '~generated/utils'
+
+import { numberLocales, type Locale } from './i18n'
+
+interface StaticPageSeo {
+    title: string
+    description: string
+}
+
+interface SiteSeo {
+    home: StaticPageSeo
+    icons: StaticPageSeo
+    blog: StaticPageSeo & { titlePrefix: string }
+    notFound: StaticPageSeo
+    rss: StaticPageSeo
+}
+
+const icons = catalogStats.formattedIconCount
+const styles = catalogStats.styleCount
+
+/**
+ * Titles and descriptions of the pages that are not written in Markdown.
+ *
+ * A route `head` runs before the render and cannot wait for a lazily imported
+ * module, so these sentences stay in a synchronous table. It is short by design:
+ * one title and one description per page, never the text of the page itself,
+ * which lives in the per-locale copy modules.
+ */
+export const siteSeo: Record<Locale, SiteSeo> = {
+    en: {
+        home: {
+            title: `Solar Icons: ${icons} SVG Icons in ${styles} Styles for Code & Figma`,
+            description: `${icons} open-source SVG icons in ${styles} styles (Bold, Duotone, Broken, Linear, Outline) for React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI, and MCP.`,
+        },
+        icons: {
+            title: `Explore ${icons} SVG Icons in ${styles} Styles`,
+            description: `Browse, filter, and copy ${icons} SVG icons across ${styles} styles for React, Vue, Svelte, Flutter, Blade, Rails, Blazor, and Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Solar Icons blog',
+            description:
+                'Engineering notes, guides, and releases for Solar Icons across web, mobile, server frameworks, Figma, and AI coding tools.',
+        },
+        notFound: {
+            title: 'Page not found',
+            description: 'This page does not exist.',
+        },
+        rss: {
+            title: 'Solar Icons Blog',
+            description: 'Stories, guides and product notes from Solar Icons.',
+        },
+    },
+    fr: {
+        home: {
+            title: 'Solar Icons : des icônes SVG pour vos applications et Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.fr)} icônes SVG open source en ${styles} styles pour vos applications et vos maquettes Figma.`,
+        },
+        icons: {
+            title: 'Explorer les icônes SVG',
+            description: `Parcourez, filtrez et copiez ${catalogStats.iconCount.toLocaleString(numberLocales.fr)} icônes SVG en ${styles} styles pour vos applications et vos maquettes Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog de Solar Icons',
+            description:
+                'Articles, guides et nouveautés de Solar Icons pour le web, les applications mobiles, les frameworks côté serveur, Figma et les outils de développement assisté par IA.',
+        },
+        notFound: {
+            title: 'Page introuvable',
+            description: 'Cette page est introuvable.',
+        },
+        rss: {
+            title: 'Blog de Solar Icons',
+            description: 'Articles, guides et nouveautés de Solar Icons.',
+        },
+    },
+}

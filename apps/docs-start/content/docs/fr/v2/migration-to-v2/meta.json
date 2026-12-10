@@ -1,0 +1,18 @@
+{
+    "title": "Migration vers la v2",
+    "icon": "solar:arrow-right-up-bold-duotone",
+    "defaultOpen": true,
+    "pages": [
+        "index",
+        "codemod",
+        "react-perf",
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "angular",
+        "react-native",
+        "nuxt",
+        "icon-renames"
+    ]
+}

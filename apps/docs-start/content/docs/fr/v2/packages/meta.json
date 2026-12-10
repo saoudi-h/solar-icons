@@ -1,0 +1,23 @@
+{
+    "title": "Paquets",
+    "icon": "solar:widget-3-bold-duotone",
+    "defaultOpen": true,
+    "pages": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "angular",
+        "react-native",
+        "nuxt",
+        "static",
+        "js",
+        "blade",
+        "rails",
+        "flutter",
+        "blazor",
+        "codemod",
+        "cli",
+        "mcp"
+    ]
+}
