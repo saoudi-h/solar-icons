@@ -411,6 +411,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Câu chuyện, hướng dẫn và ghi chú sản phẩm từ Solar Icons.',
         },
     },
+    th: {
+        home: {
+            title: 'Solar Icons: biểu tượng SVG cho ứng dụng và Figma của bạn',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.th)} biểu tượng SVG mã nguồn mở trong ${styles} phong cách (Bold, Duotone, Broken, Linear, Outline) — cho React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI và MCP.`,
+        },
+        icons: {
+            title: 'Danh mục biểu tượng SVG',
+            description: `Duyệt, lọc và sao chép ${catalogStats.iconCount.toLocaleString(numberLocales.th)} biểu tượng SVG trong ${styles} phong cách — cho React, Vue, Svelte, Flutter, Blade, Rails, Blazor và Figma.`,
+        },
+        blog: {
+            title: 'Blog',
+            titlePrefix: 'Blog Solar Icons',
+            description:
+                'Ghi chú kỹ thuật, hướng dẫn và bản phát hành Solar Icons cho web, ứng dụng di động, framework máy chủ, Figma và công cụ lập trình AI.',
+        },
+        notFound: {
+            title: 'Không tìm thấy trang',
+            description: 'Trang này không tồn tại.',
+        },
+        rss: {
+            title: 'Blog Solar Icons',
+            description: 'Câu chuyện, hướng dẫn và ghi chú sản phẩm từ Solar Icons.',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',

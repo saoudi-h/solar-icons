@@ -573,6 +573,46 @@ const CATEGORY_LABELS_VI: Record<string, string> = {
     weather: 'Thời tiết',
 }
 
+const CATEGORY_LABELS_TH: Record<string, string> = {
+    arrows: 'Mũi tên',
+    'arrows-action': 'Mũi tên hành động',
+    astronomy: 'Thiên văn học',
+    building: 'Tòa nhà',
+    business: 'Kinh doanh',
+    call: 'Cuộc gọi',
+    devices: 'Thiết bị',
+    faces: 'Khuôn mặt',
+    files: 'Tệp',
+    folders: 'Thư mục',
+    food: 'Đồ ăn',
+    hands: 'Bàn tay',
+    home: 'Nhà ở',
+    it: 'Công nghệ thông tin',
+    like: 'Phản ứng',
+    list: 'Danh sách',
+    map: 'Bản đồ',
+    medicine: 'Y học',
+    messages: 'Tin nhắn',
+    money: 'Tiền bạc',
+    nature: 'Thiên nhiên',
+    notes: 'Ghi chú',
+    notifications: 'Thông báo',
+    parts: 'Bộ phận',
+    school: 'Trường học',
+    search: 'Tìm kiếm',
+    security: 'Bảo mật',
+    settings: 'Cài đặt',
+    shopping: 'Mua sắm',
+    sports: 'Thể thao',
+    'text-formatting': 'Định dạng văn bản',
+    time: 'Thời gian',
+    tools: 'Công cụ',
+    ui: 'Giao diện',
+    users: 'Người dùng',
+    video: 'Video',
+    weather: 'Thời tiết',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -712,6 +752,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     hi: CATEGORY_LABELS_HI,
     tr: CATEGORY_LABELS_TR,
     vi: CATEGORY_LABELS_VI,
+    th: CATEGORY_LABELS_TH,
 }
 
 /** Label of a catalogue category, in the reader's language. */
