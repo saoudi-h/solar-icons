@@ -1,28 +1,26 @@
 'use client'
 import type { Weight } from '@solar-icons/core/runtime'
 import { atom, useAtom } from 'jotai'
-import type { MotionValue } from 'motion/react'
 import {
     AnimatePresence,
     motion,
     useAnimationFrame,
-    useMotionValue,
     useReducedMotion,
     useScroll,
+    useInView,
     useSpring,
     useTransform,
     useVelocity,
 } from 'motion/react'
 import { useTheme } from 'next-themes'
-import type { FC } from 'react'
-import React, { forwardRef, useEffect, useMemo, useRef, useState } from 'react'
+import type { FC, RefObject } from 'react'
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { categoryLabel } from '~/components/icons-page/copy/categories'
 import heroCategories from '~/generated/hero-categories.json'
 import heroInitial from '~/generated/hero-initial.json'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
-
-import { categoryLabel } from '~/components/icons-page/copy/categories'
 
 import { useHomeCopy } from '../../copy'
 
@@ -66,6 +64,10 @@ const HERO_DARK_SEQUENCE = [
 
 const HERO_ICON_STROKE_WIDTHS = [0.5, 1, 1.5, 2, 2.5] as const
 const HERO_STATE_CHANGE_INTERVAL = 4000
+
+/** One revolution per ring; the outer ring turns forward, the inner back. */
+const RING_DURATIONS = { outer: 25_000, inner: 10_000 } as const
+type RingKey = keyof typeof RING_DURATIONS
 
 const HERO_STYLES: Weight[] = ['Bold', 'BoldDuotone', 'Linear', 'Outline', 'LineDuotone', 'Broken']
 
@@ -269,7 +271,9 @@ interface RotatingIconProps {
     angleStep: number
     selectedStyle: Weight
     visual: HeroIconVisualConfig
-    parentRotation: MotionValue<number>
+    ringKey: RingKey
+    ringAnimations: RefObject<Partial<Record<RingKey, Animation>>>
+    animations: RefObject<Set<Animation>>
     staggerIndex: number
 }
 
@@ -281,7 +285,9 @@ const RotatingIcon: FC<RotatingIconProps> = ({
     angleStep,
     selectedStyle,
     visual,
-    parentRotation,
+    ringKey,
+    ringAnimations,
+    animations,
     staggerIndex,
 }) => {
     const rad = (index * angleStep * Math.PI) / 180
@@ -290,7 +296,44 @@ const RotatingIcon: FC<RotatingIconProps> = ({
     const shouldReduceMotion = useReducedMotion()
     const transitionDelay = Math.min(staggerIndex * 0.045, 0.45)
 
-    const rotate = useTransform(parentRotation, r => -r)
+    // Counter-rotation on the compositor clock, phase-locked to the ring
+    // animation so the icon stays upright wherever it is in its orbit. A
+    // callback ref returning its own cleanup, because AnimatePresence
+    // remounts the inner element on every style change while this component
+    // itself stays mounted: the exiting element must cancel only its own
+    // animation, never the entering one's.
+    const setCounterElement = useCallback(
+        (el: HTMLDivElement | null) => {
+            if (!el || shouldReduceMotion) return
+
+            const anim = el.animate(
+                [
+                    { transform: 'rotate(0deg)' },
+                    { transform: `rotate(${ringKey === 'outer' ? -360 : 360}deg)` },
+                ],
+                { duration: RING_DURATIONS[ringKey], iterations: Infinity }
+            )
+            const ringAnim = ringAnimations.current[ringKey]
+            if (ringAnim) {
+                // Copying startTime alone drifts when the ring's playback
+                // rate varied (scroll bursts); copying currentTime alone
+                // loses up to a frame in Blink. Both together stay within
+                // a fraction of a degree.
+                anim.startTime = ringAnim.startTime
+                if (typeof ringAnim.currentTime === 'number') {
+                    anim.currentTime = ringAnim.currentTime
+                }
+                anim.playbackRate = ringAnim.playbackRate
+            }
+            animations.current.add(anim)
+
+            return () => {
+                anim.cancel()
+                animations.current.delete(anim)
+            }
+        },
+        [animations, ringAnimations, ringKey, shouldReduceMotion]
+    )
     const isLineStyle =
         selectedStyle === 'Broken' || selectedStyle === 'Linear' || selectedStyle === 'LineDuotone'
     const isDuotone = selectedStyle === 'BoldDuotone' || selectedStyle === 'LineDuotone'
@@ -322,32 +365,33 @@ const RotatingIcon: FC<RotatingIconProps> = ({
                               ease: 'easeOut',
                           }
                 }
-                className="absolute flex items-center justify-center p-2"
-                style={{
-                    x,
-                    y,
-                    rotate,
-                }}>
-                <svg
-                    width={32}
-                    height={32}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className="solar"
-                    style={
-                        {
-                            color: 'var(--hero-rotation-icon-color)',
-                            strokeWidth: isLineStyle ? visual.strokeWidth : 1.5,
-                            '--solar-secondary-color': isDuotone
-                                ? 'var(--hero-rotation-icon-secondary-color)'
-                                : undefined,
-                        } as React.CSSProperties
-                    }
-                    // The markup comes from the generated static files of the
-                    // build, never from a visitor.
-                    dangerouslySetInnerHTML={{ __html: markup }}
-                />
+                className="absolute flex items-center justify-center p-2 [will-change:transform]"
+                // Motion serializes the transform with different precision on
+                // the server; the animation owns the style from mount on.
+                suppressHydrationWarning
+                style={{ x, y }}>
+                <div ref={setCounterElement} className="[will-change:transform]">
+                    <svg
+                        width={32}
+                        height={32}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                        className="solar"
+                        style={
+                            {
+                                color: 'var(--hero-rotation-icon-color)',
+                                strokeWidth: isLineStyle ? visual.strokeWidth : 1.5,
+                                '--solar-secondary-color': isDuotone
+                                    ? 'var(--hero-rotation-icon-secondary-color)'
+                                    : undefined,
+                            } as React.CSSProperties
+                        }
+                        // The markup comes from the generated static files of the
+                        // build, never from a visitor.
+                        dangerouslySetInnerHTML={{ __html: markup }}
+                    />
+                </div>
             </motion.div>
         </AnimatePresence>
     )
@@ -356,16 +400,14 @@ const RotatingIcon: FC<RotatingIconProps> = ({
 interface RotatingCirclesProps {
     iconSet: HeroIconSet
     categorySlug: string
-    rotationOuter: MotionValue<number>
-    rotationInner: MotionValue<number>
+    animations: RefObject<Set<Animation>>
     selectedStyle: Weight
 }
 
 export const RotatingCircles: FC<RotatingCirclesProps> = ({
     iconSet,
     categorySlug,
-    rotationOuter,
-    rotationInner,
+    animations,
     selectedStyle,
 }) => {
     const [style, setStyle] = useAtom(styleAtom)
@@ -375,6 +417,43 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
     const [rotationState, setRotationState] = useAtom(heroRotationStateAtom)
     const visual = useMemo(() => resolveHeroVisual(rotationState), [rotationState])
     const shouldReduceMotion = useReducedMotion()
+    const outerRingRef = useRef<HTMLDivElement>(null)
+    const innerRingRef = useRef<HTMLDivElement>(null)
+    const ringAnimationsRef = useRef<Partial<Record<RingKey, Animation>>>({})
+
+    // Ring rotations run on the compositor clock (WAAPI); the frame loop in
+    // HeroRotation only adjusts their playback rate with scroll velocity.
+    useEffect(() => {
+        if (shouldReduceMotion) return
+
+        const created: Animation[] = []
+        const rings: [RingKey, RefObject<HTMLDivElement | null>][] = [
+            ['outer', outerRingRef],
+            ['inner', innerRingRef],
+        ]
+        for (const [key, ref] of rings) {
+            const el = ref.current
+            if (!el) continue
+            const anim = el.animate(
+                [
+                    { transform: 'rotate(0deg)' },
+                    { transform: `rotate(${key === 'outer' ? 360 : -360}deg)` },
+                ],
+                { duration: RING_DURATIONS[key], iterations: Infinity }
+            )
+            ringAnimationsRef.current[key] = anim
+            animations.current.add(anim)
+            created.push(anim)
+        }
+
+        return () => {
+            for (const anim of created) {
+                anim.cancel()
+                animations.current.delete(anim)
+            }
+            ringAnimationsRef.current = {}
+        }
+    }, [animations, shouldReduceMotion])
 
     const changeVisual = () => setRotationState(current => pickRandomHeroRotationState(current))
 
@@ -394,16 +473,16 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
         names: string[],
         radius: number,
         selectedStyle: Weight,
-        rotation: MotionValue<number>,
+        ringKey: RingKey,
         staggerDirection: 'forward' | 'reverse',
         visual: HeroIconVisualConfig
     ) => {
         const angleStep = 360 / names.length
 
         return (
-            <motion.div
-                className={`absolute top-1/2 left-1/2 origin-center -translate-1/2`}
-                style={{ rotate: rotation }}>
+            <div
+                ref={ringKey === 'outer' ? outerRingRef : innerRingRef}
+                className={`absolute top-1/2 left-1/2 origin-center -translate-1/2 [will-change:transform]`}>
                 {names.map((name, index) => (
                     <RotatingIcon
                         key={index}
@@ -414,13 +493,15 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                         angleStep={angleStep}
                         selectedStyle={selectedStyle}
                         visual={visual}
-                        parentRotation={rotation}
+                        ringKey={ringKey}
+                        ringAnimations={ringAnimationsRef}
+                        animations={animations}
                         staggerIndex={
                             staggerDirection === 'forward' ? index : names.length - index - 1
                         }
                     />
                 ))}
-            </motion.div>
+            </div>
         )
     }
 
@@ -430,8 +511,8 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
             <Circle size={600} tone="middle" />
             <Circle size={450} tone="inner" />
             <div className="relative size-[700px]">
-                {generateIcons(iconSet.outer, 260, selectedStyle, rotationOuter, 'forward', visual)}
-                {generateIcons(iconSet.inner, 185, selectedStyle, rotationInner, 'reverse', visual)}
+                {generateIcons(iconSet.outer, 260, selectedStyle, 'outer', 'forward', visual)}
+                {generateIcons(iconSet.inner, 185, selectedStyle, 'inner', 'reverse', visual)}
             </div>
             <Circle size={160} noGradient controls>
                 <div
@@ -452,7 +533,9 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                           active:bg-primary/40
                         `}
                         type="button"
-                        aria-label={copy.changeCategoryLabel(categoryLabel(HERO_CATEGORIES[categoryIndex]!.slug, locale))}
+                        aria-label={copy.changeCategoryLabel(
+                            categoryLabel(HERO_CATEGORIES[categoryIndex]!.slug, locale)
+                        )}
                         onClick={() => setNextCategory()}>
                         <SlidingControlLabel
                             value={categoryLabel(HERO_CATEGORIES[categoryIndex]!.slug, locale)}
@@ -487,12 +570,12 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                     aria-hidden="true"
                     initial={
                         shouldReduceMotion
-                            ? { opacity: 0.3, scale: 1 }
-                            : { opacity: 0.82, scale: 0.84 }
+                            ? { opacity: 0.25, scale: 1 }
+                            : { opacity: 0.5, scale: 0.9 }
                     }
                     animate={{
                         opacity: 0,
-                        scale: shouldReduceMotion ? 1 : 4.4,
+                        scale: shouldReduceMotion ? 1 : 3.1,
                     }}
                     exit={{
                         opacity: 0,
@@ -502,7 +585,7 @@ export const RotatingCircles: FC<RotatingCirclesProps> = ({
                     transition={
                         shouldReduceMotion
                             ? { duration: 0.16, ease: 'easeOut' }
-                            : { duration: 1.05, ease: [0.23, 1, 0.32, 1] }
+                            : { duration: 1.35, ease: [0.23, 1, 0.32, 1] }
                     }
                     className="
                       hero-rotation-ripple pointer-events-none absolute top-1/2 left-1/2 z-40
@@ -736,6 +819,12 @@ export const HeroRotation: FC = () => {
     const shouldReduceMotion = useReducedMotion()
     const shown = useShownHeroSet(useMemo(() => ({ categoryIndex, style }), [categoryIndex, style]))
 
+    // The wheels only turn while the stage is on screen; off-screen they
+    // kept writing motion values (and the 4s cycle below kept remounting
+    // every icon) for nobody to see.
+    const stageRef = useRef<HTMLDivElement>(null)
+    const inView = useInView(stageRef, { margin: '-60px' })
+
     const { scrollY } = useScroll()
     const scrollVelocity = useVelocity(scrollY)
     const smoothVelocity = useSpring(scrollVelocity, {
@@ -747,13 +836,10 @@ export const HeroRotation: FC = () => {
         clamp: false,
     })
 
-    const baseSpeedOuter = 360 / 25
-    const baseSpeedInner = -360 / 10
-
-    const rotationOuter = useMotionValue(0)
-    const rotationInner = useMotionValue(0)
-    const currentSpeedOuter = useMotionValue(baseSpeedOuter)
-    const currentSpeedInner = useMotionValue(baseSpeedInner)
+    // Every ring and counter-rotation animation, registered by the circles
+    // and icons so this loop only has to drive their playback rate.
+    const animationsRef = useRef<Set<Animation>>(new Set())
+    const animationsPausedRef = useRef(false)
 
     const directionFactor = useRef(1)
     // The interval reads the latest target without restarting its timer.
@@ -763,7 +849,7 @@ export const HeroRotation: FC = () => {
     categoryIndexRef.current = categoryIndex
 
     useEffect(() => {
-        if (shouldReduceMotion) return
+        if (shouldReduceMotion || !inView) return
 
         const interval = setInterval(() => {
             setRotationState(current => pickRandomHeroRotationState(current))
@@ -776,10 +862,23 @@ export const HeroRotation: FC = () => {
         }, HERO_STATE_CHANGE_INTERVAL)
 
         return () => clearInterval(interval)
-    }, [setStyle, setCategoryIndex, setRotationState, shouldReduceMotion])
+    }, [inView, setStyle, setCategoryIndex, setRotationState, shouldReduceMotion])
 
-    useAnimationFrame((_, delta) => {
+    useAnimationFrame(() => {
         if (shouldReduceMotion) return
+
+        const registry = animationsRef.current
+        if (!inView) {
+            // Pause every frame: icons remounted while off-screen register
+            // fresh animations that must be paused too.
+            animationsPausedRef.current = true
+            registry.forEach(anim => anim.pause())
+            return
+        }
+        if (animationsPausedRef.current) {
+            animationsPausedRef.current = false
+            registry.forEach(anim => anim.play())
+        }
 
         const currentScrollVelocity = scrollVelocity.get()
         const scrollDirection = currentScrollVelocity < 0 ? -1 : 1
@@ -789,15 +888,15 @@ export const HeroRotation: FC = () => {
             directionFactor.current = scrollDirection
         }
 
-        const adjustedSpeedOuter = baseSpeedOuter * speedAdjustment * directionFactor.current
-        const adjustedSpeedInner = baseSpeedInner * speedAdjustment * directionFactor.current
-
-        currentSpeedOuter.set(adjustedSpeedOuter)
-        currentSpeedInner.set(adjustedSpeedInner)
-
-        const frameDelta = Math.min(delta, 32) / 1000
-        rotationOuter.set(rotationOuter.get() + currentSpeedOuter.get() * frameDelta)
-        rotationInner.set(rotationInner.get() + currentSpeedInner.get() * frameDelta)
+        const rate = speedAdjustment * directionFactor.current
+        registry.forEach(anim => {
+            try {
+                anim.playbackRate = rate
+            } catch {
+                // Negative rates are unsupported in some engines; the rings
+                // then keep their last rate instead of reversing.
+            }
+        })
     })
 
     const heroRotationStyle = {
@@ -808,15 +907,18 @@ export const HeroRotation: FC = () => {
     } as React.CSSProperties
 
     return (
-        <div data-hero-rotation-stage style={heroRotationStyle} className="relative min-h-0 w-full">
+        <div
+            ref={stageRef}
+            data-hero-rotation-stage
+            style={heroRotationStyle}
+            className="relative min-h-0 w-full">
             <HeroRotationReadouts visual={visual} />
             <div data-hero-rotation-wheel dir="ltr" className="absolute inset-x-0">
                 <RotatingCircles
                     selectedStyle={shown.style}
                     iconSet={shown.set}
                     categorySlug={HERO_CATEGORIES[shown.categoryIndex]!.slug}
-                    rotationOuter={rotationOuter}
-                    rotationInner={rotationInner}
+                    animations={animationsRef}
                 />
             </div>
         </div>
