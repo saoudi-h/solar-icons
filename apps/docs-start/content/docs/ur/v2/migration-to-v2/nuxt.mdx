@@ -1,0 +1,56 @@
+---
+title: Nuxt منتقلی
+description: '@solar-icons/nuxt کو v2 میں اپ گریڈ کریں۔'
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) Nuxt ماڈیول کی یقینی کنفیگریشن اپ ڈیٹ کرتا ہے اور پرانے درآمدی پیٹرنز رپورٹ کرتا ہے جن کے لیے دستی کام درکار ہے۔ نیچے دی گئی تبدیلیاں کرنے سے پہلے اس کا پیش منظر دیکھیں۔
+
+## ماڈیول کنفیگ [#module-config]
+
+**پہلے:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**بعد میں:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## آٹو امپورٹ نام [#auto-import-names]
+
+آٹو امپورٹ ہونے والے کمپوننٹ میں اسٹائل کا لاحقہ شامل ہوتا ہے:
+
+**پہلے:** `<SolarHome />`  
+**بعد میں:** `<SolarHomeBoldIcon />`
+
+## محدود دائرہ [#scoped-context]
+
+`useSolar()` کو `<SolarProvider>` کے درخت کے اندر ہی بلانا ضروری ہے۔ کوئی عالمی (گلوبل) دائرہ نہیں ہے۔
+
+## زمرے اور نیم اسپیس کے درآمدات ہٹا دیے گئے [#category-and-namespace-imports-removed]
+
+**پہلے:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+`#solar-icons/category` اور `solar.*` نیم اسپیس اب موجود نہیں ہیں۔ آئیکنز کو الگ الگ درآمد کریں۔
+
+## Vue منتقلی [#vue-migration]
+
+Nuxt ماڈیول `@solar-icons/vue` کو لپیٹتا ہے۔ کمپوننٹ API تبدیلیوں کے لیے [Vue منتقلی گائیڈ](/docs/v2/migration-to-v2/vue) دیکھیں۔

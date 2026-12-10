@@ -1,0 +1,99 @@
+---
+title: SolidJS منتقلی
+description: '@solar-icons/solid کو v2 میں اپ گریڈ کریں۔'
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) یقینی Solid درآمدات کو دوبارہ لکھتا ہے اور زمرے یا نیم اسپیس والے ایسے کیسز رپورٹ کرتا ہے جن کے لیے دستی انتخاب درکار ہے۔ اس گائیڈ پر عمل کرنے سے پہلے اس کا پیش منظر دیکھیں۔
+
+## درآمدی راستے [#import-paths]
+
+**پہلے:**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**بعد میں (فی اسٹائل):**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## کمپوننٹ کے نام [#component-naming]
+
+تمام کمپوننٹ اب `Icon` کا لاحقہ استعمال کرتے ہیں (مثلاً `HomeIcon`، `HeartBoldIcon`)۔ فی اسٹائل بیرل درآمدات (`@solar-icons/solid/bold`) مختصر نام (`HomeIcon`) استعمال کرتے ہیں اور سب سے اوپر والی سطح کے درآمدات غیر مبہم نام (`HomeBoldIcon`) استعمال کرتے ہیں۔
+
+ایک فائل والے درآمدات نامزد برآمد (named export) استعمال کرتے ہیں: `@solar-icons/solid/bold/home` سے `HomeIcon` برآمد ہوتا ہے۔
+
+## متروک: `mirrored` پراپ ہٹا دی گئی [#deprecated-mirrored-prop-removed]
+
+v2 `mirrored` پراپ ہٹا دیتا ہے۔ اس کے بجائے CSS میں `transform: scaleX(-1)` استعمال کریں۔
+
+## زمرے کے درآمدات ہٹا دیے گئے [#category-imports-removed]
+
+**پہلے:**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Usage:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**بعد میں:**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Usage:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## نیا: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+یہ Solid کے `Accessor` واپس کرتا ہے۔ `solar` کو ایک ہی آبجیکٹ کے طور پر رکھیں۔ `solar.color()` بلانے سے سگنل دوبارہ شمار ہوتا ہے۔ آبجیکٹ توڑنا (`const { color } = useSolar()`) قیمت کا سنیپ شاٹ لے لیتا ہے اور ری ایکٹیویٹی ختم کر دیتا ہے۔
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>موجودہ: {solar.color()}</button>
+}
+```
+
+## نیا: ڈوٹون اور اسٹروک کی چوڑائی [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## متحرک درآمدات (اختیاری) [#dynamic-imports-optional]
+
+`@solar-icons/solid/dynamic` صرف اس وقت استعمال کریں جب آپ رن ٹائم پر اسٹائل بدلتے ہوں۔ زیادہ تر ایپس کے لیے پچھلی سطروں میں دیا گیا فی اسٹائل راستہ ہی درست انتخاب ہے۔
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+متحرک کمپوننٹ تمام چھ اسٹائلز کو ایک ساتھ بंडل کرتا ہے۔ ایک دکھائیں یا چھ، بنڈل ایک ہی رہتا ہے۔

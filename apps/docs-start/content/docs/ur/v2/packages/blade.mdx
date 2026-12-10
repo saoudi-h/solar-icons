@@ -1,0 +1,106 @@
+---
+title: Laravel Blade
+description: Laravel Blade ویوز کے لیے Solar Icons، جو Blade Icons سے چلتے ہیں۔
+icon: laravel
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+composer require solar-icons/blade
+```
+
+## تنصیب
+
+Solar Icons Blade پس پردہ [Blade Icons](https://github.com/driesvints/blade-icons) استعمال کرتا ہے۔ کیشنگ اور ڈیفالٹ اٹریبیوٹس جیسی اضافی فعالیت کے لیے براہ کرم Blade Icons کے README سے رجوع کریں۔ 8,000 سے زیادہ بھیجے گئے SVGs کے ساتھ، ہم سختی سے تجویز کرتے ہیں کہ [آئیکن کیشنگ](https://github.com/driesvints/blade-icons#icon-caching) فعال کریں۔
+
+## جامد آئیکنز [#static-icons]
+
+آئیکنز چھ اسٹائلز (`linear`, `bold`, `broken`, `outline`, `bold-duotone`, `line-duotone`) میں خود بند ہونے والے Blade اجزاء کے طور پر بھیجے جاتے ہیں جو ان لائن SVG میں کمپائل ہوتے ہیں:
+
+```blade
+<x-solar-linear-heart />
+<x-solar-bold-heart />
+<x-solar-line-duotone-heart />
+```
+
+کسی بھی Blade جزو کی طرح کلاسز اور ان لائن اسٹائلز بھی بھیجیں:
+
+```blade
+<x-solar-linear-heart class="w-6 h-6 text-gray-500" />
+<x-solar-linear-heart style="color: #555" />
+```
+
+`width`/`height` کے ساتھ آئیکنز کا سائز مقرر کریں اور `stroke-width` کے ساتھ اسٹروک آئیکنز کو ٹیون کریں:
+
+```blade
+<x-solar-linear-heart width="48" height="48" stroke-width="2" />
+```
+
+ڈیوٹون اسٹائلز (`bold-duotone`, `line-duotone`) CSS متغیرات کے ذریعے دوسرا رنگ ظاہر کرتے ہیں، جسے براؤزر رینڈر کے وقت حل کرتا ہے:
+
+```blade
+<x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
+```
+
+## متحرک آئیکنز [#dynamic-icons]
+
+ایک جزو ہر آئیکن اور اسٹائل کا احاطہ کرتا ہے۔ سرور سائیڈ پر اسٹائلز تبدیل کریں یا ڈیٹا بیس سے آنے والے آئیکن نام رینڈر کریں:
+
+```blade
+<x-solar-icon name="heart" weight="linear" />
+<x-solar-icon name="heart" weight="bold-duotone" class="w-6 h-6" />
+<x-solar-icon :name="$menuItem->icon" weight="linear" />
+```
+
+`weight` کی ڈیفالٹ قدر `linear` ہے۔ نامعلوم نام یا وزن خاموشی سے ٹوٹا ہوا آؤٹ پٹ رینڈر کرنے کے بجائے استثنا کے ساتھ فوری ناکام ہو جاتے ہیں۔
+
+## PHP ہیلپر [#php-helper]
+
+Blade Icons پی ایچ پی سائیڈ ہیلپر بھی پیش کرتا ہے، جو ٹیمپلیٹس سے باہر مفید ہے (میل ایبلز، نوٹیفیکیشنز، پیکیجز):
+
+```php
+svg('solar-linear-heart', 'w-6 h-6', ['stroke-width' => '2'])->toHtml();
+```
+
+## PHP اینوم [#php-enum]
+
+ہر کینونیکل آئیکن ٹائپڈ اینوم کیس کے طور پر دستیاب ہے، جو Filament اور دیگر PHP پر مبنی یوزر انٹرفیس کے ساتھ مفید ہے:
+
+```php
+use SolarIcons\Blade\SolarIcon;
+
+svg(SolarIcon::LinearHeart->value)->toHtml();
+SolarIcon::LineDuotoneHeart->weight(); // 'line-duotone'
+```
+
+## خام SVG اثاثے [#raw-svg-assets]
+
+خام SVGs کو بطور جامد اثاثے استعمال کرنے کے لیے شائع کریں:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade --force
+```
+
+```blade
+<img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
+```
+
+یہ فائلیں فریم ورک کے استعمال کے لیے نارملائزڈ ہیں: اجزاء کی طرح، یہ بغیر کسی پکی ہوئی `stroke-width` کے بھیجی جاتی ہیں، اس لیے الگ تھلگ `<img>`، SVG کی ڈیفالٹ اسٹروک چوڑائی کے ساتھ رینڈر ہوتا ہے۔ اجزاء کو ترجیح دیں، یا جب آپ کو اصل ڈرائنگ اپنی ڈیفالٹ اقدار کے ساتھ چاہیے ہو تو `@solar-icons/static` استعمال کریں۔
+
+## ترتیب
+
+ہر آئیکن پر لاگو ہونے والی ڈیفالٹ کلاسز یا اٹریبیوٹس مقرر کرنے کے لیے کانفیگ فائل شائع کریں:
+
+```bash
+php artisan vendor:publish --tag=solar-icons-blade-config
+```
+
+<Callout type="info">
+    بھیجے گئے SVGs میں دانستہ طور پر کوئی `class` اٹریبیوٹ نہیں ہوتا، تاکہ بھیجی گئی کلاس اسے کبھی ڈپلیکیٹ نہ کر سکے۔ تمام Solar آئیکنز کو ایک ساتھ نشانہ بنانے کے لیے، یہاں ایک عالمی کلاس مقرر کریں (مثلاً `'class' => 'solar'`)۔
+</Callout>
+
+<Callout type="info">
+    PHP پرت میں کوئی خرابی ملی؟ اسے [blade ریپوزٹری](https://github.com/solar-icons/blade) میں کھولیں۔ نئے آئیکن کی درخواستوں اور باقی سب کے لیے، [مرکزی ریپوزٹری](https://github.com/saoudi-h/solar-icons) استعمال کریں تاکہ تمام فیڈبیک ایک جگہ رہے۔
+</Callout>

@@ -1,6 +1,6 @@
 ---
-title: How to Build a Consistent Icon System in React with Solar Icons
-description: Use style-specific imports, shared defaults, and accessible SVG labels to keep icons predictable across a React interface.
+title: React میں Solar Icons کے ساتھ مستقل آئکن سسٹم بنانے کا طریقہ
+description: ایک React انٹرفیس میں آئکنز کو پیش گوئی کے قابل رکھنے کے لیے اسٹائل کے مطابق مخصوص امپورٹس، مشترکہ ڈیفالٹس اور قابلِ رسائی SVG لیبلز استعمال کریں۔
 author: saoudi-h
 date: 2026-08-25
 tags:
@@ -10,25 +10,28 @@ tags:
     - Solar Icons
 featured: true
 status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
 ---
 
-An icon system starts to drift when each component makes its own decisions. One button renders a 16px icon, another uses 20px. A third picks a different style because the import was convenient. Colors come from a mix of CSS, hardcoded props, and inherited text styles.
+آئکن سسٹم اس وقت بھٹکنا شروع ہو جاتا ہے جب ہر کمپوننٹ خود فیصلے کرنے لگتا ہے۔ ایک بٹن 16px کا آئکن دکھاتا ہے، دوسرا 20px کا استعمال کرتا ہے۔ تیسرا اس لیے مختلف اسٹائل چن لیتا ہے کہ امپورٹ آسان تھا۔ رنگ CSS، ہارڈ کوڈڈ پراپس اور وراثت میں ملے ہوئے متن کے اسٹائلز کے امتزاج سے آتے ہیں۔
 
-Solar Icons gives React applications a small set of boundaries for those decisions: choose the visual style in the import path, set shared defaults with `SolarProvider`, and override an individual icon only when the component needs a different value.
+Solar Icons React ایپلیکیشنز کو ان فیصلوں کے لیے چند واضح حدود فراہم کرتا ہے: تصویری اسٹائل امپورٹ کے راستے میں منتخب کریں، `SolarProvider` کے ساتھ مشترکہ ڈیفالٹس مقرر کریں، اور کسی انفرادی آئکن کو صرف اس وقت تبدیل کریں جب کمپوننٹ کو مختلف قدر کی ضرورت ہو۔
 
-This article walks through that setup with the current `@solar-icons/react` API.
+یہ مضمون موجودہ `@solar-icons/react` API کے ساتھ اس سیٹ اپ کی وضاحت کرتا ہے۔
 
-## Install the React package
+## React پیکیج انسٹال کریں [#install-the-react-package]
 
 ```bash
 pnpm add @solar-icons/react
 ```
 
-The package includes 1,692 distinct icons in six styles. Each style has its own import path, so the import tells you which visual treatment the component uses.
+اس پیکیج میں چھ اسٹائلز میں کل 1,692 الگ الگ آئکنز شامل ہیں۔ ہر اسٹائل کا اپنا امپورٹ راستہ ہوتا ہے، اس لیے امپورٹ بتا دیتا ہے کہ کمپوننٹ کس تصویری انداز کا استعمال کر رہا ہے۔
 
-## Choose the style in the import path
+## امپورٹ راستے میں اسٹائل منتخب کریں [#choose-the-style-in-the-import-path]
 
-Start with a style-specific import:
+کسی مخصوص اسٹائل کے امپورٹ سے آغاز کریں:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear'
@@ -38,26 +41,26 @@ export function FavoriteButton() {
 }
 ```
 
-The same icon name exists in the other style paths:
+اسی آئکن کا نام دیگر اسٹائل راستوں میں بھی موجود ہے:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/bold'
 import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
 ```
 
-This import convention keeps style selection visible at the call site. It also lets the package expose tree-shakeable, style-specific entry points.
+امپورٹ کا یہ طریقہ اسٹائل کے انتخاب کو کال سائٹ پر واضح رکھتا ہے۔ یہ پیکیج کو tree-shakeable، اسٹائل کے مطابق مخصوص انٹری پوائنٹس پیش کرنے کے قابل بھی بناتا ہے۔
 
-When you want to import one icon through a narrower module path, use the icon name in kebab case:
+جب آپ کسی ایک آئکن کو زیادہ محدود ماڈیول راستے سے امپورٹ کرنا چاہیں، تو آئکن کا نام kebab case میں استعمال کریں:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear/heart'
 ```
 
-The component keeps the `Icon` suffix in both forms. The style lives in the path, not in the component name.
+کمپوننٹ دونوں صورتوں میں `Icon` کے لاحقے کو برقرار رکھتا ہے۔ اسٹائل راستے میں ہوتا ہے، کمپوننٹ کے نام میں نہیں۔
 
-## Set application-wide defaults once
+## ایپلیکیشن کی عمومی ڈیفالٹس ایک بار مقرر کریں [#set-application-wide-defaults-once]
 
-Once the application has chosen its default visual language, set the common values at the boundary of the icon system:
+ایپلیکیشن اپنی ڈیفالٹ تصویری زبان منتخب کر لے تو مشترکہ قدروں کو آئکن سسٹم کی حد پر مقرر کریں:
 
 ```tsx
 import { SolarProvider } from '@solar-icons/react'
@@ -72,9 +75,9 @@ export function App() {
 }
 ```
 
-`SolarProvider` writes CSS custom properties to a wrapper with `display: contents`. Icons below it read those values through the normal CSS cascade. The provider controls color, size, stroke width, and the secondary color and opacity used by duotone styles.
+`SolarProvider`، `display: contents` والے ریپر میں CSS کسٹم پراپرٹیز لکھتا ہے۔ اس کے نیچے موجود آئکنز ان قدروں کو عام CSS cascade کے ذریعے پڑھتے ہیں۔ یہ پرووائیڈر رنگ، سائز، stroke width، اور duotone اسٹائلز میں استعمال ہونے والے ثانوی رنگ اور opacity کو کنٹرول کرتا ہے۔
 
-The provider sets defaults. An explicit prop on an icon takes priority:
+پرووائیڈر ڈیفالٹس مقرر کرتا ہے۔ آئکن پر واضح طور پر دی گئی پراپ کو ترجیح حاصل ہوتی ہے:
 
 ```tsx
 <SolarProvider color="#64748b" size={24}>
@@ -83,18 +86,18 @@ The provider sets defaults. An explicit prop on an icon takes priority:
 </SolarProvider>
 ```
 
-The first icon reads the provider values. The second icon uses its own color and size without changing the defaults for the rest of the tree.
+پہلا آئکن پرووائیڈر کی قدروں کو پڑھتا ہے۔ دوسرا آئکن اپنے رنگ اور سائز کا استعمال کرتا ہے اور درخت کے باقی حصے کی ڈیفالٹس کو تبدیل نہیں کرتا۔
 
-## Pick a stroke strategy that matches the style
+## اسٹائل سے مماثل stroke حکمتِ عملی منتخب کریں [#pick-a-stroke-strategy-that-matches-the-style]
 
-Solar Icons exposes `strokeWidth` for the styles that use configurable strokes:
+Solar Icons ان اسٹائلز کے لیے `strokeWidth` پیش کرتا ہے جن میں قابلِ ترتیب stroke استعمال ہوتا ہے:
 
-| Styles                            | Stroke width                           | Duotone controls                                                   |
-| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
-| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, with a default of `1.5` | `LineDuotone` also accepts `secondaryColor` and `secondaryOpacity` |
-| `Bold`, `Outline`, `BoldDuotone`  | Use the style's own geometry           | `BoldDuotone` accepts `secondaryColor` and `secondaryOpacity`      |
+| اسٹائلز | Stroke کی چوڑائی | Duotone کنٹرولز |
+| --- | --- | --- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`، ڈیفالٹ قدر `1.5` کے ساتھ | `LineDuotone`، `secondaryColor` اور `secondaryOpacity` بھی قبول کرتا ہے |
+| `Bold`, `Outline`, `BoldDuotone` | اسٹائل کی اپنی جیومیٹری استعمال کریں | `BoldDuotone`، `secondaryColor` اور `secondaryOpacity` قبول کرتا ہے |
 
-That distinction matters when a design system changes density. A thicker linear icon can use a different stroke width, while switching from `Linear` to `Bold` changes the asset's geometry instead of applying the same stroke setting.
+یہ فرق اس وقت اہم ہوتا ہے جب کوئی ڈیزائن سسٹم کثافت تبدیل کرتا ہے۔ زیادہ موٹا linear آئکن مختلف stroke چوڑائی استعمال کر سکتا ہے، جبکہ `Linear` سے `Bold` پر تبدیلی اسی stroke سیٹنگ کے اطلاق کے بجائے ایسٹ کی جیومیٹری بدل دیتی ہے۔
 
 ```tsx
 import { SettingsIcon } from '@solar-icons/react/linear'
@@ -110,11 +113,11 @@ export function IconExamples() {
 }
 ```
 
-Use a provider when the value belongs to the whole interface. Use an icon prop when the value belongs to one component. That split keeps exceptions easy to find during a design review.
+جب قدر پورے انٹرفیس سے متعلق ہو تو پرووائیڈر استعمال کریں۔ جب قدر کسی ایک کمپوننٹ سے متعلق ہو تو آئکن کی پراپ استعمال کریں۔ یہ تقسیم ڈیزائن ریویو کے دوران استثنات کو آسانی سے تلاش کرنے میں مدد دیتی ہے۔
 
-## Make CSS inheritance work for the component
+## کمپوننٹ کے لیے CSS وراثت کو مؤثر بنائیں [#make-css-inheritance-work-for-the-component]
 
-Solar icons default to `currentColor` when no color prop or provider value exists. That makes them fit naturally inside text, links, and controls that already define a color:
+جب کوئی رنگ پراپ یا پرووائیڈر قدر موجود نہ ہو تو Solar آئکنز ڈیفالٹ طور پر `currentColor` استعمال کرتے ہیں۔ اس سے وہ متن، لنکس اور ان کنٹرولز کے اندر فطری طور پر فٹ ہو جاتے ہیں جن میں پہلے سے کوئی رنگ مقرر ہو:
 
 ```tsx
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
@@ -129,15 +132,15 @@ export function BackLink() {
 }
 ```
 
-An explicit `size` keeps the icon tied to the surrounding text size through `1em`. You can use any CSS length, such as `"1rem"` or `"20px"`, and a number becomes a pixel value.
+واضح طور پر دی گئی `size`، `1em` کے ذریعے آئکن کو آس پاس کے متن کے سائز سے جوڑے رکھتی ہے۔ آپ کوئی بھی CSS لمبائی استعمال کر سکتے ہیں، جیسے `"1rem"` یا `"20px"`، اور عدد پکسل قدر بن جاتا ہے۔
 
-If one icon must ignore the values from an ancestor `SolarProvider`, pass `isolated`. The component then uses `currentColor` for its color and hardcoded defaults of `24px` and `1.5` for size and stroke width. Use this for a deliberate escape from a shared icon theme, not as a replacement for normal component-level props.
+اگر کسی ایک آئکن کو کسی آبائی `SolarProvider` کی قدروں کو نظرانداز کرنا ضروری ہو تو `isolated` پاس کریں۔ پھر کمپوننٹ اپنے رنگ کے لیے `currentColor` استعمال کرتا ہے اور سائز اور stroke چوڑائی کے لیے ہارڈ کوڈڈ ڈیفالٹس `24px` اور `1.5` استعمال کرتا ہے۔ اسے مشترکہ آئکن تھیم سے جان بوجھ کر نکلنے کے لیے استعمال کریں، عام کمپوننٹ سطح کی پراپس کے متبادل کے طور پر نہیں۔
 
-## Handle accessibility at the right layer
+## رسائی کو درست تہہ پر سنبھالیں [#handle-accessibility-at-the-right-layer]
 
-Solar icon components are decorative by default. When you omit `alt`, `aria-label`, and `title`, the component adds `aria-hidden="true"` to the SVG.
+Solar آئکن کمپوننٹس ڈیفالٹ طور پر آرائشی ہوتے ہیں۔ جب آپ `alt`، `aria-label` اور `title` چھوڑ دیتے ہیں تو کمپوننٹ SVG میں `aria-hidden="true"` شامل کر دیتا ہے۔
 
-That is the right behavior for an icon inside a labelled button:
+کسی لیبل والے بٹن کے اندر موجود آئکن کے لیے یہی درست رویہ ہے:
 
 ```tsx
 export function FavoriteButton() {
@@ -149,22 +152,23 @@ export function FavoriteButton() {
 }
 ```
 
-When the icon itself carries meaning, give it a label:
+جب آئکن خود معنی رکھتا ہو تو اسے لیبل دیں:
 
 ```tsx
 <HeartIcon alt="Favorite" size={24} />
 ```
 
-The `alt` prop adds a `<title>` element inside the SVG and prevents the decorative `aria-hidden` attribute. For interactive behavior, keep the action on a semantic element such as `button` or `a`; the icon should support that control rather than replace it.
+`alt` پراپ SVG کے اندر `<title>` عنصر شامل کرتی ہے اور آرائشی `aria-hidden` خصوصیت کو روک دیتی ہے۔ انٹرایکٹو رویے کے لیے عمل کو `button` یا `a` جیسے سیمینٹک عنصر پر رکھیں؛ آئکن کو اس کنٹرول کی جگہ لینے کے بجائے اس کا معاون ہونا چاہیے۔
 
-## A small set of rules scales further than a large set of exceptions
+## اصولوں کا چھوٹا مجموعہ استثنات کے بڑے مجموعے سے آگے تک کام کرتا ہے [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
 
-You can keep a React icon system predictable with three rules:
+آپ React آئکن سسٹم کو تین اصولوں سے پیش گوئی کے قابل رکھ سکتے ہیں:
 
-1. Import the visual style from a style-specific path.
-2. Set shared color, size, and stroke defaults at the application boundary.
-3. Add a local prop only when a component has a real reason to differ.
+1. تصویری اسٹائل کو اسٹائل کے مخصوص راستے سے امپورٹ کریں۔
+2. مشترکہ رنگ، سائز اور stroke کی ڈیفالٹس کو ایپلیکیشن کی حد پر مقرر کریں۔
+3. مقامی پراپ صرف اس وقت شامل کریں جب کسی کمپوننٹ کے مختلف ہونے کی حقیقی وجہ ہو۔
 
-Solar Icons provides 1,692 icons across six styles, plus packages for other frameworks and framework-free use. The same separation between style choice and shared defaults gives the team a stable starting point as the interface grows.
+Solar Icons چھ اسٹائلز میں 1,692 آئکنز فراہم کرتا ہے، نیز دیگر فریم ورکس اور بغیر فریم ورک کے استعمال کے لیے پیکیجز بھی۔ اسٹائل کے انتخاب اور مشترکہ ڈیفالٹس کے درمیان یہی علیحدگی انٹرفیس بڑھنے کے ساتھ ٹیم کو ایک مستحکم آغاز فراہم کرتی ہے۔
 
-Read the [React package guide](/docs/v2/packages/react) for the full API, or [browse the icon catalog](/icons) to compare styles before you choose an import.
+مکمل API کے لیے [React پیکیج گائیڈ](/docs/v2/packages/react) پڑھیں، یا امپورٹ منتخب کرنے سے پہلے اسٹائلز کا موازنہ کرنے کے لیے [آئکن کیٹلاگ دیکھیں](/icons)۔
+

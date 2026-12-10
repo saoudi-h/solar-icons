@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: جامد کیٹلاگ سے تیار کردہ، Flutter وجیٹس کے طور پر Solar Icons۔
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## جامد وجیٹس [#static-widgets]
+
+ہر آئیکن فی اسٹائل ایک وجیٹ کے ساتھ بھیجا جاتا ہے۔ اسٹائل درآمد کے راستے اور وجیٹ کے نام میں موجود ہوتا ہے، اور صرف اسی اسٹائل کا SVG سرایت کیا جاتا ہے:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+اسٹائل بیرلز (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) اور پیکیج روٹ وہی وجیٹس وہی ناموں کے تحت برآمد کرتے ہیں۔
+
+## متحرک وجیٹس [#dynamic-widgets]
+
+ایک وجیٹ ان ناموں یا اسٹائلز کے لیے ہر آئیکن اور اسٹائل کا احاطہ کرتا ہے جو صرف رن ٹائم پر معلوم ہوں۔ یہ تمام چھ SVGs سرایت کرتا ہے، اس لیے جب اسٹائل پہلے سے معلوم ہو تو جامد وجیٹس کو ترجیح دیں:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+ہر متحرک وجیٹ اپنے چھ پے لوڈز بھی ظاہر کرتا ہے۔ ڈیٹا براہ راست چاہیے ہو تو ان میں سے ایک کو `SolarIcon` کو بھیجیں:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## تھیم [#theme]
+
+`SolarProvider` اپنے نیچے موجود آئیکنز کے لیے ڈیفالٹ اقدار مقرر کرتا ہے۔ آئیکن پر آرگیومنٹس جیتتے ہیں، پھر فراہم کنندہ، پھر محیطی `IconTheme`۔ اسٹروک کی چوڑائی `1.5` پر واپس آتی ہے۔ `style` بھی فراہم کنندہ پر واپس آتا ہے، اس لیے ایک ہی لپیٹ اس کے اندر موجود ہر متحرک وجیٹ کے لیے اسٹائل مقرر کر سکتی ہے؛ جامد وجیٹس ہمیشہ اپنا اسٹائل ہی بناتے ہیں:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+پیکیج کی ڈیفالٹ اقدار استعمال کرنے کے لیے `isolated: true` مقرر کریں اور `SolarProvider` اور محیطی `IconTheme` کو نظر انداز کریں: 24px، `#1C274C` اور 1.5 اسٹروک۔
+
+## Duotone
+
+`boldDuotone` اور `lineDuotone` اکسنٹ پرت پر دوسرا رنگ بنتے ہیں۔ `secondaryColor` کی ڈیفالٹ قدر بنیادی رنگ ہے، `secondaryOpacity` کی ڈیفالٹ قدر `0.5` ہے:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## متروک نام [#deprecated-names]
+
+نام تبدیل شدہ آئیکنز `@Deprecated` typedefs کے ذریعے کام کرتے رہتے ہیں جو کینونیکل وجیٹ کی طرف اشارہ کرتے ہیں:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## رسائی [#accessibility]
+
+آئیکن کو اسکرین ریڈرز کے سامنے اعلان کرنے کے لیے `semanticLabel` بھیجیں۔ بغیر لیبل کے آئیکنز سیمینٹکس سے خارج ہو جاتے ہیں:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

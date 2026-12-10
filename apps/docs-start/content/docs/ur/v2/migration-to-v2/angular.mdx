@@ -1,0 +1,147 @@
+---
+title: Angular منتقلی
+description: '@solar-icons/angular کو v2 میں اپ گریڈ کریں۔'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## پہلے codemod آزمائیں [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) ان لائن یا حل ہونے والے بیرونی ٹیمپلیٹس میں یقینی Angular درآمدات اور سلیکٹرز کے نام بدل سکتا ہے۔ یہ ان ٹیمپلیٹس اور API تبدیلیوں کو رپورٹ کرتا ہے جن کا محفوظ اندازہ یہ نہیں لگا سکتا اور جنہیں آپ کو اس گائیڈ کی مدد سے مکمل کرنا چاہیے۔
+
+## اسٹینڈلون کمپوننٹ [#standalone-components]
+
+v2 کے کمپوننٹ اسٹینڈلون ہیں۔ یہ v2 سے پہلے بھی اسٹینڈلون تھے۔ ماڈیول ہٹانے کی ضرورت نہیں ہے۔
+
+## کمپوننٹ کے نام [#component-names]
+
+v2 `Solar` کے سابقے کے ساتھ PascalCase درآمدات استعمال کرتا ہے جن میں اسٹائل کے لاحقے شامل ہیں۔ v2 سے پہلے آئیکنز بغیر سابقے کے، اسٹائل کے لاحقے والے نام استعمال کرتے تھے۔
+
+**پہلے (v2 سے پہلے):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**بعد میں (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 CSS کسٹم پراپرٹیز کے ذریعے اسٹائلنگ بانٹنے کے لیے `<solar-provider>` شامل کرتا ہے:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+`<solar-provider>` کے اندر موجود کمپوننٹ کے لیے چائلڈ کے ذریعے چلائی جانے والی API:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+ڈیفالٹ قیمتیں `<solar-provider>` پراپس سے سیٹ کریں۔ چائلڈ کمپوننٹ میں `useSolar()` سے پڑھیں اور اس میں **صرف** صارف کے ایونٹس کے جواب میں لکھیں۔ چائلڈ کے کنسٹرکٹر میں ابتدائی تحریریں پرووائیڈر کے ان پٹس سے اوور رائٹ ہو جاتی ہیں۔ ان سے پرہیز کریں۔
+</Callout>
+
+## ڈوٹون اور اسٹروک کی چوڑائی [#duotone-and-stroke-width]
+
+v2 لائنر اسٹائلز کے لیے ڈوٹون سپورٹ اور اسٹروک کی چوڑائی کا کنٹرول شامل کرتا ہے:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## اضافی ان پٹس [#additional-inputs]
+
+v2 آئیکنز اضافی ان پٹس قبول کرتے ہیں:
+
+| ان پٹ | قسم | تفصیل |
+| ------------------ | ------------------ | --------------------------------- |
+| `strokeWidth` | `string \| number` | اسٹروک کی چوڑائی (صرف لائنر اسٹائلز کے لیے) |
+| `secondaryColor` | `string` | ڈوٹون کا نمایاں رنگ |
+| `secondaryOpacity` | `number` | ڈوٹون کے نمایاں رنگ کی اوپیسٹی |
+| `isolated` | `boolean` | پرووائیڈر کی CSS متغیرات کو نظر انداز کرتا ہے |
+| `alt` | `string` | رسائی کا لیبل |
+| `ariaLabel` | `string` | `aria-label` اٹریبیوٹ |
+| `titleAttr` | `string` | واضح `<title>` متن |
+
+v2 سے پہلے صرف `size`، `color`، `alt` اور `mirrored` دستیاب تھے۔
+
+## متحرک رینڈرنگ (v2 سے پہلے) [#dynamic-rendering-pre-v2]
+
+پرانی `SolarDynamicIcon` ڈائریکٹو اور `provideSolarIcons` رجسٹری اب بھی دستیاب ہے اور اس کا نام `SolarIcon` رکھ دیا گیا ہے۔ یہ بالکل اسی طرح کام کرتا ہے۔ آئیکنز کو نام سے رجسٹر کریں اور پھر اسٹرنگ یا کلاس حوالے سے رینڈر کریں۔
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## ملٹی اسٹائل متحرک کمپوننٹ [#multi-style-dynamic-components]
+
+v2 ملٹی اسٹائل کمپوننٹ شامل کرتا ہے جو ایک ہی کمپوننٹ میں تمام 6 اسٹائلز کو بंडل کرتے ہیں اور `weight` ان پٹ کے ذریعے بدلتے ہیں۔
+
+نئے `@solar-icons/angular/dynamic` انٹری پوائنٹ سے درآمد کریں:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+انہیں براہ راست ٹیمپلیٹ میں استعمال کریں:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+یہ کمپوننٹ `SolarIcon` سے آزاد ہیں۔ کوئی ڈائریکٹو نہیں، کوئی رجسٹری نہیں، کوئی پرووائیڈر درکار نہیں۔
+
+### کس کا انتخاب کریں [#which-to-choose]
+
+| ضرورت | حل |
+| ---------------------------------------- | ---------------------------------------------------- |
+| ایک اسٹائل، ایک فائل، کم سے کم بنڈل | اسٹیٹک کمپوننٹ (`SolarHomeBold`) |
+| معلوم آئیکن پر رن ٹائم پر اسٹائل بدلیں | ملٹی اسٹائل کمپوننٹ (`SolarHome`، `./dynamic` سے) |
+| API، CMS یا صارف کی کنفیگ سے آنے والے آئیکنز | `SolarIcon` ڈائریکٹو اور `provideSolarIcons` |
+
+## CSS کلاسز [#css-classes]
+
+v2 ہر آئیکن پر ایک بنیادی CSS کلاس `solar` اور فی آئیکن مختلف صورت `solar-{kebab}-{style}` شامل کرتا ہے:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+v2 سے پہلے آئیکنز میں کوئی CSS کلاسز نہیں تھیں۔

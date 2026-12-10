@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: Solar Icons کے لیے SolidJS اجزاء۔
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/solid` کو SolidJS ایپلیکیشنز میں استعمال کریں۔ اس میں کم سے کم بنڈل سائز کے لیے بہتر بنائے گئے ری ایکٹو اجزاء موجود ہیں۔
+
+```package-install
+@solar-icons/solid
+```
+
+## خصوصیات [#features]
+
+- **SolidJS کے لیے تیار**: ری ایکٹیویٹی کو بہتر بنایا گیا ہے۔
+- **ٹری شیک کے قابل**: بنڈل میں صرف وہی آئیکنز شامل ہوتے ہیں جنہیں آپ درآمد کرتے ہیں۔
+- **TypeScript کے لیے تیار**: مکمل قسم کی تعریفیں شامل ہیں۔
+
+## استعمال [#usage]
+
+کسی اسٹائل سے آئیکنز درآمد کریں اور انہیں Solid اجزاء کے طور پر استعمال کریں:
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+آئیکن اجزاء ان Props کے ساتھ معیاری SVG ایٹریبیوٹس بھی قبول کرتے ہیں:
+
+| Prop       | Type               | پہلے سے طے شدہ        | تفصیل                            |
+| ---------- | ------------------ | -------------- | -------------------------------------- |
+| `color`    | `string`           | `currentColor` | آئیکن کا رنگ مقرر کرتا ہے۔                   |
+| `size`     | `string \| number` | `1em`          | چوڑائی اور اونچائی مقرر کرتا ہے۔                 |
+| `mirrored` | `boolean`          | `false`        | `true` ہونے پر آئیکن کو افقی طور پر پلٹتا ہے۔ |
+| `alt`      | `string`           | `undefined`    | رسائی کا عنوان۔                   |
+
+---
+
+## درآمد کے نمونے [#import-patterns]
+
+### اسٹائل کے مطابق درآمد [#import-by-style]
+
+کسی اسٹائل کے تمام آئیکنز درآمد کریں:
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+دستیاب اسٹائلز: `Bold`، `Linear`، `Outline`، `BoldDuotone`، `LineDuotone`، `Broken`۔
+
+### زمرے کے مطابق درآمد [#import-by-category]
+
+کسی زمرے میں موجود آئیکنز درآمد کریں:
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### جزو کی براہ راست درآمد [#direct-component-import]
+
+انفرادی اجزاء براہ راست درآمد کریں:
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## IconBase جزو [#iconbase-component]
+
+اپنے آئیکنز بنانے کے لیے `IconBase` استعمال کریں:
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

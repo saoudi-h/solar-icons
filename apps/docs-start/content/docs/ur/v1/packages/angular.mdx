@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: Solar Icons کے لیے سگنل پر مبنی اجزاء۔ نیٹو ٹری شیکنگ کے ساتھ Angular 17+ کے لیے بہتر بنایا گیا۔
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/angular` استعمال کر کے Solar آئیکنز کو Angular 17+ ایپلیکیشنز میں ضم کریں۔ یہ سگنلز اور اسٹینڈ الون اجزاء کے ساتھ بنایا گیا ہے۔
+
+## تنصیب [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## استعمال [#usage]
+
+### اجزاء [#components]
+
+انفرادی آئیکن اجزاء درآمد کریں:
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## متحرک رینڈرنگ [#dynamic-rendering]
+
+رن ٹائم تلاش یا متحرک نام کی تبدیلی کے لیے `SolarIcon` ڈائریکٹو استعمال کریں۔
+
+### 1. آئیکنز رجسٹر کریں [#1-register-icons]
+
+آئیکنز کو متحرک تلاش کے لیے دستیاب کرنے کے لیے رجسٹر کریں:
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. متحرک آئیکنز دکھائیں [#2-render-dynamic-icons]
+
+`SolarIcon` درآمد کریں اور نام یا جزو کلاس `solarIcon` کو دیں:
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE Warnings">
+    جب کلاسز کا براہ راست حوالہ دیا جائے تو Angular تنبیہ کر سکتا ہے کہ جزو زیرِ استعمال نہیں ہے (`NG8113`)۔
+    آپ اس تنبیہ کو بے خطر نظر انداز کر سکتے ہیں۔
+</Callout>
+
+## ان پٹس اور Props [#inputs--props]
+
+آئیکن اجزاء ان ان پٹس کی حمایت کرتے ہیں:
+
+| Input      | Type               | پہلے سے طے شدہ          | تفصیل                                 |
+| ---------- | ------------------ | ---------------- | ------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | پکسلز یا CSS یونٹس (مثلاً `32`، `'2rem'`)۔ |
+| `color`    | `string`           | `'currentColor'` | CSS رنگ کی قدر۔                            |
+| `alt`      | `string`           | `undefined`      | `<title>` اور رسائی کا لیبل شامل کرتا ہے۔     |
+| `mirrored` | `boolean`          | `false`          | آئیکن کو افقی طور پر پلٹتا ہے۔                |
+
+جب `alt` مقرر ہو تو جزو اسکرین ریڈرز کے لیے `<title>` ٹیگ پیش کرتا ہے۔ بصورتِ دیگر، یہ بطورِ پہلے سے طے شدہ `aria-hidden="true"` استعمال کرتا ہے۔
+
+## ایٹریبیوٹ سلیکٹرز [#attribute-selectors]
+
+یہ پیکیج کسٹم ریپر ٹیگز کے بجائے ایٹریبیوٹ سلیکٹرز (مثلاً `<svg>` پر `solarHeartBold`) استعمال کر کے SVGs کو نشانہ بناتا ہے۔
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+اس سے DOM ٹری صاف رہتا ہے، براہ راست CSS کا نشانہ بنانا ممکن ہوتا ہے، اور ریپر ایلیمنٹ کا اضافی خرچ نہیں ہوتا۔

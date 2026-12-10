@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: React کے لیے Solar Icons۔ متحرک اسٹائلز اور عالمی کنفیگریشن کی حمایت کرتا ہے۔
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+معیاری React ایپلیکیشنز کے لیے `@solar-icons/react` استعمال کریں۔ یہ متحرک اسٹائلز، عالمی کنفیگریشن کے سیاق و سباق، اور کلائنٹ اور سرور رینڈرنگ کی حمایت کرتا ہے۔
+
+```package-install
+@solar-icons/react
+```
+
+## خصوصیات [#features]
+
+- **متحرک وزن**: `weight` Prop استعمال کر کے رن ٹائم پر اسٹائلز بدلیں۔
+- **عالمی اسٹائلنگ**: `SolarProvider` استعمال کر کے پہلے سے طے شدہ اسٹائلز مقرر کریں۔
+- **ٹری شیک کے قابل**: بنڈل میں صرف وہی آئیکنز شامل ہوتے ہیں جنہیں آپ درآمد کرتے ہیں۔
+- **RSC اور SSR کے لیے تیار**: سرور سائیڈ رینڈرنگ (SSR) اور سرور اجزاء کے ساتھ کام کرتا ہے۔
+
+## استعمال [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+آئیکن اجزاء ان Props کے ساتھ تمام معیاری HTML SVG ایٹریبیوٹس بھی قبول کرتے ہیں:
+
+| Prop       | Type                                                                            | پہلے سے طے شدہ        | تفصیل                                    |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | آئیکن کا رنگ مقرر کرتا ہے۔ Inherits from provider.   |
+| `size`     | `string \| number`                                                              | `1em`          | چوڑائی اور اونچائی مقرر کرتا ہے۔ Inherits from provider. |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | آئیکن کا اسٹائل مقرر کرتا ہے۔ Inherits from provider.       |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` ہونے پر آئیکن کو افقی طور پر پلٹتا ہے۔         |
+| `alt`      | `string`                                                                        | `undefined`    | رسائی کا عنوان۔                           |
+
+---
+
+## زمرے کے مطابق درآمد [#category-imports]
+
+کسی زمرے کے تمام آئیکنز ایک ہی آبجیکٹ کے طور پر درآمد کریں:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

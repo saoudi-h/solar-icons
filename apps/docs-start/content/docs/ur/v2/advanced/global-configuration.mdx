@@ -1,0 +1,155 @@
+---
+title: عالمی کنفیگریشن
+description: SolarProvider اور useSolar کے ساتھ ڈیفالٹ آئیکن اسٹائلز کنفیگر کریں۔
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` CSS کسٹم پراپرٹیز سیٹ کرتا ہے جو اس کے اندر ہر آئیکن تک کیسکیڈ کرتی ہیں۔ آئیکنز دوبارہ رینڈر کیے بغیر ڈیفالٹس وراثت میں پاتے ہیں۔
+
+## فراہم کنندہ کیسکیڈ [#provider-cascade]
+
+`SolarProvider` کو روٹ کے قریب رکھیں۔ سب ٹریز کے لیے اقدار اوور رائیڈ کرنے کے لیے فراہم کنندگان کو نیسٹ کریں۔
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## CSS ویری ایبلز [#css-variables]
+
+| فراہم کنندہ پراپ | CSS ویری ایبل | کردار |
+| ------------------ | --------------------------- | ------------------------------------------ |
+| `color` | `--solar-color` | بھرنے اور اسٹروک کا رنگ |
+| `size` | `--solar-size` | چوڑائی اور اونچائی |
+| `strokeWidth` | `--solar-stroke-width` | Linear/Broken/LineDuotone کے لیے اسٹروک چوڑائی |
+| `secondaryColor` | `--solar-secondary-color` | ڈوٹون ایکسنٹ رنگ |
+| `secondaryOpacity` | `--solar-secondary-opacity` | ڈوٹون ایکسنٹ دھندلا پن |
+
+کسی انفرادی آئیکن پر ویری ایبل اوور رائیڈ کرنے کو فراہم کنندہ پر ترجیح حاصل ہے۔
+
+## متحرک رنگ تھیمز [#dynamic-color-themes]
+
+`useSolar` کے ساتھ تھیم سوئچر بنائیں۔
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## فریم ورک پیٹرنز [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+فراہم کنندہ پراپس `$bindable()` ہیں:
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+CSS ویری ایبلز کے بجائے React Context استعمال کرتا ہے۔
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## الگ تھلگ آئیکنز [#isolated-icons]
+
+آئیکن کو `SolarProvider` سے منقطع کرنے کے لیے `isolated` سیٹ کریں۔ پھر آئیکن اپنے CSS پیرنٹ سے `currentColor` پڑھتا ہے اور سائز اور اسٹروک کے لیے ہارڈ کوڈڈ ڈیفالٹس استعمال کرتا ہے۔
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+`isolated` جو اقدار سیٹ کرتا ہے ان کی مکمل فہرست کے لیے [عالمی اسٹائلنگ کا صفحہ](/docs/v2/advanced/global-styling#isolated-mode) دیکھیں۔

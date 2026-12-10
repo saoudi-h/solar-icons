@@ -1,0 +1,168 @@
+---
+title: React
+description: React 18+ کے لیے SolarProvider، useSolar، CSS variables، duotone اور stroke width۔
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## درآمد کے نمونے [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## بنیادی استعمال [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+BoldDuotone اور LineDuotone اسٹائلز ایک ثانوی accent path رینڈر کرتے ہیں۔ اسے `secondaryColor` اور `secondaryOpacity` سے کنٹرول کریں۔
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## اسٹروک چوڑائی [#stroke-width]
+
+Linear، Broken اور LineDuotone آئیکنز `strokeWidth` قبول کرتے ہیں۔ ڈیفالٹ `1.5` ہے۔
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+defaults مقرر کرنے کے لیے اپنی ایپ کو `SolarProvider` میں لپیٹیں۔ آئیکنز دوبارہ رینڈر ہوئے بغیر CSS cascade کے ذریعے وراثت حاصل کرتے ہیں۔
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+Provider ایک `<div>` پر `display: contents` کے ساتھ CSS custom properties مقرر کرتا ہے۔ ایک قدر تبدیل کرنے سے صرف wrapper اپ ڈیٹ ہوتا ہے۔ آئیکنز دوبارہ رینڈر نہیں ہوتے۔
+
+### Provider کے props [#provider-props]
+
+| Prop               | CSS Variable                | فال بیک قدر       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider ڈیفالٹ مقرر نہیں کرتا۔ جب کوئی provider یا prop مقرر نہ ہو، آئیکنز CSS کے ذریعے ان اقدار پر واپس آتے ہیں۔
+
+## useSolar
+
+کسی بھی descendant component سے provider اقدار حاصل کریں اور تبدیل کریں۔ اسے `<SolarProvider>` کے اندر کال کرنا ضروری ہے۔
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>Current: {color}</button>
+}
+```
+
+## آئیکن props [#icon-props]
+
+ہر آئیکن یہ props اور معیاری SVG attributes (`ref`، `className`، `style`، وغیرہ) قبول کرتا ہے۔
+
+| Prop               | قسم               | تفصیل                                           |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | آئیکن رنگ۔ provider پر فوقیت رکھتا ہے۔                       |
+| `size`             | `string \| number` | چوڑائی اور اونچائی۔ اعداد `{n}px` بن جاتے ہیں۔             |
+| `strokeWidth`      | `string \| number` | Linear/Broken/LineDuotone کے لیے اسٹروک چوڑائی۔           |
+| `secondaryColor`   | `string`           | Duotone accent رنگ۔                                 |
+| `secondaryOpacity` | `number`           | Duotone accent opacity (0–1)۔                         |
+| `isolated`         | `boolean`          | provider کو نظر انداز کرتا ہے۔ `24px`، `currentColor`، `1.5` استعمال کرتا ہے۔ |
+| `alt`              | `string`           | رسائی کا لیبل۔ SVG میں `<title>` رینڈر کرتا ہے۔        |
+
+## متحرک آئیکنز [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+`weight` prop `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` قبول کرتا ہے۔
+
+## CSS متغیرات [#css-variables]
+
+آئیکنز CSS custom properties کے ذریعے اسٹائلنگ حل کرتے ہیں۔
+
+| Variable                    | کردار                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | بھرائی اور اسٹروک رنگ                      |
+| `--solar-size`              | چوڑائی اور اونچائی                           |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone کے لیے اسٹروک چوڑائی |
+| `--solar-secondary-color`   | duotone اسٹائلز کے لیے ثانوی رنگ         |
+| `--solar-secondary-opacity` | duotone اسٹائلز کے لیے ثانوی opacity       |
+
+## CSS کلاسز [#css-classes]
+
+ہر آئیکن دو کلاسز کے ساتھ رینڈر ہوتا ہے:
+
+| کلاس                  | تفصیل                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar`                | ہر آئیکن پر موجود۔ عالمی اسٹائلنگ کے لیے استعمال کریں۔             |
+| `solar-{name}-{style}` | آئیکن اور اسٹائل کے لیے مخصوص (مثلاً `solar-heart-bold`)۔ |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## صرف ESM [#esm-only]
+
+`@solar-icons/react` صرف ESM ہے۔ `require()` کام نہیں کرتا۔ `import` syntax یا `await import()` استعمال کریں۔ تمام V2 پیکجز اسی روایت کی پیروی کرتے ہیں۔

@@ -1,0 +1,54 @@
+---
+title: سرور سائیڈ رینڈرنگ (SSR)
+description: Next.js یا Remix جیسے SSR ماحول میں Solar Icons استعمال کریں۔
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/react` پیکیج کلائنٹ سائیڈ اور سرور سائیڈ رینڈرنگ دونوں کو سپورٹ کرتا ہے۔
+
+<Callout title="Note">
+    یہ گائیڈ `@solar-icons/react` کے لیے ہے۔ `@solar-icons/react-perf` پیکیج SSR کے ساتھ باکس سے باہر کام کرتا ہے۔
+</Callout>
+
+## عام اور SSR انٹری پوائنٹس [#standard-vs-ssr-entry-points]
+
+`@solar-icons/react` پیکیج دو انٹری پوائنٹس فراہم کرتا ہے:
+
+1. **`@solar-icons/react`**: عام انٹری پوائنٹ۔ ڈیفالٹ اسٹائلز کا انتظام کرنے کے لیے React Context API (`SolarProvider` اور `useSolar`) استعمال کرتا ہے۔ یہ اجزاء Next.js App Router کے ساتھ مطابقت کے لیے `"use client"` ڈائریکٹو استعمال کرتے ہیں۔
+2. **`@solar-icons/react/ssr`**: مخصوص SSR انٹری پوائنٹ۔ اجزاء React Context API استعمال نہیں کرتے اور Server Components ہی رہتے ہیں (کوئی `"use client"` ڈائریکٹو نہیں)۔
+
+### فرق کیوں ہے؟ [#why-the-difference]
+
+React Server Components، Context API استعمال نہیں کر سکتے۔ `/ssr` انٹری پوائنٹ بے حالت اجزاء ایکسپورٹ کرتا ہے جو پراپس براہ راست پڑھتے ہیں۔ اس سے سرور بلڈ ہلکا اور قابلِ پیش گوئی رہتا ہے۔
+
+---
+
+## Next.js App Router کا استعمال [#nextjs-app-router-usage]
+
+اگر آپ `SolarProvider` استعمال کرتے ہیں، تو اسے کلائنٹ جزو میں رینڈر کریں۔ انفرادی آئیکنز کے لیے عام امپورٹس استعمال کریں۔
+
+کلائنٹ سائیڈ JavaScript کے بغیر آئیکنز کو خالص Server Components کے طور پر رینڈر کرنے کے لیے، `/ssr` سے امپورٹ کریں:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### `@solar-icons/react/ssr` کب استعمال کریں [#when-to-use-solar-iconsreactssr]
+
+- آپ آئیکنز کو سرور پر رینڈر کرتے ہیں اور عالمی اسٹائلنگ کے لیے `SolarProvider` استعمال نہیں کرتے۔
+- آپ کلائنٹ سائیڈ JavaScript کو کم سے کم کرنا چاہتے ہیں۔

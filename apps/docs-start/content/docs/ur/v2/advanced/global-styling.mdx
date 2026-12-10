@@ -1,0 +1,185 @@
+---
+title: عالمی اسٹائلنگ
+description: Solar Icons اسٹائلنگ، CSS ویری ایبل کیسکیڈ، ترجیحی اصول، فراہم کنندہ نیسٹنگ، اور الگ تھلگ موڈ کس طرح سنبھالتا ہے۔
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 ڈیفالٹ اقدار پاس کرنے کے لیے React Context یا رن ٹائم پراپس کے بجائے CSS کسٹم پراپرٹیز استعمال کرتا ہے۔ پراپ تبدیلی پر ریپر ایلیمنٹ اپ ڈیٹ نہیں ہوتا۔ براؤزر کی مقامی CSS کیسکیڈ پھیلاؤ سنبھالتی ہے۔
+
+## CSS ویری ایبل کیسکیڈ [#css-variable-cascade]
+
+`SolarProvider` کسی `<div>` پر `display: contents` کے ساتھ CSS کسٹم پراپرٹیز سیٹ کرتا ہے۔ اس کے اندر ہر آئیکن عام CSS وراثت کے ذریعے یہ ویری ایبلز پڑھتا ہے۔
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+فراہم کنندہ ریپر پر `--solar-color: #3b82f6` سیٹ کرتا ہے۔ آئیکن اپنے بھرنے اور اسٹروک کے لیے `var(--solar-color, currentColor)` پڑھتا ہے۔
+
+## ترجیحی اصول [#priority-rules]
+
+جب متعدد ماخذ ایک ہی پراپرٹی سیٹ کرتے ہیں تو فاتح درج ذیل اصولوں کی پیروی کرتا ہے۔
+
+1. **آئیکن پر واضح پراپ** (اعلیٰ ترین ترجیح)۔ SVG پر ان لائن اسٹائل سیٹ کرتا ہے۔
+2. **SolarProvider** (CSS ویری ایبلز)۔ آئیکن `var(--solar-color, currentColor)` پڑھتا ہے۔ جب فراہم کنندہ ویری ایبل سیٹ کرتا ہے تو وہ موجود ہوتا ہے اور آئیکن اسے استعمال کرتا ہے۔
+3. **براہ راست CSS پیرنٹ** (صرف جب آئیکن `isolated` ہو یا کوئی فراہم کنندہ موجود نہ ہو)۔ `isolated` پراپ آئیکن پر `currentColor` مجبور کرتا ہے، جو قریب ترین CSS اینسسٹر کی `color` پراپرٹی پر حل ہوتا ہے۔
+4. **سسٹم ڈیفالٹ** (`24px`، `currentColor`، `1.5`)۔
+
+### مثال [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon`، `var(--solar-color, currentColor)` پڑھتا ہے۔ فراہم کنندہ `--solar-color: red` سیٹ کرتا ہے۔ ویری ایبل موجود ہے، اس لیے آئیکن **سرخ** استعمال کرتا ہے۔
+- `ArrowDownIcon isolated` فراہم کنندہ کے CSS ویری ایبل کو مکمل طور پر چھوڑ دیتا ہے۔ SVG کا `color` ایٹریبیوٹ `currentColor` پر سیٹ ہو جاتا ہے، جو بٹن کے `color: blue` پر حل ہوتا ہے۔ آئیکن **نیلا** استعمال کرتا ہے۔
+- `ArrowLeftIcon color="yellow"` SVG پر ان لائن `color: yellow` سیٹ کرتا ہے۔ ان لائن اسٹائل ہر چیز پر جیتتا ہے۔ آئیکن **پیلا** استعمال کرتا ہے۔
+
+## الگ تھلگ موڈ [#isolated-mode]
+
+آئیکن کو `SolarProvider` سے منقطع کرنے کے لیے اس پر `isolated` سیٹ کریں۔ پھر آئیکن اپنے CSS پیرنٹ سے اپنی اقدار پڑھتا ہے (رنگ کے لیے `currentColor` کے ذریعے) اور سائز اور اسٹروک کے لیے ہارڈ کوڈڈ ڈیفالٹس استعمال کرتا ہے۔
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+جب `isolated`، `true` ہو:
+
+- رنگ: `currentColor`۔ قریب ترین CSS اینسسٹر کی `color` پراپرٹی پر حل ہوتا ہے
+- سائز: `24px` (ہارڈ کوڈڈ)
+- اسٹروک چوڑائی: `1.5` (ہارڈ کوڈڈ)
+- ڈوٹون CSS ویری ایبلز: `initial` (براؤزر ڈیفالٹ پر دوبارہ شروع کیا گیا)
+
+`isolated` استعمال کریں جب:
+
+- کوئی آئیکن اسٹائل شدہ پیرنٹ (بٹن، لنک، کارڈ) کے اندر ہو اور اسے اس پیرنٹ کے رنگ سے میل کھانا چاہیے
+- کوئی آئیکن پورٹل یا شیڈو DOM میں رینڈر ہو جہاں CSS ویری ایبل وراثت ٹوٹ جاتی ہے
+- آپ چاہتے ہیں کہ آئیکنز کی کوئی سب ٹری عالمی تھیم سے انحراف کرے
+
+## فراہم کنندہ نیسٹنگ [#provider-nesting]
+
+کسی سب ٹری کے لیے اقدار اوور رائیڈ کرنے کے لیے `SolarProvider` کمپوننٹس کو نیسٹ کریں۔
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+CSS ویری ایبل کیسکیڈ نیسٹنگ سنبھالتی ہے۔ اندرونی فراہم کنندہ کا ریپر `<div>` بیرونی فراہم کنندہ کے مقابلے میں اس کے اندر موجود آئیکنز کے لیے زیادہ مخصوصیت رکھتا ہے، کیونکہ یہ DOM ٹری میں قریب بیٹھا ہے۔
+
+## فراہم کنندہ اختیاری ہے [#provider-is-optional]
+
+`SolarProvider` درکار نہیں ہے۔ ہر آئیکن اپنا اسٹائل پہلے پراپس سے، پھر CSS ویری ایبلز سے، پھر سسٹم ڈیفالٹس سے حل کرتا ہے۔ فراہم کنندہ چھوڑ دیں اور پراپس براہ راست پاس کریں:
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR اور سرور کمپوننٹس [#ssr-and-server-components]
+
+چونکہ فراہم کنندہ CSS ویری ایبلز استعمال کرتا ہے، ماؤنٹ کے بعد ریپر `<div>` تبدیل نہیں ہوتا۔ فراہم کنندہ اور اس کے آئیکنز سرور پر سادہ HTML کے طور پر رینڈر ہوتے ہیں۔ صرف `useSolar`، وہ ہک جو فراہم کنندہ اسٹیٹ پڑھتا اور لکھتا ہے، کلائنٹ کمپوننٹ کی ضرورت ہے۔
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## ڈوٹون ڈیفالٹس [#duotone-defaults]
+
+ڈوٹون آئیکنز (`BoldDuotone`، `LineDuotone`) میں ثانوی ایکسنٹ پاتھ ہے۔ اس ایکسنٹ کے CSS ویری ایبلز میں اندرونی فال بیکس ہیں:
+
+- `--solar-secondary-color` کا ڈیفالٹ `currentColor` ہے۔ فراہم کنندہ کے بغیر، ایکسنٹ آئیکن کے بنیادی رنگ کی وراثت پاتا ہے۔
+- `--solar-secondary-opacity` کا ڈیفالٹ `0.5` ہے۔ یہ معیاری Solar ڈوٹون لُک ہے۔
+
+اوور رائیڈ کرنے کے لیے فراہم کنندہ یا انفرادی آئیکنز پر `secondaryColor` اور `secondaryOpacity` سیٹ کریں۔
+
+## CSS کلاسز [#css-classes]
+
+ہر آئیکن دو کلاسز کے ساتھ رینڈر ہوتا ہے:
+
+| کلاس | لاگو ہوتا ہے |
+| ---------------------- | ------------------------------ |
+| `solar` | ہر آئیکن |
+| `solar-{name}-{style}` | ہر آئیکن (اسٹیٹک یا ڈائنامک) |
+
+**اسٹیٹک آئیکنز** امپورٹ پاتھ سے اسٹائل رکھتے ہیں: `@solar-icons/react/bold`، `solar solar-heart-bold` پیدا کرتا ہے۔
+
+**ڈائنامک آئیکنز** (`@solar-icons/react/dynamic`) اپنی کلاس شامل نہیں کرتے۔ اندرونی طور پر، وہ اسٹیٹک کمپوننٹ رینڈر کرتے ہیں جو فعال وزن سے میل کھاتی کلاس رکھتا ہے۔ اس لیے `<HeartIcon weight="Linear" />`، `solar solar-heart-linear` پیدا کرتا ہے، اور `weight="Bold"` پر سوئچ کرنے سے یہ `solar solar-heart-bold` میں بدل جاتا ہے۔
+
+عالمی آئیکن اسٹائلنگ کے لیے `.solar` استعمال کریں۔ کسی مخصوص اسٹائل میں مخصوص آئیکن کو نشانہ بنانے کے لیے `.solar-heart-bold` استعمال کریں۔
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## فریم ورک نوٹس [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider`، `display: contents` کے ساتھ `<div>` رینڈر کرتا ہے اور CSS ویری ایبلز کو ان لائن `style` اقدار کے طور پر سیٹ کرتا ہے۔ `useSolar()` سیٹرز واپس کرتا ہے جو یہ ویری ایبلز اپ ڈیٹ کرتے ہیں۔
+
+### Svelte
+
+فراہم کنندہ پراپس `$bindable()` ہیں۔ دو طرفہ بائنڈنگ آپ کو بیرونی اسٹیٹ سے فراہم کنندہ چلانے دیتی ہے:
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` سگنل پر مبنی ان پٹس کے ساتھ اسٹینڈ ایلون کمپوننٹ ہے۔ یہ `SolarService` انجیکٹ کرتا ہے جو اقدار کو Angular `signal`s کے طور پر رکھتا ہے۔ `useSolar()` فنکشن وہی `SolarService` انسٹینس واپس کرتا ہے۔
+
+### React Native
+
+React Native میں CSS ویری ایبلز نہیں ہیں۔ `SolarProvider`، React Context اور `useState` استعمال کرتا ہے۔ اقدار `prop → context → default` کے ذریعے حل ہوتی ہیں۔ کیسکیڈ ماڈل لاگو نہیں ہوتا۔ ہر آئیکن قریب ترین اینسسٹر فراہم کنندہ سے اپنی قدر واضح طور پر پڑھتا ہے۔

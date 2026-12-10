@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Solar Icons کا Nuxt ماڈیول۔ خودکار درآمد اور عالمی کنفیگریشن کی حمایت کرتا ہے۔
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/nuxt` استعمال کر کے Solar آئیکنز کو Nuxt 3+ ایپلیکیشنز میں ضم کریں۔ یہ خودکار درآمد، عالمی کنفیگریشن اور SSR کی بہتری کے لیے `@solar-icons/vue` کو لپیٹتا ہے۔
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## خصوصیات [#features]
+
+- **خودکار درآمد**: آئیکنز اختیاری سابقے کے ساتھ عالمی Vue اجزاء کے طور پر رجسٹر ہوتے ہیں۔
+- **عالمی اسٹائلنگ**: پہلے سے طے شدہ Props براہ راست `nuxt.config.ts` میں مقرر کریں۔
+- **SSR کی بہتری**: Nuxt 3 سرور سائیڈ رینڈرنگ کے لیے پہلے سے ترتیب دیا گیا ہے۔
+
+## کنفیگریشن [#configuration]
+
+`nuxt.config.ts` میں اختیارات ترتیب دیں:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## استعمال [#usage]
+
+### خودکار درآمد شدہ اجزاء [#auto-imported-components]
+
+خودکار درآمد فعال ہونے پر، آئیکنز کو ان کے سابقے والے ناموں سے براہ راست پیش کریں (بطورِ پہلے سے طے شدہ: `Solar` + زمرہ + IconName):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### دستی درآمدات [#manual-imports]
+
+آپ راستے کے عرفی نام استعمال کر کے دستی طور پر بھی درآمد کر سکتے ہیں:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+دستیاب عرفی نام:
+
+- `#solar-icons` - Vue اجزاء برآمد کرتا ہے۔
+- `#solar-icons/lib` - یوٹیلٹیز برآمد کرتا ہے (مثلاً `SolarProvider`، `useSolar`)۔
+- `#solar-icons/category` - زمرہ بندی کے مطابق آئیکن سیٹس برآمد کرتا ہے۔
+
+### کمپوزیشن API [#composition-api]
+
+پہلے سے طے شدہ سیٹنگز کو متحرک طور پر پڑھیں یا اپ ڈیٹ کریں:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+آئیکن اجزاء ان Props کے ساتھ معیاری SVG ایٹریبیوٹس بھی قبول کرتے ہیں:
+
+| Prop       | Type                                                                            | پہلے سے طے شدہ        | تفصیل                            |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | آئیکن کا رنگ مقرر کرتا ہے۔                   |
+| `size`     | `string \| number`                                                              | `24`           | چوڑائی اور اونچائی مقرر کرتا ہے۔                 |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | آئیکن کا اسٹائل مقرر کرتا ہے۔                       |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` ہونے پر آئیکن کو افقی طور پر پلٹتا ہے۔ |
+| `alt`      | `string`                                                                        | `undefined`    | رسائی کا عنوان۔                   |
