@@ -101,6 +101,41 @@ export function localizePath(url: string, locale: Locale): string {
     return `/${locale}${unprefixed === '/' ? '' : unprefixed}${suffix}`
 }
 
+/**
+ * The locale a visitor asked for by hand, kept for a year. It outranks the
+ * browser language: someone who picked French once should not be sent back
+ * to English because their browser restarted in English.
+ */
+export const LOCALE_COOKIE = 'si-lang'
+
+export function rememberLocale(locale: Locale) {
+    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`
+}
+
+function matchLocale(tag: string): Locale | undefined {
+    const normalized = tag.toLowerCase().replace('_', '-')
+    const exact = languages.find(language => language === normalized)
+    if (exact) return exact
+    const primary = normalized.split('-')[0]
+    if (primary === 'pt') return 'pt-br'
+    return languages.find(language => language === primary)
+}
+
+/**
+ * Locale for the unprefixed root: the remembered choice first, then the
+ * browser languages in order, then English. Mirrored by the inline head
+ * script in `__root.tsx`, which must run before the first paint; keep the
+ * two in step.
+ */
+export function negotiateLocale(browserLanguages: readonly string[], remembered?: string | null): Locale {
+    if (remembered && languages.includes(remembered as Locale)) return remembered as Locale
+    for (const tag of browserLanguages) {
+        const locale = matchLocale(tag)
+        if (locale) return locale
+    }
+    return i18n.defaultLanguage
+}
+
 export function localeAlternates(path: string) {
     return [
         ...languages.map(locale => ({ hreflang: locale, path: localizePath(path, locale) })),

@@ -8,7 +8,7 @@ import { FrameworkLink } from '~/components/framework-link'
 import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { fumadocsTranslations } from '~/lib/fumadocs-fr'
-import { localeDirection, localeFromPath, localizePath } from '~/lib/i18n'
+import { LOCALE_COOKIE, languages, localeDirection, localeFromPath, localizePath } from '~/lib/i18n'
 import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
@@ -86,10 +86,21 @@ function RootDocument({ children }: { children: ReactNode }) {
         ],
     }
 
+    // The unprefixed root is the English page, prerendered like every other
+    // page: no Worker runs to negotiate the visitor's language, and a
+    // client-side redirect after hydration would flash English first. This
+    // blocking script runs before the first paint instead, so a visitor
+    // whose remembered choice or browser language is not English is sent to
+    // that prefix before anything is drawn. It mirrors `negotiateLocale`.
+    const rootLocaleScript = `try{var L=${JSON.stringify(languages)};var m=document.cookie.match(new RegExp('(?:^|; )${LOCALE_COOKIE}=([^;]*)'));var c=m?decodeURIComponent(m[1]):null;var t=c&&L.indexOf(c)>=0?c:null;if(!t){var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var n=String(ls[i]).toLowerCase().replace('_','-');var f=null;for(var j=0;j<L.length;j++){if(L[j]===n){f=L[j];break}}if(!f&&n.split('-')[0]==='pt')f='pt-br';if(!f){var p=n.split('-')[0];if(L.indexOf(p)>=0)f=p}if(f){t=f;break}}}if(t&&t!=='en'){location.replace('/'+t+location.search+location.hash)}}catch(e){}`
+
     return (
         <html lang={lang} dir={localeDirection(lang)} suppressHydrationWarning>
             <head>
                 <HeadContent />
+                {pathname === '/' ? (
+                    <script dangerouslySetInnerHTML={{ __html: rootLocaleScript }} />
+                ) : null}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

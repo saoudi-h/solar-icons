@@ -1,8 +1,9 @@
 import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
-import { useRouterState } from '@tanstack/react-router'
+import { useRouter, useRouterState } from '@tanstack/react-router'
+import { useState, type MouseEvent } from 'react'
 
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover'
-import { languageNames, languages, localizePath, type Locale } from '~/lib/i18n'
+import { languageNames, languages, localizePath, rememberLocale, type Locale } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
 import { useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
@@ -52,9 +53,24 @@ export function LanguageMenu({
     const locale = useSiteLocale()
     const href = useRouterState({ select: state => state.location.href })
     const label = useSiteCopy(locale).languageMenu.label
+    const router = useRouter()
+    const [open, setOpen] = useState(false)
+
+    // The links keep their real href for crawlers and open-in-new-tab, but a
+    // plain click goes through the router like every other navigation: a
+    // full document reload just to swap the path prefix made the language
+    // switch feel like a page restart. The choice is also remembered, so
+    // the next visit to `/` lands in the same language.
+    const switchTo = (event: MouseEvent, language: Locale) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+        event.preventDefault()
+        rememberLocale(language)
+        setOpen(false)
+        void router.navigate({ href: localizePath(href, language) })
+    }
 
     return (
-        <Popover>
+        <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger
                 type="button"
                 aria-label={`${label} · ${languageNames[locale]}`}
@@ -103,6 +119,7 @@ export function LanguageMenu({
                     <a
                         key={language}
                         href={localizePath(href, language)}
+                        onClick={event => switchTo(event, language)}
                         hrefLang={language}
                         aria-current={language === locale ? 'page' : undefined}
                         className="
