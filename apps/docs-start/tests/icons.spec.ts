@@ -403,7 +403,9 @@ test('categories and their counts are visible before JavaScript starts', async (
         for (const [category, count] of counts) {
             const label = category.replaceAll('-', ' ')
             await expect(
-                sidebar.locator('button').filter({ hasText: new RegExp(`^${label}\\s*${count}$`) })
+                sidebar
+                    .locator('button')
+                    .filter({ hasText: new RegExp(`^\\s*${label}\\s*${count}$`) })
             ).toHaveCount(1)
         }
         await expect(page.locator(`[aria-label="${icons.length} icons"]`).first()).toBeVisible()
@@ -586,4 +588,114 @@ test('the Solid detail snippet defaults to Solid 2 and remembers switching to So
         'true'
     )
     await expect(panel).toContainText('@solar-icons/solid/linear/home')
+})
+
+test('drawing a plus fills the explorer grid and opens the add icon', async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto('/icons')
+
+    const grid = page.getByRole('grid', { name: 'Icons' })
+    await expect(grid).toBeVisible()
+    // The grid starts at a placeholder height and measures on mount.
+    await expect.poll(async () => (await grid.boundingBox())?.height).not.toBe(1024)
+    const gridBoxBefore = await grid.boundingBox()
+    expect(gridBoxBefore).not.toBeNull()
+
+    // Category rows carry their Linear representative icon.
+    await expect(
+        page.locator('nav button').filter({ hasText: 'Arrows' }).first().locator('svg')
+    ).toBeVisible()
+
+    // Icon-only buttons carry the shared hover tooltip, like the filter bar.
+    const drawButton = page.getByRole('button', { name: 'Draw to search' })
+    await drawButton.hover()
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText('Draw to search')
+
+    // The Linear sketch index downloads on this first opening, not before.
+    const indexResponse = page.waitForResponse(response => response.url().includes('sketch-linear'))
+    await drawButton.click()
+    await indexResponse
+    const surface = page.getByRole('img', { name: 'Sketch the icon you are looking for' })
+    await expect(surface).toBeVisible()
+    const box = await surface.boundingBox()
+    expect(box).not.toBeNull()
+    if (!box) return
+
+    const draw = async (fromX: number, fromY: number, toX: number, toY: number) => {
+        await page.mouse.move(box.x + box.width * fromX, box.y + box.height * fromY)
+        await page.mouse.down()
+        await page.mouse.move(box.x + box.width * toX, box.y + box.height * toY, { steps: 12 })
+        await page.mouse.up()
+    }
+    await draw(0.5, 0.15, 0.5, 0.85)
+    await draw(0.15, 0.5, 0.85, 0.5)
+
+    await page.getByRole('button', { name: 'Undo stroke' }).hover()
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText('Undo stroke')
+
+    // On desktop the canvas lives in the category sidebar: drawing drives the
+    // explorer grid itself, ranked, without moving it.
+    const zone = page.locator('[data-slot="sketch-zone"]')
+    await expect(zone).toBeVisible()
+    await expect(page.getByRole('searchbox')).toHaveValue('')
+    expect(await grid.boundingBox()).toEqual(gridBoxBefore)
+    const add = page.getByRole('button', { name: 'add', exact: true })
+    await expect(add).toBeVisible()
+    await add.click()
+
+    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+
+    // Closing the zone keeps the selection and the grid in place.
+    await page.getByRole('button', { name: 'Draw to search' }).click()
+    await expect(zone).toBeHidden()
+    // The detail column narrows the grid, but its place and height stay put.
+    const gridBoxAfter = await grid.boundingBox()
+    expect(gridBoxAfter?.y).toBe(gridBoxBefore?.y)
+    expect(gridBoxAfter?.height).toBe(gridBoxBefore?.height)
+    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+
+    // The field offers its way out of the drawn results, selection kept.
+    const clearSearch = page.getByRole('button', { name: 'Clear search' })
+    await expect(clearSearch).toBeVisible()
+    await clearSearch.click()
+    await expect(clearSearch).toBeHidden()
+    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+    expect(new URL(page.url()).searchParams.get('icon')).toBe('add')
+    expect(errors).toEqual([])
+})
+
+test('on mobile, selecting a result closes the drawing strip', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto('/icons')
+
+    const indexResponse = page.waitForResponse(response => response.url().includes('sketch-linear'))
+    await page.getByRole('button', { name: 'Draw to search' }).click()
+    await indexResponse
+    const surface = page.getByRole('img', { name: 'Sketch the icon you are looking for' })
+    await expect(surface).toBeVisible()
+    const box = await surface.boundingBox()
+    expect(box).not.toBeNull()
+    if (!box) return
+
+    const draw = async (fromX: number, fromY: number, toX: number, toY: number) => {
+        await page.mouse.move(box.x + box.width * fromX, box.y + box.height * fromY)
+        await page.mouse.down()
+        await page.mouse.move(box.x + box.width * toX, box.y + box.height * toY, { steps: 12 })
+        await page.mouse.up()
+    }
+    await draw(0.5, 0.15, 0.5, 0.85)
+    await draw(0.15, 0.5, 0.85, 0.5)
+
+    const strip = page.locator('[data-slot="sketch-panel"]')
+    await expect(strip).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Clear search' })).toBeVisible()
+    await page.getByRole('button', { name: 'add', exact: true }).click()
+
+    // The detail sheet takes the strip's place: one panel at a time on mobile.
+    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+    await expect(strip).toBeHidden()
+    expect(errors).toEqual([])
 })

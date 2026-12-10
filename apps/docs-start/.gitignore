@@ -38,3 +38,6 @@ src/generated/icon-svg-files.json
 public/data/icon-previews
 src/generated/icon-preview-files.json
 src/generated/icon-preview-initial.json
+src/generated/icon-category-initial.json
+public/data/sketch-linear.*.bin
+src/generated/sketch-index-file.json

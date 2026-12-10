@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count}개의 아이콘`,
         countLocale: 'ko-KR',
     },
+    sketch: {
+        button: '그려서 검색',
+        title: '아이콘 그리기',
+        hint: '찾는 아이콘을 스케치하세요',
+        loading: '로딩 중…',
+        error: '그림 검색을 시작할 수 없습니다.',
+        retry: '다시 시도',
+        undo: '획 실행 취소',
+        clear: '지우기',
+        results: count => `${count}개의 일치하는 아이콘`,
+    },
     style: {
         group: '스타일',
     },

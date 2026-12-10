@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} ikon(y)`,
         countLocale: 'pl-PL',
     },
+    sketch: {
+        button: 'Rysuj, aby wyszukać',
+        title: 'Narysuj ikonę',
+        hint: 'Szkicuj ikonę, której szukasz',
+        loading: 'Ładowanie…',
+        error: 'Wyszukiwanie przez rysowanie nie mogło się rozpocząć.',
+        retry: 'Spróbuj ponownie',
+        undo: 'Cofnij kreskę',
+        clear: 'Wyczyść',
+        results: count => `${count} pasujących ikon`,
+    },
     style: {
         group: 'Styl',
     },

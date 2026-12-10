@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { loadGlossary } from '~/lib/glossaries'
 
 import original from '../../../../../generated/descriptions'
-import { getAllIcons, searchIcons } from './utils'
+import { getAllIcons, iconsInRankOrder, searchIcons } from './utils'
 
 // The words of a language are a separate chunk in the browser, fetched on
 // demand. The tests have to ask for them the way the page does.
@@ -126,6 +126,17 @@ describe('compact explorer catalogue', () => {
                 term
             ).toBe(true)
         }
+    })
+
+    it('keeps drawing-search ranking and drops unknown ids', () => {
+        const icons = getAllIcons()
+        const first = icons[10]!
+        const second = icons[0]!
+        expect(
+            iconsInRankOrder([second.name, 'no-such-icon', first.name]).map(icon => icon.name)
+        ).toEqual([second.name, first.name])
+        const extended = icons.find(icon => icon.origin === 'extended')!
+        expect(iconsInRankOrder([second.name, extended.name], 'extended')).toEqual([extended])
     })
 
     it('keeps both ideas of a compound tag', () => {

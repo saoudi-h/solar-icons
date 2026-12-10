@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} ikon`,
         countLocale: 'id-ID',
     },
+    sketch: {
+        button: 'Gambar untuk mencari',
+        title: 'Gambar ikon',
+        hint: 'Sketsa ikon yang kamu cari',
+        loading: 'Memuat…',
+        error: 'Pencarian dengan gambar tidak dapat dimulai.',
+        retry: 'Coba lagi',
+        undo: 'Urungkan goresan',
+        clear: 'Hapus',
+        results: count => `${count} ikon yang cocok`,
+    },
     style: {
         group: 'Gaya',
     },

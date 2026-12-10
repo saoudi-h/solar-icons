@@ -20,6 +20,18 @@ export interface IconsCopy {
         /** Language the live result counter is written in. */
         countLocale: string
     }
+    sketch: {
+        button: string
+        title: string
+        hint: string
+        loading: string
+        error: string
+        retry: string
+        undo: string
+        clear: string
+        /** Accessible name of the live result count while drawing. */
+        results: (count: number) => string
+    }
     style: {
         group: string
     }

@@ -3,6 +3,7 @@ import IconBase from '@solar-icons/react/lib/IconBase'
 import type { IconProps } from '@solar-icons/react/lib/types'
 import { useCallback, useEffect, useRef, useSyncExternalStore, type ComponentType } from 'react'
 
+import categoryInitial from '~/generated/icon-category-initial.json'
 import { iconChunkSize, type IconStyle } from '~/generated/icon-chunk-loaders'
 import files from '~/generated/icon-preview-files.json'
 import initial from '~/generated/icon-preview-initial.json'
@@ -19,9 +20,12 @@ const WEIGHT_TO_STYLE: Record<Weight, IconStyle> = {
     LineDuotone: 'line-duotone',
     Outline: 'outline',
 }
-const markup = new Map<string, string>(
-    Object.entries(initial).map(([name, body]) => [`bold-duotone/${name}`, body])
-)
+const markup = new Map<string, string>([
+    ...Object.entries(initial).map(([name, body]) => [`bold-duotone/${name}`, body] as const),
+    // Linear category representatives are embedded too: the sidebar needs them
+    // on every load, without one preview request per category.
+    ...Object.entries(categoryInitial).map(([name, body]) => [`linear/${name}`, body] as const),
+])
 const components = new Map<string, IconComponent>()
 const pending = new Map<string, Promise<void>>()
 const errors = new Map<string, Error>()
@@ -102,10 +106,13 @@ export function useIconPreview(name: string | undefined, weight: Weight) {
         subscribe,
         () => (name ? readIcon(name, weight) : undefined),
         // The embedded previews are identical on the server and during hydration.
-        () =>
-            name && WEIGHT_TO_STYLE[weight] === 'bold-duotone' && name in initial
-                ? readIcon(name, weight)
-                : undefined
+        () => {
+            if (!name) return undefined
+            const style = WEIGHT_TO_STYLE[weight]
+            if (style === 'bold-duotone' && name in initial) return readIcon(name, weight)
+            if (style === 'linear' && name in categoryInitial) return readIcon(name, weight)
+            return undefined
+        }
     )
     const error = snapshot instanceof Error ? snapshot : undefined
     const component = snapshot instanceof Error ? undefined : snapshot

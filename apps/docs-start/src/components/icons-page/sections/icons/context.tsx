@@ -8,12 +8,32 @@ import type { IconData } from '~generated/descriptions'
 
 import { useSearchParam } from '~/hooks/use-search-param'
 
+import type { SketchStroke } from './sketch-search'
 import { getAllIcons } from './utils'
 
 export const displayedIconsAtom = atom<IconData[]>([])
 // Categories and counts are available in the initial HTML, before grid effects run.
 export const filteredIconsAtom = atom<IconData[]>(getAllIcons())
 export const filteredCountAtom = atom(get => get(filteredIconsAtom).length)
+
+/**
+ * Ranked base names from drawing search, or `null` when it is not active.
+ *
+ * Transient UI state like the active category: the strokes cannot live in the
+ * URL, and the text search stays the shareable form. While set, the grid shows
+ * these icons in this order instead of the text-search results.
+ */
+export const sketchIdsAtom = atom<string[] | null>(null)
+
+/** Whether the drawing panel is open. Transient UI state, never in the URL. */
+export const sketchPanelOpenAtom = atom(false)
+
+/**
+ * Strokes in the shared 0..100 drawing square. Kept in an atom because the
+ * desktop sidebar zone and the mobile strip are separate mounts of the same
+ * surface: crossing a breakpoint mid-drawing must not lose the sketch.
+ */
+export const sketchStrokesAtom = atom<SketchStroke[]>([])
 
 /**
  * Last category the user navigated to from the sidebar. UI-only

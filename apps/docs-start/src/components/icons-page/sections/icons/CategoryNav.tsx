@@ -2,6 +2,7 @@
 import { CATEGORIES } from '@solar-icons/core/runtime'
 import { useAtom, useAtomValue } from 'jotai'
 import { useMemo } from 'react'
+import { categoryCards } from '~generated/categories'
 
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
@@ -13,10 +14,27 @@ import {
     filteredIconsAtom,
     useViewModeURL,
 } from './context'
+import { useIconPreview } from './icon-registry'
 import { ExtendedFilterToggle } from './OriginControls'
 
 interface CategoryNavProps {
     className?: string
+}
+
+// Curated per category in the generated catalogue cards (the same selection
+// as the icon-reference page), so the sidebar never drifts from the catalogue.
+const representativeBySlug = new Map(categoryCards.map(card => [card.slug, card.representative]))
+
+/**
+ * The category representative, always Linear and isolated: the row text color
+ * carries it, and the explorer style, size, color and stroke settings never
+ * change it. The Linear bodies are embedded in the preview registry, so the
+ * sidebar needs no requests.
+ */
+const CategoryIcon: React.FC<{ name: string | undefined }> = ({ name }) => {
+    const { Icon } = useIconPreview(name, 'Linear')
+    if (!Icon) return <span aria-hidden="true" className="size-4 shrink-0" />
+    return <Icon weight="Linear" isolated aria-hidden="true" className="size-4 shrink-0" />
 }
 
 export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
@@ -72,8 +90,11 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ className }) => {
                                   hover:bg-foreground/[0.06] hover:text-foreground
                                 `
                         )}>
-                        <span className="truncate capitalize">
-                            {categoryLabel(category, locale)}
+                        <span className="flex min-w-0 flex-1 items-center gap-2">
+                            <CategoryIcon name={representativeBySlug.get(category)} />
+                            <span className="truncate capitalize">
+                                {categoryLabel(category, locale)}
+                            </span>
                         </span>
                         <span
                             className={cn(

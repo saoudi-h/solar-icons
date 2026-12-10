@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} آیکون`,
         countLocale: 'fa-IR-u-nu-latn',
     },
+    sketch: {
+        button: 'برای جستجو بکشید',
+        title: 'یک آیکون بکشید',
+        hint: 'آیکونی را که دنبالش هستید طرح بزنید',
+        loading: 'در حال بارگذاری…',
+        error: 'جستجو با رسم شروع نشد.',
+        retry: 'تلاش دوباره',
+        undo: 'واگرد خط',
+        clear: 'پاک کردن',
+        results: count => `${count} آیکون مطابق`,
+    },
     style: {
         group: 'استایل',
     },

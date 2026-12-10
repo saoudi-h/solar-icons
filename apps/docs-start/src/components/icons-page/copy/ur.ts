@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} آئیکونز`,
         countLocale: 'ur-PK-u-nu-latn',
     },
+    sketch: {
+        button: 'تلاش کے لیے بنائیں',
+        title: 'ایک آئیکون بنائیں',
+        hint: 'وہ آئیکون بنائیں جس کی آپ تلاش کر رہے ہیں',
+        loading: 'لوڈ ہو رہا ہے…',
+        error: 'نقاشی سے تلاش شروع نہیں ہو سکی۔',
+        retry: 'دوبارہ کوشش کریں',
+        undo: 'اسٹروک واپس کریں',
+        clear: 'صاف کریں',
+        results: count => `${count} مماثل آئیکونز`,
+    },
     style: {
         group: 'اسٹائل',
     },

@@ -23,6 +23,7 @@ import {
     activeCategoryAtom,
     DEFAULT_VALUES,
     filteredCountAtom,
+    sketchIdsAtom,
     useOriginFilter,
     useSearchKeyword,
     useShowcaseReady,
@@ -148,6 +149,7 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
     const copy = useIconsCopy(useSiteLocale())
     const ready = useShowcaseReady()
     const [filteredCount] = useAtom(filteredCountAtom)
+    const setSketchIds = useSetAtom(sketchIdsAtom)
     const [keyword, setKeyword] = useSearchKeyword()
     const [, setOrigin] = useOriginFilter()
     const [weight, setWeight] = useStyleURL()
@@ -163,6 +165,8 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
     }, [keyword])
 
     const handleSearchChange = (value: string) => {
+        // Typing leaves drawing mode: the two queries never combine.
+        setSketchIds(null)
         setInputValue(value)
         if (debounceRef.current) clearTimeout(debounceRef.current)
         debounceRef.current = setTimeout(() => {
@@ -185,6 +189,7 @@ export const FilterBar: React.FC<{ drawerExtras?: React.ReactNode }> = ({ drawer
         setSecondaryColor(themeDefaults.secondaryColor)
         setSecondaryOpacity(DEFAULT_VALUES.secondaryOpacity)
         setKeyword('')
+        setSketchIds(null)
         setOrigin('all')
         setInputValue('')
         setActiveCategory(null)

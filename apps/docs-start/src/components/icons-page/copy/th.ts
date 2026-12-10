@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} ไอคอน`,
         countLocale: 'th-TH-u-nu-latn',
     },
+    sketch: {
+        button: 'วาดเพื่อค้นหา',
+        title: 'วาดไอคอน',
+        hint: 'สเกตช์ไอคอนที่คุณกำลังหา',
+        loading: 'กำลังโหลด…',
+        error: 'การค้นหาด้วยการวาดไม่สามารถเริ่มได้',
+        retry: 'ลองอีกครั้ง',
+        undo: 'เลิกทำเส้นวาด',
+        clear: 'ล้าง',
+        results: count => `${count} ไอคอนที่ตรงกัน`,
+    },
     style: {
         group: 'สไตล์',
     },
@@ -51,8 +62,7 @@ const copy: IconsCopy = {
     grid: {
         label: 'ไอคอน',
         emptyTitle: 'ไม่พบไอคอน',
-        emptyDescription:
-            'ลองค้นหาด้วยคำอื่น หรือขอไอคอนสำหรับกรณีการใช้งานของคุณ ไม่จำเป็นต้องวาดเอง',
+        emptyDescription: 'ลองค้นหาด้วยคำอื่น หรือขอไอคอนสำหรับกรณีการใช้งานของคุณ ไม่จำเป็นต้องวาดเอง',
         emptyAction: 'ขอไอคอน',
     },
     detail: {

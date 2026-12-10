@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} आइकन`,
         countLocale: 'hi-IN-u-nu-latn',
     },
+    sketch: {
+        button: 'खोजने के लिए बनाएं',
+        title: 'आइकन बनाएं',
+        hint: 'वह आइकन स्केच करें जिसकी आप तलाश कर रहे हैं',
+        loading: 'लोड हो रहा है…',
+        error: 'ड्रॉइंग खोज शुरू नहीं हो सकी।',
+        retry: 'पुनः प्रयास करें',
+        undo: 'स्ट्रोक पूर्ववत करें',
+        clear: 'साफ़ करें',
+        results: count => `${count} मेल खाते आइकन`,
+    },
     style: {
         group: 'स्टाइल',
     },

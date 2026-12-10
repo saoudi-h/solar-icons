@@ -13,6 +13,17 @@ const copy: IconsCopy = {
         count: count => `${count} iconen`,
         countLocale: 'nl-NL',
     },
+    sketch: {
+        button: 'Tekenen om te zoeken',
+        title: 'Teken een icoon',
+        hint: 'Schets het icoon dat je zoekt',
+        loading: 'Laden…',
+        error: 'Zoeken door te tekenen kon niet starten.',
+        retry: 'Opnieuw proberen',
+        undo: 'Streek ongedaan maken',
+        clear: 'Wissen',
+        results: count => `${count} overeenkomende iconen`,
+    },
     style: {
         group: 'Stijl',
     },
