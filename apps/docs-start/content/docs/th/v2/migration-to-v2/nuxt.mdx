@@ -1,0 +1,56 @@
+---
+title: การย้าย Nuxt เป็น v2
+description: อัปเกรด @solar-icons/nuxt เป็น v2
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## ลองใช้ codemod ก่อน [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) อัปเดตคอนฟิก module ของ Nuxt ที่กำหนดรูปแบบชัดเจนได้ และรายงานรูปแบบ import แบบเดิมที่ต้องแก้เอง ตรวจดูพรีวิวของ codemod ก่อนทำการเปลี่ยนแปลงด้านล่าง
+
+## การตั้งค่า module [#module-config]
+
+**ก่อน:**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**หลัง:**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## ชื่อแบบ auto-import [#auto-import-names]
+
+คอมโพเนนต์ที่ auto-import จะมี suffix ของสไตล์รวมอยู่ด้วย:
+
+**ก่อน:** `<SolarHome />`  
+**หลัง:** `<SolarHomeBoldIcon />`
+
+## ขอบเขตของ context [#scoped-context]
+
+`useSolar()` ต้องเรียกภายในต้นไม้ `<SolarProvider>` เท่านั้น ไม่มี global context
+
+## ลบ import ตามหมวดหมู่และ namespace ออกแล้ว [#category-and-namespace-imports-removed]
+
+**ก่อน:**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+`#solar-icons/category` และ namespace `solar.*` ไม่มีอีกต่อไปแล้ว import ไอคอนทีละตัวแทน
+
+## การย้ายไป Vue [#vue-migration]
+
+module ของ Nuxt ครอบ `@solar-icons/vue` ไว้ ดู [คู่มือการย้ายไป Vue](/docs/v2/migration-to-v2/vue) สำหรับการเปลี่ยนแปลงของ component API

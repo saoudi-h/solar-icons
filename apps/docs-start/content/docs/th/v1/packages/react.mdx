@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons สำหรับ React รองรับสไตล์แบบไดนามิกและการกำหนดค่าทั่วไป
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+ใช้ `@solar-icons/react` สำหรับแอปพลิเคชัน React ทั่วไป รองรับสไตล์แบบไดนามิก บริบทการกำหนดค่าทั่วไป และการเรนเดอร์ทั้งฝั่งไคลเอนต์และเซิร์ฟเวอร์
+
+```package-install
+@solar-icons/react
+```
+
+## คุณสมบัติ [#features]
+
+- **เปลี่ยนสไตล์ขณะทำงาน**: เปลี่ยนสไตล์ได้ขณะรันไทม์ด้วย prop `weight`
+- **สไตล์ทั่วไป**: ตั้งค่าสไตล์เริ่มต้นด้วย `SolarProvider`
+- **รองรับ tree-shaking**: บันเดิลเฉพาะไอคอนที่คุณนำเข้าเท่านั้น
+- **พร้อมสำหรับ RSC และ SSR**: ทำงานร่วมกับการเรนเดอร์ฝั่งเซิร์ฟเวอร์ (SSR) และ Server Components
+
+## การใช้งาน [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+คอมโพเนนต์ไอคอนยอมรับแอตทริบิวต์ SVG ของ HTML มาตรฐานทั้งหมดควบคู่ไปกับ props เหล่านี้:
+
+| Prop       | Type                                                                            | ค่าเริ่มต้น    | คำอธิบาย                                                    |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | กำหนดสีของไอคอน สืบทอดจาก provider                        |
+| `size`     | `string \| number`                                                              | `1em`          | กำหนดความกว้างและความสูง สืบทอดจาก provider               |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | กำหนดสไตล์ของไอคอน สืบทอดจาก provider                     |
+| `mirrored` | `boolean`                                                                       | `false`        | พลิกไอคอนในแนวนอนเมื่อเป็น `true`                          |
+| `alt`      | `string`                                                                        | `undefined`    | ชื่อเรื่องเพื่อการเข้าถึง                                  |
+
+---
+
+## การนำเข้าตามหมวดหมู่ [#category-imports]
+
+นำเข้าไอคอนทั้งหมดในหมวดหมู่เป็นออบเจ็กต์เดียว:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

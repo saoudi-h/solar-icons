@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: โมดูล Nuxt สำหรับ Solar Icons รองรับการนำเข้าแบบอัตโนมัติและการกำหนดค่าทั่วไป
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+ใช้ `@solar-icons/nuxt` เพื่อรวมไอคอน Solar เข้ากับแอปพลิเคชัน Nuxt 3+ โมดูลนี้ครอบ `@solar-icons/vue` เพื่อเปิดใช้งานการนำเข้าแบบอัตโนมัติ การกำหนดค่าทั่วไป และการปรับแต่งสำหรับ SSR
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## คุณสมบัติ [#features]
+
+- **นำเข้าแบบอัตโนมัติ**: ไอคอนจะถูกลงทะเบียนเป็นคอมโพเนนต์ Vue ทั่วไป โดยมีคำนำหน้าเสริมให้เลือกใช้
+- **สไตล์ทั่วไป**: ตั้งค่า props เริ่มต้นได้โดยตรงใน `nuxt.config.ts`
+- **ปรับแต่งสำหรับ SSR**: กำหนดค่าล่วงหน้าสำหรับการเรนเดอร์ฝั่งเซิร์ฟเวอร์ของ Nuxt 3
+
+## การกำหนดค่า [#configuration]
+
+กำหนดตัวเลือกใน `nuxt.config.ts`:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## การใช้งาน [#usage]
+
+### คอมโพเนนต์ที่นำเข้าแบบอัตโนมัติ [#auto-imported-components]
+
+เมื่อเปิดใช้งานการนำเข้าแบบอัตโนมัติ ให้เรนเดอร์ไอคอนได้โดยตรงด้วยชื่อที่มีคำนำหน้า (ค่าเริ่มต้น: `Solar` + หมวดหมู่ + ชื่อไอคอน):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### การนำเข้าแบบกำหนดเอง [#manual-imports]
+
+คุณยังสามารถนำเข้าแบบกำหนดเองได้ด้วยนามแฝงเส้นทาง (path aliases):
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+นามแฝงที่ใช้งานได้:
+
+- `#solar-icons` - ส่งออกคอมโพเนนต์ Vue
+- `#solar-icons/lib` - ส่งออกยูทิลิตี้ (เช่น `SolarProvider`, `useSolar`)
+- `#solar-icons/category` - ส่งออกชุดไอคอนตามหมวดหมู่
+
+### Composition API [#composition-api]
+
+อ่านหรืออัปเดตการตั้งค่าเริ่มต้นแบบไดนามิก:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Resize</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+คอมโพเนนต์ไอคอนยอมรับแอตทริบิวต์ SVG มาตรฐานควบคู่ไปกับ props เหล่านี้:
+
+| Prop       | Type                                                                            | ค่าเริ่มต้น    | คำอธิบาย                                   |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | กำหนดสีของไอคอน                            |
+| `size`     | `string \| number`                                                              | `24`           | กำหนดความกว้างและความสูง                   |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | กำหนดสไตล์ของไอคอน                         |
+| `mirrored` | `boolean`                                                                       | `false`        | พลิกไอคอนในแนวนอนเมื่อเป็น `true`          |
+| `alt`      | `string`                                                                        | `undefined`    | ชื่อเรื่องเพื่อการเข้าถึง                  |

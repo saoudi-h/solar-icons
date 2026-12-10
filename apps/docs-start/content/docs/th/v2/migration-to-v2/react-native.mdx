@@ -1,0 +1,59 @@
+---
+title: การย้าย React Native ไปเป็น v2
+description: อัปเกรด @solar-icons/react-native เป็น v2
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## ลองใช้ codemod ก่อน [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) สามารถเขียนการนำเข้า React Native ที่พบบ่อยใหม่ และรายงานรูปแบบหมวดหมู่ namespace และ prop ที่ไม่รองรับได้ ให้ตรวจสอบตัวอย่างก่อนใช้การเปลี่ยนแปลงแพ็กเกจและ API ด้านล่าง
+
+## เส้นทางการนำเข้า [#import-paths]
+
+**หลัง:**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` เป็นตัวเลขเสมอ [#size-is-always-number]
+
+**ก่อน:** `size="32"`  
+**หลัง:** `size={32}`
+
+## ลบการนำเข้าแบบหมวดหมู่ออก [#category-imports-removed]
+
+**ก่อน:**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**หลัง:**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## ไม่มีตัวแปร CSS [#no-css-variables]
+
+ค่าจะถูกกำหนดผ่าน prop หรือ SolarProvider (React Context)
+
+## ใหม่: SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## ใหม่: Duotone และความกว้างเส้น [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

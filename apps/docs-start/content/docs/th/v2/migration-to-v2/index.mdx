@@ -1,0 +1,62 @@
+---
+title: การย้ายไปเป็น v2
+description: คู่มือทีละขั้นตอนสำหรับการอัปเกรดจาก v1 ไปเป็น v2 ในทุกเฟรมเวิร์กที่รองรับ
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 นำเสนอ API แบบเดียวกันในทุกเฟรมเวิร์ก ทั้งการสืบทอดตัวแปร CSS, การรองรับ duotone และเส้นทางการนำเข้าแบบ kebab-case เลือกเฟรมเวิร์กของคุณด้านล่างเพื่อดูคำแนะนำการย้ายโดยละเอียด
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod v2"
+        description="ดูตัวอย่างการเปลี่ยนแปลงอัตโนมัติและตรวจสอบข้อความวินิจฉัยสำหรับการย้ายด้วยมือ"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18+, ส่วนท้าย Icon, โหมดคลาสสิกเป็นค่าเริ่มต้น"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0+, การนำเข้าแบบระบุชื่อ, การฉีด Symbol"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5, runes, provider แบบ $bindable"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6+, useSolar ที่ใช้ signal"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17+, แบบ standalone, อินพุตที่ใช้ signal"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72+, react-native-svg."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3+, โมดูลนำเข้าแบบอัตโนมัติ"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="รวม react-perf เข้ากับแพ็กเกจหลัก"
+    />
+</Cards>
+
+ดูเอกสารอ้างอิง [การเปลี่ยนชื่อไอคอน](/docs/v2/migration-to-v2/icon-renames) สำหรับการเปลี่ยนแปลงชื่อไอคอนทุกชื่อระหว่างก่อน v2 กับ v2 ได้เช่นกัน

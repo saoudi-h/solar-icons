@@ -223,6 +223,14 @@ const TEXT: Record<
         empty: 'Nhật ký thay đổi không khả dụng.',
         typeLabel: { major: 'Thay đổi phá vỡ', minor: 'Tính năng mới', patch: 'Bản sửa lỗi', other: 'Khác' },
     },
+    th: {
+        title: 'บันทึกประจำรุ่น',
+        description: 'ประวัติรุ่นทั้งหมดของทุกแพ็กเกจ Solar Icons',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'รุ่นบน GitHub →',
+        empty: 'ไม่มีบันทึกการเปลี่ยนแปลง',
+        typeLabel: { major: 'การเปลี่ยนแปลงที่ทำให้ใช้ไม่ได้', minor: 'คุณสมบัติใหม่', patch: 'การแก้ไข', other: 'อื่น ๆ' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',

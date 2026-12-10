@@ -1,0 +1,58 @@
+---
+title: Rails
+description: Solar Icons สำหรับวิว Ruby on Rails ผ่านเฮลเปอร์ solar_icon
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+ต้องการ Ruby 3.1+ และ Rails 7+ railtie จะรวมเฮลเปอร์ไว้ในเทมเพลตวิวและเทมเพลตอีเมลทุกฉบับ จึงไม่จำเป็นต้องมีไฟล์ initializer
+
+## การใช้งาน [#usage]
+
+เฮลเปอร์นี้ฝัง SVG โดยไม่ต้องใช้เครือข่ายและไม่ต้องใช้ JavaScript:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+ตัวเลือก:
+
+- `weight:` ค่าหนึ่งใน `linear` (ค่าเริ่มต้น), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone`
+- `size:` กำหนด `width` และ `height` ไปพร้อมกัน
+- `stroke_width:` แทนที่ความกว้างเส้นของไอคอน Linear, Broken และ Line Duotone
+- `secondary_color:` และ `secondary_opacity:` (0 ถึง 1) จัดสไตล์ชั้นเน้นสีของสไตล์ดูโทนทั้งสองแบบ
+- `alt:` แสดง `<title>` ที่เข้าถึงได้และลบ `aria-hidden` เริ่มต้นออก
+- คีย์เวิร์ดเพิ่มเติมใด ๆ จะกลายเป็นแอตทริบิวต์ SVG (`style:`, `class:`, ...) โดย `class:` จะถูกรวมกับค่าเริ่มต้นที่กำหนดไว้
+
+ชื่อหรือน้ำหนักที่ไม่รู้จักจะทำให้เกิดข้อยกเว้น แทนที่จะแสดงผลลัพธ์ที่เสียหาย
+
+## ค่าคงที่สำหรับการค้นหา [#lookup-constants]
+
+ค่าคงที่ที่สร้างขึ้นทำให้ค้นหาแคตตาล็อกและน้ำหนักทั้งหกแบบได้ในตัวแก้ไข และการสะกดผิดจะปรากฏเป็น `NameError`:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` รับค่าคงที่เหล่านี้ได้ในทุกจุดที่รับข้อความชื่อหรือน้ำหนัก ค่าคงที่ไอคอนจะถูกโหลดอัตโนมัติ ดังนั้นแอปที่ส่งเพียงข้อความจะไม่โหลดค่าคงที่เหล่านี้เลย สำหรับการแจกแจงตอนรันไทม์ ให้ใช้ `SolarIcons.icon_names(style)`
+
+## การกำหนดค่า
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+ดูประวัติการเผยแพร่ได้ที่ [`solar_icons`](https://rubygems.org/gems/solar_icons)

@@ -1,0 +1,185 @@
+---
+title: การจัดสไตล์ทั้งระบบ
+description: Solar Icons จัดการการจัดสไตล์ การสืบทอดตัวแปร CSS กฎลำดับความสำคัญ การซ้อน provider และโหมด isolated อย่างไร
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 ใช้คุณสมบัติ CSS แบบกำหนดเองแทน React Context หรือ props ขณะทำงานในการส่งค่าเริ่มต้น องค์ประกอบตัวครอบไม่เปลี่ยนแปลงเมื่อ props เปลี่ยน การสืบทอดของ CSS ดั้งเดิมในเบราว์เซอร์ทำหน้าที่แพร่กระจายค่า
+
+## การสืบทอดตัวแปร CSS [#css-variable-cascade]
+
+`SolarProvider` กำหนดคุณสมบัติ CSS แบบกำหนดเองบน `<div>` ที่มี `display: contents` ไอคอนทุกชิ้นภายในอ่านตัวแปรเหล่านี้ผ่านการสืบทอดของ CSS ตามปกติ
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+provider กำหนด `--solar-color: #3b82f6` บนตัวครอบ ไอคอนอ่าน `var(--solar-color, currentColor)` สำหรับสีเติมและสีเส้น
+
+## กฎลำดับความสำคัญ [#priority-rules]
+
+เมื่อแหล่งหลายแหล่งกำหนดคุณสมบัติเดียวกัน ผู้ชนะจะเป็นไปตามกฎด้านล่าง
+
+1. **prop ที่ระบุชัดบนไอคอน** (ลำดับสูงสุด) กำหนดสไตล์อินไลน์บน SVG
+2. **SolarProvider** (ตัวแปร CSS) ไอคอนอ่าน `var(--solar-color, currentColor)` เมื่อ provider กำหนดตัวแปร ตัวแปรนั้นจะมีค่าและไอคอนจะใช้ค่านั้น
+3. **พ่อแม่ใน CSS โดยตรง** (เฉพาะเมื่อไอคอนเป็น `isolated` หรือไม่มี provider อยู่) prop `isolated` บังคับ `currentColor` บนไอคอน ซึ่งจะเทียบเท่ากับคุณสมบัติ `color` ของบรรพบุรุษ CSS ที่ใกล้ที่สุด
+4. **ค่าเริ่มต้นของระบบ** (`24px`, `currentColor`, `1.5`)
+
+### ตัวอย่าง [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` อ่าน `var(--solar-color, currentColor)` provider กำหนด `--solar-color: red` ตัวแปรมีค่า ไอคอนจึงใช้สี**แดง**
+- `ArrowDownIcon isolated` ข้ามตัวแปร CSS ของ provider ทั้งหมด แอตทริบิวต์ `color` ของ SVG ถูกกำหนดเป็น `currentColor` ซึ่งจะเทียบเท่ากับ `color: blue` ของปุ่ม ไอคอนจึงใช้สี**น้ำเงิน**
+- `ArrowLeftIcon color="yellow"` กำหนด `color: yellow` แบบอินไลน์บน SVG สไตล์อินไลน์ชนะทุกอย่าง ไอคอนจึงใช้สี**เหลือง**
+
+## โหมดแยกอิสระ [#isolated-mode]
+
+กำหนด `isolated` บนไอคอนเพื่อตัดการเชื่อมต่อไอคอนออกจาก `SolarProvider` ไอคอนจะอ่านค่าจากพ่อแม่ใน CSS (ผ่าน `currentColor` สำหรับสี) และใช้ค่าเริ่มต้นที่ฝังไว้ตายตัวสำหรับขนาดและความหนาเส้น
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+เมื่อ `isolated` เป็น `true`
+
+- สี `currentColor` จะเทียบเท่ากับคุณสมบัติ `color` ของบรรพบุรุษ CSS ที่ใกล้ที่สุด
+- ขนาด `24px` (ฝังไว้ตายตัว)
+- ความหนาเส้น `1.5` (ฝังไว้ตายตัว)
+- ตัวแปร CSS ของ duotone `initial` (เริ่มต้นใหม่เป็นค่าเริ่มต้นของเบราว์เซอร์)
+
+ใช้ `isolated` เมื่อ
+
+- ไอคอนอยู่ในพ่อแม่ที่มีสไตล์ (ปุ่ม ลิงก์ การ์ด) และควรมีสีตรงกับพ่อแม่นั้น
+- ไอคอนเรนเดอร์ใน portal หรือ shadow DOM ที่การสืบทอดตัวแปร CSS ขาดหาย
+- คุณต้องการให้ส่วนย่อยของไอคอนแตกต่างจากธีมทั้งระบบ
+
+## การซ้อน provider [#provider-nesting]
+
+ซ้อนคอมโพเนนต์ `SolarProvider` เพื่อแทนค่าสำหรับส่วนย่อย
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+การสืบทอดตัวแปร CSS จัดการการซ้อนให้ `<div>` ตัวครอบของ provider ชั้นในสุดมีความเฉพาะเจาะจงสูงกว่า สำหรับไอคอนภายใน provider ชั้นนอก เพราะอยู่ใกล้กว่าในโครงสร้าง DOM
+
+## Provider เป็นทางเลือก [#provider-is-optional]
+
+ไม่จำเป็นต้องใช้ `SolarProvider` ไอคอนทุกชิ้นจะได้สไตล์จาก props ก่อน แล้วจึงจากตัวแปร CSS แล้วจึงจากค่าเริ่มต้นของระบบ เว้น provider ไว้และส่ง props โดยตรง
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR และ Server Components [#ssr-and-server-components]
+
+เนื่องจาก provider ใช้ตัวแปร CSS `<div>` ตัวครอบจึงไม่เปลี่ยนแปลงหลังเมานต์ provider และไอคอนจะเรนเดอร์บนเซิร์ฟเวอร์เป็น HTML ธรรมดา มีเพียง `useSolar` ฮุกที่อ่านและเขียนสถานะ provider เท่านั้นที่ต้องใช้คอมโพเนนต์ฝั่งไคลเอนต์
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+// Client Component (only if you need useSolar):
+;('use client')
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>แดง</button>
+}
+```
+
+## ค่าเริ่มต้นของ duotone [#duotone-defaults]
+
+ไอคอน duotone (`BoldDuotone`, `LineDuotone`) มีเส้นทางเน้นสีรอง ตัวแปร CSS สำหรับสีเน้นนี้มีค่าทดแทนในตัว
+
+- `--solar-secondary-color` มีค่าเริ่มต้นเป็น `currentColor` หากไม่มี provider สีเน้นจะรับสีหลักของไอคอน
+- `--solar-secondary-opacity` มีค่าเริ่มต้นเป็น `0.5` นี่คือรูปลักษณ์ duotone มาตรฐานของ Solar
+
+กำหนด `secondaryColor` และ `secondaryOpacity` บน provider หรือไอคอนแต่ละชิ้นเพื่อแทนค่า
+
+## คลาส CSS [#css-classes]
+
+ไอคอนทุกชิ้นเรนเดอร์พร้อมสองคลาส
+
+| คลาส | ใช้กับ |
+| ---------------------- | ------------------------------ |
+| `solar` | ไอคอนทุกชิ้น |
+| `solar-{name}-{style}` | ไอคอนทุกชิ้น (แบบสแตติกหรือไดนามิก) |
+
+**ไอคอนแบบสแตติก**มีสไตล์จากเส้นทางการนำเข้า `@solar-icons/react/bold` จึงสร้าง `solar solar-heart-bold`
+
+**ไอคอนแบบไดนามิก** (`@solar-icons/react/dynamic`) ไม่เพิ่มคลาสของตัวเอง ภายใน ไอคอนจะเรนเดอร์คอมโพเนนต์สแตติกที่มีคลาสตรงกับน้ำหนักปัจจุบัน ดังนั้น `<HeartIcon weight="Linear" />` จึงสร้าง `solar solar-heart-linear` และการสลับไป `weight="Bold"` จะเปลี่ยนเป็น `solar solar-heart-bold`
+
+ใช้ `.solar` สำหรับการจัดสไตล์ไอคอนทั้งระบบ ใช้ `.solar-heart-bold` เพื่อกำหนดเป้าหมายไอคอนเฉพาะชิ้นในสไตล์เฉพาะ
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## หมายเหตุตามเฟรมเวิร์ก [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` เรนเดอร์ `<div>` ที่มี `display: contents` และกำหนดตัวแปร CSS เป็นค่า `style` อินไลน์ `useSolar()` ส่งคืนตัวตั้งค่าที่อัปเดตตัวแปรเหล่านี้
+
+### Svelte
+
+props ของ provider เป็นแบบ `$bindable()` การผูกแบบสองทางช่วยให้คุณขับเคลื่อน provider จากสถานะภายนอกได้
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` เป็นคอมโพเนนต์แบบสแตนด์อโลนพร้อม inputs ที่ใช้สัญญาณ (signals) ฉีด `SolarService` ซึ่งเก็บค่าไว้เป็น `signal` ของ Angular ฟังก์ชัน `useSolar()` ส่งคืนอินสแตนซ์ `SolarService` เดียวกัน
+
+### React Native
+
+React Native ไม่มีตัวแปร CSS `SolarProvider` ใช้ React Context และ `useState` ค่าจะได้จากการค้นหา `prop → context → default` โมเดลการสืบทอดไม่นำมาใช้ ไอคอนแต่ละชิ้นอ่านค่าจาก provider บรรพบุรุษที่ใกล้ที่สุดอย่างเจาะจง

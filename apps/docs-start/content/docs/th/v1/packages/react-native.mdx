@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: Solar Icons สำหรับ React Native
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+ใช้ `@solar-icons/react-native` เพื่อรวมไอคอน Solar เข้ากับแอปพลิเคชัน React Native และ Expo ต้องติดตั้ง `react-native-svg`
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## คุณสมบัติ [#features]
+
+- **ไอคอน 7,476 รายการ**: สไตล์ทุกแบบถูกคอมไพล์สำหรับ React Native แล้ว
+- **ใช้งานร่วมกับ Expo ได้**: ใช้งานได้ทันทีในสภาพแวดล้อม Expo
+- **พร้อมสำหรับ TypeScript**: มีคำจำกัดความชนิดข้อมูลครบถ้วน
+
+---
+
+## วิธีการนำเข้า [#import-methods]
+
+แพ็กเกจนี้มีวิธีการนำเข้าสามแบบ ทุกวิธีรองรับ tree-shaking
+
+### 1. นำเข้าตามสไตล์ [#1-import-by-style]
+
+นำเข้าไอคอนหลายรายการในสไตล์เดียวกัน:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. นำเข้าทั่วไปตามชื่อ [#2-import-globally-by-name]
+
+นำเข้าไอคอนพร้อมคำต่อท้ายสไตล์จากรูท:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. นำเข้าตามหมวดหมู่ [#3-import-by-category]
+
+นำเข้าจากเส้นทางของหมวดหมู่และสไตล์ที่ระบุ:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+คอมโพเนนต์ทั้งหมดยอมรับ props มาตรฐานที่สืบทอดจาก `SvgProps` ของ `react-native-svg` (ยกเว้น `width` และ `height`):
+
+| Prop       | Type               | ค่าเริ่มต้น      | คำอธิบาย                          |
+| :--------- | :----------------- | :--------------- | :-------------------------------- |
+| `size`     | `number \| string` | `24`             | ความกว้างและความสูงของไอคอน      |
+| `color`    | `string`           | `'currentColor'` | สีเติมหรือสีเส้นของไอคอน          |
+| `mirrored` | `boolean`          | `false`          | พลิกไอคอนในแนวนอน                |
+
+---
+
+## รายละเอียดทางเทคนิค [#technical-details]
+
+### จุดนำเข้าของแพ็กเกจ [#package-entry-points]
+
+| จุดนำเข้า       | เนื้อหา                                            |
+| :------------- | :------------------------------------------------- |
+| `.`            | การส่งออกและชนิดข้อมูลทั่วไป                      |
+| `./[Style]`    | บันเดิลเฉพาะสไตล์ (เช่น `Bold`, `Linear`)          |
+| `./category/*` | การนำเข้าไอคอนแต่ละรายการโดยตรง                   |
+| `./lib/*`      | ตรรกะหลัก, `IconBase` และชนิดข้อมูล TypeScript    |

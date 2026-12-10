@@ -1,0 +1,148 @@
+---
+title: Svelte
+description: SolarProvider, useSolar, ตัวแปร CSS, duotone และความหนาเส้นสำหรับ Svelte 5
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+ต้องการ Svelte 5.0+ ใช้ runes (`$props`, `$derived`, `$bindable`)
+
+## รูปแบบการนำเข้า [#import-patterns]
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## การใช้งานพื้นฐาน [#basic-usage]
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## Duotone
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+## ความหนาเส้น [#stroke-width]
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+พร็อพของ provider รองรับการผูกสองทาง (`$bindable`)
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| Prop               | ตัวแปร CSS                  | ค่าสำรอง       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider ไม่ได้กำหนดค่าเริ่มต้น ไอคอนจะใช้ค่าสำรองเหล่านี้ผ่าน CSS เมื่อไม่มี provider หรือพร็อพที่ระบุ
+
+## ไอคอนแบบไดนามิก [#dynamic-icons]
+
+เส้นทาง `@solar-icons/svelte/dynamic` ส่งออกไอคอนที่สลับสไตล์ได้ในรันไทม์ (คอมโพเนนต์เดียวต่อไอคอนเชิงตรรกะหนึ่งตัว พร้อมพร็อพ `weight`)
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+สไตล์ที่ใช้ได้: `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`
+
+## useSolar
+
+ต้องเรียกใช้ภายใน `<SolarProvider>`
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  ปัจจุบัน: {solar.color}
+</button>
+```
+
+ให้เก็บ `solar` ไว้เป็นอ็อบเจ็กต์เดียว การอ่าน `solar.color` ยังคงรีแอกทีฟอยู่ เพราะ getter ของ provider จะประเมินพร็อพใหม่ทุกครั้งที่เข้าถึง ส่วนการ destructuring (`const { color } = useSolar()`) จะเก็บเฉพาะค่าเริ่มต้นไว้และทำให้สูญเสียการรีแอกทีฟ
+
+## พร็อพของไอคอน [#icon-props]
+
+| Prop               | Type               | คำอธิบาย                    |
+| ------------------ | ------------------ | --------------------------- |
+| `color`            | `string`           | สีของไอคอน                  |
+| `size`             | `string \| number` | ความกว้างและความสูง         |
+| `strokeWidth`      | `string \| number` | ความหนาเส้น                 |
+| `secondaryColor`   | `string`           | สีเน้น duotone               |
+| `secondaryOpacity` | `number`           | ความทึบแสงของสีเน้น duotone |
+| `isolated`         | `boolean`          | ไม่สนใจ provider            |
+| `alt`              | `string`           | ป้ายกำกับเพื่อการเข้าถึง     |
+
+แอตทริบิวต์ SVG มาตรฐานทั้งหมดจะถูกส่งต่อไปยังองค์ประกอบ `<svg>` (`class`, `style`, `data-*`, `role`, `aria-*` เป็นต้น)
+
+## ตัวแปร CSS [#css-variables]
+
+ใช้แบบเดียวกับ [React](/docs/v2/packages/react#css-variables)
+
+## คลาส CSS [#css-classes]
+
+ไอคอนทุกตัวเรนเดอร์ด้วยคลาส `solar` บวกกับ `solar-{name}-{style}` ดู [หน้า React](/docs/v2/packages/react#css-classes)
+
+## เฉพาะ ESM [#esm-only]
+
+`@solar-icons/svelte` ใช้ได้เฉพาะ ESM `require()` ใช้ไม่ได้

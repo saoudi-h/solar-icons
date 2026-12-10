@@ -1,0 +1,26 @@
+---
+title: Codemod
+description: การแปลงโค้ดจาก Solar Icons v1 ไป v2 แบบระมัดระวังและเลือกเปิดใช้เอง
+icon: glyphs-poly:code
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+## ตัวช่วยแบบโต้ตอบ [#interactive-assistant]
+
+โหมดโต้ตอบจะตรวจหาเฟรมเวิร์กที่รองรับ ถามกลยุทธ์สำหรับ React และ Vue เมื่อเกี่ยวข้อง และต้องยืนยันก่อนเขียนไฟล์
+
+## การแปลงโค้ดแบบสคริปต์ [#scripted-migrations]
+
+ใช้พารามิเตอร์สำหรับสคริปต์ CI หรือการแปลงโค้ดที่ทำซ้ำได้ คำสั่งจะแสดงตัวอย่างการเปลี่ยนแปลงก่อน ยกเว้นเมื่อส่ง `--write`:
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+ดูเอกสารอ้างอิงการแปลงโค้ดฉบับเต็มได้ที่ [`@solar-icons/codemod`](https://www.npmjs.com/package/@solar-icons/codemod)

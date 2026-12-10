@@ -1,0 +1,26 @@
+---
+title: MCP
+description: เซิร์ฟเวอร์ MCP ของ Solar Icons สำหรับเปิดเครื่องมือ search, get, list, info และ overview ให้ไคลเอนต์ที่รองรับ MCP
+icon: vscode-icons:file-type-mcp
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```json
+// .vscode/mcp.json, claude_desktop_config.json, etc.
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+## เครื่องมือ [#tools]
+
+เซิร์ฟเวอร์เปิดเครื่องมือ `solar_*` สำหรับ `search`, `get`, `list`, `info` และ `overview` ผ่าน Model Context Protocol เครื่องมือทั้งหมดใช้ `@solar-icons/static` เป็นแหล่งข้อมูลหลัก ดังนั้นจึงไม่จำเป็นต้องใช้เครือข่ายนอกเหนือจากการติดตั้งด้วย `npx`
+
+ดูเอกสารอ้างอิงเครื่องมือฉบับเต็มได้ที่ [`@solar-icons/mcp`](https://www.npmjs.com/package/@solar-icons/mcp)
