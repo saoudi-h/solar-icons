@@ -1,0 +1,100 @@
+---
+title: 'Solar Icons: Figma에서 웹과 모바일로'
+description: 디자인 파일부터 웹 프레임워크, 서버 렌더링 뷰, 모바일 애플리케이션까지 유지 관리되는 아이콘 패밀리를 살펴보세요.
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+아이콘 라이브러리를 고르는 일은 툴바에 쓸 심볼 몇 개를 찾는 것 이상입니다. 디자이너에게는 편집할 수 있는 소스가 필요합니다. 개발자에게는 애플리케이션에 맞는 패키지가 필요합니다. 두 사람 모두 같은 소재를 찾아야 하고, 그 모양에 합의해야 합니다.
+
+Solar Icons는 480 Design의 Solar 아트워크를 6가지 시각 스타일, 아이콘 탐색기, Figma 파일, 그리고 웹·서버 렌더링·모바일 애플리케이션용 패키지를 갖춘 유지 관리 라이브러리로 제공합니다. 이 가이드에서는 이러한 진입점을 차례로 살펴보며, 실제로 만들어야 할 화면을 기준으로 라이브러리를 평가할 수 있게 합니다.
+
+## 시각 패밀리 비교하기 [#compare-the-visual-family]
+
+Solar는 Linear, Outline, Broken, Bold, LineDuotone, BoldDuotone를 제공합니다. 아래 견본에서는 같은 소재를 각 스타일로 보여 주어 지오메트리와 시각적 무게의 차이를 한눈에 비교할 수 있습니다.
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="Linear, Outline, Broken, Bold, LineDuotone, BoldDuotone 스타일의 Solar 행성 아이콘입니다."
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear는 열린 선을 사용합니다. Bold는 형태를 더 많이 채웁니다. 듀오톤 처리는 보조 불투명도 단계를 더합니다. 이러한 선택 덕분에 팀은 시각적 요구가 다른 인터페이스에서도 같은 아이콘 패밀리를 사용할 수 있습니다.
+
+처리는 본인 제품의 작은 인벤토리로 판단해 보세요. 설정 화면에는 `user-circle`, `bell`, `shield-check`, `wallet`, `monitor`가 필요할 수 있습니다. 이 소재들을 함께 찾아본 뒤, 출시하려는 크기에서 레이블 옆에 놓고 확인해 보세요. Appearance 메뉴라면 모니터 아이콘이 화면 설정 느낌을 주고, 달 아이콘은 다크 모드 전용 컨트롤처럼 더 좁은 의미를 암시합니다.
+
+한 인터페이스에서 여섯 스타일을 모두 쓸 필요는 없습니다. 기본값 하나로 시작하고, 명확한 역할이 있을 때 다른 처리를 도입하세요. 견본은 도안을 비교하는 데 도움이 되지만, 실제로 어울리는지는 만들고 있는 화면에서 판단하게 됩니다.
+
+## 유지 관리 중인 Figma 파일 사용하기 [#use-the-maintained-figma-file]
+
+[Solar Figma 라이브러리](/docs/v2/figma-library)는 스타일들을 나란히 배치하고, 복사본에서 인스턴스로 사용할 수 있는 메인 컴포넌트를 제공합니다. 로컬 변수는 아이콘 색상, 적용 중인 선 굵기, 듀오톤 불투명도를 제어합니다.
+
+Linear, Broken, LineDuotone은 편집 가능한 선을 유지합니다. Outline, Bold, BoldDuotone은 채워진 지오메트리를 사용하므로, 선 굵기를 늘리는 방식이 이 도형들에는 같은 식으로 적용되지 않습니다. Bold를 선택하는 것은 Linear 버전을 두껍게 만드는 것이 아니라 다른 도안을 선택하는 것입니다.
+
+핸드오프 시에는 아이콘 이름과 스타일을 함께 남기세요. 예를 들어 BoldDuotone의 `shield-check`는 소재와 처리를 모두 알려 줍니다. 개발자는 패키지 문서에서 이 조합을 바로 찾을 수 있습니다.
+
+Community 복사본은 스냅샷이므로 자동으로 업데이트되지 않습니다. 최신 라이브러리가 필요하면 게시된 파일로 돌아가세요.
+
+## 애플리케이션에 맞는 통합 방식 선택하기 [#pick-the-integration-for-your-application]
+
+Solar는 모든 프로젝트에 React 계층을 강제하지 않고 프레임워크별 패키지를 제공합니다. 올바른 출발점은 인터페이스가 어디에서 렌더링되는지에 따라 달라집니다.
+
+React 애플리케이션에서는 스타일마다 전용 import 경로가 있습니다:
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> 보안
+        </span>
+    )
+}
+```
+
+[React 가이드](/docs/v2/packages/react)에서는 공유 기본값, 색상, 선 제어, 접근성 레이블을 다룹니다. Vue, Nuxt, Svelte, Solid, Angular, React Native 전용 가이드도 있습니다.
+
+Laravel 뷰에서는 Composer로 `solar-icons/blade`를 설치하세요. Blade Icons 컴포넌트는 인라인 SVG를 렌더링합니다:
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+Rails 뷰에서는 `solar_icons` 젬이 헬퍼를 제공합니다:
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+이러한 서버 렌더링 통합은 아트워크를 페이지에 포함하므로, 해당 뷰를 위해 JavaScript 아이콘 렌더러를 따로 도입할 필요가 없습니다. 설치, 크기 조정, 구성은 [Blade](/docs/v2/packages/blade) 또는 [Rails](/docs/v2/packages/rails) 가이드를 따르세요.
+
+Flutter 애플리케이션에서는 [`flutter_solar_icons`](/docs/v2/packages/flutter)를 사용할 수 있습니다. Blazor 애플리케이션에서는 [`SolarIcons.Blazor`](/docs/v2/packages/blazor)를 사용할 수 있습니다. 프레임워크 없는 환경에서는 [static 패키지](/docs/v2/packages/static)가 SVG 에셋과 스프라이트를 제공합니다.
+
+아트워크는 이러한 통합 전반에서 같은 패밀리에 속합니다. API는 각 생태계를 따르므로 React prop, Rails 헬퍼 옵션, Flutter 위젯 인자를 서로 바꿔 쓸 수 없습니다. 예시를 짐작으로 번역하지 말고 대상 가이드를 확인하세요.
+
+## 도입 전에 적합성 확인하기 [#check-the-fit-before-adopting-it]
+
+본인 제품의 작은 인벤토리부터 사용해 보세요. 내비게이션, 몇 가지 액션, 그리고 일반적인 심볼로 대체할 수 없는 도메인 전용 소재를 포함하세요. 출시할 크기에서 함께 비교해 보고, 심볼 의미가 애매할 수 있는 곳에는 보이는 레이블을 유지하세요.
+
+다음으로 사용할 통합 방식을 확인하세요. 아이콘 이름, 스타일, 디자인에 필요한 커스터마이징을 확인합니다. 조절 가능한 선은 선 기반 스타일과 관련 있고, 듀오톤은 자체 색상과 불투명도 선택지를 제공합니다. 이 작은 집합을 테스트하면 카탈로그 개수만 보는 것보다 도입 여부를 판단할 구체적인 근거를 얻을 수 있습니다.
+
+Solar는 원본 아트워크에 대해 [480 Design](https://www.figma.com/community/file/1166831539721848736)에게 출처를 표기합니다. 해당 아이콘과 교정본은 CC BY 4.0을 유지하고, 새로 추가된 오리지널 요소와 패키지 코드는 MIT를 사용합니다. 프로젝트에서 에셋을 어떻게 사용하고 출처를 표기할지 결정할 때는 [라이선스 가이드](/docs/v2/community/license)를 참고하세요.
+
+[Solar Icons를 둘러보고 인터페이스에 필요한 소재를 찾아보세요.](/icons)
+

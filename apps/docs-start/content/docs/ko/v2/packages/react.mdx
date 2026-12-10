@@ -1,0 +1,168 @@
+---
+title: React
+description: React 18+를 위한 SolarProvider, useSolar, CSS 변수, 듀오톤, 선 굵기입니다.
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## 가져오기 패턴 [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## 기본 사용법 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+BoldDuotone 및 LineDuotone 스타일은 보조 강조 경로를 렌더링합니다. `secondaryColor`와 `secondaryOpacity`로 제어합니다.
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 선 굵기 [#stroke-width]
+
+Linear, Broken, LineDuotone 아이콘은 `strokeWidth`를 받습니다. 기본값은 `1.5`입니다.
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+앱을 `SolarProvider`로 감싸 기본값을 설정합니다. 아이콘은 다시 렌더링하지 않고 CSS 캐스케이드를 통해 상속받습니다.
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+provider는 `display: contents`인 `<div>`에 CSS 커스텀 속성을 설정합니다. 값을 변경하면 래퍼만 업데이트됩니다. 아이콘은 다시 렌더링되지 않습니다.
+
+### Provider 속성 [#provider-props]
+
+| Prop               | CSS Variable                | Fallback       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider는 기본값을 설정하지 않습니다. provider나 속성을 지정하지 않으면 아이콘은 CSS를 통해 이 값으로 대체됩니다.
+
+## useSolar
+
+모든 하위 컴포넌트에서 provider 값에 접근하고 변경합니다. `<SolarProvider>` 내부에서 호출해야 합니다.
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>현재: {color}</button>
+}
+```
+
+## 아이콘 속성 [#icon-props]
+
+모든 아이콘은 표준 SVG 속성(`ref`, `className`, `style` 등)과 함께 이 속성을 받습니다.
+
+| Prop               | Type               | Description                                           |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | 아이콘 색상입니다. provider를 재정의합니다.           |
+| `size`             | `string \| number` | 너비와 높이입니다. 숫자는 `{n}px`가 됩니다.           |
+| `strokeWidth`      | `string \| number` | Linear/Broken/LineDuotone의 선 굵기입니다.            |
+| `secondaryColor`   | `string`           | 듀오톤 강조 색상입니다.                               |
+| `secondaryOpacity` | `number`           | 듀오톤 강조 불투명도(0~1)입니다.                      |
+| `isolated`         | `boolean`          | provider를 무시합니다. `24px`, `currentColor`, `1.5`를 사용합니다. |
+| `alt`              | `string`           | 접근성 레이블입니다. SVG에 `<title>`을 렌더링합니다.  |
+
+## 동적 아이콘 [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+`weight` 속성은 `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`을 받습니다.
+
+## CSS 변수 [#css-variables]
+
+아이콘은 CSS 커스텀 속성을 통해 스타일을 해석합니다.
+
+| Variable                    | Role                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | 채우기 및 선 색상                          |
+| `--solar-size`              | 너비와 높이                                |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone의 선 굵기        |
+| `--solar-secondary-color`   | 듀오톤 스타일의 보조 색상                  |
+| `--solar-secondary-opacity` | 듀오톤 스타일의 보조 불투명도              |
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 두 클래스로 렌더링됩니다:
+
+| Class                  | Description                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar`                | 모든 아이콘에 있습니다. 전역 스타일링에 사용하세요.        |
+| `solar-{name}-{style}` | 아이콘과 스타일에 특정합니다(예: `solar-heart-bold`).      |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/react`는 ESM 전용입니다. `require()`는 동작하지 않습니다. `import` 구문이나 `await import()`를 사용하세요. 모든 V2 패키지가 이 규칙을 따릅니다.

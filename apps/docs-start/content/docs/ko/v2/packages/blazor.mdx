@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: .NET 8 이상 Blazor를 위한 SolarProvider, SolarContext, CSS 변수, 듀오톤, 선 두께.
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+`_Imports.razor`에 네임스페이스를 추가하세요:
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## 임포트 패턴 [#import-patterns]
+
+모든 아이콘은 `SolarIcons.Blazor` 네임스페이스의 컴포넌트입니다. 가져오기 하나로 전체 카탈로그를 다룹니다.
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+다른 아이콘 라이브러리가 같은 이름을 정의하는 경우 컴포넌트와 열거형에 한정자를 붙이세요:
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## 기본 사용법 [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+모든 아이콘에는 `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline` 형태가 있습니다. 정적 컴포넌트는 사용하는 아이콘만 유지합니다. .NET 트리밍이 나머지를 제거하기 때문입니다.
+
+## Duotone
+
+`BoldDuotone`과 `LineDuotone` 스타일은 두 번째 강조 경로를 렌더링합니다. `SecondaryColor`와 `SecondaryOpacity`로 제어하세요.
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity`는 0을 포함해 0에서 1 사이의 값을 받습니다.
+
+## 선 두께 [#stroke-width]
+
+`Linear`, `Broken`, `LineDuotone` 아이콘은 `StrokeWidth`를 받습니다. 기본값은 `1.5`입니다.
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+앱의 일부를 `SolarProvider`로 감싸 기본값을 설정하세요. 아이콘은 CSS 캐스케이드를 통해 이를 상속받습니다.
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+공급자는 `display: contents`인 `<div>`에 CSS 커스텀 속성을 설정합니다. 래퍼는 레이아웃에 상자를 추가하지 않습니다. `class`, `style` 같은 추가 속성은 그 `<div>`에 들어갑니다.
+
+### 공급자 매개변수 [#provider-parameters]
+
+| 매개변수           | CSS 변수                    | 기본값         |
+| ------------------ | --------------------------- | -------------- |
+| `Color`            | `--solar-color`             | `currentColor` |
+| `Size`             | `--solar-size`              | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+공급자는 전달한 값만 설정합니다. 공급자나 매개변수가 값을 제공하지 않으면 아이콘은 기본값 열을 사용합니다. 숫자 `Size`는 픽셀로 변환됩니다.
+
+각 매개변수에는 일치하는 `Changed` 콜백이 있어 `@bind-Color`, `@bind-Size` 등 바인딩이 작동합니다.
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+공급자 내부의 모든 컴포넌트는 공급자 값을 읽고 변경할 수 있습니다. Blazor에는 훅이 없으므로 컨텍스트는 캐스케이딩 매개변수로 전달됩니다.
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext`는 `Size`, `Color`, `StrokeWidth`, `SecondaryColor`, `SecondaryOpacity`를 노출합니다. 공급자가 아무것도 설정하지 않으면 이들은 `null`입니다. `SetSizeAsync`, `SetColorAsync`, `SetStrokeWidthAsync`, `SetSecondaryColorAsync`, `SetSecondaryOpacityAsync`도 있습니다. 값을 지우려면 `null`을 전달하세요. 설정자는 래퍼를 업데이트하고, 일치하는 `Changed` 콜백을 발생시키고, 공급자 아래 컴포넌트를 다시 렌더링합니다.
+
+중첩 공급자는 부모의 값을 대체합니다. `Isolated="true"`인 아이콘은 모든 공급자를 무시합니다.
+
+### 렌더링 모드 [#render-modes]
+
+CSS 변수는 모든 렌더링 모드에서 작동합니다. 컨텍스트와 설정자는 대화형 컴포넌트가 필요합니다.
+
+| 렌더링 모드              | 변수 | 컨텍스트 값 | 설정자 |
+| ----------------------- | ---- | ----------- | ------ |
+| Static SSR              | 예   | 예          | 아니요 |
+| Interactive Server      | 예   | 예          | 예     |
+| Interactive WebAssembly | 예   | 예          | 예     |
+| Interactive Auto        | 예   | 예          | 예     |
+
+캐스케이딩 값은 정적 컴포넌트와 대화형 컴포넌트 사이의 경계를 넘지 않습니다. 공급자를 컨텍스트를 사용하는 대화형 컴포넌트 내부나 대화형 레이아웃에 배치하세요. 정적 레이아웃의 공급자도 그 아래 전부에는 CSS 변수를 설정합니다.
+
+## 아이콘 매개변수 [#icon-parameters]
+
+모든 아이콘은 이 매개변수들에 더해 모든 SVG 속성을 받으며, Blazor는 이를 `<svg>` 요소로 전달합니다.
+
+| 매개변수           | 유형      | 설명                                                            |
+| ------------------ | --------- | --------------------------------------------------------------- |
+| `Color`            | `string`  | 아이콘 색상. 공급자를 재정의합니다.                             |
+| `Size`             | `string`  | 너비와 높이. 숫자는 픽셀이 됩니다. `2rem` 같은 CSS 길이도 작동합니다. |
+| `StrokeWidth`      | `string`  | Linear, Broken, LineDuotone의 선 두께.                          |
+| `SecondaryColor`   | `string`  | 듀오톤 강조 색상.                                               |
+| `SecondaryOpacity` | `double?` | 듀오톤 강조 불투명도(0~1).                                      |
+| `Isolated`         | `bool`    | 공급자를 무시합니다. `24px`, `currentColor`, `1.5`를 사용합니다.     |
+| `Title`            | `string`  | 접근 가능 레이블. SVG에 `<title>`을 렌더링합니다.                |
+| `Class`            | `string`  | Solar 클래스와 병합되는 CSS 클래스.                             |
+| `Style`            | `string`  | 인라인 CSS. 다른 매개변수가 생성한 CSS 뒤에 적용됩니다.           |
+
+## 동적 아이콘 [#dynamic-icons]
+
+동적 컴포넌트는 `Weight`를 통해 한 아이콘의 6가지 스타일을 모두 지원합니다. 기본값은 `Linear`입니다.
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight`의 값은 `Bold`, `BoldDuotone`, `Broken`, `Linear`, `LineDuotone`, `Outline`입니다. 동적 아이콘은 컴파일된 앱에 해당 아이콘의 6가지 스타일을 모두 유지하므로, 스타일이 바뀌지 않으면 정적 컴포넌트를 선호하세요.
+
+## CSS 변수 [#css-variables]
+
+아이콘은 CSS 커스텀 속성을 통해 스타일을 해석합니다. 어느 부모 요소에든 설정할 수 있습니다.
+
+| 변수                        | 역할                                          |
+| --------------------------- | --------------------------------------------- |
+| `--solar-color`             | 채우기 및 선 색상                             |
+| `--solar-size`              | 너비와 높이                                   |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone의 선 두께           |
+| `--solar-secondary-color`   | 듀오톤 스타일의 두 번째 색상                  |
+| `--solar-secondary-opacity` | 듀오톤 스타일의 두 번째 불투명도              |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 두 클래스로 렌더링됩니다:
+
+| 클래스                 | 설명                                                        |
+| ---------------------- | ----------------------------------------------------------- |
+| `solar`                | 모든 아이콘에 있습니다. 전역 스타일에 사용하세요.              |
+| `solar-{name}-{style}` | 아이콘과 스타일에 고유합니다(`solar-heart-bold` 등).          |
+
+동적 아이콘은 스타일 접미사 없이 `solar-{name}`을 사용합니다.
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## 접근성 [#accessibility]
+
+레이블이 없는 아이콘은 장식용입니다. `aria-hidden="true"`로 렌더링됩니다. 보조 기술을 위해 아이콘을 노출하려면 `Title`, `aria-label`, `aria-labelledby`를 전달하세요.
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+라이브러리는 제목 텍스트를 인코딩하고 설정한 `aria-hidden`이나 `role` 속성을 유지합니다. 사용 중단 아이콘 이름에는 교체 이름과 함께 C# `[Obsolete]` 속성이 붙습니다.
+
+## 호스팅 [#hosting]
+
+라이브러리는 JavaScript 상호 운용 없이 인라인 SVG를 렌더링합니다. 정적 SSR, Interactive Server, Interactive WebAssembly, Interactive Auto에서 작동하며 렌더링 모드는 애플리케이션이 선택합니다. .NET 8을 대상으로 하고, 렌더링과 트리밍된 WebAssembly 출력은 .NET 8 및 .NET 10 애플리케이션으로 검증됩니다.
+
+[아이콘 탐색기](/icons)의 **Blazor** 탭은 선택한 아이콘과 스타일의 Razor 코드를 보여줍니다. `apps/blazor-app`의 플레이그라운드는 모든 렌더링 모드에서 실제 컴포넌트를 실행합니다:
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## 라이선스 [#license]
+
+코드는 MIT입니다. 아이콘은 [480 Design](https://www.figma.com/community/file/1166831539721848736)의 CC BY 4.0이며 출처 표기가 필요합니다. NuGet 패키지에는 코드 라이선스와 제3자 출처 고지가 포함됩니다.

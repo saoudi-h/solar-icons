@@ -1,0 +1,103 @@
+---
+title: 아이콘 이름 변경
+description: v2에서 이름이 변경된 아이콘입니다. 이전 이름은 더 이상 내보내지지 않습니다.
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2는 사용 중단 별칭을 유지하지 않고 아이콘 이름 37개를 제거했습니다. 이전 이름 중 하나를 import하는 코드는 컴파일에 실패합니다.
+
+## 이슈 #493의 이름 변경 [#renames-from-issue-493]
+
+Figma 소스의 오타와 일관성 없는 이름이었으며, v2에서 수정되었습니다.
+
+| 이전 이름                  | 새 이름                   |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## v2 하위 호환성 shim의 이름 변경 [#renames-from-the-v2-backward-compat-shim]
+
+v2에서 사용 중단된 별칭이었습니다(`@deprecated` 내보내기가 올바른 이름을 가리킴). v2는 이 별칭들을 제거합니다.
+
+| 이전 이름    | 새 이름    |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## 배럴 충돌 이름 변경 [#barrel-collision-renames]
+
+이 아이콘들은 이름이 스타일 단어(`bold`, `broken`)로 끝나 Nuxt 자동 import에서 메인 배럴과 동적 배럴 사이에 이름 충돌이 발생했습니다. 모호성을 없애기 위해 이름을 변경했습니다.
+
+| 이전 이름                 | 새 이름           |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## 현재 카탈로그 정규화 [#current-catalogue-normalizations]
+
+카탈로그는 이후 몇몇 패밀리 이름을 표준화했지만 이전 내보내기를 즉시 제거하지는 않았습니다. 현재 패키지 릴리스는 이 이전 이름들을 사용 중단 별칭으로 유지하고, codemod는 애플리케이션 코드를 마이그레이션할 때 정규화합니다:
+
+| 사용 중단된 이름 | 표준 이름        |
+| --------------- | -------------------- |
+| `code-file`     | `file-code`          |
+| `cloud-file`    | `file-cloud`         |
+| `figma-file`    | `file-figma`         |
+| `chat-dots`     | `chat-square-dots`   |
+| `chat-line`     | `chat-square-line`   |
+| `chat-unread`   | `chat-square-unread` |
+
+## 마이그레이션
+
+코드베이스에서 import 경로와 컴포넌트 이름 모두에서 각 이전 이름을 새 이름으로 교체하세요.
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

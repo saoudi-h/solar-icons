@@ -1,0 +1,147 @@
+---
+title: Angular 마이그레이션
+description: '@solar-icons/angular를 v2로 업그레이드합니다.'
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 먼저 codemod를 실행하세요 [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod)는 인라인 템플릿이나 해석 가능한 외부 템플릿에서 결정적인 Angular 임포트와 선택자를 변경할 수 있습니다. codemod가 안전하게 추론할 수 없는 템플릿과 API 변경 사항이 보고되며, 이 가이드로 완료해야 합니다.
+
+## 스탠드얼론 컴포넌트 [#standalone-components]
+
+v2 컴포넌트는 스탠드얼론입니다. v2 이전에도 이미 스탠드얼론이었습니다. 모듈을 제거할 필요가 없습니다.
+
+## 컴포넌트 이름 [#component-names]
+
+v2는 스타일 접미사가 붙은 `Solar` 접두사 PascalCase 임포트를 사용합니다. v2 이전에는 아이콘이 접두사 없는 스타일 접미사 이름을 사용했습니다.
+
+**이전 (v2 이전):**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**이후 (v2):**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2는 CSS 사용자 정의 속성을 통해 스타일을 공유하기 위한 `<solar-provider>`를 추가합니다:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+`<solar-provider>` 내부 컴포넌트를 위한 자식 주도 API입니다:
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+기본값은 `<solar-provider>` prop으로 설정하세요. 자식 컴포넌트에서는 `useSolar()`에서 읽고, 사용자 이벤트에 대한 반응으로만 **쓰세요**. 자식 생성자에서의 초기 쓰기는 provider의 입력값으로 덮어쓰여집니다. 피하세요.
+</Callout>
+
+## 듀오톤과 스트로크 너비 [#duotone-and-stroke-width]
+
+v2는 듀오톤 지원과 선형 스타일의 스트로크 너비 제어를 추가합니다:
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## 추가 입력 [#additional-inputs]
+
+v2 아이콘은 추가 입력을 허용합니다:
+
+| 입력 | 타입 | 설명 |
+| --- | --- | --- |
+| `strokeWidth` | `string \| number` | 스트로크 너비 (선형 스타일 전용) |
+| `secondaryColor` | `string` | 듀오톤 강조 색상 |
+| `secondaryOpacity` | `number` | 듀오톤 강조 불투명도 |
+| `isolated` | `boolean` | Provider CSS 변수를 무시합니다 |
+| `alt` | `string` | 접근성 레이블 |
+| `ariaLabel` | `string` | `aria-label` 속성 |
+| `titleAttr` | `string` | 명시적인 `<title>` 텍스트 |
+
+v2 이전에는 `size`, `color`, `alt`, `mirrored`만 사용할 수 있었습니다.
+
+## 동적 렌더링 (v2 이전) [#dynamic-rendering-pre-v2]
+
+이전의 `SolarDynamicIcon` 디렉티브와 `provideSolarIcons` 레지스트리는 여전히 사용할 수 있으며, `SolarIcon`으로 이름이 변경되었습니다. 동작 방식은 동일합니다. 아이콘을 이름으로 등록한 뒤 문자열 또는 클래스 참조로 렌더링하세요.
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## 다중 스타일 동적 컴포넌트 [#multi-style-dynamic-components]
+
+v2는 6가지 스타일을 모두 하나의 컴포넌트에 묶고 `weight` 입력으로 전환하는 다중 스타일 컴포넌트를 추가합니다.
+
+새로운 `@solar-icons/angular/dynamic` 진입점에서 임포트하세요:
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+템플릿에서 직접 사용하세요:
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+이러한 컴포넌트는 `SolarIcon`과 독립적입니다. 디렉티브도, 레지스트리도, provider도 필요하지 않습니다.
+
+### 선택 방법 [#which-to-choose]
+
+| 필요한 경우 | 해결 방법 |
+| --- | --- |
+| 하나의 스타일, 하나의 파일, 최소 번들 | 정적 컴포넌트 (`SolarHomeBold`) |
+| 알려진 아이콘의 스타일을 런타임에 전환 | 다중 스타일 컴포넌트 (`./dynamic`의 `SolarHome`) |
+| API, CMS, 사용자 설정에서 가져온 아이콘 | `SolarIcon` 디렉티브 + `provideSolarIcons` |
+
+## CSS 클래스 [#css-classes]
+
+v2는 모든 아이콘에 기본 CSS 클래스 `solar`와 아이콘별 변형 `solar-{kebab}-{style}`을 추가합니다:
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+v2 이전에는 아이콘에 CSS 클래스가 없었습니다.

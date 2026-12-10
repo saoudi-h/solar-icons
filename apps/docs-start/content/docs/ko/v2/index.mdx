@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 6가지 스타일의 아이콘 1,692개. 프레임워크별 패키지 하나씩, CSS 변수와 듀오톤, 트리 셰이킹 임포트를 지원합니다.
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Solar Icons는 **Bold**, **Linear**, **Outline**, **BoldDuotone**, **LineDuotone**, **Broken** 6가지 스타일의 서로 다른 아이콘 1,692개를 제공합니다. 전체 변형은 10,152개입니다.
+
+## 패키지 [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="정적 스타일, 런타임 가중치, CSS 테마를 지원하는 네이티브 Blazor 컴포넌트입니다."
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="SolarProvider, useSolar, CSS 변수를 지원하는 React 18+입니다."
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="SolarProvider, useSolar, CSS 변수를 지원하는 Vue 3.0+입니다."
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="Svelte 5 runes, $bindable 프로바이더, 명명된 내보내기를 지원합니다."
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="signal 기반 useSolar를 지원하는 Solid 2(@solar-icons/solid-v2)와 Solid 1(@solar-icons/solid)입니다."
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="signal 기반 입력을 지원하는 Angular 17+ 독립형 컴포넌트입니다."
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="react-native-svg를 사용하는 React Native 0.72+입니다."
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="자동 임포트와 설정 가능한 접두사를 지원하는 Nuxt 3+ 모듈입니다."
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="6가지 스타일의 Blade 컴포넌트와 동적 컴포넌트, PHP enum을 제공합니다."
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="듀오톤 컨트롤과 구성 기본값을 갖춘 6가지 스타일의 뷰 헬퍼입니다."
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="6가지 스타일의 위젯과 테마, 듀오톤 컨트롤을 제공합니다."
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="프레임워크에 구애받지 않는 SVG, 스프라이트, 문자열 모듈입니다. JavaScript가 전혀 필요 없습니다."
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="VDOM 오버헤드가 없는 바닐라 DOM 주입입니다. 프레임워크가 필요 없습니다."
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="Solar Icons v1에서 v2로 보수적인 마이그레이션을 미리 보고 적용합니다."
+    />
+</Cards>
+
+## AI 도구 [#ai-tools]
+
+터미널에서 Solar Icons를 사용하거나, MCP 클라이언트에 연결하거나, 코딩 에이전트에 카탈로그를 인식하는 스킬을 제공합니다.
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI, MCP 및 스킬"
+        description="아이콘을 검색하고, 프레임워크별 스니펫을 가져오며, AI 지원 워크플로에 카탈로그를 제공합니다."
+    />
+</Cards>
+
+## v2에서 달라진 점 [#what-changed-in-v2]
+
+v2 릴리스는 모든 프레임워크에서 단일 API로 라이브러리를 통합합니다.
+
+- **프레임워크별 패키지 하나씩.** `@solar-icons/react`, `@solar-icons/vue`, `@solar-icons/svelte`, `@solar-icons/solid-v2`(Solid 2)와 `@solar-icons/solid`(Solid 1), `@solar-icons/angular`, `@solar-icons/react-native`, `@solar-icons/nuxt`입니다. Laravel Blade는 Packagist에서 `solar-icons/blade`로 배포됩니다. Rails는 RubyGems에서 `solar_icons`로 배포됩니다. Flutter는 pub.dev에서 `flutter_solar_icons`로 배포됩니다. 프레임워크가 없는 옵션은 `@solar-icons/static`과 `@solar-icons/js`입니다. v2는 `@solar-icons/react-perf`를 `@solar-icons/react`에 병합합니다.
+- **기본값은 클래식 모드입니다.** 모든 아이콘은 컴포넌트당 단일 스타일로 제공되며, 임포트 수준에서 트리 셰이킹이 가능합니다. 동적 스타일 전환은 별도의 `dynamic` 임포트 경로를 사용합니다.
+- **CSS 변수 캐스케이드.** `SolarProvider`는 래퍼 요소에 `--solar-color`, `--solar-size`, `--solar-stroke-width`와 듀오톤 변수를 설정합니다. 아이콘은 일반 CSS 상속을 통해 이 값을 물려받으며, 변경 시 리렌더링이 발생하지 않습니다.
+- **듀오톤 내장.** `secondaryColor`와 `secondaryOpacity` prop으로 듀오톤 강조 경로를 제어합니다.
+- **선 너비 컨트롤.** Linear, Broken, LineDuotone 아이콘은 `strokeWidth` prop을 받습니다. 기본값은 `1.5`입니다.
+- **컴포넌트명에 `Icon` 접미사.** `Home`이 아니라 `HomeBoldIcon`입니다. Angular는 대신 `Solar` 접두사(`SolarHomeBold`)를 사용합니다.
+- **kebab-case 임포트 경로.** `@solar-icons/react/Bold/Heart`가 아니라 `@solar-icons/react/bold/heart`입니다.
+
+## 아이콘 페이지 [#icons-page]
+
+실시간 스타일 미리 보기, 색상 컨트롤, 듀오톤 구성을 갖춘 전체 아이콘 1,692개를 탐색하고 검색합니다.
+
+[아이콘 탐색하기 →](/icons)
+
+## Figma
+
+편집 가능한 컴포넌트와 나란히 표시한 6가지 스타일, 로컬 변수를 갖춘 커뮤니티 파일을 사용하세요. 플러그인을 사용하면 기존 디자인에 아이콘을 검색해 삽입할 수 있습니다.
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="Figma 라이브러리"
+        description="전체 라이브러리를 복사하고 편집 가능한 컴포넌트를 사용자 지정합니다."
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="Figma 플러그인"
+        description="전체 파일을 복사하지 않고 아이콘을 찾아 삽입합니다."
+    />
+</Cards>
+
+[Figma 라이브러리 열기](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[Figma 플러그인 가져오기](https://www.figma.com/community/plugin/1664759238792120976)
+
+## 요청 및 기여 [#requests-and-contributions]
+
+아이콘이 없나요? [요청하기](/docs/v2/community/request-an-icon)를 클릭해 사용 사례를 설명하세요. 그림이나 코드가 필요하지 않습니다.
+
+코드, 문서, 아이콘 디자인에 기여하려면 [기여 가이드](/docs/v2/community/contributing)를 읽어 보세요.
+
+## 마이그레이션
+
+이전 버전에서 업그레이드하는 경우, 모든 중단 변경 사항을 단계별로 안내하는 [마이그레이션 가이드](/docs/v2/migration-to-v2)를 따르세요.
+
+## 감사의 말 [#acknowledgements]
+
+이 프로젝트는 **480 Design**이 만들고 [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736)으로 라이선스한 **Solar Icon Set**을 감싸고 있습니다.
+
+디자인 영감은 **Phosphor Icons**와 **Lucide Icons**에서 받았습니다.

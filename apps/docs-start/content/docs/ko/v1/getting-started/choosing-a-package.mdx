@@ -1,0 +1,40 @@
+---
+title: 패키지 선택하기
+description: 표준 패키지와 성능 최적화 Solar Icons 패키지를 비교하세요.
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+일부 프레임워크 패키지는 **Standard**와 **Performance**(`-perf`)의 두 가지 변형으로 제공됩니다.
+
+---
+
+## 비교 [#comparison]
+
+| 기능                    | 표준 패키지                      | 성능 패키지 (`-perf`)                |
+| ----------------------- | -------------------------------- | ------------------------------------ |
+| **동적 스타일**         | ✅ 예                            | ❌ 아니요                            |
+| **번들 크기**           | 더 큼                            | ✅ 더 작음                           |
+| **전역 설정**           | ✅ 예                            | ❌ 아니요                            |
+| **주요 사용 사례**      | 개발, 동적 스타일링              | 프로덕션, 성능이 중요한 앱           |
+
+---
+
+## 작동 방식 [#how-they-work]
+
+- **표준 패키지**는 각 컴포넌트 안에 6가지 스타일을 모두 포함합니다. `weight` prop을 사용하여 런타임에 스타일을 교체하거나, 컨텍스트 프로바이더를 사용하여 기본값을 전역으로 설정할 수 있습니다.
+- **성능 패키지**는 컴포넌트당 하나의 스타일만 포함합니다(예: `HomeBold`). 사용하지 않는 스타일은 트리 셰이킹되어 빌드에서 제외됩니다.
+
+---
+
+## React 예시 [#react-example]
+
+- `@solar-icons/react`: 표준 패키지입니다. 모든 아이콘에서 모든 스타일을 사용할 수 있습니다. 전역 설정을 지원합니다.
+- `@solar-icons/react-perf`: 성능 패키지입니다. 각 아이콘에 단일 스타일이 포함되어 번들 크기를 최소화합니다.
+
+[**`@solar-icons/react` 문서 →**](/docs/v1/packages/react)  
+[**`@solar-icons/react-perf` 문서 →**](/docs/v1/packages/react)

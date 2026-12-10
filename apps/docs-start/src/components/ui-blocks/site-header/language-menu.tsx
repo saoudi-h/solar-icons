@@ -22,6 +22,7 @@ const languageFlags = {
     ja: 'circle-flags:jp',
     zh: 'circle-flags:cn',
     ar: 'circle-flags:ae',
+    ko: 'circle-flags:kr',
 } satisfies Record<Locale, string>
 
 function LanguageFlag({ language, className }: { language: Locale; className: string }) {

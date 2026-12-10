@@ -1,0 +1,173 @@
+---
+title: Vue
+description: Vue 3.0+를 위한 SolarProvider, useSolar, CSS 변수, 듀오톤, 선 굵기입니다.
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/vue
+```
+
+## 가져오기 패턴 [#import-patterns]
+
+```js
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/vue/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/vue/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/vue'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+```
+
+## 기본 사용법 [#basic-usage]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <HeartIcon color="#ef4444" :size="32" />
+</template>
+```
+
+## Duotone
+
+```vue
+<template>
+    <HeartIcon color="#3b82f6" secondary-color="#f59e0b" :secondary-opacity="0.4" :size="48" />
+</template>
+
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold-duotone'
+</script>
+```
+
+## 선 굵기 [#stroke-width]
+
+```vue
+<template>
+    <SettingsIcon :stroke-width="2" :size="24" />
+</template>
+
+<script setup>
+import { SettingsIcon } from '@solar-icons/vue/linear'
+</script>
+```
+
+## SolarProvider
+
+```vue
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+        <HeartIcon />
+    </SolarProvider>
+</template>
+```
+
+| Prop                | CSS Variable                | Fallback       |
+| ------------------- | --------------------------- | -------------- |
+| `color`             | `--solar-color`             | `currentColor` |
+| `size`              | `--solar-size`              | `24px`         |
+| `stroke-width`      | `--solar-stroke-width`      | `1.5`          |
+| `secondary-color`   | `--solar-secondary-color`   | `currentColor` |
+| `secondary-opacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider는 기본값을 설정하지 않습니다. provider나 속성을 지정하지 않으면 아이콘은 CSS를 통해 이 값으로 대체됩니다.
+
+## useSolar
+
+반응형 `Ref`를 반환합니다. `<SolarProvider>` 내부에서 호출하거나 `SolarIconsPlugin`을 설치한 뒤에 호출해야 합니다.
+
+```vue
+<script setup>
+import { useSolar } from '@solar-icons/vue'
+
+const solar = useSolar()
+</script>
+
+<template>
+    <button @click="solar.setColor('#ef4444')">현재: {{ solar.color }}</button>
+</template>
+```
+
+`solar`는 단일 객체로 유지하세요. 템플릿에서 `solar.color`로 읽으면 Vue가 `Ref`를 자동으로 언랩합니다. 구조 분해(`const { color } = useSolar()`)는 템플릿에서 반응성을 잃습니다.
+
+## Vue 플러그인 [#vue-plugin]
+
+플러그인은 `<SolarProvider>` 래퍼 없이 앱의 모든 아이콘에 전역 기본값을 설정합니다. 5개의 CSS 변수를 `document.body`에 쓰고 모든 컴포넌트에서 `useSolar()`를 사용할 수 있게 합니다.
+
+```ts
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue/lib'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: '#ef4444',
+    size: 24,
+    strokeWidth: 1.5,
+    secondaryColor: '#f59e0b',
+    secondaryOpacity: 0.5,
+})
+app.mount('#app')
+```
+
+앱 어디에서든 `useSolar().setColor(...)`를 호출하면 `document.body`의 변수가 업데이트되고 모든 아이콘의 스타일이 변경됩니다.
+
+<Callout type="info">
+    변수는 클라이언트 측에서 씁니다. 서버 렌더링 앱에서는 첫 페인트에 CSS 대체값이 사용되고 하이드레이션 후 값이 적용됩니다. 정확한 첫 페인트가 필요하면 전역 CSS에 변수를 설정하거나 앱을 전역 `<SolarProvider>`로 감싸세요.
+</Callout>
+
+`<SolarProvider>`는 범위 지정 대안입니다. 변수는 해당 하위 트리에 적용되며 그 범위에서는 플러그인의 값보다 우선합니다. 플러그인과 provider는 함께 사용할 수 있습니다.
+
+## 동적 아이콘 [#dynamic-icons]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="BoldDuotone" color="#3b82f6" :size="32" />
+</template>
+```
+
+## 아이콘 속성 [#icon-props]
+
+| Prop               | Type               | Description            |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 아이콘 색상            |
+| `size`             | `string \| number` | 너비와 높이            |
+| `strokeWidth`      | `string \| number` | 선 굵기                |
+| `secondaryColor`   | `string`           | 듀오톤 강조 색상       |
+| `secondaryOpacity` | `number`           | 듀오톤 강조 불투명도   |
+| `isolated`         | `boolean`          | provider를 무시합니다  |
+| `alt`              | `string`           | 접근성 레이블          |
+
+Vue 템플릿에서는 케밥 케이스 속성 이름이 카멜 케이스 속성에 매핑됩니다(예: `:stroke-width="2"`는 `strokeWidth`를 대상으로 합니다). 템플릿에서는 어느 형식이든 동작합니다. `<template>`에서는 케밥 케이스, `<script setup>`에서는 카멜 케이스를 사용하세요.
+
+## CSS 변수 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables)와 동일한 5개 변수입니다.
+
+## CSS 클래스 [#css-classes]
+
+모든 아이콘은 `solar` 클래스와 `solar-{name}-{style}` 클래스(예: `solar-heart-bold`)로 렌더링됩니다. 예제는 [React 페이지](/docs/v2/packages/react#css-classes)를 참고하세요.
+
+## ESM 전용 [#esm-only]
+
+`@solar-icons/vue`는 ESM 전용입니다. `require()`는 동작하지 않습니다.

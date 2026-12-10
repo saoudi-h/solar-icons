@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: Solar Icons용 신호 기반 컴포넌트. 네이티브 트리 셰이킹과 함께 Angular 17+에 최적화되었습니다.
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Angular 17+ 애플리케이션에 Solar 아이콘을 통합하려면 `@solar-icons/angular`를 사용하세요. Signals와 Standalone Components로 구축되었습니다.
+
+## 설치 [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## 사용법 [#usage]
+
+### 컴포넌트 [#components]
+
+개별 아이콘 컴포넌트를 가져오세요.
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## 동적 렌더링 [#dynamic-rendering]
+
+런타임 조회나 동적 이름 교체에는 `SolarIcon` 디렉티브를 사용하세요.
+
+### 1. 아이콘 등록 [#1-register-icons]
+
+동적 조회에 사용할 수 있도록 아이콘을 등록하세요.
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. 동적 아이콘 렌더링 [#2-render-dynamic-icons]
+
+`SolarIcon`을 가져와서 이름이나 컴포넌트 클래스를 `solarIcon`에 전달하세요.
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE 경고">
+    클래스를 직접 참조할 때 Angular가 컴포넌트가 사용되지 않는다는 (`NG8113`) 경고를 표시할 수 있습니다.
+    이 경고는 무시해도 안전합니다.
+</Callout>
+
+## 입력 및 Props [#inputs--props]
+
+아이콘 컴포넌트는 다음 입력을 지원합니다.
+
+| 입력       | 타입               | 기본값           | 설명                                            |
+| ---------- | ------------------ | ---------------- | ----------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | 픽셀 또는 CSS 단위 (예: `32`, `'2rem'`).        |
+| `color`    | `string`           | `'currentColor'` | CSS 색상 값.                                    |
+| `alt`      | `string`           | `undefined`      | `<title>`과 접근성 레이블을 추가합니다.         |
+| `mirrored` | `boolean`          | `false`          | 아이콘을 가로로 뒤집습니다.                     |
+
+`alt`가 설정되면 컴포넌트는 화면 낭독기를 위해 `<title>` 태그를 렌더링합니다. 그렇지 않으면 기본값으로 `aria-hidden="true"`가 적용됩니다.
+
+## 속성 선택자 [#attribute-selectors]
+
+이 패키지는 커스텀 래퍼 태그 대신 속성 선택자(예: `<svg>`에 적용된 `solarHeartBold`)를 사용해 SVG를 대상으로 합니다.
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+이렇게 하면 DOM 트리가 깔끔하게 유지되고, CSS로 직접 대상을 지정할 수 있으며, 래퍼 요소로 인한 오버헤드를 피할 수 있습니다.

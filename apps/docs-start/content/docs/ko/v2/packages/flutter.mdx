@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: 정적 카탈로그에서 생성된 Flutter 위젯 형태의 Solar Icons.
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## 정적 위젯 [#static-widgets]
+
+각 아이콘은 스타일당 하나의 위젯으로 제공됩니다. 스타일은 가져오기 경로와 위젯 이름에 포함되며 해당 스타일의 SVG만 임베드됩니다:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+스타일 배럴(`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`)과 패키지 루트는 같은 이름으로 같은 위젯을 내보냅니다.
+
+## 동적 위젯 [#dynamic-widgets]
+
+이름이나 스타일을 런타임에야 알 수 있을 때 하나의 위젯이 모든 아이콘과 스타일을 다룹니다. 6가지 SVG를 모두 임베드하므로 스타일을 미리 알면 정적 위젯을 선호하세요:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+각 동적 위젯은 6가지 페이로드도 노출합니다. 데이터를 직접 받으려면 `SolarIcon`에 하나를 전달하세요:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## 테마 [#theme]
+
+`SolarProvider`는 그 아래 아이콘의 기본값을 설정합니다. 아이콘 인수가 우선하고, 그다음 공급자, 그다음 주변 `IconTheme`입니다. 선 두께는 `1.5`로 대체됩니다. `style`도 공급자로 대체되므로 래퍼 하나로 그 안의 모든 동적 위젯의 스타일을 설정할 수 있습니다. 정적 위젯은 항상 자체 스타일을 그립니다:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+`isolated: true`를 설정하면 `SolarProvider`와 주변 `IconTheme`를 무시하고 패키지 기본값인 24px, `#1C274C`, 선 두께 1.5를 사용합니다.
+
+## Duotone
+
+`boldDuotone`과 `lineDuotone`은 강조 레이어에 두 번째 색상을 칠합니다. `secondaryColor`의 기본값은 기본 색상이고 `secondaryOpacity`의 기본값은 `0.5`입니다:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## 사용 중단 이름 [#deprecated-names]
+
+이름이 바뀐 아이콘은 표준 위젯을 가리키는 `@Deprecated` 타입 정의를 통해 계속 작동합니다:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## 접근성 [#accessibility]
+
+스크린 리더가 아이콘을 알리려면 `semanticLabel`을 전달하세요. 레이블이 없는 아이콘은 시맨틱스에서 제외됩니다:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

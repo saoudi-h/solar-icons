@@ -1,0 +1,153 @@
+---
+title: JS
+description: 가벼운 AST를 사용해 Solar Icons를 DOM에 동적으로 주입하는 바닐라 JavaScript 라이브러리입니다.
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## CDN 사용하기 (번들러 없음) [#using-a-cdn-no-bundler]
+
+Solar Icons에는 다양한 스타일에 걸쳐 정확히 10,152개의 아이콘이 포함되어 있으므로, 전통적인 전역 스크립트(UMD)는 매우 커집니다. 대신 이 패키지는 네이티브 ES 모듈(ESM)로 배포됩니다.
+
+[esm.sh](https://esm.sh/) 같은 최신 CDN을 사용하면 브라우저에서 직접 사용할 수 있습니다:
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+프로덕션에서 예상치 못한 호환성 변경을 방지하려면 `@latest`보다 `https://esm.sh/@solar-icons/js@<version>`를 사용하는 것이 좋습니다.
+</Callout>
+
+**할 수 있는 작업:**
+
+- 런타임에 DOM 플레이스홀더를 Solar Icons로 동적으로 교체
+- CSS 속성, 선 굵기, 색상을 동적으로 전달
+- 복잡한 프레임워크 설정이나 VDOM 오버헤드 없이 애플리케이션 구축
+
+이 패키지는 Lucide 방식의 AST 접근법을 사용해 `document.createElementNS()`로 DOM 요소를 네이티브하게 구축하므로, 느린 `DOMParser`나 `innerHTML` 주입을 피할 수 있습니다.
+
+## 기본 사용법 [#basic-usage]
+
+HTML에 플레이스홀더를 포함합니다. 아이콘의 케밥 케이스 이름과 스타일을 `data-solar` 속성에 지정합니다:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+가져온 아이콘을 `createIcons`에 전달해 JavaScript에서 초기화합니다:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## 스타일과 속성 [#styling-and-attributes]
+
+플레이스홀더 요소에 속성을 전달해 아이콘을 직접 스타일링할 수 있습니다.
+
+### 커스텀 속성 (권장) [#custom-attributes-recommended]
+
+React나 Vue 패키지와 마찬가지로 커스텀 속성을 플레이스홀더에 직접 전달할 수 있습니다. 이 속성은 주입되는 SVG의 인라인 스타일로 자동 매핑됩니다:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS 클래스와 전역 스타일 [#css-classes-and-global-styling]
+
+플레이스홀더 요소에 지정한 클래스는 유지되어 병합됩니다. 또한 주입되는 SVG는 기본 `solar` 클래스와 `solar-heart-bold` 같은 특정 클래스를 자동으로 받습니다.
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+다음을 생성합니다:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+전역 CSS에서 `solar` 클래스를 대상으로 기본 크기나 선 굵기를 정의할 수 있습니다:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API 레퍼런스 [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): PascalCase 아이콘 이름에서 가져온 AST 구조로의 매핑입니다. **필수**.
+- `nameAttr` (string): 플레이스홀더를 식별하는 데 사용하는 HTML 속성입니다. 기본값은 `'data-solar'`입니다.
+- `attrs` (Object): 주입되는 *모든* SVG에 적용할 추가 속성입니다. 타입이 완전히 지정되어 커스텀 Solar 속성을 지원합니다. **참고: 여기에 제공하는 CSS 클래스는 덮어쓰지 않고 병합됩니다. 기본 `solar` 클래스는 유지됩니다.**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    이 패키지는 DOM 노드를 동적으로 구축하므로 트리 셰이킹이 완전히 지원됩니다. 명시적으로 가져와서 `createIcons`에 전달한 아이콘만 최종 번들에 포함됩니다.
+</Callout>

@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: Solar Icons용 SolidJS 컴포넌트.
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+SolidJS 애플리케이션에는 `@solar-icons/solid`를 사용하세요. 최소 번들 크기에 최적화된 리액티브 컴포넌트를 제공합니다.
+
+```package-install
+@solar-icons/solid
+```
+
+## 기능 [#features]
+
+- **SolidJS 준비 완료**: 리액티비티가 최적화되었습니다.
+- **트리 셰이킹 가능**: 가져온 아이콘만 번들에 포함됩니다.
+- **TypeScript 준비 완료**: 전체 타입 정의를 포함합니다.
+
+## 사용법 [#usage]
+
+스타일에서 아이콘을 가져와 Solid 컴포넌트로 사용하세요.
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+아이콘 컴포넌트는 다음 Props와 함께 표준 SVG 속성을 허용합니다.
+
+| Prop       | 타입               | 기본값         | 설명                             |
+| ---------- | ------------------ | -------------- | -------------------------------- |
+| `color`    | `string`           | `currentColor` | 아이콘 색상을 설정합니다.         |
+| `size`     | `string \| number` | `1em`          | 너비와 높이를 설정합니다.         |
+| `mirrored` | `boolean`          | `false`        | `true`이면 아이콘을 가로로 뒤집습니다. |
+| `alt`      | `string`           | `undefined`    | 접근성 제목입니다.               |
+
+---
+
+## 가져오기 패턴 [#import-patterns]
+
+### 스타일별 가져오기 [#import-by-style]
+
+스타일의 모든 아이콘을 가져오세요.
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+사용 가능한 스타일: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### 카테고리별 가져오기 [#import-by-category]
+
+카테고리의 아이콘을 가져오세요.
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### 컴포넌트 직접 가져오기 [#direct-component-import]
+
+개별 컴포넌트를 직접 가져오세요.
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## IconBase 컴포넌트 [#iconbase-component]
+
+커스텀 아이콘을 만들려면 `IconBase`를 사용하세요.
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

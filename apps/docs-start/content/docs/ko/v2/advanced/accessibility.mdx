@@ -1,0 +1,81 @@
+---
+title: 접근성
+description: ARIA 속성, 대체 텍스트, 그리고 Solar Icons가 기본적으로 접근성을 처리하는 방식을 설명합니다.
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons는 합리적인 기본값으로 `<svg>` 요소를 렌더링하고, 완전한 제어를 위한 prop을 제공합니다.
+
+## 기본 동작 [#default-behavior]
+
+모든 아이콘은 **기본적으로 장식용**입니다. 접근성 레이블을 넘기지 않으면 SVG는 `aria-hidden="true"`로 렌더링됩니다. 스크린 리더는 이를 건너뜁니다.
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+이는 장식 이미지에 관한 [WAI-ARIA 권장 사항](https://www.w3.org/WAI/tutorials/images/decorative/)을 따릅니다.
+
+## 레이블 제공 [#providing-a-label]
+
+`alt`를 넘기면 아이콘이 의미 있는 요소가 됩니다. SVG는 `<title>` 자식을 받고 `aria-hidden`을 제거합니다.
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+스크린 리더는 "Add to favorites, image"라고 안내합니다.
+
+### 추가 속성 [#additional-attributes]
+
+더 세밀한 제어에는 `aria-label`이나 `title`을 사용하세요. 둘 다 `aria-hidden`을 막습니다.
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## 색상 대비 [#color-contrast]
+
+아이콘은 CSS 캐스케이드에서 색상을 물려받습니다. 기본값은 `currentColor`이며, 아이콘이 주변 텍스트 색상과 일치한다는 뜻입니다. 텍스트에 쓰는 표준 CSS 색상 대비 기법을 사용하면 아이콘도 이를 따릅니다.
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+`color` prop으로 명시적인 색상을 설정할 때는 배경 대비 비율을 확인하세요.
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## 포커스 및 상호작용 [#focus-and-interaction]
+
+아이콘은 기본적으로 포커스할 수 없습니다. 연결한 이벤트 핸들러는 그대로 통과시킵니다.
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+상호작용 요소로 동작하는 아이콘은 시맨틱 버튼으로 감싸세요.
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG 속성 [#svg-attributes]
+
+모든 아이콘은 표준 SVG 속성(`className`, `style`, `onClick`, `onFocus` 등)을 받습니다. 이 속성들은 `<svg>` 요소로 그대로 전달됩니다. 추가 ARIA나 스타일링 요구에 사용하세요.

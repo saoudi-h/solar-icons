@@ -1,0 +1,58 @@
+---
+title: Rails
+description: solar_icon 헬퍼를 통해 Ruby on Rails 뷰에서 사용하는 Solar Icons입니다.
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+Ruby 3.1+ 및 Rails 7+가 필요합니다. railtie가 모든 뷰 및 메일러 템플릿에 헬퍼를 포함하므로 초기화 코드는 필요하지 않습니다.
+
+## 사용법 [#usage]
+
+헬퍼는 네트워크와 JavaScript 없이 SVG를 임베드합니다:
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+옵션:
+
+- `weight:` `linear`(기본값), `broken`, `line-duotone`, `outline`, `bold`, `bold-duotone` 중 하나
+- `size:` `width`와 `height`를 함께 설정
+- `stroke_width:` Linear, Broken, Line Duotone 아이콘의 선 굵기 재정의
+- `secondary_color:` 및 `secondary_opacity:`(0~1): 두 듀오톤 스타일의 강조 레이어 스타일링
+- `alt:` 접근 가능한 `<title>`을 렌더링하고 기본 `aria-hidden` 제거
+- 추가 키워드는 SVG 속성(`style:`, `class:`, ...)이 됩니다. `class:`는 설정한 기본값과 병합됩니다.
+
+알 수 없는 이름이나 가중치는 깨진 출력을 렌더링하는 대신 예외를 발생시킵니다.
+
+## 조회 상수 [#lookup-constants]
+
+생성된 상수는 편집기에서 카탈로그와 6가지 가중치를 찾을 수 있게 하고 오타는 `NameError`로 표면화됩니다:
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon`은 이름이나 가중치 문자열을 받는 모든 위치에서 상수를 받습니다. 아이콘 상수는 자동 로드되므로 문자열만 전달하는 앱은 상수를 로드하지 않습니다. 런타임 열거에는 `SolarIcons.icon_names(style)`를 사용하세요.
+
+## 설정
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+릴리스 기록은 [`solar_icons`](https://rubygems.org/gems/solar_icons)를 참고하세요.

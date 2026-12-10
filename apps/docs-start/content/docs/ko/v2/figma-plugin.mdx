@@ -1,0 +1,49 @@
+---
+title: Figma 플러그인
+description: Figma에서 Solar Icons 컬렉션 전체를 탐색, 미리 보기, 삽입합니다.
+icon: solar:figma-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons Figma 플러그인은 Solar Icons 패키지에 담긴 동일한 표준 SVG를 제공합니다. 컬렉션을 검색하고, 각 스타일을 미리 보고, Figma를 벗어나지 않고 현재 페이지에 아이콘을 삽입합니다.
+
+[Figma Community에서 Solar Icons 설치하기](https://www.figma.com/community/plugin/1664759238792120976)
+
+편집 가능한 메인 컴포넌트와 로컬 변수를 갖춘 전체 파일을 선호하나요? [Figma 라이브러리](/docs/v2/figma-library)를 여세요.
+
+## 컬렉션 탐색 [#browse-the-collection]
+
+아이콘 이름, 카테고리, 관련 용어로 검색합니다. 6가지 스타일 중 하나로 아이콘 1,692개를 필터링합니다.
+
+- Linear
+- Broken
+- Line Duotone
+- Outline
+- Bold
+- Bold Duotone
+
+## 아이콘 삽입 [#insert-icons]
+
+선택하자마자 아이콘을 추가하려면 **Insert on click**을 선택하세요.
+
+아이콘 여러 개를 선택한 뒤 함께 추가하려면 **Select first**를 선택하세요. 플러그인은 선택한 아이콘을 뷰포트 중심 주변에 배치하고 작업을 실행 취소 한 단계로 묶습니다.
+
+## 삽입 전에 지오메트리 설정 [#set-geometry-before-insertion]
+
+Geometry 컨트롤로 아이콘 크기를 8 px부터 256 px까지 설정하세요. 각 값을 가로로 끌거나, 방향키를 쓰거나, 더블 클릭해 기본값으로 되돌릴 수 있습니다.
+
+Linear, Broken, Line Duotone 아이콘은 0.5 px부터 4 px까지 선 너비도 지원합니다. 값을 조정하면 그리드가 미리 보기를 업데이트합니다. 삽입된 아이콘은 편집 가능한 Figma 선을 유지합니다.
+
+Outline, Bold, Bold Duotone은 채워진 지오메트리를 사용하므로 선 너비 설정이 적용되지 않습니다.
+
+## 환경 설정 및 로컬 데이터 [#preferences-and-local-data]
+
+Figma 시스템 테마를 따르거나, 플러그인을 라이트 모드나 다크 모드로 강제하세요. **Reset settings**는 삽입 모드, 테마, 아이콘 크기, 선 너비를 초기값으로 되돌립니다.
+
+플러그인은 아이콘 라이브러리를 내장하며 네트워크 요청을 하지 않습니다. Figma 로컬 저장소에 이 환경 설정만 저장합니다. 문서 내용을 수집, 전송, 분석하지 않습니다.
+
+## 디자인과 코드가 동일한 에셋을 사용합니다 [#design-and-code-use-the-same-assets]
+
+플러그인이 삽입하는 SVG는 React, Vue, Svelte, Solid, Angular, Nuxt, React Native, JavaScript, Static 패키지가 사용하는 유지 관리 중인 Solar Icons 배포본과 일치합니다.
