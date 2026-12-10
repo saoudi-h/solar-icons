@@ -1,0 +1,30 @@
+---
+title: CLI
+description: Интерфейс командной строки Solar Icons для поиска, проверки и экспорта иконок из терминала.
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## Поиск [#search]
+
+CLI ищет по поддерживаемому каталогу в офлайн-режиме, используя `@solar-icons/static` как источник истины:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## Проверка и экспорт [#inspect-and-export]
+
+Выводите стили, категории и метаданные и экспортируйте именно те тела SVG, которые нужны вашей сборке. Для программного использования передавайте `--json`:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+Полный справочник команд см. в [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli).

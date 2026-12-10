@@ -1,0 +1,71 @@
+---
+title: Глобальная конфигурация
+description: Настройка стилей иконок по умолчанию для всего приложения.
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+Используйте `SolarProvider` из пакета `@solar-icons/react`, чтобы задать стили по умолчанию для вложенных иконок.
+
+<Callout title="Примечание">
+    `SolarProvider` и хук `useSolar` доступны только в пакете `@solar-icons/react`.
+    Они не поддерживаются в `@solar-icons/react-perf`.
+</Callout>
+
+## Использование [#usage]
+
+Оберните дерево компонентов в `SolarProvider` и передайте значения по умолчанию. Вложенные иконки будут использовать эти значения, если вы не переопределите свойства в самом компоненте.
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### Принимаемые свойства [#accepted-properties]
+
+`SolarProvider` принимает следующие свойства конфигурации:
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## Пользовательские конфигурации с `useSolar` [#custom-configurations-with-usesolar]
+
+Используйте хук `useSolar`, чтобы динамически читать или обновлять текущую конфигурацию контекста.
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>Переключить вес</span>
+        </button>
+    )
+}
+```

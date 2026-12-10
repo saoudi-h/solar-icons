@@ -1,0 +1,98 @@
+---
+title: Базовое использование
+description: Импортируйте и используйте Solar Icons в React.
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## Стандартный пакет (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+Стандартные компоненты пакета включают все шесть стилей. Меняйте стили с помощью свойства `weight`.
+
+### Импорт и использование [#import-and-use]
+
+Импортируйте любую иконку напрямую:
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### Стиль (`weight`) [#style-weight]
+
+Используйте свойство `weight`, чтобы менять стили. Доступные варианты: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone` и `Broken` (по умолчанию: `Linear`).
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Свойства [#props]
+
+Стандартные компоненты принимают следующие свойства в дополнение к стандартным свойствам SVG в HTML:
+
+| Свойство   | Тип                | По умолчанию   | Описание                                    |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Задаёт цвет иконки.                         |
+| `size`     | `string \| number` | `1em`          | Задаёт ширину и высоту.                     |
+| `weight`   | `IconWeight`       | `Linear`       | Задаёт стиль иконки.                        |
+| `mirrored` | `boolean`          | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`           | `undefined`    | Текстовая метка для доступности.            |
+
+---
+
+## Пакет для производительности (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+Компоненты пакета для производительности включают только один стиль.
+
+### Импорт и использование [#import-and-use-1]
+
+Импортируйте иконки для конкретных стилей. Имя компонента объединяет имя иконки и стиль (например, `Home` + `Bold` = `HomeBold`).
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+Вы также можете импортировать из точек входа для конкретных стилей, чтобы использовать базовые имена иконок:
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Свойства [#props-1]
+
+Эти компоненты принимают более простой набор свойств:
+
+| Свойство   | Тип                | По умолчанию   | Описание                                    |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | Задаёт цвет иконки.                         |
+| `size`     | `string \| number` | `1em`          | Задаёт ширину и высоту.                     |
+| `mirrored` | `boolean`          | `false`        | Отражает иконку по горизонтали, если задано `true`. |
+| `alt`      | `string`           | `undefined`    | Текстовая метка для доступности.            |

@@ -315,6 +315,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Solar Icons의 이야기, 가이드, 제품 노트입니다.',
         },
     },
+    ru: {
+        home: {
+            title: 'Solar Icons: SVG-иконки для приложений и Figma',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ru)} открытых SVG-иконок в ${styles} стилях (Bold, Duotone, Broken, Linear, Outline) для React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI и MCP.`,
+        },
+        icons: {
+            title: 'Каталог SVG-иконок',
+            description: `Просматривайте, фильтруйте и копируйте ${catalogStats.iconCount.toLocaleString(numberLocales.ru)} SVG-иконок в ${styles} стилях для React, Vue, Svelte, Flutter, Blade, Rails, Blazor и Figma.`,
+        },
+        blog: {
+            title: 'Блог',
+            titlePrefix: 'Блог Solar Icons',
+            description:
+                'Инженерные заметки, руководства и новости Solar Icons для веба, мобильных приложений, серверных фреймворков, Figma и ИИ-инструментов для кода.',
+        },
+        notFound: {
+            title: 'Страница не найдена',
+            description: 'Эта страница не существует.',
+        },
+        rss: {
+            title: 'Блог Solar Icons',
+            description: 'Истории, руководства и заметки о продукте от Solar Icons.',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',
