@@ -1,0 +1,30 @@
+---
+title: CLI
+description: Solar Icons 命令行界面，可在终端中搜索、查看和导出图标。
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## 搜索 [#search]
+
+CLI 离线搜索维护中的目录，以 `@solar-icons/static` 为准：
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## 查看和导出 [#inspect-and-export]
+
+列出样式、分类和元数据，并导出构建所需的确切 SVG 内容。如需以编程方式使用，请传入 `--json`：
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+完整命令参考见 [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli)。

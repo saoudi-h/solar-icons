@@ -1,0 +1,75 @@
+---
+title: React-Perf 移行
+description: "@solar-icons/react-perf から @solar-icons/react v2 へ移行します。"
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-perf` は v2 より前のパフォーマンスパッケージでした。コンポーネントごとに1つのスタイルで、ツリーシェイキング可能で、動的な切り替えもプロバイダーもありませんでした。v2 では、このモデルがデフォルトになります。`react-perf` をアンインストールし、`react` をインストールしてください。
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、一般的な React-Perf のインポートパターンを `@solar-icons/react` v2 のインポートに書き換えることができます。`@solar-icons/react-perf` の削除前に診断を確認してください。カテゴリや名前空間の特殊なパターンは、引き続き手動での判断が必要です。
+
+## パッケージ [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## コンポーネント名 [#component-naming]
+
+`Icon` サフィックスを追加してください。スタイルサフィックスはインポートパスによって決まります。
+
+**変更前（トップレベル、名前内のスタイルサフィックス）：**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**変更後：**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**変更前（スタイルごと、名前内のスタイルサフィックスなし）：**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**変更後：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## インポートパス [#import-paths]
+
+スタイルディレクトリは kebab-case を使用します：`Bold` → `bold`、`LineDuotone` → `line-duotone`。
+
+## `mirrored` の削除 [#mirrored-removed]
+
+```jsx
+// 変更前
+<ArrowRight mirrored />
+
+// 変更後
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## `size` のデフォルト値の変更 [#size-default-changed]
+
+デフォルトは `1em` でしたが、現在は `24px` です。明示的なサイズは従来どおり動作します。
+
+## 新機能 [#new-features]
+
+`SolarProvider`、Duotone 用の `secondaryColor`/`secondaryOpacity`、`strokeWidth` が利用できるようになりました。[React パッケージページ](/docs/v2/packages/react) を参照してください。

@@ -131,6 +131,8 @@ const copy: HomeCopy = {
         strokeWidth: 'Lijndikte',
         primary: 'Primair',
         duotone: 'Duotone',
+        changeCategoryLabel: current => `Icooncategorie wijzigen, momenteel ${current}`,
+        changeStyleLabel: current => `Icoonstijl wijzigen, momenteel ${current}`,
     },
 }
 

@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: 面向 Vue 的 Solar 图标。支持动态样式和全局配置。
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+在 Vue 3 应用中使用 `@solar-icons/vue`。它支持动态样式和全局配置，并可与 Vue 3 和 Nuxt 一起使用。
+
+```package-install
+@solar-icons/vue
+```
+
+## 功能 [#features]
+
+- **动态粗细**：通过 `weight` prop 在运行时切换样式。
+- **全局样式**：使用 `SolarProvider` 或插件设置默认样式。
+- **可 tree-shaking**：只捆绑你导入的图标。
+- **支持 TypeScript**：包含完整的类型定义。
+
+## 用法 [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+除了标准 SVG 属性外，图标组件还接受以下 props：
+
+| Prop       | Type                                                                            | 默认值         | 说明                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | 设置图标颜色。从 provider 继承。    |
+| `size`     | `string \| number`                                                              | `24`           | 设置宽度和高度。从 provider 继承。 |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | 设置图标样式。从 provider 继承。      |
+| `mirrored` | `boolean`                                                                       | `false`        | 当为 `true` 时，水平翻转图标。           |
+| `alt`      | `string`                                                                        | `undefined`    | 无障碍标题。                                |
+
+---
+
+## 高级用法 [#advanced-usage]
+
+### 使用 `SolarProvider` 进行全局配置 [#global-configuration-with-solarprovider]
+
+用 `SolarProvider` 包裹组件以应用默认设置：
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Vue 插件 [#vue-plugin]
+
+你也可以通过 Vue 插件全局配置默认值：
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API [#composition-api]
+
+使用 `useSolar` 动态读取和修改设置：
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">增大尺寸</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### 按分类导入 [#category-imports]
+
+将分类集合作为单个对象导入：
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## 集成 Nuxt [#nuxt-integration]
+
+对于 Nuxt 3 项目，使用专用包 `@solar-icons/nuxt` 以获得自动导入支持。
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

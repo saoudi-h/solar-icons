@@ -112,7 +112,7 @@ export function BlogIndex() {
     return (
         <main className="mx-auto w-full max-w-3xl px-6 py-10">
             <header>
-                <h1 className="font-heading text-4xl font-light md:text-5xl">Blog</h1>
+                <h1 className="font-heading text-4xl font-light md:text-5xl">{copy.blog.title}</h1>
                 <p className="mt-4 max-w-2xl text-base/relaxed text-muted-foreground">
                     {copy.blog.description}
                 </p>

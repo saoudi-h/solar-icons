@@ -1,0 +1,99 @@
+---
+title: SolidJS 迁移
+description: 将 @solar-icons/solid 升级到 v2。
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 先尝试使用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 会重写确定性的 Solid 导入，并报告需要手动选择的类别或命名空间情况。请在本指南之前先查看其预览。
+
+## 导入路径 [#import-paths]
+
+**之前：**
+
+```jsx
+import { Home } from '@solar-icons/solid/Bold'
+```
+
+**之后（按样式）：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/solid/bold'
+```
+
+## 组件命名 [#component-naming]
+
+所有组件现在都使用 `Icon` 后缀（例如 `HomeIcon`、`HeartBoldIcon`）。按样式的 barrel 导入（`@solar-icons/solid/bold`）使用简短名称（`HomeIcon`），顶层导入使用消歧后的名称（`HomeBoldIcon`）。
+
+单文件导入使用命名导出：`@solar-icons/solid/bold/home` 导出 `HomeIcon`。
+
+## 已弃用：已移除 `mirrored` 属性 [#deprecated-mirrored-prop-removed]
+
+v2 移除了 `mirrored` 属性。请改用 CSS `transform: scaleX(-1)`。
+
+## 已移除按类别导入 [#category-imports-removed]
+
+**之前：**
+
+```jsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+// Usage:
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+**之后：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/solid/bold/arrow-up'
+import { ArrowDownIcon } from '@solar-icons/solid/linear/arrow-down'
+
+// Usage:
+<ArrowUpIcon size={24} />
+<ArrowDownIcon size={24} />
+```
+
+## 新增：SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## useSolar
+
+返回 Solid 的 `Accessor`。请将 `solar` 保留为单个对象。调用 `solar.color()` 会重新计算信号。解构（`const { color } = useSolar()`）会固定该值并丢失响应性。
+
+```jsx
+import { useSolar } from '@solar-icons/solid'
+
+function ColorToggle() {
+    const solar = useSolar()
+    return <button onClick={() => solar.setColor('#ef4444')}>Current: {solar.color()}</button>
+}
+```
+
+## 新增：Duotone 与描边宽度 [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```
+
+## 动态导入（可选） [#dynamic-imports-optional]
+
+仅当您在运行时切换样式时才使用 `@solar-icons/solid/dynamic`。对于大多数应用，前几行中的按样式路径才是正确的选择。
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid/dynamic'
+;<HeartIcon weight="BoldDuotone" size={32} />
+```
+
+动态组件打包了全部六种样式。渲染一种或六种，包体积相同。

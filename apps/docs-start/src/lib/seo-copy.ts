@@ -243,4 +243,52 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Historie, przewodniki i notatki produktowe Solar Icons.',
         },
     },
+    ja: {
+        home: {
+            title: 'Solar Icons：アプリとFigma向けのSVGアイコン',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ja)} 個のオープンソースSVGアイコンを${styles}スタイルで、アプリとFigmaデザイン向けに提供します。`,
+        },
+        icons: {
+            title: 'SVGアイコンを探索',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.ja)} 個のSVGアイコンを${styles}スタイルで閲覧、絞り込み、コピーできます。アプリとFigma向け。`,
+        },
+        blog: {
+            title: 'ブログ',
+            titlePrefix: 'Solar Iconsブログ',
+            description:
+                'Web、モバイル、サーバーフレームワーク、Figma、AIコーディングツール向けのSolar Iconsの技術ノート、ガイド、新機能情報。',
+        },
+        notFound: {
+            title: 'ページが見つかりません',
+            description: 'このページは存在しません。',
+        },
+        rss: {
+            title: 'Solar Iconsブログ',
+            description: 'Solar Iconsのストーリー、ガイド、製品ノート。',
+        },
+    },
+    zh: {
+        home: {
+            title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.zh)} 款开源 SVG 图标，提供 ${styles} 种风格，适用于您的应用与 Figma 设计。`,
+        },
+        icons: {
+            title: '浏览 SVG 图标',
+            description: `浏览、筛选并复制 ${catalogStats.iconCount.toLocaleString(numberLocales.zh)} 款 ${styles} 种风格的 SVG 图标，适用于您的应用与 Figma。`,
+        },
+        blog: {
+            title: '博客',
+            titlePrefix: 'Solar Icons 博客',
+            description:
+                '面向 Web、移动端、服务端框架、Figma 与 AI 编程工具的 Solar Icons 工程笔记、指南与更新。',
+        },
+        notFound: {
+            title: '页面未找到',
+            description: '该页面不存在。',
+        },
+        rss: {
+            title: 'Solar Icons 博客',
+            description: 'Solar Icons 的故事、指南与产品动态。',
+        },
+    },
 }

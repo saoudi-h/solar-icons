@@ -3,7 +3,9 @@ import type { Translations } from 'fumadocs-ui/i18n'
 import { fumadocsGerman } from './fumadocs-de'
 import { fumadocsSpanish } from './fumadocs-es'
 import { fumadocsDutch } from './fumadocs-nl'
+import { fumadocsJapanese } from './fumadocs-ja'
 import { fumadocsPolish } from './fumadocs-pl'
+import { fumadocsChinese } from './fumadocs-zh'
 import { fumadocsIndonesian } from './fumadocs-id'
 import { fumadocsItalian } from './fumadocs-it'
 import { fumadocsPortuguese } from './fumadocs-pt-br'
@@ -79,4 +81,6 @@ export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefi
     de: fumadocsGerman,
     nl: fumadocsDutch,
     pl: fumadocsPolish,
+    ja: fumadocsJapanese,
+    zh: fumadocsChinese,
 }

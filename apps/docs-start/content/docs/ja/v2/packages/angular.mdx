@@ -1,0 +1,201 @@
+---
+title: Angular
+description: Angular 17+ 向けの SolarProvider、useSolar、CSS 変数、duotone、線幅です。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+シグナルベースの入力を持つスタンドアロンコンポーネントです。コンポーネント名は `Solar` プレフィクス付きの PascalCase で、`<svg>` の属性セレクタを使用します。
+
+## インポートパターン [#import-patterns]
+
+```ts
+// トップレベル（すべてのアイコンとライブラリ）
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// 動的アイコン
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## 静的コンポーネント [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## 線幅 [#stroke-width]
+
+Linear、LineDuotone、Broken スタイルは `strokeWidth` に対応します。
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+サブツリーをラップして、CSS カスタムプロパティを通じてアイコンのスタイルを共有します。
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| 入力               | CSS 変数                    | フォールバック   |
+| ------------------ | --------------------------- | --------------- |
+| `color`            | `--solar-color`             | `currentColor`  |
+| `size`             | `--solar-size`              | `24px`          |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+プロバイダーは既定値を設定しません。プロバイダーも入力も指定されない場合、アイコンは CSS によってこれらの値にフォールバックします。
+
+## useSolar
+
+プロバイダーの状態にアクセスするには、`<solar-provider>` の**子孫**であるコンポーネント内で `useSolar()` を呼び出します。プロバイダーはテンプレート内の祖先である必要があり、子ではありません。
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+`useSolar()` を使用するコンポーネントは、`<solar-provider>` の中に投影されている必要があります（プロバイダーがそれを包みます）。
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+既定値は `<solar-provider>` の入力で設定してください。子コンポーネントでは、`useSolar()` を読み取り、書き込みはユーザーイベントへの応答として**のみ**行ってください。子コンストラクタでの初期書き込みはプロバイダーの入力で上書きされます。避けてください。
+</Callout>
+
+## 動的アイコン [#dynamic-icons]
+
+補完し合う2つの機能がこの名前を共有していますが、解決する問題は異なります。
+
+### マルチスタイルコンポーネント [#multi-style-components]
+
+6スタイルすべてを内包し、`weight` で切り替わるコンポーネントをインポートします。テンプレートで直接使用してください。追加するディレクティブはありません。
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+`@solar-icons/angular/dynamic`（バレル）または `@solar-icons/angular/dynamic/home`（単一アイコン）から利用できます。
+
+### `SolarIcon` による動的レンダリング [#dynamic-rendering-with-solaricon]
+
+`SolarIcon` ディレクティブは、コンポーネントクラスまたは登録名から実行時にアイコンを作成します。表示するアイコンが実行時にはじめて分かる場合（データ駆動、CMS、ユーザー設定）に使用してください。
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| 用途                         | インポート          | レジストリが必要か   |
+| ---------------------------- | ------------------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | クラス参照          | いいえ               |
+| `solarIcon="'RegisterName'"` | 文字列名            | `provideSolarIcons` |
+
+`SolarIcon` は `size`、`color`、`strokeWidth`、`weight`、`secondaryColor`、`secondaryOpacity`、`alt`、`ariaLabel`、`titleAttr` を受け付けます。すべて作成されるアイコンに転送されます。入力をクリアする（`undefined` に設定する）と、アイコンの既定値に戻ります。
+
+## アイコンのプロパティ [#icon-props]
+
+| 入力               | 型                 | 説明                                                    |
+| ------------------ | ------------------ | ------------------------------------------------------- |
+| `color`            | `string`           | アイコンの色                                            |
+| `size`             | `string \| number` | 幅と高さ                                                |
+| `strokeWidth`      | `string \| number` | 線幅                                                    |
+| `secondaryColor`   | `string`           | Duotone アクセント色                                    |
+| `secondaryOpacity` | `number`           | Duotone アクセントの不透明度                            |
+| `isolated`         | `boolean`          | プロバイダーを無視                                      |
+| `alt`              | `string`           | アクセシビリティラベル。SVG 内に `<title>` をレンダリングします。|
+| `ariaLabel`        | `string`           | `aria-label` 属性                                       |
+| `titleAttr`        | `string`           | 明示的な `<title>` テキスト                             |
+
+Angular の入力は camelCase です。テンプレートでは `[stroke-width]` ではなく `[strokeWidth]="2"` のようにバインドしてください。
+
+## CSS 変数 [#css-variables]
+
+明示的な入力がない場合、アイコンは CSS カスタムプロパティを読み取ります。
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは `solar` クラスと `solar-{kebab-name}-{style}` クラスでレンダリングされます。たとえば `SolarHeartBold` は `solar solar-heart-bold` としてレンダリングされます。
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/angular` は ESM のみです。

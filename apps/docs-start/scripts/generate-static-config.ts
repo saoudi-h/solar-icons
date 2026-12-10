@@ -70,6 +70,8 @@ const redirects = [
     ),
     `${defaultLocaleDocs} /docs 301`,
     `${defaultLocaleDocs}/* /docs/:splat 301`,
+    `/${i18n.defaultLanguage} / 301`,
+    `/${i18n.defaultLanguage}/* /:splat 301`,
 ]
 
 if (noIndex) {

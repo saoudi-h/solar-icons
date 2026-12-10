@@ -1,0 +1,98 @@
+---
+title: 基本的な使い方
+description: React で Solar Icons をインポートして使用します。
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 標準パッケージ (`@solar-icons/react`) [#standard-package-solar-iconsreact]
+
+標準パッケージのコンポーネントは 6 つのスタイルすべてをバンドルします。`weight` prop でスタイルを切り替えます。
+
+### インポートして使用する [#import-and-use]
+
+アイコンを直接インポートします。
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### スタイル (`weight`) [#style-weight]
+
+`weight` prop でスタイルを変更します。選択肢は `Bold`、`Linear`、`Outline`、`BoldDuotone`、`LineDuotone`、`Broken` です（デフォルト: `Linear`）。
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+標準コンポーネントは、通常の HTML SVG 属性に加えて次の prop を受け付けます。
+
+| Prop       | Type               | デフォルト         | 説明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | アイコンの色を設定します。              |
+| `size`     | `string \| number` | `1em`          | 幅と高さを設定します。           |
+| `weight`   | `IconWeight`       | `Linear`       | アイコンのスタイルを設定します。                |
+| `mirrored` | `boolean`          | `false`        | `true` の場合、アイコンを水平に反転します。 |
+| `alt`      | `string`           | `undefined`    | アクセシビリティ用ラベルです。                    |
+
+---
+
+## パフォーマンスパッケージ (`@solar-icons/react-perf`) [#performance-package-solar-iconsreact-perf]
+
+パフォーマンスパッケージのコンポーネントは 1 つのスタイルのみをバンドルします。
+
+### インポートして使用する [#import-and-use-1]
+
+スタイル固有のアイコンをインポートします。コンポーネント名はアイコン名とスタイルを組み合わせたものです（例: `Home` + `Bold` = `HomeBold`）。
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+基本のアイコン名を使用したい場合は、スタイル固有のエントリーポイントからインポートすることもできます。
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+これらのコンポーネントは、よりシンプルな prop セットを受け付けます。
+
+| Prop       | Type               | デフォルト         | 説明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | アイコンの色を設定します。              |
+| `size`     | `string \| number` | `1em`          | 幅と高さを設定します。           |
+| `mirrored` | `boolean`          | `false`        | `true` の場合、アイコンを水平に反転します。 |
+| `alt`      | `string`           | `undefined`    | アクセシビリティ用ラベルです。                    |

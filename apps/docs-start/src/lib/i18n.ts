@@ -1,6 +1,6 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-export const languages = ['en', 'fr', 'es', 'pt-br', 'it', 'id', 'de', 'nl', 'pl'] as const
+export const languages = ['en', 'fr', 'es', 'pt-br', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh'] as const
 
 export type Locale = (typeof languages)[number]
 
@@ -29,6 +29,8 @@ export const languageNames: Record<Locale, string> = {
     de: 'Deutsch',
     nl: 'Nederlands',
     pl: 'Polski',
+    ja: '日本語',
+    zh: '简体中文',
 }
 
 /**
@@ -48,6 +50,8 @@ export const numberLocales: Record<Locale, string> = {
     de: 'de-DE',
     nl: 'nl-NL',
     pl: 'pl-PL',
+    ja: 'ja-JP',
+    zh: 'zh-CN',
 }
 
 /** Locale of a pathname, falling back to the default language. */
@@ -62,11 +66,11 @@ export function localizePath(url: string, locale: Locale): string {
     const end = url.search(/[?#]/)
     const pathname = end === -1 ? url : url.slice(0, end)
     const suffix = end === -1 ? '' : url.slice(end)
-    const currentLocale = localeFromPath(pathname)
-    const unprefixed =
-        currentLocale === i18n.defaultLanguage
-            ? pathname
-            : pathname.slice(currentLocale.length + 1) || '/'
+    const [firstSegment] = pathname.split('/').filter(Boolean)
+    const hasLocalePrefix = languages.some(language => language === firstSegment)
+    const unprefixed = hasLocalePrefix
+        ? pathname.slice(firstSegment!.length + 1) || '/'
+        : pathname
 
     if (locale === i18n.defaultLanguage) return unprefixed + suffix
     return `/${locale}${unprefixed === '/' ? '' : unprefixed}${suffix}`

@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: .NET 8 以降の Blazor 向けの SolarProvider、SolarContext、CSS 変数、duotone、線幅です。
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+名前空間を `_Imports.razor` に追加します。
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## インポートパターン [#import-patterns]
+
+各アイコンは `SolarIcons.Blazor` 名前空間のコンポーネントです。1つのインポートでカタログ全体をカバーします。
+
+```razor
+@* 静的: スタイルは名前の一部です *@
+<HeartBoldIcon />
+
+@* 動的: スタイルは Weight パラメーターから来ます *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+別のアイコンライブラリが同じ名前を定義している場合は、コンポーネントと enum を修飾します。
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## 基本的な使い方 [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+各アイコンには `Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone`、`Outline` の形式があります。静的コンポーネントは、使用するアイコンだけを保持します。.NET のトリミングによって残りが除去されるためです。
+
+## Duotone
+
+`BoldDuotone` と `LineDuotone` スタイルは、2色目のアクセントパスをレンダリングします。`SecondaryColor` と `SecondaryOpacity` で制御します。
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` は 0 を含めて0から1の値を受け付けます。
+
+## 線幅 [#stroke-width]
+
+`Linear`、`Broken`、`LineDuotone` アイコンは `StrokeWidth` に対応します。既定値は `1.5` です。
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+既定値を設定するには、アプリの一部を `SolarProvider` で包みます。アイコンは CSS カスケードを通じてそれらを継承します。
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+プロバイダーは `display: contents` の `<div>` に CSS カスタムプロパティを設定します。ラッパーはレイアウトにボックスを追加しません。`class` や `style` などの追加属性はこの `<div>` に指定します。
+
+### プロバイダーのパラメーター [#provider-parameters]
+
+| パラメーター       | CSS 変数                    | フォールバック   |
+| ------------------ | --------------------------- | --------------- |
+| `Color`            | `--solar-color`             | `currentColor`  |
+| `Size`             | `--solar-size`              | `24px`          |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`           |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor`  |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`           |
+
+プロバイダーは、渡した値だけを設定します。プロバイダーもパラメーターも値を提供しない場合、アイコンはフォールバック列を使用します。数値の `Size` はピクセルになります。
+
+各パラメーターには対応する `Changed` コールバックがあるため、`@bind-Color`、`@bind-Size` などのバインディングが動作します。
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+プロバイダー内の任意のコンポーネントは、プロバイダーの値を読み取り、変更できます。Blazor にはフックがないため、コンテキストはカスケードパラメーターとして渡されます。
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">色を切り替え</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` は `Size`、`Color`、`StrokeWidth`、`SecondaryColor`、`SecondaryOpacity` を公開します。これらはプロバイダーが何も設定しない場合は `null` です。また `SetSizeAsync`、`SetColorAsync`、`SetStrokeWidthAsync`、`SetSecondaryColorAsync`、`SetSecondaryOpacityAsync` も公開します。値をクリアするには `null` を渡します。セッターはラッパーを更新し、対応する `Changed` コールバックを発生させ、プロバイダー下部のコンポーネントを再レンダリングします。
+
+ネストされたプロバイダーは親の値を置き換えます。`Isolated="true"` のアイコンはすべてのプロバイダーを無視します。
+
+### レンダーモード [#render-modes]
+
+CSS 変数はすべてのレンダーモードで 動作します。コンテキストとそのセッターには対話型コンポーネントが必要です。
+
+| レンダーモード          | 変数      | コンテキスト値      | セッター |
+| ----------------------- | --------- | ------------------- | ------- |
+| Static SSR              | はい      | はい                | いいえ   |
+| Interactive Server      | はい      | はい                | はい     |
+| Interactive WebAssembly | はい      | はい                | はい     |
+| Interactive Auto        | はい      | はい                | はい     |
+
+カスケード値は、静的コンポーネントと対話型コンポーネントの境界を越えません。プロバイダーは、コンテキストを使用する対話型コンポーネントの中、またはそれ自体が対話型のレイアウトに配置してください。静的レイアウト内のプロバイダーでも、その下部すべてに対して CSS 変数は設定されます。
+
+## アイコンのパラメーター [#icon-parameters]
+
+各アイコンはこれらのパラメーターに加えて、Blazor が `<svg>` 要素に転送する任意の SVG 属性を受け付けます。
+
+| パラメーター       | 型        | 説明                                                                                          |
+| ------------------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| `Color`            | `string`  | アイコンの色。プロバイダーより優先されます。                                                       |
+| `Size`             | `string`  | 幅と高さ。数値はピクセルになります。`2rem` のような CSS 長さも動作します。                                  |
+| `StrokeWidth`      | `string`  | Linear、Broken、LineDuotone の線幅。                                                                  |
+| `SecondaryColor`   | `string`  | Duotone アクセント色。                                                                               |
+| `SecondaryOpacity` | `double?` | Duotone アクセントの不透明度（0から1）。                                                              |
+| `Isolated`         | `bool`    | プロバイダーを無視します。`24px`、`currentColor`、`1.5` を使用します。                               |
+| `Title`            | `string`  | アクセシブルなラベル。SVG 内に `<title>` をレンダリングします。                                          |
+| `Class`            | `string`  | Solar クラスとマージされる CSS クラス。                                                                |
+| `Style`            | `string`  | インライン CSS。他のパラメーターが生成する CSS の後に適用されます。                                     |
+
+## 動的アイコン [#dynamic-icons]
+
+動的コンポーネントは、`Weight` を通じて1つのアイコンの6スタイルすべてに対応します。既定値は `Linear` です。
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` の値は `Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone`、`Outline` です。動的アイコンは、そのアイコンの6スタイルすべてをコンパイル済みアプリに保持するため、スタイルが変わらない場合は静的コンポーネントを推奨します。
+
+## CSS 変数 [#css-variables]
+
+アイコンは CSS カスタムプロパティによってスタイルを解決します。任意の親要素に設定してください。
+
+| 変数                        | 役割                                            |
+| --------------------------- | ----------------------------------------------- |
+| `--solar-color`             | 塗りと線の色                                    |
+| `--solar-size`              | 幅と高さ                                        |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone の線幅                |
+| `--solar-secondary-color`   | Duotone スタイルの2色目                         |
+| `--solar-secondary-opacity` | Duotone スタイルの2色目の不透明度               |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## CSS クラス [#css-classes]
+
+各アイコンは2つのクラスでレンダリングされます。
+
+| クラス                 | 説明                                                             |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | すべてのアイコンに存在します。グローバルスタイルに使用します。   |
+| `solar-{name}-{style}` | アイコンとスタイル固有です（例: `solar-heart-bold`）。           |
+
+動的アイコンはスタイルサフィックスなしで `solar-{name}` を使用します。
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## アクセシビリティ [#accessibility]
+
+ラベルのないアイコンは装飾用です。`aria-hidden="true"` でレンダリングされます。支援技術にアイコンを公開するには、`Title`、`aria-label`、`aria-labelledby` のいずれかを渡します。
+
+```razor
+<HomeLinearIcon Title="ホーム" />
+<HeartIcon aria-label="お気に入り" />
+```
+
+ライブラリはタイトルテキストをエンコードし、設定した `aria-hidden` や `role` 属性を保持します。非推奨のアイコン名には、置き換え名とともに C# の `[Obsolete]` 属性が付いています。
+
+## ホスティング [#hosting]
+
+ライブラリは JavaScript 相互運用なしでインライン SVG をレンダリングします。静的 SSR、Interactive Server、Interactive WebAssembly、Interactive Auto で動作し、レンダーモードはアプリケーションが選択します。.NET 8 を対象とし、レンダリングとトリミングされた WebAssembly 出力は .NET 8 と .NET 10 アプリケーションで検証されています。
+
+[アイコンエクスプローラ](/icons) の **Blazor** タブには、選択したアイコンとスタイルの Razor コードが表示されます。`apps/blazor-app` のプレイグラウンドでは、実際のコンポーネントをすべてのレンダーモードで実行できます。
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## ライセンス [#license]
+
+コードは MIT です。アイコンは [480 Design](https://www.figma.com/community/file/1166831539721848736) による CC BY 4.0 です。表示が必要です。NuGet パッケージにはコードライセンスとサードパーティの表示通知が含まれます。

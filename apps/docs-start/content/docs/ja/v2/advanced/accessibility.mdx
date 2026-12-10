@@ -1,0 +1,81 @@
+---
+title: アクセシビリティ
+description: ARIA属性、代替テキスト、および Solar Icons がデフォルトでアクセシビリティを処理する方法。
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons は `<svg>` 要素を妥当なデフォルト値でレンダリングし、完全な制御のためのプロップを提供します。
+
+## デフォルトの動作 [#default-behavior]
+
+すべてのアイコンは **デフォルトで装飾的** です。アクセシビリティ ラベルを渡さない場合、SVG は `aria-hidden="true"` 付きでレンダリングされます。スクリーン リーダーはそれをスキップします。
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+これは装飾画像に関する [WAI-ARIA の推奨事項](https://www.w3.org/WAI/tutorials/images/decorative/) に一致します。
+
+## ラベルを提供する [#providing-a-label]
+
+`alt` を渡すとアイコンは意味のある要素になります。SVG は `<title>` 子要素を取得し、`aria-hidden` を取り除きます。
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+スクリーン リーダーは「Add to favorites, image」と読み上げます。
+
+### 追加の属性 [#additional-attributes]
+
+より細かい制御には `aria-label` または `title` を使います。どちらも `aria-hidden` を防ぎます。
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## 色のコントラスト [#color-contrast]
+
+アイコンは CSS カスケードから色を引き継ぎます。デフォルトは `currentColor` なので、アイコンは周囲のテキスト色に一致します。テキストには標準の CSS 色コントラスト手法を使い、アイコンがそれに従います。
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> Add to favorites
+</p>
+```
+
+`color` プロップで明示的な色を設定するときは、背景に対するコントラスト比を確認してください。
+
+```jsx
+// 良い例: 白地に blue-500 = 4.5:1 のコントラスト比
+<HeartIcon color="#3b82f6" />
+
+// 悪い例: 白地に yellow-200 = コントラスト不足
+<HeartIcon color="#fef08a" />
+```
+
+## フォーカスとインタラクション [#focus-and-interaction]
+
+アイコンはデフォルトではフォーカス可能ではありません。取り付けたイベント ハンドラーはそのまま通過します。
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+インタラクティブ要素として機能するアイコンは、意味的なボタンでラップします。
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG 属性 [#svg-attributes]
+
+すべてのアイコンは標準の SVG 属性（`className`、`style`、`onClick`、`onFocus` など）を受け付けます。これらは `<svg>` 要素にそのまま渡されます。追加の ARIA やスタイリングのニーズに使ってください。

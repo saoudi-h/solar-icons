@@ -131,6 +131,8 @@ const copy: HomeCopy = {
         strokeWidth: 'Ketebalan garis',
         primary: 'Primer',
         duotone: 'Duotone',
+        changeCategoryLabel: current => `Ubah kategori ikon, saat ini ${current}`,
+        changeStyleLabel: current => `Ubah gaya ikon, saat ini ${current}`,
     },
 }
 

@@ -1,0 +1,103 @@
+---
+title: React 移行
+description: "@solar-icons/react から v2 へ移行します。デフォルトではスタイルごとのインポートパスを、ランタイムでスタイルを切り替える場合は動的パスを選択します。"
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+旧 `@solar-icons/react` は、6つのスタイルすべてをまとめた各アイコンを同梱し、`weight="Bold"` で切り替えていました。v2 ではパッケージが2つのインポートパスに分割されます。使用方法に合った方を選んでください。
+
+- **スタイルごとのパス**（デフォルト）：コンポーネントごとに1つのスタイルで、インポートレベルでツリーシェイキングできます。ほとんどのケースではこちらを使用してください。ほとんどのアプリは1つのスタイルでアイコンを表示し、ランタイムで切り替えることはありません。
+- **動的パス**：アイコンごとに1つのコンポーネントがあり、6つのスタイルすべてを同梱して `weight` で切り替えます。ランタイムでスタイルを入れ替える場合にのみ使用してください。
+
+## まず codemod を試す [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) は、プレビューモードで決定的な React のインポートを移行し、曖昧なケースを報告できます。推奨されるスタイルごとの出力には `--react-v1-mode static` で実行し、スタイルがランタイムで変わる場合は `dynamic` を選択してください。このガイドを最後まで進めて、プロバイダー、SSR、および報告された手動の変更に対応してください。
+
+## インポートパス [#import-path]
+
+同じパッケージで、インポートパスが異なります。
+
+**変更前（v2 より前）：**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**変更後（推奨 — スタイルごと）：**
+
+```jsx
+// 1コンポーネント、1スタイル。取得できる最も軽いバンドルです。
+// コンポーネント名に `Icon` サフィックスを追加します（API の名前変更で、すべての場所に適用されます）。
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**変更後（ランタイムでスタイルを切り替える場合のみ — 動的）：**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+スタイルの完全なセットは `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` です。動的インポートは6つすべてを同梱します。そのうち1つを表示しても5つを表示しても、バンドルは同じです。
+
+## コンポーネント名 [#component-naming]
+
+すべての v2 コンポーネントには `Icon` サフィックスが付きます。
+
+- スタイルごとのバレル（`@solar-icons/react/bold`）は `HeartIcon` をエクスポートします。
+- トップレベルのバレル（`@solar-icons/react`）は `HeartBoldIcon`（曖昧さ回避済み）をエクスポートします。
+- 動的バレル（`@solar-icons/react/dynamic`）は `HeartIcon` をエクスポートします。
+
+## デフォルト名前空間エクスポートの削除 [#default-namespace-export-removed]
+
+```jsx
+// 変更前 — 7000以上のアイコンすべてをバンドルに取り込みます
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+これはもう存在しません。スタイルごとに個別にアイコンをインポートしてください。
+
+## カテゴリインポートの削除 [#category-imports-removed]
+
+```jsx
+// 変更前 — arrows カテゴリ全体をインポートし、ツリーシェイキングを妨げます
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**変更後（推奨 — スタイルごと）：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**変更後（ランタイムでの切り替えのみ — 動的）：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## SSR サブパスの削除 [#ssr-subpath-removed]
+
+```jsx
+// 変更前
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 では `/ssr` サブパスが削除されます。すべてのアイコンはデフォルトでサーバー上でレンダリングされます。
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## 新機能 [#new-features]
+
+`SolarProvider`、`secondaryColor` / `secondaryOpacity`、`strokeWidth` は、すべての Web フレームワークパッケージの一部になりました。完全な API については [React パッケージページ](/docs/v2/packages/react) を参照してください。

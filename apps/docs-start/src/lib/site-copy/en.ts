@@ -45,6 +45,7 @@ const copy: SiteCopy = {
         labels: {},
     },
     blog: {
+        title: 'Blog',
         description: 'Articles about Solar Icons, interface design, and development.',
         filterArticles: 'Filter articles',
         all: 'All',

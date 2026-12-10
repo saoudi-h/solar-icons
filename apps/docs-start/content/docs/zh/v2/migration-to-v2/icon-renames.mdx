@@ -1,0 +1,103 @@
+---
+title: 图标重命名
+description: v2 中重命名的图标。旧名称不再导出。
+icon: solar:round-transfer-horizontal-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+v2 删除了 37 个图标名称，且未保留已弃用的别名。导入这些旧名称之一的代码将无法编译。
+
+## 来自 issue #493 的重命名 [#renames-from-issue-493]
+
+这些是 Figma 源文件中的拼写错误和命名不一致，已在 v2 中修复。
+
+| 旧名称                      | 新名称                     |
+| --------------------------- | -------------------------- |
+| `plain`                     | `plane`                    |
+| `plain-2`                   | `plane-2`                  |
+| `plain-3`                   | `plane-3`                  |
+| `file-favourite`            | `file-favorite`            |
+| `folder-favourite-star`     | `folder-favorite-star`     |
+| `folder-favourite-bookmark` | `folder-favorite-bookmark` |
+| `gallery-favourite`         | `gallery-favorite`         |
+| `map-point-favourite`       | `map-point-favorite`       |
+| `magic-stick`               | `magic-wand`               |
+| `magic-stick-2`             | `magic-wand-2`             |
+| `magic-stick-3`             | `magic-wand-3`             |
+| `weigher`                   | `scale`                    |
+| `sort-by-alphabet`          | `sort-alphabetically`      |
+| `wad-of-money`              | `money-roll`               |
+| `globus`                    | `globe`                    |
+| `trellis`                   | `vanity`                   |
+| `accumulator`               | `car-battery`              |
+| `bell-bing`                 | `bell-ring`                |
+
+## 来自 V2 向后兼容 shim 的重命名 [#renames-from-the-v2-backward-compat-shim]
+
+这些是 v2 中的已弃用别名（`@deprecated` 导出指向正确名称）。v2 删除了这些别名。
+
+| 旧名称        | 新名称         |
+| ------------- | -------------- |
+| `magnifer`    | `magnifier`    |
+| `infinity`    | `infinite`     |
+| `condicioner` | `conditioner`  |
+| `siderbar`    | `sidebar`      |
+| `plaaylist`   | `playlist`     |
+| `pallete`     | `palette`      |
+| `tuneing`     | `tuning`       |
+| `horizontall` | `horizontal`   |
+| `minimlistic` | `minimalistic` |
+| `spedometer`  | `speedometer`  |
+| `happly`      | `happy`        |
+| `clound`      | `cloud`        |
+| `recive`      | `receive`      |
+| `essentional` | `essential`    |
+
+## Barrel 冲突重命名 [#barrel-collision-renames]
+
+这些图标的名称以样式词结尾（`bold`、`broken`），这导致主 barrel 与 Nuxt 自动导入中的动态 barrel 之间出现命名冲突。现已重命名以消除歧义。
+
+| 旧名称                     | 新名称                |
+| -------------------------- | --------------------- |
+| `bone-broken`              | `bone-fracture`       |
+| `heart-broken`             | `heart-crack`         |
+| `link-broken`              | `unlink`              |
+| `link-broken-minimalistic` | `unlink-minimalistic` |
+| `text`                     | `text-format`         |
+
+## 当前目录规范化 [#current-catalogue-normalizations]
+
+该目录随后标准化了一些系列名称，但没有立即删除旧的导出。当前包版本仍将这些旧名称保留为已弃用的别名，而 codemod 在迁移应用代码时会将它们规范化：
+
+| 已弃用名称    | 规范名称             |
+| ------------- | -------------------- |
+| `code-file`   | `file-code`          |
+| `cloud-file`  | `file-cloud`         |
+| `figma-file`  | `file-figma`         |
+| `chat-dots`   | `chat-square-dots`   |
+| `chat-line`   | `chat-square-line`   |
+| `chat-unread` | `chat-square-unread` |
+
+## 迁移
+
+在你的代码中，请在导入路径和组件名称中都将每个旧名称替换为新名称。
+
+```jsx
+// Before
+import { WeigherBoldIcon } from '@solar-icons/react/bold/weigher'
+
+// After
+import { ScaleBoldIcon } from '@solar-icons/react/bold/scale'
+```
+
+```vue
+<script setup>
+// Before
+import { BellBingBoldIcon } from '@solar-icons/vue/bold/bell-bing'
+
+// After
+import { BellRingBoldIcon } from '@solar-icons/vue/bold/bell-ring'
+</script>
+```

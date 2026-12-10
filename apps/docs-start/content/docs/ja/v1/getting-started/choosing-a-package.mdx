@@ -1,0 +1,40 @@
+---
+title: パッケージの選択
+description: 標準パッケージとパフォーマンス最適化された Solar Icons パッケージを比較します。
+icon: solar:palette-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+一部のフレームワークパッケージには、**Standard** と **Performance** (`-perf`) の 2 種類があります。
+
+---
+
+## 比較 [#comparison]
+
+| 機能            | 標準パッケージ                     | パフォーマンスパッケージ (`-perf`)       |
+| ------------------------- | ----------------------------------- | ---------------------------------- |
+| **動的なスタイル**     | ✅ はい                              | ❌ いいえ                             |
+| **バンドルサイズ**      | より大きい                         | ✅ より小さい                     |
+| **グローバル設定** | ✅ はい                              | ❌ いいえ                             |
+| **主な用途** | 開発、動的なスタイル | 本番環境、パフォーマンスが重要なアプリケーション |
+
+---
+
+## 仕組み [#how-they-work]
+
+- **標準パッケージ**は、各コンポーネントに 6 つのスタイルすべてをバンドルします。`weight` prop で実行時にスタイルを切り替えるか、コンテキストプロバイダーでデフォルトをグローバルに設定できます。
+- **パフォーマンスパッケージ**は、各コンポーネントに 1 つのスタイルのみをバンドルします（例: `HomeBold`）。未使用のスタイルは tree-shaking によりビルドから除外されます。
+
+---
+
+## React の例 [#react-example]
+
+- `@solar-icons/react` : 標準パッケージ。すべてのアイコンで全スタイルを利用でき、グローバル設定に対応しています。
+- `@solar-icons/react-perf` : パフォーマンスパッケージ。各アイコンに 1 つのスタイルのみを含み、バンドルサイズを最小化します。
+
+[**@solar-icons/react ドキュメント →**](/docs/v1/packages/react)  
+[**@solar-icons/react-perf ドキュメント →**](/docs/v1/packages/react)

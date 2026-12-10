@@ -1,0 +1,130 @@
+---
+title: React Native
+description: 基于 React Context 的 SolarProvider、双色调和描边宽度，适用于 React Native 0.72+。需要 react-native-svg。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` 是对等依赖。如果你的项目尚未使用它，请手动安装。
+
+渲染 `react-native-svg` 的 `<Svg>`。没有 CSS 变量。值在 JavaScript 中解析。
+
+## 导入方式
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## 基本用法
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` 始终为数字（像素）。
+
+## 双色调
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 描边宽度
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+使用 React Context。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| 属性 | 回退值 | 说明 |
+| ------------------ | ---------------- | ----------------------- |
+| `color` | `'currentColor'` | 图标颜色 |
+| `size` | `24` | 以像素为单位的尺寸（数字） |
+| `strokeWidth` | `1.5` | 描边宽度 |
+| `secondaryColor` | `'currentColor'` | 双色调强调色 |
+| `secondaryOpacity` | `0.5` | 双色调强调色不透明度 |
+
+Provider 本身不设置默认值。当未指定 Provider 或属性时，图标会回退到这些值。
+
+## useSolar
+
+必须在 `<SolarProvider>` 内调用。
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## 图标属性
+
+| 属性 | 类型 | 回退值 | 说明 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------------- |
+| `color` | `string` | `currentColor` | 图标颜色 |
+| `size` | `number` | `24` | 以像素为单位的尺寸（仅数字） |
+| `strokeWidth` | `number \| string` | `1.5` | 描边宽度 |
+| `secondaryColor` | `string` | `currentColor` | 双色调强调色 |
+| `secondaryOpacity` | `number` | `0.5` | 双色调强调色不透明度 |
+| `isolated` | `boolean` | `false` | 忽略 Provider |
+| `alt` | `string` | — | 无障碍标签。映射到 SVG 上的 `accessible` + `accessibilityLabel` |
+
+省略某个属性时，会先回退到 `SolarProvider` 的值，再回退到上表列出的回退值。
+
+## 与网页版 React 的差异
+
+- 没有 CSS 变量。解析顺序：`prop → context → default`。
+- `size` 仅为 `number`（像素）。
+- 渲染 `react-native-svg` 的 `<Svg>`。
+
+## CSS 类
+
+React Native 不使用 CSS 类。样式通过属性（`color`、`size`、`strokeWidth`）和 `SolarProvider` 上下文完成。
+
+## 仅支持 ESM
+
+`@solar-icons/react-native` 仅支持 ESM。

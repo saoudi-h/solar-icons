@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: Solar Icons for React。動的なスタイルとグローバル設定に対応しています。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+標準的な React アプリケーションには `@solar-icons/react` を使用します。動的なスタイル、グローバル設定コンテキスト、クライアントおよびサーバーサイドのレンダリングに対応しています。
+
+```package-install
+@solar-icons/react
+```
+
+## 機能 [#features]
+
+- **動的なウェイト**: `weight` prop で実行時にスタイルを変更します。
+- **グローバルスタイリング**: `SolarProvider` でデフォルトスタイルを設定します。
+- **tree-shaking 対応**: インポートしたアイコンのみがバンドルされます。
+- **RSC と SSR 対応**: サーバーサイドレンダリング (SSR) と Server Components で動作します。
+
+## 使い方 [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+アイコンコンポーネントは、通常の HTML SVG 属性すべてに加えて次の prop を受け付けます。
+
+| Prop       | Type                                                                            | デフォルト         | 説明                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | アイコンの色を設定します。プロバイダーから継承します。    |
+| `size`     | `string \| number`                                                              | `1em`          | 幅と高さを設定します。プロバイダーから継承します。 |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | アイコンのスタイルを設定します。プロバイダーから継承します。      |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` の場合、アイコンを水平に反転します。           |
+| `alt`      | `string`                                                                        | `undefined`    | アクセシビリティ用タイトルです。                                |
+
+---
+
+## カテゴリ別インポート [#category-imports]
+
+カテゴリ内のすべてのアイコンを 1 つのオブジェクトとしてインポートします。
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

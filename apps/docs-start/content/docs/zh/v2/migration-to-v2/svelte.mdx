@@ -1,0 +1,128 @@
+---
+title: Svelte 迁移
+description: 将 @solar-icons/svelte 升级到 v2。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 先试用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以重写常见的 Svelte 导入，并报告需要手动迁移的旧版类别语法。在应用下面的 Svelte 5 和 API 变更之前，请先运行其预览。
+
+## 前置要求 [#requirements]
+
+v2 要求 Svelte 5.0+（runes）。如果你使用的是 Svelte 4，请先升级 Svelte。
+
+## 导入路径 [#import-paths]
+
+样式目录使用 kebab-case，单个图标导入使用 `.svelte` 扩展名：
+
+**之前：**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**之后（单个图标）：**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**之后（按样式划分的 barrel）：**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**之后（顶层）：**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## 组件命名 [#component-naming]
+
+所有组件现在都使用 `Icon` 后缀（例如 `HomeIcon`、`HeartBoldIcon`）。按样式划分的 barrel 导入（`@solar-icons/svelte/bold`）使用短名称（`HomeIcon`），顶层导入使用已消歧义的名称（`HomeBoldIcon`）。
+
+单个文件导入使用默认导出（Svelte 惯例）。请将 PascalCase 替换为 kebab-case：`@solar-icons/svelte/bold/home`（`.svelte` 扩展名会自动解析）。
+
+## 已删除类别导入 [#category-imports-removed]
+
+**之前：**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**之后：**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## 已弃用：已删除 `mirrored` 属性 [#deprecated-mirrored-prop-removed]
+
+v2 删除了 `mirrored` 属性。请改用 CSS `transform: scaleX(-1)`。
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Red</button>
+```
+
+必须在 `<SolarProvider>` 内部调用。请将 `solar` 保持为单个对象；读取 `solar.color` 具有响应性。解构会快照该值并丢失响应性。
+
+## 动态导入 [#dynamic-imports]
+
+通过 `@solar-icons/svelte/dynamic` 实现运行时可切换的图标。仅当你在运行时交换样式时才使用这种方式。对于绝大多数应用，前面按样式划分的路径才是正确选择。
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+动态组件打包全部六种样式。无论你渲染一种还是六种，包体积都相同。
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Provider props 为双向绑定使用 `$bindable()`。
+
+## CSS 变量级联 [#css-variable-cascade]
+
+`SolarProvider` 在包装 `<div style="display: contents">` 上设置 CSS 自定义属性。图标通过 `var()` 回退值读取这些值。你可以在父元素上覆盖任意值：
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## 双色与描边宽度 [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

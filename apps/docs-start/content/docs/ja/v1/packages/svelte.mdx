@@ -1,0 +1,104 @@
+---
+title: 'Svelte'
+description: Svelte 5 向け Solar Icons コンポーネントです。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Svelte 5 プロジェクトでは `@solar-icons/svelte` を使用します。最適なパフォーマンスと最小のバンドルサイズのために runes で構築されています。
+
+```package-install
+@solar-icons/svelte
+```
+
+## 機能 [#features]
+
+- **Svelte 5 対応**: runes で構築されています。
+- **tree-shaking 対応**: インポートしたアイコンのみがバンドルされます。
+- **TypeScript 対応**: 完全な型定義が含まれています。
+
+## 使い方 [#usage]
+
+スタイルからアイコンをインポートし、Svelte コンポーネントとして使用します。
+
+```svelte
+<script>
+    import { House } from '@solar-icons/svelte/Bold'
+</script>
+
+<House size={32} color="purple" />
+```
+
+## Props [#props]
+
+アイコンコンポーネントは、通常の SVG 属性に加えて次の prop を受け付けます。
+
+| Prop       | Type               | デフォルト         | 説明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | アイコンの色を設定します。              |
+| `size`     | `string \| number` | `1em`          | 幅と高さを設定します。           |
+| `mirrored` | `boolean`          | `false`        | `true` の場合、アイコンを水平に反転します。 |
+| `alt`      | `string`           | `undefined`    | アクセシビリティ用タイトルです。                      |
+
+---
+
+## インポート方法 [#import-patterns]
+
+### スタイル別にインポート [#import-by-style]
+
+そのスタイルのすべてのアイコンをインポートします。
+
+```svelte
+<script>
+    import { House, Settings, User } from '@solar-icons/svelte/Bold'
+    import { House as HouseLinear } from '@solar-icons/svelte/Linear'
+</script>
+
+<House size={24} />
+<HouseLinear size={24} />
+```
+
+利用可能なスタイル: `Bold`, `Linear`, `Outline`, `BoldDuotone`, `LineDuotone`, `Broken`.
+
+### カテゴリ別にインポート [#import-by-category]
+
+カテゴリ内のアイコンをインポートします。
+
+```svelte
+<script>
+    import { Bold, Linear } from '@solar-icons/svelte/category/arrows'
+</script>
+
+<Bold.ArrowUp size={24} />
+<Linear.ArrowDown size={24} />
+```
+
+### コンポーネントを直接インポート [#direct-component-import]
+
+各コンポーネントを個別にインポートします。
+
+```svelte
+<script>
+    import House from '@solar-icons/svelte/category/buildings/Bold/House.svelte'
+</script>
+
+<House size={24} color="#f59e0b" />
+```
+
+---
+
+## IconBase コンポーネント [#iconbase-component]
+
+`IconBase` を使用してカスタムアイコンを構築します。
+
+```svelte
+<script>
+    import { IconBase } from '@solar-icons/svelte'
+</script>
+
+<IconBase size={24} color="red">
+    <path d="M12 2L15.09 8.26..." fill="currentColor" />
+</IconBase>
+```

@@ -1,0 +1,55 @@
+---
+title: サーバーサイドレンダリング (SSR)
+description: Next.js や Remix などの SSR 環境で Solar Icons を使用します。
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/react` パッケージは、クライアントサイドレンダリングとサーバーサイドレンダリングの両方に対応しています。
+
+<Callout title="Note">
+    このガイドは `@solar-icons/react` に関するものです。`@solar-icons/react-perf` パッケージは SSR で
+    追加設定なしに動作します。
+</Callout>
+
+## 標準エントリーポイントと SSR エントリーポイント [#standard-vs-ssr-entry-points]
+
+`@solar-icons/react` パッケージには 2 つのエントリーポイントがあります。
+
+1. **`@solar-icons/react`** : 標準エントリーポイント。デフォルトスタイルの管理に React Context API（`SolarProvider` と `useSolar`）を使用します。これらのコンポーネントは、Next.js App Router との互換性のために `"use client"` ディレクティブを使用します。
+2. **`@solar-icons/react/ssr`** : SSR 専用エントリーポイント。コンポーネントは React Context API を使用せず、Server Components のままです（`"use client"` ディレクティブなし）。
+
+### なぜこの違いがあるのですか？ [#why-the-difference]
+
+React Server Components は Context API を使用できません。`/ssr` エントリーポイントは prop を直接読み取るステートレスなコンポーネントをエクスポートします。これにより、サーバービルドは軽量で予測可能に保たれます。
+
+---
+
+## Next.js App Router での使用 [#nextjs-app-router-usage]
+
+`SolarProvider` を使用する場合は、クライアントコンポーネントでレンダリングします。個別のアイコンには標準のインポートを使用します。
+
+クライアントサイドの JavaScript なしに、純粋な Server Components としてアイコンを表示するには、`/ssr` からインポートします。
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### `@solar-icons/react/ssr` を使用する場面 [#when-to-use-solar-iconsreactssr]
+
+- サーバーでアイコンを表示し、グローバルスタイル設定に `SolarProvider` を使用しない場合。
+- クライアントサイドの JavaScript を最小化したい場合。

@@ -2,6 +2,19 @@ import { expect, test } from '@playwright/test'
 
 import { languages } from '../src/lib/i18n'
 
+test('the default locale prefix redirects to the unprefixed address, once', async ({ request }) => {
+    for (const [from, to] of [
+        ['/en', '/'],
+        ['/en/icons', '/icons'],
+        ['/en/blog', '/blog'],
+        ['/en/blog/build-consistent-icon-system-react', '/blog/build-consistent-icon-system-react'],
+    ] as const) {
+        const response = await request.get(from, { maxRedirects: 5 })
+        expect(response.status(), from).toBe(200)
+        expect(new URL(response.url()).pathname, from).toBe(to)
+    }
+})
+
 test('the header language menu keeps the current page and explorer query', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 })
     await page.goto('/icons?search=heart')
@@ -22,8 +35,11 @@ test('the header language menu keeps the current page and explorer query', async
     await expect(localizedTrigger).toHaveText('')
     await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeInViewport({ ratio: 1 })
 
-    await localizedTrigger.click()
     const activeLanguage = page.getByRole('link', { name: 'Français', exact: true })
+    await expect(async () => {
+        await localizedTrigger.click()
+        await expect(activeLanguage).toBeVisible({ timeout: 1_000 })
+    }).toPass()
     await expect(activeLanguage).toHaveAttribute('aria-current', 'page')
     await expect(activeLanguage).toHaveText('Français')
     await expect(activeLanguage).toHaveCSS('font-weight', '600')
@@ -145,13 +161,15 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['de', 'Ein konsistentes Icon-System'],
         ['nl', 'Zo bouw je'],
         ['pl', 'Jak zbudować'],
+        ['ja', 'Solar Icons で React', 'ブログ'],
+        ['zh', '如何用 Solar Icons', '博客'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
 
-    for (const [locale, blogTitle] of cases) {
+    for (const [locale, blogTitle, blogIndexTitle = 'Blog'] of cases) {
         for (const [path, title] of [
             [`/${locale}`, 'Solar Icons'],
-            [`/${locale}/blog`, 'Blog'],
+            [`/${locale}/blog`, blogIndexTitle],
             [`/${locale}/blog/build-consistent-icon-system-react`, blogTitle],
             [`/${locale}/docs/v2/packages/react`, 'React'],
         ] as const) {
@@ -198,4 +216,38 @@ test('the German documentation searches in German', async ({ page }) => {
     await expect(result).toBeVisible()
     await result.click()
     await expect(page).toHaveURL(/\/de\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the Japanese documentation searches in Japanese', async ({ page }) => {
+    await page.goto('/ja/docs/v2')
+    const search = page.getByRole('combobox', { name: '検索' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /検索/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('アクセシビリティ')
+    const result = page.getByRole('option', { name: /アクセシビリティ/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/ja\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
+})
+
+test('the Chinese documentation searches in Chinese', async ({ page }) => {
+    await page.goto('/zh/docs/v2')
+    const search = page.getByRole('combobox', { name: '搜索' })
+    await expect(async () => {
+        if (!(await search.isVisible())) {
+            await page.getByRole('button', { name: /搜索/ }).first().click()
+        }
+        await expect(search).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    await search.fill('无障碍')
+    const result = page.getByRole('option', { name: /无障碍/ }).first()
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/zh\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })

@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: React Native 向け Solar Icons です。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react-native` を使用して、Solar アイコンを React Native および Expo アプリケーションに統合します。`react-native-svg` が必要です。
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## 機能 [#features]
+
+- **7,476 個のアイコン**: すべてのスタイルバリアントが React Native 向けにコンパイルされています。
+- **Expo 対応**: Expo 環境で追加設定なしに動作します。
+- **TypeScript 対応**: 完全な型定義が含まれています。
+
+---
+
+## インポート方法 [#import-methods]
+
+このパッケージには 3 つのインポート戦略があります。いずれも tree-shaking に対応しています。
+
+### 1. スタイル別にインポート [#1-import-by-style]
+
+同じスタイルの複数のアイコンをインポートします。
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. 名前でグローバルにインポート [#2-import-globally-by-name]
+
+ルートから、スタイル接尾辞付きのアイコンをインポートします。
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. カテゴリ別にインポート [#3-import-by-category]
+
+特定のカテゴリとスタイルのパスからインポートします。
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+すべてのコンポーネントは、`react-native-svg` の `SvgProps` を拡張した標準 prop（`width` と `height` を除く）を受け付けます。
+
+| Prop       | Type               | デフォルト           | 説明                         |
+| :--------- | :----------------- | :--------------- | :---------------------------------- |
+| `size`     | `number \| string` | `24`             | アイコンの幅と高さです。      |
+| `color`    | `string`           | `'currentColor'` | アイコンの塗り色または線の色です。 |
+| `mirrored` | `boolean`          | `false`          | アイコンを水平に反転します。   |
+
+---
+
+## 技術詳細 [#technical-details]
+
+### パッケージのエントリーポイント [#package-entry-points]
+
+| エントリーポイント | 内容                                                    |
+| :------------- | :--------------------------------------------------------- |
+| `.`            | グローバルエクスポートと型定義です。                                  |
+| `./[Style]`    | スタイル固有のバンドルです（例: `Bold`、`Linear`）。 |
+| `./category/*` | 個別のアイコンの直接インポートです。                    |
+| `./lib/*`      | コアロジック、`IconBase`、TypeScript 型です。           |

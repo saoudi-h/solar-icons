@@ -1,0 +1,170 @@
+---
+title: SolidJS
+description: Solid 2（@solar-icons/solid-v2）と Solid 1（@solar-icons/solid）向けの SolarProvider、useSolar、CSS 変数、デュオトーン、線幅。
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+`solid-js` と `@solidjs/web` `^2.0.0`、および Solid 2 の JSX ビルド（`@solidjs/vite-plugin` 3 か、`tsconfig.json` に `"jsxImportSource": "@solidjs/web"` を指定した `unplugin-solid` 3）が必要です。
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+`solid-js` `^1.6.0` が必要です。
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `@solar-icons/solid-v2` の `v2` は Solar Icons のメジャーバージョンではなく、**Solid のメジャーバージョン**を指します。`@solar-icons/solid-v2` と `@solar-icons/solid` はどちらも同じ Solar Icons v2 API を共有します。インポートパス、コンポーネント名、props、CSS 変数、CSS クラスは同一です。
+</Callout>
+
+## インポートパターン [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// スタイルごと（スタイル接尾辞なし。スタイルはパスで指定）
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// 単一アイコン
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// トップレベル（名前にはスタイル接尾辞あり）
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// スタイルごと（スタイル接尾辞なし。スタイルはパスで指定）
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// 単一アイコン
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// トップレベル（名前にはスタイル接尾辞あり）
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## 基本的な使い方 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <Heartアイコンの色="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <Heartアイコンの色="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 線幅 [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+内部で Solid のシグナルを使います。
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+Solid の `Accessor` を返します。`<SolarProvider>` の内部で呼び出す必要があります。
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>現在：{color()}</button>
+}
+```
+
+## アイコンの props [#icon-props]
+
+| Prop | 型 | 説明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | アイコンの色             |
+| `size`             | `string \| number` | 幅と高さ       |
+| `strokeWidth`      | `string \| number` | 線幅           |
+| `secondaryColor`   | `string`           | デュオトーンのアクセント色   |
+| `secondaryOpacity` | `number`           | デュオトーンのアクセント不透明度 |
+| `isolated`         | `boolean`          | プロバイダーを無視します       |
+| `alt`              | `string`           | アクセシビリティラベル    |
+
+すべての標準 SVG 属性が渡されます。
+
+## CSS 変数 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) と同じです。
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは `solar` クラスと `solar-{name}-{style}` 付きで描画されます。[React のページ](/docs/v2/packages/react#css-classes) を参照してください。
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/solid-v2` と `@solar-icons/solid` はどちらも ESM のみに対応します。`require()` は使えません。
+
+## Solid 2 と Solid 1 の比較 [#solid-2-vs-solid-1]
+
+Solid 1 と Solid 2 は、コンパイラーの出力、ランタイム（`solid-js/web` は `@solidjs/web` になりました）、リアクティビティの規則、JSX 型が異なります。1 つのビルドでは、サーバーレンダリング、ハイドレーション、型付けのいずれかで妥協しなければ両方に対応できません。そのため、2 つのパッケージが並存します。`@solar-icons/solid` は Solid 1 向けに積極的にメンテナンスされており、非推奨ではありません。
+
+| トピック | `@solar-icons/solid-v2`（Solid 2） | `@solar-icons/solid`（Solid 1） |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------ |
+| ピア依存関係    | `solid-js` and `@solidjs/web`, `^2.0.0`                                  | `solid-js` `^1.6.0`            |
+| JSX types          | `JSX` from `@solidjs/web`                                                | `JSX` from `solid-js`          |
+| `class`            | 文字列、配列、オブジェクト（Solid 2 のクラス値）                          | 文字列                         |
+| `useSolar` setters | Solid 2 のシグナル書き込みと同じくバッチ処理されます。DOM は次のフラッシュで更新されます | すぐに適用されます               |
+| プロバイダーなし        | `useSolar()` は Solid のコンテキストエラーを発生させます                                | `useSolar()` は例外を発生させます            |
+
+パッケージの詳細は [`@solar-icons/solid-v2` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) と [`@solar-icons/solid` README](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) を参照してください。

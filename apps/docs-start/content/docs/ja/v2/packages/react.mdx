@@ -1,0 +1,168 @@
+---
+title: React
+description: React 18+ 向けの SolarProvider、useSolar、CSS 変数、デュオトーン、線幅。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## インポートパターン [#import-patterns]
+
+```jsx
+// スタイルごと（名前にはスタイル接尾辞なし。スタイルはパスで指定）
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// 単一アイコン（開発サーバーが軽量で、約 8k モジュールの解決を回避）
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// トップレベル（名前にはスタイル接尾辞あり。パスではスタイルを指定しない）
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// 動的（実行時のスタイル切り替え）
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## 基本的な使い方 [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+BoldDuotone と LineDuotone スタイルはセカンダリアクセントパスを描画します。`secondaryColor` と `secondaryOpacity` で制御します。
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## 線幅 [#stroke-width]
+
+Linear、Broken、LineDuotone アイコンは `strokeWidth` を受け付けます。デフォルトは `1.5` です。
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+デフォルトを設定するにはアプリを `SolarProvider` でラップします。アイコンは再描画なしに CSS カスケードを通して継承します。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+プロバイダーは `display: contents` を持つ `<div>` に CSS カスタムプロパティを設定します。値を変更するとラッパーだけが更新され、アイコンは再描画されません。
+
+### プロバイダーの props [#provider-props]
+
+| Prop | CSS 変数 | フォールバック |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+プロバイダーはデフォルトを設定しません。プロバイダーも prop も指定されていない場合、アイコンは CSS を通してこれらの値にフォールバックします。
+
+## useSolar
+
+子孫コンポーネントからプロバイダーの値にアクセスして変更します。`<SolarProvider>` の内部で呼び出す必要があります。
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>現在：{color}</button>
+}
+```
+
+## アイコンの props [#icon-props]
+
+すべてのアイコンはこれらの props と標準の SVG 属性（`ref`、`className`、`style` など）を受け付けます。
+
+| Prop | 型 | 説明 |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | アイコンの色です。プロバイダーを上書きします。                       |
+| `size`             | `string \| number` | 幅と高さです。数値は `{n}px` になります。             |
+| `strokeWidth`      | `string \| number` | Linear/Broken/LineDuotone の線幅です。           |
+| `secondaryColor`   | `string`           | デュオトーンのアクセント色です。                                 |
+| `secondaryOpacity` | `number`           | デュオトーンのアクセント不透明度です（0 から 1）。                         |
+| `isolated`         | `boolean`          | プロバイダーを無視します。`24px`、`currentColor`、`1.5` を使います。 |
+| `alt`              | `string`           | アクセシビリティラベルです。SVG 内に `<title>` を描画します。        |
+
+## 動的アイコン [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+`weight` prop は `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` を受け付けます。
+
+## CSS 変数 [#css-variables]
+
+アイコンは CSS カスタムプロパティを通してスタイリングを解決します。
+
+| 変数 | 役割 |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | 塗りと輪郭の色                      |
+| `--solar-size`              | 幅と高さ                           |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone の線幅 |
+| `--solar-secondary-color`   | デュオトーンスタイルのセカンダリ色         |
+| `--solar-secondary-opacity` | デュオトーンスタイルのセカンダリ不透明度       |
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは 2 つのクラス付きで描画されます。
+
+| クラス | 説明 |
+| ---------------------- | ---------------------------------------------------------- |
+| `solar`                | すべてのアイコンに付きます。グローバルスタイリングに使います。             |
+| `solar-{name}-{style}` | アイコンとスタイル固有のクラスです（例：`solar-heart-bold`）。 |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/react` は ESM のみに対応します。`require()` は使えません。`import` 構文か `await import()` を使います。すべての V2 パッケージがこの規約に従います。

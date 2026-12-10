@@ -1,0 +1,62 @@
+---
+title: v2 への移行
+description: 対応するすべてのフレームワークで v1 から v2 へアップグレードするための段階的なガイド。
+icon: solar:smartphone-update-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons v2 では、すべてのフレームワークで統一された API、CSS 変数カスケード、Duotone サポート、kebab-case インポートパスが導入されます。詳細な移行手順については、以下のフレームワークを選んでください。
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+<Cards>
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="V2 Codemod"
+        description="自動変更をプレビューし、手動移行の診断を確認します。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react"
+        title="React"
+        description="React 18 以上、Icon サフィックス、デフォルトでクラシックモード。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/vue"
+        title="Vue"
+        description="Vue 3.0 以上、名前付きインポート、Symbol インジェクション。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/svelte"
+        title="Svelte"
+        description="Svelte 5、runes、$bindable プロバイダ。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/solid"
+        title="SolidJS"
+        description="SolidJS 1.6 以上、シグナルベースの useSolar。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/angular"
+        title="Angular"
+        description="Angular 17 以上、スタンドアロン、シグナル入力。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-native"
+        title="React Native"
+        description="React Native 0.72 以上、react-native-svg。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/nuxt"
+        title="Nuxt"
+        description="Nuxt 3 以上、自動インポートモジュール。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/react-perf"
+        title="React-Perf → React"
+        description="react-perf をメインパッケージに統合します。"
+    />
+</Cards>
+
+また、v2 より前と v2 の間のすべてのアイコン名変更については、[アイコン名変更](/docs/v2/migration-to-v2/icon-renames)リファレンスも参照してください。

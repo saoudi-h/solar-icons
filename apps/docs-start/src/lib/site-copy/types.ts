@@ -56,6 +56,7 @@ export interface SiteCopy {
         labels: Record<string, string>
     }
     blog: {
+        title: string
         description: string
         filterArticles: string
         all: string

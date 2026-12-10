@@ -1,0 +1,137 @@
+---
+title: 'Vue'
+description: Vue 向け Solar Icons です。動的なスタイルとグローバル設定に対応しています。
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Vue 3 アプリケーションでは `@solar-icons/vue` を使用します。動的なスタイルとグローバル設定に対応し、Vue 3 と Nuxt で動作します。
+
+```package-install
+@solar-icons/vue
+```
+
+## 機能 [#features]
+
+- **動的なウェイト**: `weight` prop で実行時にスタイルを変更します。
+- **グローバルスタイリング**: `SolarProvider` またはプラグインでデフォルトスタイルを設定します。
+- **tree-shaking 対応**: インポートしたアイコンのみがバンドルされます。
+- **TypeScript 対応**: 完全な型定義が含まれています。
+
+## 使い方 [#usage]
+
+```vue
+<template>
+    <div>
+        <Home weight="Bold" color="purple" :size="32" />
+    </div>
+</template>
+
+<script setup>
+import { Home } from '@solar-icons/vue'
+</script>
+```
+
+## Props [#props]
+
+アイコンコンポーネントは、通常の SVG 属性に加えて次の prop を受け付けます。
+
+| Prop       | Type                                                                            | デフォルト         | 説明                                           |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | アイコンの色を設定します。プロバイダーから継承します。    |
+| `size`     | `string \| number`                                                              | `24`           | 幅と高さを設定します。プロバイダーから継承します。 |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | アイコンのスタイルを設定します。プロバイダーから継承します。      |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` の場合、アイコンを水平に反転します。           |
+| `alt`      | `string`                                                                        | `undefined`    | アクセシビリティ用タイトルです。                                |
+
+---
+
+## 高度な使い方 [#advanced-usage]
+
+### `SolarProvider` によるグローバル設定 [#global-configuration-with-solarprovider]
+
+コンポーネントを `SolarProvider` で包んでデフォルト設定を適用します。
+
+```vue
+<template>
+    <SolarProvider :size="32" color="purple" weight="Linear">
+        <YourComponents />
+    </SolarProvider>
+</template>
+
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+</script>
+```
+
+### Vue プラグイン [#vue-plugin]
+
+または、Vue プラグインでデフォルトをグローバルに設定することもできます。
+
+```js
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: 'currentColor',
+    size: '24',
+    weight: 'Linear',
+    mirrored: false,
+})
+app.mount('#app')
+```
+
+### Composition API [#composition-api]
+
+`useSolar` を使用して設定を動的に読み取り、変更します。
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">Increase Size</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '@solar-icons/vue'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+### カテゴリ別インポート [#category-imports]
+
+カテゴリのコレクションを 1 つのオブジェクトとしてインポートします。
+
+```vue
+<template>
+    <div>
+        <Arrows.ArrowUp weight="Bold" />
+        <Arrows.ArrowDown weight="Linear" />
+    </div>
+</template>
+
+<script setup>
+import { Arrows } from '@solar-icons/vue/category'
+</script>
+```
+
+## Nuxt との統合 [#nuxt-integration]
+
+Nuxt 3 プロジェクトでは、自動インポートに対応した専用の `@solar-icons/nuxt` パッケージを使用します。
+
+```shell
+nuxi module add @solar-icons/nuxt
+```

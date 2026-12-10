@@ -1,0 +1,49 @@
+---
+title: Figma 插件
+description: 在 Figma 中浏览、预览并插入完整的 Solar Icons 集合。
+icon: solar:figma-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons Figma 插件提供与 Solar Icons 包中相同的标准化 SVG。搜索集合、预览每种样式，并直接将图标插入当前页面，无需离开 Figma。
+
+[从 Figma 社区安装 Solar Icons](https://www.figma.com/community/plugin/1664759238792120976)
+
+更喜欢带可编辑主组件和本地变量的完整文件？请打开 [Figma 库](/docs/v2/figma-library)。
+
+## 浏览集合 [#browse-the-collection]
+
+按图标名称、类别和相关术语搜索。按六种样式任意一种过滤 1,692 个图标：
+
+- Linear
+- Broken
+- Line Duotone
+- Outline
+- Bold
+- Bold Duotone
+
+## 插入图标 [#insert-icons]
+
+选择 **Insert on click**，在选中图标后立即添加。
+
+选择 **Select first**，选中多个图标后再一起添加。插件会将选中的图标放在视口中心周围，并将该操作归为一步撤销。
+
+## 插入前设置几何 [#set-geometry-before-insertion]
+
+使用几何控件将图标尺寸设为 8 到 256 px。横向拖动每个值、使用方向键，或双击恢复默认值。
+
+Linear、Broken 和 Line Duotone 图标还支持 0.5 到 4 px 的描边宽度。调整值时，网格会更新预览。插入的图标保留可编辑的 Figma 描边。
+
+Outline、Bold 和 Bold Duotone 使用填充几何，因此不适用描边宽度设置。
+
+## 偏好设置与本地数据 [#preferences-and-local-data]
+
+选择 Figma 系统主题，或强制插件使用浅色或深色模式。**Reset settings** 会将插入模式、主题、图标尺寸和描边宽度恢复为初始值。
+
+插件内嵌了图标库，不发起网络请求。它仅在 Figma 本地存储中保存这些偏好设置。它不收集、传输或分析你的文档内容。
+
+## 设计与代码使用相同资源 [#design-and-code-use-the-same-assets]
+
+插件插入的 SVG 与持续维护的 Solar Icons 发行版一致，该发行版供 React、Vue、Svelte、Solid、Angular、Nuxt、React Native、JavaScript 和 Static 包使用。

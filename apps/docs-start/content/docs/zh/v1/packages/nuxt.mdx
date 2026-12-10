@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: Solar 图标 Nuxt 模块。支持自动导入和全局配置。
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+使用 `@solar-icons/nuxt` 将 Solar 图标集成到 Nuxt 3+ 应用中。它封装 `@solar-icons/vue`，提供自动导入、全局配置和 SSR 优化。
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## 功能 [#features]
+
+- **自动导入**：图标注册为全局 Vue 组件，可选前缀。
+- **全局样式**：直接在 `nuxt.config.ts` 中设置默认 props。
+- **SSR 优化**：针对 Nuxt 3 服务端渲染预先配置。
+
+## 配置 [#configuration]
+
+在 `nuxt.config.ts` 中配置选项：
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // 组件前缀（默认：'Solar'）
+        autoImport: true, // 自动导入所有图标（默认：true）
+        provider: true, // 启用全局 provider 上下文（默认：true）
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## 用法 [#usage]
+
+### 自动导入的组件 [#auto-imported-components]
+
+启用自动导入后，可直接使用带前缀的名称渲染图标（默认：`Solar` + 分类 + 图标名）：
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### 手动导入 [#manual-imports]
+
+你也可以使用路径别名手动导入：
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+可用别名：
+
+- `#solar-icons`：导出 Vue 组件。
+- `#solar-icons/lib`：导出工具（例如 `SolarProvider`、`useSolar`）。
+- `#solar-icons/category`：导出按分类组织的图标集。
+
+### Composition API [#composition-api]
+
+动态读取或更新默认设置：
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">调整尺寸</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+除了标准 SVG 属性外，图标组件还接受以下 props：
+
+| Prop       | Type                                                                            | 默认值         | 说明                                 |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | 设置图标颜色。              |
+| `size`     | `string \| number`                                                              | `24`           | 设置宽度和高度。           |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | 设置图标样式。                |
+| `mirrored` | `boolean`                                                                       | `false`        | 当为 `true` 时，水平翻转图标。 |
+| `alt`      | `string`                                                                        | `undefined`    | 无障碍标题。                      |

@@ -1,0 +1,59 @@
+---
+title: React Native 迁移
+description: 将 @solar-icons/react-native 升级到 v2。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 先试用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以重写常见的 React Native 导入，并报告不支持的类别、命名空间和属性模式。在应用下面的包和 API 变更之前，请先审查其预览。
+
+## 导入路径 [#import-paths]
+
+**之后：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react-native/bold'
+```
+
+## `size` 始终为数字 [#size-is-always-number]
+
+**之前：** `size="32"`  
+**之后：** `size={32}`
+
+## 已删除类别导入 [#category-imports-removed]
+
+**之前：**
+
+```jsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+**之后：**
+
+```jsx
+import { HouseIcon } from '@solar-icons/react-native/bold/house'
+```
+
+## 不支持 CSS 变量 [#no-css-variables]
+
+这些值通过 props 或 SolarProvider（React Context）解析。
+
+## 新增：SolarProvider [#new-solarprovider]
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+;<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+    <App />
+</SolarProvider>
+```
+
+## 新增：双色与描边宽度 [#new-duotone-and-stroke-width]
+
+```jsx
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

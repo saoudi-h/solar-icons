@@ -1,0 +1,173 @@
+---
+title: Vue
+description: Vue 3.0+ 向けの SolarProvider、useSolar、CSS 変数、デュオトーン、線幅。
+icon: vue
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/vue
+```
+
+## インポートパターン [#import-patterns]
+
+```js
+// スタイルごと（名前にはスタイル接尾辞なし。スタイルはパスで指定）
+import { HeartIcon } from '@solar-icons/vue/bold'
+
+// 単一アイコン（開発サーバーが軽量で、約 8k モジュールの解決を回避）
+import { HeartIcon } from '@solar-icons/vue/bold/heart'
+
+// トップレベル（名前にはスタイル接尾辞あり）
+import { HeartBoldIcon } from '@solar-icons/vue'
+
+// 動的（実行時のスタイル切り替え）
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+```
+
+## 基本的な使い方 [#basic-usage]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <Heartアイコンの色="#ef4444" :size="32" />
+</template>
+```
+
+## Duotone
+
+```vue
+<template>
+    <Heartアイコンの色="#3b82f6" secondary-color="#f59e0b" :secondary-opacity="0.4" :size="48" />
+</template>
+
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/bold-duotone'
+</script>
+```
+
+## 線幅 [#stroke-width]
+
+```vue
+<template>
+    <SettingsIcon :stroke-width="2" :size="24" />
+</template>
+
+<script setup>
+import { SettingsIcon } from '@solar-icons/vue/linear'
+</script>
+```
+
+## SolarProvider
+
+```vue
+<script setup>
+import { SolarProvider } from '@solar-icons/vue'
+import { HeartIcon } from '@solar-icons/vue/bold'
+</script>
+
+<template>
+    <SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+        <HeartIcon />
+    </SolarProvider>
+</template>
+```
+
+| Prop | CSS 変数 | フォールバック |
+| ------------------- | --------------------------- | -------------- |
+| `color`             | `--solar-color`             | `currentColor` |
+| `size`              | `--solar-size`              | `24px`         |
+| `stroke-width`      | `--solar-stroke-width`      | `1.5`          |
+| `secondary-color`   | `--solar-secondary-color`   | `currentColor` |
+| `secondary-opacity` | `--solar-secondary-opacity` | `0.5`          |
+
+プロバイダーはデフォルトを設定しません。プロバイダーも prop も指定されていない場合、アイコンは CSS を通してこれらの値にフォールバックします。
+
+## useSolar
+
+リアクティブな `Ref` を返します。`<SolarProvider>` の内部か、`SolarIconsPlugin` をインストールした後に呼び出す必要があります。
+
+```vue
+<script setup>
+import { useSolar } from '@solar-icons/vue'
+
+const solar = useSolar()
+</script>
+
+<template>
+    <button @click="solar.setColor('#ef4444')">現在：{{ solar.color }}</button>
+</template>
+```
+
+`solar` は単一のオブジェクトとして保持してください。テンプレートで `solar.color` を通して読むと Vue が `Ref` を自動的にアンラップします。分割代入（`const { color } = useSolar()`）はテンプレートでのリアクティビティを失います。
+
+## Vue プラグイン [#vue-plugin]
+
+このプラグインは `<SolarProvider>` ラッパーなしに、アプリ内のすべてのアイコンのグローバルデフォルトを設定します。5 つの CSS 変数を `document.body` に書き込み、`useSolar()` をすべてのコンポーネントで使えるようにします。
+
+```ts
+import { createApp } from 'vue'
+import { SolarIconsPlugin } from '@solar-icons/vue/lib'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(SolarIconsPlugin, {
+    color: '#ef4444',
+    size: 24,
+    strokeWidth: 1.5,
+    secondaryColor: '#f59e0b',
+    secondaryOpacity: 0.5,
+})
+app.mount('#app')
+```
+
+アプリ内のどこからでも `useSolar().setColor(...)` を呼び出すと、`document.body` の変数が更新され、すべてのアイコンが再スタイルされます。
+
+<Callout type="info">
+    変数はクライアント側で書き込まれます。サーバーでレンダリングするアプリでは、最初の表示に CSS フォールバックが使われ、ハイドレーション後に値が適用されます。最初の表示を正確に合わせるには、代わりにアプリをグローバルな `<SolarProvider>` でラップするか、グローバル CSS で変数を設定してください。
+</Callout>
+
+`<SolarProvider>` はスコープ付きの代替手段です。その変数はサブツリーに適用され、そのサブツリーではプラグインの変数より優先されます。プラグインとプロバイダーを併用できます。
+
+## 動的アイコン [#dynamic-icons]
+
+```vue
+<script setup>
+import { HeartIcon } from '@solar-icons/vue/dynamic'
+</script>
+
+<template>
+    <HeartIcon weight="BoldDuotone" color="#3b82f6" :size="32" />
+</template>
+```
+
+## アイコンの props [#icon-props]
+
+| Prop | 型 | 説明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | アイコンの色             |
+| `size`             | `string \| number` | 幅と高さ       |
+| `strokeWidth`      | `string \| number` | 線幅           |
+| `secondaryColor`   | `string`           | デュオトーンのアクセント色   |
+| `secondaryOpacity` | `number`           | デュオトーンのアクセント不透明度 |
+| `isolated`         | `boolean`          | プロバイダーを無視します       |
+| `alt`              | `string`           | アクセシビリティラベル    |
+
+Vue テンプレートではケバブケースの属性名が camelCase の props にマッピングされます（例：`:stroke-width="2"` は `strokeWidth` を対象にします）。テンプレートではどちらの形式でも使えます。`<template>` ではケバブケースを、`<script setup>` では camelCase を使ってください。
+
+## CSS 変数 [#css-variables]
+
+[React](/docs/v2/packages/react#css-variables) と同じ 5 つの変数です。
+
+## CSS クラス [#css-classes]
+
+すべてのアイコンは `solar` クラスと `solar-{name}-{style}`（例：`solar-heart-bold`）付きで描画されます。例は [React のページ](/docs/v2/packages/react#css-classes) を参照してください。
+
+## ESM のみ [#esm-only]
+
+`@solar-icons/vue` は ESM のみに対応します。`require()` は使えません。

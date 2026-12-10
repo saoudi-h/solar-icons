@@ -1,0 +1,153 @@
+---
+title: JS
+description: 使用轻量 AST 将 Solar Icons 动态注入 DOM 的原生 JavaScript 库。
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## 通过 CDN 使用（无需打包工具）
+
+由于 Solar Icons 在不同样式下共有 10,152 个图标，传统的全局脚本（UMD）会非常庞大。因此，该包以原生方式以 ES 模块（ESM）分发。
+
+你可以直接在浏览器中使用 [esm.sh](https://esm.sh/) 等现代 CDN：
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+我们强烈建议使用 `https://esm.sh/@solar-icons/js@<version>`，而不是 `@latest`，以免生产环境出现意外的破坏性变更。
+</Callout>
+
+**你可以实现：**
+
+- 在运行时将 DOM 占位符动态替换为 Solar Icons
+- 动态传递 CSS 属性、描边粗细和颜色
+- 无需复杂的框架配置或虚拟 DOM 开销即可构建应用
+
+该包采用高性能的 Lucide 风格 AST 方法，通过 `document.createElementNS()` 原生构建 DOM 元素，避免了缓慢的 `DOMParser` 或 `innerHTML` 注入。
+
+## 基本用法
+
+在 HTML 中包含占位符。使用 `data-solar` 属性，并填入图标的 kebab-case 名称和样式：
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+然后在 JavaScript 中导入图标并将其传递给 `createIcons` 进行初始化：
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## 样式与属性
+
+你可以通过向占位符元素传递属性，直接设置图标样式。
+
+### 自定义属性（推荐）
+
+与我们的 React 或 Vue 包一样，你可以直接向占位符传递自定义属性。这些属性会自动映射为注入的 SVG 的内联样式：
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### CSS 类与全局样式
+
+占位符元素上的任何类都会被保留并合并。此外，注入的 SVG 会自动获得通用类 `solar` 和特定类（如 `solar-heart-bold`）。
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+生成的 HTML 如下：
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+你可以在全局 CSS 中定位 `solar` 类，定义默认尺寸或描边宽度：
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## API 参考
+
+### `createIcons(options)`
+
+- `icons`（Object）：将 PascalCase 图标名称映射到其导入的 AST 结构的映射。**必填**。
+- `nameAttr`（string）：用于识别占位符的 HTML 属性。默认为 `'data-solar'`。
+- `attrs`（Object）：应用于*每个*注入的 SVG 的额外属性。完全类型安全，并支持自定义 Solar 属性。**注意：此处提供的 CSS 类是合并的，而不是覆盖。默认的 `solar` 类会被保留。**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    由于该包动态构建 DOM 节点，完全支持 tree-shaking。只有你显式导入并传递给 `createIcons` 的图标才会被包含在最终 bundle 中。
+</Callout>

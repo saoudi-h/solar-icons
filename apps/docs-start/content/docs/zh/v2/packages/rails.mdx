@@ -1,0 +1,58 @@
+---
+title: Rails
+description: 通过 solar_icon 辅助函数在 Ruby on Rails 视图中使用 Solar Icons。
+icon: rails
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```ruby
+# Gemfile
+gem "solar_icons"
+```
+
+需要 Ruby 3.1+ 和 Rails 7+。该 railtie 会在每个视图和邮件模板中包含该辅助函数，因此无需初始化文件。
+
+## 用法
+
+该辅助函数无需网络、无需 JavaScript 即可嵌入 SVG：
+
+```erb
+<%= solar_icon("arrow-right") %>
+<%= solar_icon("heart", weight: "bold-duotone", size: 32, class: "icon") %>
+```
+
+选项：
+
+- `weight:` 可选 `linear`（默认）、`broken`、`line-duotone`、`outline`、`bold`、`bold-duotone`
+- `size:` 同时设置 `width` 和 `height`
+- `stroke_width:` 覆盖 Linear、Broken 和 Line Duotone 图标的描边
+- `secondary_color:` 和 `secondary_opacity:`（0 到 1）设置两种双色调样式的强调层样式
+- `alt:` 渲染可访问的 `<title>`，并移除默认的 `aria-hidden`
+- 任意额外关键字都会成为 SVG 属性（`style:`、`class:` 等）；`class:` 会与已配置的默认值合并
+
+未知名称或权重会抛出异常，而不是渲染出损坏的输出。
+
+## 查询常量
+
+生成的常量让编辑器可以发现目录和六种权重，拼写错误会以 `NameError` 形式显示：
+
+```erb
+<%= solar_icon(SolarIcons::Icons::ARROW_UP, weight: SolarIcons::Weights::BOLD_DUOTONE) %>
+```
+
+`solar_icon` 在任何接受名称或权重字符串的位置都接受这些常量。图标常量是自动加载的，因此只传递字符串的应用不会加载它们；如需在运行时枚举，请使用 `SolarIcons.icon_names(style)`。
+
+## 配置
+
+```ruby
+# config/initializers/solar_icons.rb
+SolarIcons.configure do |config|
+  config.default_weight = "linear"
+  config.default_size = 24
+  config.default_attrs = { class: "icon" }
+end
+```
+
+发布历史见 [`solar_icons`](https://rubygems.org/gems/solar_icons)。

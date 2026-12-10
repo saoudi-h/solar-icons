@@ -1,0 +1,153 @@
+---
+title: Solar Icons
+description: 1,692 个图标，提供 6 种样式。每个框架一个包。支持 CSS 变量、双色和按需导入。
+icon: solar:hand-shake-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+Solar Icons 包含 1,692 个不同图标，提供六种样式：**Bold**、**Linear**、**Outline**、**BoldDuotone**、**LineDuotone** 和 **Broken**。总共有 10,152 种变体。
+
+## 框架包 [#packages]
+
+<Cards>
+    <Card
+        href="/docs/v2/packages/blazor"
+        title="Blazor"
+        description="原生 Blazor 组件，支持静态样式、运行时权重切换和 CSS 主题定制。"
+    />
+    <Card
+        href="/docs/v2/packages/react"
+        title="React"
+        description="适用于 React 18+，支持 SolarProvider、useSolar 和 CSS 变量。"
+    />
+    <Card
+        href="/docs/v2/packages/vue"
+        title="Vue"
+        description="适用于 Vue 3.0+，支持 SolarProvider、useSolar 和 CSS 变量。"
+    />
+    <Card
+        href="/docs/v2/packages/svelte"
+        title="Svelte"
+        description="适用于 Svelte 5 runes，提供 $bindable provider 和命名导出。"
+    />
+    <Card
+        href="/docs/v2/packages/solid"
+        title="SolidJS"
+        description="Solid 2 (@solar-icons/solid-v2) 和 Solid 1 (@solar-icons/solid)，useSolar 基于信号。"
+    />
+    <Card
+        href="/docs/v2/packages/angular"
+        title="Angular"
+        description="适用于 Angular 17+ 的独立组件，输入基于信号。"
+    />
+    <Card
+        href="/docs/v2/packages/react-native"
+        title="React Native"
+        description="适用于 React Native 0.72+，配合 react-native-svg 使用。"
+    />
+    <Card
+        href="/docs/v2/packages/nuxt"
+        title="Nuxt"
+        description="适用于 Nuxt 3+ 的模块，支持自动导入和可配置前缀。"
+    />
+    <Card
+        href="/docs/v2/packages/blade"
+        title="Laravel Blade"
+        description="适用于全部六种样式的 Blade 组件，另有动态组件和 PHP 枚举。"
+    />
+    <Card
+        href="/docs/v2/packages/rails"
+        title="Rails"
+        description="适用于全部六种样式的视图助手，支持双色控制和配置默认值。"
+    />
+    <Card
+        href="/docs/v2/packages/flutter"
+        title="Flutter"
+        description="适用于全部六种样式的小部件，支持主题和双色控制。"
+    />
+    <Card
+        href="/docs/v2/packages/static"
+        title="Static"
+        description="与框架无关的 SVG、精灵图和字符串模块。无需 JavaScript。"
+    />
+    <Card
+        href="/docs/v2/packages/js"
+        title="JS"
+        description="原生 DOM 注入，零虚拟 DOM 开销。无需框架。"
+    />
+    <Card
+        href="/docs/v2/migration-to-v2/codemod"
+        title="Codemod"
+        description="预览并应用从 Solar Icons v1 到 v2 的保守迁移。"
+    />
+</Cards>
+
+## AI 工具 [#ai-tools]
+
+从终端使用 Solar Icons，将它连接到 MCP 客户端，或为编程代理提供了解目录的技能。
+
+<Cards>
+    <Card
+        href="/docs/v2/ai-tools"
+        title="CLI、MCP 和技能"
+        description="搜索图标、获取框架代码片段，并将目录提供给 AI 辅助工作流。"
+    />
+</Cards>
+
+## v2 的变化 [#what-changed-in-v2]
+
+v2 版本在每个框架下统一了单一 API。
+
+- **每个框架一个包。** `@solar-icons/react`、`@solar-icons/vue`、`@solar-icons/svelte`、`@solar-icons/solid-v2`（Solid 2）和 `@solar-icons/solid`（Solid 1）、`@solar-icons/angular`、`@solar-icons/react-native` 和 `@solar-icons/nuxt`。Laravel Blade 在 Packagist 上发布为 `solar-icons/blade`。Rails 在 RubyGems 上发布为 `solar_icons`。Flutter 在 pub.dev 上发布为 `flutter_solar_icons`。无框架选项：`@solar-icons/static` 和 `@solar-icons/js`。v2 将 `@solar-icons/react-perf` 合并到 `@solar-icons/react` 中。
+- **默认使用经典模式。** 每个图标组件仅提供一种样式，可在导入级别摇树。动态切换样式使用单独的 `dynamic` 导入路径。
+- **CSS 变量级联。** `SolarProvider` 在包装元素上设置 `--solar-color`、`--solar-size`、`--solar-stroke-width` 以及双色变量。图标通过标准 CSS 继承获取这些值，变更时无需重新渲染。
+- **内置双色。** `secondaryColor` 和 `secondaryOpacity` 属性控制双色强调路径。
+- **描边宽度控制。** Linear、Broken 和 LineDuotone 图标接受 `strokeWidth`。默认值为 `1.5`。
+- **组件名称带 `Icon` 后缀。** 使用 `HomeBoldIcon`，而不是 `Home`。Angular 改用 `Solar` 前缀（`SolarHomeBold`）。
+- **kebab-case 导入路径。** 使用 `@solar-icons/react/bold/heart`，而不是 `@solar-icons/react/Bold/Heart`。
+
+## 图标页面 [#icons-page]
+
+浏览和搜索全部 1,692 个图标，支持实时样式预览、颜色控制和双色配置。
+
+[探索图标 →](/icons)
+
+## Figma
+
+使用持续维护的社区文件获取可编辑组件，全部六种样式并排显示，并包含本地变量。使用插件可在现有设计中搜索并插入图标。
+
+<Cards>
+    <Card
+        href="/docs/v2/figma-library"
+        title="Figma 库"
+        description="复制完整库并自定义其中可编辑的组件。"
+    />
+    <Card
+        href="/docs/v2/figma-plugin"
+        title="Figma 插件"
+        description="无需复制完整文件即可查找并插入图标。"
+    />
+</Cards>
+
+[打开 Figma 库](https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library) ·
+[获取 Figma 插件](https://www.figma.com/community/plugin/1664759238792120976)
+
+## 请求与贡献 [#requests-and-contributions]
+
+缺少某个图标？[发出请求](/docs/v2/community/request-an-icon)并描述你的使用场景。无需绘制或编写代码。
+
+如需协助代码、文档或图标设计，请阅读[贡献指南](/docs/v2/community/contributing)。
+
+## 迁移
+
+如果你正在从旧版本升级，请按照[迁移指南](/docs/v2/migration-to-v2)逐步完成每个破坏性变更。
+
+## 致谢 [#acknowledgements]
+
+本项目封装了 **480 Design** 创建的 **Solar Icon Set**，采用 [CC BY 4.0](https://www.figma.com/community/file/1166831539721848736) 许可证。
+
+设计灵感来自 **Phosphor Icons** 和 **Lucide Icons**。

@@ -1,0 +1,56 @@
+---
+title: Nuxt 迁移
+description: 将 @solar-icons/nuxt 升级到 v2。
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+## 先试用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 会更新确定性的 Nuxt 模块配置，并报告需要手动处理的旧版导入模式。在进行下面的变更之前，请先审查其预览。
+
+## 模块配置 [#module-config]
+
+**之前：**
+
+```ts
+solarIcons: {
+    prefix: 'Solar'
+}
+```
+
+**之后：**
+
+```ts
+solarIcons: {
+    namePrefix: 'Solar'
+}
+```
+
+## 自动导入名称 [#auto-import-names]
+
+自动导入的组件包含样式后缀：
+
+**之前：** `<SolarHome />`  
+**之后：** `<SolarHomeBoldIcon />`
+
+## 作用域上下文 [#scoped-context]
+
+必须在 `<SolarProvider>` 树内部调用 `useSolar()`。不存在全局上下文。
+
+## 已删除类别导入和命名空间导入 [#category-and-namespace-imports-removed]
+
+**之前：**
+
+```ts
+import * as solar from '#solar-icons/category'
+// <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+```
+
+`#solar-icons/category` 和 `solar.*` 命名空间已不存在。请单独导入图标。
+
+## Vue 迁移 [#vue-migration]
+
+Nuxt 模块封装了 `@solar-icons/vue`。组件 API 变更请参阅 [Vue 迁移指南](/docs/v2/migration-to-v2/vue)。

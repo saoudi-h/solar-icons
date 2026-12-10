@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: 基于信号的 Solar 图标组件。针对 Angular 17+ 优化，支持原生 tree-shaking。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+使用 `@solar-icons/angular` 将 Solar 图标集成到 Angular 17+ 应用中。基于信号和独立组件构建。
+
+## 安装 [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## 用法 [#usage]
+
+### 组件 [#components]
+
+单独导入图标组件：
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## 动态渲染 [#dynamic-rendering]
+
+如需在运行时查找或动态切换名称，请使用 `SolarIcon` 指令。
+
+### 1. 注册图标 [#1-register-icons]
+
+注册图标，使其可供动态查找：
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. 渲染动态图标 [#2-render-dynamic-icons]
+
+导入 `SolarIcon`，并将名称或组件类传给 `solarIcon`：
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE 警告">
+    直接引用类时，Angular 可能会警告该组件未使用（`NG8113`）。
+    你可以安全地忽略此警告。
+</Callout>
+
+## 输入与 Props [#inputs--props]
+
+图标组件支持以下输入：
+
+| Input      | Type               | 默认值           | 说明                                        |
+| ---------- | ------------------ | ---------------- | -------------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | 像素或 CSS 单位（例如 `32`、`'2rem'`）。 |
+| `color`    | `string`           | `'currentColor'` | CSS 颜色值。                             |
+| `alt`      | `string`           | `undefined`      | 添加 `<title>` 和无障碍标签。 |
+| `mirrored` | `boolean`          | `false`          | 水平翻转图标。                  |
+
+设置 `alt` 后，组件会为屏幕阅读器渲染 `<title>` 标签。否则，默认使用 `aria-hidden="true"`。
+
+## 属性选择器 [#attribute-selectors]
+
+该包使用属性选择器定位 SVG（例如在 `<svg>` 上使用 `solarHeartBold`），而不是自定义包裹标签。
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+这使 DOM 树保持简洁，允许直接用 CSS 定位，并避免了包裹元素的开销。

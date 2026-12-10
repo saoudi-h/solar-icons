@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: Solar Icons の signal ベースコンポーネントです。ネイティブな tree-shaking により Angular 17+ 向けに最適化されています。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/angular` を使用して、Solar アイコンを Angular 17+ アプリケーションに統合します。Signals と Standalone Components で構築されています。
+
+## インストール [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## 使い方 [#usage]
+
+### コンポーネント [#components]
+
+個別のアイコンコンポーネントをインポートします。
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## 動的レンダリング [#dynamic-rendering]
+
+実行時の参照や名前の動的な切り替えには、`SolarIcon` ディレクティブを使用します。
+
+### 1. アイコンを登録する [#1-register-icons]
+
+動的参照で利用できるように、アイコンを登録します。
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. 動的アイコンを表示する [#2-render-dynamic-icons]
+
+`SolarIcon` をインポートし、名前またはコンポーネントクラスを `solarIcon` に渡します。
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE の警告">
+    クラスを直接参照すると、コンポーネントが未使用であることを Angular が警告することがあります（`NG8113`）。
+    そのまま無視しても問題ありません。
+</Callout>
+
+## 入力と prop [#inputs--props]
+
+アイコンコンポーネントは次の入力に対応しています。
+
+| Input      | Type               | デフォルト           | 説明                                        |
+| ---------- | ------------------ | ---------------- | -------------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | ピクセルまたは CSS 単位です（例: `32`、`'2rem'`）。 |
+| `color`    | `string`           | `'currentColor'` | CSS の色の値です。                             |
+| `alt`      | `string`           | `undefined`      | `<title>` とアクセシビリティ用ラベルを追加します。 |
+| `mirrored` | `boolean`          | `false`          | アイコンを水平に反転します。                  |
+
+`alt` が設定されている場合、コンポーネントはスクリーンリーダー向けに `<title>` タグをレンダリングします。設定されていない場合は、デフォルトで `aria-hidden="true"` になります。
+
+## 属性セレクター [#attribute-selectors]
+
+このパッケージは、カスタムラッパータグではなく、属性セレクター（例: `<svg>` 上の `solarHeartBold`）で SVG を対象とします。
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+これにより DOM ツリーはクリーンに保たれ、CSS で直接対象を指定でき、ラッパー要素のオーバーヘッドも不要です。

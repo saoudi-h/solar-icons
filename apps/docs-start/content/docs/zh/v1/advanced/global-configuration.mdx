@@ -1,0 +1,71 @@
+---
+title: 全局配置
+description: 全局配置默认图标样式。
+icon: solar:global-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+使用 `@solar-icons/react` 中的 `SolarProvider` 为嵌套图标设置默认样式。
+
+<Callout title="注意">
+    `SolarProvider` 和 `useSolar` hook 仅在 `@solar-icons/react` 包中可用。
+    它们不受 `@solar-icons/react-perf` 支持。
+</Callout>
+
+## 用法 [#usage]
+
+使用 `SolarProvider` 包裹你的组件树，并传入默认值。嵌套图标将使用这些默认值，除非你在组件本身覆盖这些 props。
+
+```jsx
+import { SolarProvider, Home, Settings } from '@solar-icons/react'
+
+export default function App() {
+    return (
+        <SolarProvider
+            value={{
+                size: 24,
+                color: 'navy',
+                weight: 'Bold',
+            }}>
+            <Home /> {/* Renders size: 24, color: navy, weight: Bold */}
+            <Settings weight="Linear" /> {/* Overrides weight to Linear */}
+        </SolarProvider>
+    )
+}
+```
+
+### 可接受的属性 [#accepted-properties]
+
+`SolarProvider` 接受以下配置属性：
+
+{/* TODO DOCS-3: restore AutoTypeTable when the V3 props file is authored. */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="SolarProviderProps" /> */}
+{/* <AutoTypeTable path="./content/docs/advanced/props.ts" name="IconBaseProps" /> */}
+
+## 使用 `useSolar` 进行自定义配置 [#custom-configurations-with-usesolar]
+
+使用 `useSolar` hook 可以动态读取或更新当前的配置上下文。
+
+```jsx
+import { useSolar, Sun, Moon } from '@solar-icons/react'
+
+function ThemeToggle() {
+    const { value, setValue } = useSolar()
+
+    const toggleTheme = () => {
+        const newWeight = value.weight === 'Bold' ? 'Linear' : 'Bold'
+        setValue({ weight: newWeight })
+    }
+
+    return (
+        <button onClick={toggleTheme}>
+            {value.weight === 'Bold' ? <Moon /> : <Sun />}
+            <span>切换粗细</span>
+        </button>
+    )
+}
+```

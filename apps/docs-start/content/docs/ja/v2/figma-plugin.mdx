@@ -1,0 +1,49 @@
+---
+title: Figma プラグイン
+description: Figma で Solar Icons コレクション全体を閲覧、プレビュー、挿入します。
+icon: solar:figma-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons Figma プラグインでは、Solar Icons パッケージに同梱されるものと同じ標準化された SVG を使えます。Figma を離れずにコレクションを検索し、各スタイルをプレビューし、現在のページにアイコンを挿入できます。
+
+[Figma Community から Solar Icons をインストールする](https://www.figma.com/community/plugin/1664759238792120976)
+
+編集可能なメイン コンポーネントとローカル変数を持つ完全なファイルがよい場合は、[Figma ライブラリ](/docs/v2/figma-library) を開いてください。
+
+## コレクションを閲覧する [#browse-the-collection]
+
+アイコン名、カテゴリ、関連語で検索します。1,692個のアイコンを6つのスタイルのいずれかで絞り込めます。
+
+- Linear
+- Broken
+- Line Duotone
+- Outline
+- Bold
+- Bold Duotone
+
+## アイコンを挿入する [#insert-icons]
+
+選択した直後にアイコンを追加したい場合は **Insert on click** を選びます。
+
+複数のアイコンを選択してまとめて追加したい場合は **Select first** を選びます。プラグインは選択したアイコンをビューポートの中心付近に配置し、操作を1つの元に戻すステップにまとめます。
+
+## 挿入前にジオメトリを設定する [#set-geometry-before-insertion]
+
+ジオメトリ コントロールを使って、アイコン サイズを 8 から 256 px の範囲で設定します。各値を水平にドラッグする、矢印キーを使う、ダブルクリックしてデフォルト値に戻す、といったことができます。
+
+Linear、Broken、Line Duotone アイコンは、0.5 から 4 px の線幅にも対応しています。値を調整するとグリッドのプレビューが更新されます。挿入されたアイコンは編集可能な Figma ストロークを保持します。
+
+Outline、Bold、Bold Duotone は塗りつぶしジオメトリを使うため、線幅設定は適用されません。
+
+## 設定とローカル データ [#preferences-and-local-data]
+
+Figma システム テーマを選ぶか、プラグインをライト モードまたはダーク モードに強制します。**Reset settings** は挿入モード、テーマ、アイコン サイズ、線幅を初期値に戻します。
+
+プラグインはアイコン ライブラリを内蔵しており、ネットワーク リクエストを行いません。保存するのは Figma ローカル ストレージにあるこれらの設定のみです。ドキュメントの内容を収集、送信、分析することはありません。
+
+## デザインとコードで同じアセットを使う [#design-and-code-use-the-same-assets]
+
+プラグインが挿入する SVG は、React、Vue、Svelte、Solid、Angular、Nuxt、React Native、JavaScript、Static パッケージで使われる管理された Solar Icons 配布物と一致します。

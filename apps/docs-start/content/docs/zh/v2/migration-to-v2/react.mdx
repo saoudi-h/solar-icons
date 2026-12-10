@@ -1,0 +1,103 @@
+---
+title: React 迁移
+description: 从 @solar-icons/react 迁移到 v2。默认选择按样式划分的导入路径，运行时切换样式时选择动态路径。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+旧版 `@solar-icons/react` 将每个图标的全部六种样式打包在一起，并通过 `weight="Bold"` 进行切换。v2 将该包拆分为两种导入路径。请根据你的用法选择其中一种。
+
+- **按样式划分的路径**（默认）：每个组件对应一种样式，可在导入层进行 tree-shaking。绝大多数情况都应使用这种方式。大多数应用以单一样式渲染图标，且从不在运行时切换。
+- **动态路径**：每个图标一个组件，打包全部六种样式，并通过 `weight` 进行切换。仅当你在运行时交换样式时才使用。
+
+## 先试用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以在预览模式下迁移确定性的 React 导入，并报告含糊情况。使用 `--react-v1-mode static` 运行可获得推荐的按样式输出，或在 `weight` 在运行时变化时选择 `dynamic`。请继续本指南，了解 provider、SSR 和报告中提到的手动更改。
+
+## 导入路径 [#import-path]
+
+同一个包，不同的导入路径。
+
+**之前（v2 之前）：**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**之后（推荐——按样式划分）：**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**之后（仅当你在运行时切换样式时——动态）：**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+全部样式为 `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`。动态导入会打包全部六种。无论你渲染其中一种还是五种，包体积都相同。
+
+## 组件命名 [#component-naming]
+
+所有 v2 组件都会获得 `Icon` 后缀。
+
+- 按样式划分的 barrel（`@solar-icons/react/bold`）导出 `HeartIcon`。
+- 顶层 barrel（`@solar-icons/react`）导出 `HeartBoldIcon`（已消歧义）。
+- 动态 barrel（`@solar-icons/react/dynamic`）导出 `HeartIcon`。
+
+## 已删除默认命名空间导出 [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+此导出已不存在。请按样式单独导入图标。
+
+## 已删除类别导入 [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**之后（推荐——按样式划分）：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**之后（仅用于运行时切换时——动态）：**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## 已删除 SSR 子路径 [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 删除了 `/ssr` 子路径。所有图标默认都在服务端渲染。
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## 新功能 [#new-features]
+
+`SolarProvider`、`secondaryColor` / `secondaryOpacity` 和 `strokeWidth` 现在是每个 Web 框架包的一部分。完整 API 请参阅 [React 包页面](/docs/v2/packages/react)。

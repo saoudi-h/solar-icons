@@ -175,6 +175,22 @@ const TEXT: Record<
         empty: 'Brak dziennika zmian.',
         typeLabel: { major: 'Złamana', minor: 'Nowa funkcja', patch: 'Poprawka', other: 'Inne' },
     },
+    ja: {
+        title: 'リリースノート',
+        description: 'すべてのSolar Iconsパッケージの完全なリリース履歴。',
+        onGitHub: '（GitHub）→',
+        releaseOnGitHub: 'GitHubでバージョンを表示 →',
+        empty: '変更履歴は利用できません。',
+        typeLabel: { major: '破壊的変更', minor: '機能追加', patch: '修正', other: 'その他' },
+    },
+    zh: {
+        title: '发布记录',
+        description: '所有 Solar Icons 包的完整发布历史。',
+        onGitHub: '（GitHub）→',
+        releaseOnGitHub: '在 GitHub 查看版本 →',
+        empty: '暂无更新记录。',
+        typeLabel: { major: '破坏性变更', minor: '新功能', patch: '修复', other: '其他' },
+    },
 }
 
 function render(locale: Locale): string {

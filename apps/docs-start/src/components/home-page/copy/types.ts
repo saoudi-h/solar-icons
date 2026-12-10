@@ -101,5 +101,7 @@ export interface HomeCopy {
         strokeWidth: string
         primary: string
         duotone: string
+        changeCategoryLabel: (current: string) => string
+        changeStyleLabel: (current: string) => string
     }
 }
