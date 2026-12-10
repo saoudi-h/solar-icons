@@ -1,0 +1,62 @@
+---
+title: 'React'
+description: 'React के लिए Solar Icons। गतिशील स्टाइल और वैश्विक कॉन्फ़िगरेशन का समर्थन करता है।'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+मानक React अनुप्रयोगों के लिए `@solar-icons/react` का उपयोग करें। यह गतिशील स्टाइल, वैश्विक कॉन्फ़िगरेशन कॉन्टेक्स्ट, और क्लाइंट/सर्वर रेंडरिंग का समर्थन करता है।
+
+```package-install
+@solar-icons/react
+```
+
+## विशेषताएँ [#features]
+
+- **गतिशील वेट**: `weight` प्रॉप का उपयोग करके रनटाइम पर स्टाइल बदलें।
+- **वैश्विक स्टाइलिंग**: `SolarProvider` का उपयोग करके डिफ़ॉल्ट स्टाइल सेट करें।
+- **Tree-shakeable**: केवल वे आइकन बंडल में शामिल होते हैं जिन्हें आप आयात करते हैं।
+- **RSC और SSR के लिए तैयार**: Server-Side Rendering (SSR) और Server Components के साथ काम करता है।
+
+## उपयोग [#usage]
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+function App() {
+    return <Home weight="Bold" color="purple" size={32} />
+}
+```
+
+## Props [#props]
+
+आइकन कंपोनेंट इन प्रॉप्स के साथ-साथ सभी मानक HTML SVG एट्रिब्यूट स्वीकार करते हैं:
+
+| Prop       | प्रकार                                                                             | डिफ़ॉल्ट        | विवरण                                                |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------ |
+| `color`    | `string`                                                                        | `currentColor` | आइकन का रंग सेट करता है। प्रोवाइडर से विरासत में मिलता है।   |
+| `size`     | `string \| number`                                                              | `1em`          | चौड़ाई और ऊँचाई सेट करता है। प्रोवाइडर से विरासत में मिलता है। |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | आइकन स्टाइल सेट करता है। प्रोवाइडर से विरासत में मिलता है।    |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है।     |
+| `alt`      | `string`                                                                        | `undefined`    | पहुँचयोग्यता शीर्षक।                                  |
+
+---
+
+## श्रेणी के अनुसार आयात [#category-imports]
+
+किसी श्रेणी के सभी आइकन को एक ही ऑब्जेक्ट के रूप में आयात करें:
+
+```jsx
+import { Arrows } from '@solar-icons/react/category'
+
+function App() {
+    return (
+        <div>
+            <Arrows.ArrowUp weight="Bold" />
+            <Arrows.ArrowDown weight="Linear" />
+        </div>
+    )
+}
+```

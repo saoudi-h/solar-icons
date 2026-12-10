@@ -199,6 +199,14 @@ const TEXT: Record<
         empty: '暂无更新记录。',
         typeLabel: { major: '破坏性变更', minor: '新功能', patch: '修复', other: '其他' },
     },
+    hi: {
+        title: 'रिलीज़ नोट्स',
+        description: 'सभी Solar Icons पैकेजों का पूरा रिलीज़ इतिहास।',
+        onGitHub: '(GitHub) →',
+        releaseOnGitHub: 'GitHub पर रिलीज़ →',
+        empty: 'बदलाव लॉग उपलब्ध नहीं है।',
+        typeLabel: { major: 'ब्रेकिंग बदलाव', minor: 'नई सुविधा', patch: 'सुधार', other: 'अन्य' },
+    },
     ru: {
         title: 'Заметки о релизах',
         description: 'Полная история релизов всех пакетов Solar Icons.',

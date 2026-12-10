@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: 'React Native के लिए Solar Icons।'
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+React Native और Expo अनुप्रयोगों में Solar आइकन जोड़ने के लिए `@solar-icons/react-native` का उपयोग करें। इसके लिए `react-native-svg` आवश्यक है।
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## विशेषताएँ [#features]
+
+- **7,476 आइकन**: React Native के लिए संकलित प्रत्येक स्टाइल वेरिएंट।
+- **Expo संगत**: Expo परिवेशों में बिना किसी अतिरिक्त कॉन्फ़िगरेशन के काम करता है।
+- **TypeScript के लिए तैयार**: पूर्ण टाइप परिभाषाएँ शामिल हैं।
+
+---
+
+## आयात विधियाँ [#import-methods]
+
+यह पैकेज तीन आयात रणनीतियाँ प्रदान करता है। सभी विधियाँ tree-shakeable हैं।
+
+### 1. स्टाइल के अनुसार आयात करें [#1-import-by-style]
+
+एक ही स्टाइल के कई आइकन आयात करें:
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. नाम से वैश्विक रूप से आयात करें [#2-import-globally-by-name]
+
+रूट से स्टाइल प्रत्ययों वाले आइकन आयात करें:
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. श्रेणी के अनुसार आयात करें [#3-import-by-category]
+
+विशिष्ट श्रेणी और स्टाइल पाथ से आयात करें:
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+सभी कंपोनेंट `react-native-svg` के `SvgProps` से विस्तारित मानक प्रॉप्स स्वीकार करते हैं (`width` और `height` को छोड़कर):
+
+| Prop       | प्रकार             | डिफ़ॉल्ट          | विवरण                         |
+| :--------- | :----------------- | :--------------- | :---------------------------- |
+| `size`     | `number \| string` | `24`             | आइकन की चौड़ाई और ऊँचाई।       |
+| `color`    | `string`           | `'currentColor'` | आइकन का फ़िल या स्ट्रोक रंग।   |
+| `mirrored` | `boolean`          | `false`          | आइकन को क्षैतिज रूप से पलट देता है। |
+
+---
+
+## तकनीकी विवरण [#technical-details]
+
+### पैकेज एंट्री पॉइंट [#package-entry-points]
+
+| एंट्री पॉइंट   | सामग्री                                                    |
+| :------------- | :--------------------------------------------------------- |
+| `.`            | वैश्विक निर्यात और टाइप।                                  |
+| `./[Style]`    | स्टाइल-विशिष्ट बंडल (जैसे, `Bold`, `Linear`)।              |
+| `./category/*` | व्यक्तिगत आइकन के लिए सीधे आयात।                          |
+| `./lib/*`      | मुख्य लॉजिक, `IconBase`, और TypeScript टाइप।               |

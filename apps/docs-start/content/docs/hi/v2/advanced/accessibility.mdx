@@ -1,0 +1,81 @@
+---
+title: पहुँच
+description: ARIA एट्रिब्यूट, वैकल्पिक टेक्स्ट और Solar Icons डिफ़ॉल्ट रूप से पहुँच को कैसे संभालता है।
+icon: solar:accessibility-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+Solar Icons `<svg>` एलिमेंट को समझदारी वाले डिफ़ॉल्ट के साथ रेंडर करता है और पूर्ण नियंत्रण के लिए प्रॉप्स प्रदान करता है।
+
+## डिफ़ॉल्ट व्यवहार [#default-behavior]
+
+हर आइकन **डिफ़ॉल्ट रूप से सजावटी** होता है। यदि आप पहुँच लेबल नहीं देते, तो SVG `aria-hidden="true"` के साथ रेंडर होता है। स्क्रीन रीडर इसे छोड़ देते हैं।
+
+```jsx
+<HeartIcon color="#ef4444" size={24} />
+// Renders: <svg aria-hidden="true" ...>
+```
+
+यह सजावटी छवियों के लिए [WAI-ARIA अनुशंसा](https://www.w3.org/WAI/tutorials/images/decorative/) से मेल खाता है।
+
+## लेबल प्रदान करना [#providing-a-label]
+
+`alt` दें ताकि आइकन एक अर्थपूर्ण एलिमेंट बन जाए। SVG को एक `<title>` चाइल्ड मिलता है और `aria-hidden` हट जाता है।
+
+```jsx
+<HeartIcon alt="Add to favorites" color="#ef4444" />
+// Renders: <svg><title>Add to favorites</title>...</svg>
+```
+
+स्क्रीन रीडर "पसंदीदा में जोड़ें, छवि" की घोषणा करते हैं।
+
+### अतिरिक्त एट्रिब्यूट [#additional-attributes]
+
+बारीक नियंत्रण के लिए `aria-label` या `title` का उपयोग करें। दोनों `aria-hidden` को रोकते हैं:
+
+```jsx
+<HeartIcon aria-label="Favorite this item" />
+<HeartIcon title="Favorite" />
+```
+
+## रंग कंट्रास्ट [#color-contrast]
+
+आइकन CSS कैस्केड से अपना रंग प्राप्त करते हैं। वे `currentColor` पर डिफ़ॉल्ट होते हैं, जिसका अर्थ है कि आइकन आसपास के टेक्स्ट रंग से मेल खाता है। टेक्स्ट के लिए मानक CSS रंग कंट्रास्ट तकनीकों का उपयोग करें, और आइकन उसी का पालन करेंगे।
+
+```jsx
+<p className="text-gray-900 dark:text-gray-100">
+    <HeartIcon /> पसंदीदा में जोड़ें
+</p>
+```
+
+जब `color` प्रॉप से स्पष्ट रंग सेट करें, तो पृष्ठभूमि के विरुद्ध कंट्रास्ट अनुपात जांचें:
+
+```jsx
+// Good: blue-500 on white = 4.5:1 contrast ratio
+<HeartIcon color="#3b82f6" />
+
+// Bad: yellow-200 on white = insufficient contrast
+<HeartIcon color="#fef08a" />
+```
+
+## फ़ोकस और इंटरैक्शन [#focus-and-interaction]
+
+आइकन डिफ़ॉल्ट रूप से फ़ोकस योग्य नहीं होते। वे आपके द्वारा जोड़े गए किसी भी इवेंट हैंडलर को आगे बढ़ाते हैं:
+
+```jsx
+<HeartIcon onClick={() => addFavorite()} className="cursor-pointer" alt="Favorite" />
+```
+
+जो आइकन इंटरैक्टिव एलिमेंट के रूप में कार्य करते हैं, उन्हें सिमेंटिक बटन में लपेटें:
+
+```jsx
+<button onClick={() => addFavorite()} aria-label="Add to favorites">
+    <HeartIcon aria-hidden="true" />
+</button>
+```
+
+## SVG एट्रिब्यूट [#svg-attributes]
+
+हर आइकन मानक SVG एट्रिब्यूट (`className`, `style`, `onClick`, `onFocus`, आदि) स्वीकार करता है। ये `<svg>` एलिमेंट तक पहुँचते हैं। किसी भी अतिरिक्त ARIA या स्टाइलिंग आवश्यकताओं के लिए इनका उपयोग करें।

@@ -1,0 +1,30 @@
+---
+title: CLI
+description: टर्मिनल से आइकन खोजने, निरीक्षण करने और निर्यात करने के लिए Solar Icons कमांड-लाइन इंटरफ़ेस।
+icon: grommet-icons:cli
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+## खोज [#search]
+
+CLI `@solar-icons/static` को सत्य के स्रोत के रूप में उपयोग करके रखरखाव किए गए कैटलॉग में ऑफ़लाइन खोज करता है:
+
+```bash
+npx @solar-icons/cli search "arrow right"
+```
+
+## निरीक्षण और निर्यात [#inspect-and-export]
+
+स्टाइल, श्रेणियाँ और मेटाडेटा सूचीबद्ध करें, और ठीक वही SVG बॉडी निर्यात करें जिनकी आपके build को ज़रूरत है। प्रोग्रामेटिक उपयोग के लिए `--json` दें:
+
+```bash
+npx @solar-icons/cli search "arrow right" --json
+```
+
+पूरे कमांड संदर्भ के लिए [`@solar-icons/cli`](https://www.npmjs.com/package/@solar-icons/cli) देखें।

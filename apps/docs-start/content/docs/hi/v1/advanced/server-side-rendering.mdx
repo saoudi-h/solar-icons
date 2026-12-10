@@ -1,0 +1,55 @@
+---
+title: Server-Side Rendering (SSR)
+description: Next.js या Remix जैसे SSR वातावरणों में Solar Icons का उपयोग करें।
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/react` पैकेज क्लाइंट-साइड और सर्वर-साइड रेंडरिंग दोनों का समर्थन करता है।
+
+<Callout title="नोट">
+    यह गाइड `@solar-icons/react` पर लागू होती है। `@solar-icons/react-perf` पैकेज SSR के साथ
+    सीधे बॉक्स से बाहर काम करता है।
+</Callout>
+
+## स्टैंडर्ड बनाम SSR एंट्री पॉइंट [#standard-vs-ssr-entry-points]
+
+`@solar-icons/react` पैकेज दो एंट्री पॉइंट प्रदान करता है:
+
+1. **`@solar-icons/react`**: स्टैंडर्ड एंट्री पॉइंट। डिफ़ॉल्ट स्टाइल प्रबंधित करने के लिए React Context API (`SolarProvider` और `useSolar`) का उपयोग करता है। ये कंपोनेंट Next.js App Router के साथ संगतता के लिए `"use client"` निर्देश का उपयोग करते हैं।
+2. **`@solar-icons/react/ssr`**: समर्पित SSR एंट्री पॉइंट। कंपोनेंट React Context API का उपयोग नहीं करते और Server Components बने रहते हैं (कोई `"use client"` निर्देश नहीं)।
+
+### अंतर क्यों है? [#why-the-difference]
+
+React Server Components Context API का उपयोग नहीं कर सकते। `/ssr` एंट्री पॉइंट ऐसे स्टेटलेस कंपोनेंट निर्यात करता है जो प्रॉप सीधे पढ़ते हैं। इससे सर्वर बिल्ड हल्का और पूर्वानुमान योग्य रहता है।
+
+---
+
+## Next.js App Router का उपयोग [#nextjs-app-router-usage]
+
+यदि आप `SolarProvider` का उपयोग करते हैं, तो इसे क्लाइंट कंपोनेंट में रेंडर करें। अलग-अलग आइकनों के लिए स्टैंडर्ड इम्पोर्ट का उपयोग करें।
+
+क्लाइंट-साइड JavaScript के बिना आइकनों को शुद्ध Server Components के रूप में रेंडर करने के लिए, `/ssr` से इम्पोर्ट करें:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>डैशबोर्ड</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### `@solar-icons/react/ssr` का कब उपयोग करें [#when-to-use-solar-iconsreactssr]
+
+- आप आइकन सर्वर पर रेंडर करते हैं और ग्लोबल स्टाइलिंग के लिए `SolarProvider` का उपयोग नहीं करते।
+- आप क्लाइंट-साइड JavaScript को न्यूनतम रखना चाहते हैं।

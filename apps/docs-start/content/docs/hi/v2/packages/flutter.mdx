@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: स्टैटिक कैटलॉग से बनाए गए Flutter widget के रूप में Solar Icons।
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## स्थिर widget [#static-widgets]
+
+हर आइकन प्रति स्टाइल एक widget के साथ मिलता है। स्टाइल आयात पथ में और widget नाम में होता है, और केवल उसी स्टाइल का SVG एम्बेड किया जाता है:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+स्टाइल barrel (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) और पैकेज रूट उन्हीं widget को उन्हीं नामों से निर्यात करते हैं।
+
+## गतिशील widget [#dynamic-widgets]
+
+एक widget हर आइकन और स्टाइल को कवर करता है, उन नामों या स्टाइलों के लिए जो केवल runtime पर ज्ञात होते हैं। यह सभी छह SVG एम्बेड करता है, इसलिए जब स्टाइल पहले से ज्ञात हो तो स्थिर widget को प्राथमिकता दें:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+हर गतिशील widget अपने छह payload भी प्रदान करता है। जब आप डेटा सीधे चाहते हों, तो उनमें से एक को `SolarIcon` को दें:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## थीम [#theme]
+
+`SolarProvider` अपने नीचे के आइकनों के लिए डिफ़ॉल्ट सेट करता है। आइकन पर दिए तर्क जीतते हैं, फिर प्रोवाइडर, फिर परिवेशी `IconTheme`। स्ट्रोक चौड़ाई `1.5` पर वापस आती है। `style` भी प्रोवाइडर पर वापस आता है, इसलिए एक ही रैपर अपने अंदर के हर गतिशील widget के लिए स्टाइल सेट कर सकता है; स्थिर widget हमेशा अपना स्टाइल बनाते हैं:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+`SolarProvider` और परिवेशी `IconTheme` को अनदेखा करने और पैकेज डिफ़ॉल्ट का उपयोग करने के लिए `isolated: true` सेट करें: 24px, `#1C274C` और 1.5 स्ट्रोक।
+
+## Duotone
+
+`boldDuotone` और `lineDuotone` एक्सेंट परत पर दूसरा रंग बनाते हैं। `secondaryColor` का डिफ़ॉल्ट प्राथमिक रंग है, `secondaryOpacity` का डिफ़ॉल्ट `0.5` है:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## अप्रचलित नाम [#deprecated-names]
+
+नाम बदले गए आइकन `@Deprecated` typedef के ज़रिए काम करते रहते हैं, जो कैनोनिकल widget की ओर इशारा करते हैं:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## सुलभता [#accessibility]
+
+आइकन को स्क्रीन रीडर द्वारा घोषित करवाने के लिए `semanticLabel` दें। बिना लेबल वाले आइकन semantics से बाहर रखे जाते हैं:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

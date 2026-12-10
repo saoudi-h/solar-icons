@@ -1,0 +1,119 @@
+---
+title: 'Nuxt'
+description: 'Solar Icons Nuxt मॉड्यूल। auto-import और वैश्विक कॉन्फ़िगरेशन का समर्थन करता है।'
+icon: nuxt
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/nuxt` का उपयोग करके Nuxt 3+ अनुप्रयोगों में Solar आइकन जोड़ें। यह auto-import, वैश्विक कॉन्फ़िगरेशन और SSR अनुकूलन सक्षम करने के लिए `@solar-icons/vue` को रैप करता है।
+
+```shell
+nuxi module add @solar-icons/nuxt
+```
+
+## विशेषताएँ [#features]
+
+- **Auto-import**: आइकन वैकल्पिक उपसर्ग के साथ वैश्विक Vue कंपोनेंट के रूप में पंजीकृत होते हैं।
+- **वैश्विक स्टाइलिंग**: डिफ़ॉल्ट प्रॉप्स सीधे `nuxt.config.ts` में सेट करें।
+- **SSR अनुकूलन**: Nuxt 3 सर्वर-साइड रेंडरिंग के लिए पूर्व-कॉन्फ़िगर किया गया है।
+
+## कॉन्फ़िगरेशन [#configuration]
+
+`nuxt.config.ts` में विकल्प कॉन्फ़िगर करें:
+
+```js
+// nuxt.config.ts
+export default defineNuxtConfig({
+    modules: ['@solar-icons/nuxt'],
+    solarIcons: {
+        namePrefix: 'Solar', // Component prefix (default: 'Solar')
+        autoImport: true, // Auto-import all icons (default: true)
+        provider: true, // Enable global provider context (default: true)
+        color: 'currentColor',
+        size: 24,
+        weight: 'Linear',
+        mirrored: false,
+    },
+})
+```
+
+## उपयोग [#usage]
+
+### ऑटो-आयातित कंपोनेंट [#auto-imported-components]
+
+auto-import सक्षम होने पर, आइकन को उनके उपसर्ग वाले नामों का उपयोग करके सीधे रेंडर करें (डिफ़ॉल्ट: `Solar` + श्रेणी + आइकन का नाम):
+
+```vue
+<template>
+    <div>
+        <SolarArrowUp :size="24" weight="Outline" :mirrored="true" />
+        <SolarArrowsArrowDown :size="32" weight="BoldDuotone" />
+        <SolarArrowsAltArrowLeft color="#fff" class="bg-black" weight="Bold" />
+    </div>
+</template>
+```
+
+### मैन्युअल आयात [#manual-imports]
+
+आप पाथ अलियास का उपयोग करके मैन्युअल रूप से भी आयात कर सकते हैं:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="24" weight="Outline" />
+        <solar.Arrows.ArrowDown :size="32" weight="BoldDuotone" />
+    </div>
+</template>
+
+<script setup>
+import { ArrowUp } from '#solar-icons'
+import * as solar from '#solar-icons/category'
+</script>
+```
+
+उपलब्ध अलियास:
+
+- `#solar-icons` - Vue कंपोनेंट निर्यात करता है।
+- `#solar-icons/lib` - उपयोगिताएँ निर्यात करता है (जैसे, `SolarProvider`, `useSolar`)।
+- `#solar-icons/category` - श्रेणीवार आइकन सेट निर्यात करता है।
+
+### कंपोज़िशन API [#composition-api]
+
+डिफ़ॉल्ट सेटिंग गतिशील रूप से पढ़ें या अपडेट करें:
+
+```vue
+<template>
+    <div>
+        <ArrowUp :size="iconSize" weight="Outline" />
+        <button @click="increaseSize">आकार बढ़ाएँ</button>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { ArrowUp, useSolar } from '#solar-icons/lib'
+
+const { config, setSize } = useSolar()
+const iconSize = ref(24)
+
+const increaseSize = () => {
+    const newSize = parseInt(iconSize.value) + 4
+    iconSize.value = newSize
+    setSize(newSize)
+}
+</script>
+```
+
+## Props [#props]
+
+आइकन कंपोनेंट इन प्रॉप्स के साथ-साथ मानक SVG एट्रिब्यूट स्वीकार करते हैं:
+
+| Prop       | प्रकार                                                                             | डिफ़ॉल्ट        | विवरण                                |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | -------------------------------------- |
+| `color`    | `string`                                                                        | `currentColor` | आइकन का रंग सेट करता है।               |
+| `size`     | `string \| number`                                                              | `24`           | चौड़ाई और ऊँचाई सेट करता है।          |
+| `weight`   | `'Bold' \| 'Linear' \| 'Outline' \| 'BoldDuotone' \| 'LineDuotone' \| 'Broken'` | `Linear`       | आइकन स्टाइल सेट करता है।              |
+| `mirrored` | `boolean`                                                                       | `false`        | `true` होने पर आइकन को क्षैतिज रूप से पलट देता है। |
+| `alt`      | `string`                                                                        | `undefined`    | पहुँचयोग्यता शीर्षक।                  |

@@ -453,6 +453,46 @@ const CATEGORY_LABELS_RU: Record<string, string> = {
     weather: 'Погода',
 }
 
+const CATEGORY_LABELS_HI: Record<string, string> = {
+    arrows: 'तीर',
+    'arrows-action': 'एक्शन तीर',
+    astronomy: 'खगोल विज्ञान',
+    building: 'इमारतें',
+    business: 'बिज़नेस',
+    call: 'कॉल',
+    devices: 'डिवाइस',
+    faces: 'चेहरे',
+    files: 'फ़ाइलें',
+    folders: 'फ़ोल्डर',
+    food: 'खाना',
+    hands: 'हाथ',
+    home: 'होम',
+    it: 'तकनीक',
+    like: 'प्रतिक्रियाएँ',
+    list: 'सूचियाँ',
+    map: 'मैप',
+    medicine: 'चिकित्सा',
+    messages: 'संदेश',
+    money: 'पैसे',
+    nature: 'प्रकृति',
+    notes: 'नोट्स',
+    notifications: 'सूचनाएँ',
+    parts: 'भाग',
+    school: 'स्कूल',
+    search: 'खोज',
+    security: 'सुरक्षा',
+    settings: 'सेटिंग्स',
+    shopping: 'खरीदारी',
+    sports: 'खेल',
+    'text-formatting': 'टेक्स्ट फ़ॉर्मैटिंग',
+    time: 'समय',
+    tools: 'टूल',
+    ui: 'इंटरफ़ेस',
+    users: 'उपयोगकर्ता',
+    video: 'वीडियो',
+    weather: 'मौसम',
+}
+
 const CATEGORY_LABELS_ZH: Record<string, string> = {
     arrows: '箭头',
     'arrows-action': '操作箭头',
@@ -589,6 +629,7 @@ const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
     ar: CATEGORY_LABELS_AR,
     ko: CATEGORY_LABELS_KO,
     ru: CATEGORY_LABELS_RU,
+    hi: CATEGORY_LABELS_HI,
 }
 
 /** Label of a catalogue category, in the reader's language. */

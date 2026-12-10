@@ -339,6 +339,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Истории, руководства и заметки о продукте от Solar Icons.',
         },
     },
+    hi: {
+        home: {
+            title: 'Solar Icons: आपके ऐप और Figma के लिए SVG आइकन',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.hi)} ओपन-सोर्स SVG आइकन ${styles} स्टाइल में (Bold, Duotone, Broken, Linear, Outline) — React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI और MCP के लिए।`,
+        },
+        icons: {
+            title: 'SVG आइकन कैटलॉग',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.hi)} SVG आइकन ${styles} स्टाइल में देखें, फ़िल्टर करें और कॉपी करें — React, Vue, Svelte, Flutter, Blade, Rails, Blazor और Figma के लिए।`,
+        },
+        blog: {
+            title: 'ब्लॉग',
+            titlePrefix: 'Solar Icons ब्लॉग',
+            description:
+                'वेब, मोबाइल ऐप, सर्वर फ्रेमवर्क, Figma और AI कोडिंग टूल के लिए Solar Icons के इंजीनियरिंग नोट्स, गाइड और रिलीज़।',
+        },
+        notFound: {
+            title: 'पेज नहीं मिला',
+            description: 'यह पेज मौजूद नहीं है।',
+        },
+        rss: {
+            title: 'Solar Icons ब्लॉग',
+            description: 'Solar Icons की कहानियाँ, गाइड और प्रोडक्ट नोट्स।',
+        },
+    },
     zh: {
         home: {
             title: 'Solar Icons：为应用与 Figma 而备的 SVG 图标',
