@@ -254,3 +254,48 @@ test('the Chinese documentation searches in Chinese', async ({ page }) => {
     await result.click()
     await expect(page).toHaveURL(/\/zh\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
+
+test('the root sends a French browser to /fr and keeps an English one on /', async ({ browser }) => {
+    const french = await browser.newContext({ locale: 'fr-FR' })
+    const frenchPage = await french.newPage()
+    await frenchPage.goto('/')
+    await expect(frenchPage).toHaveURL(/\/fr\/?$/)
+    await expect(frenchPage.locator('html')).toHaveAttribute('lang', 'fr')
+    await french.close()
+
+    const english = await browser.newContext({ locale: 'en-US' })
+    const englishPage = await english.newPage()
+    await englishPage.goto('/')
+    await expect(englishPage).toHaveURL(/\/$/)
+    await english.close()
+})
+
+test('switching language goes through the router and is remembered on the root', async ({ page }) => {
+    await page.goto('/')
+    await page.evaluate(() => {
+        ;(window as unknown as { __noReloadMarker: string }).__noReloadMarker = 'still-here'
+    })
+
+    const trigger = page.getByRole('button', { name: /Change language/ })
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+
+    await expect(page).toHaveURL(/\/fr\/?$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    // A document reload would drop the marker; the router keeps it.
+    const marker = await page.evaluate(
+        () => (window as unknown as { __noReloadMarker?: string }).__noReloadMarker
+    )
+    expect(marker).toBe('still-here')
+    const cookie = await page.evaluate(() => document.cookie)
+    expect(cookie).toContain('si-lang=fr')
+
+    // The remembered choice wins over the browser language on the next root visit.
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/fr\/?$/)
+})

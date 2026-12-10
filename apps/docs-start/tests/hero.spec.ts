@@ -11,12 +11,12 @@ test('the hero wheel shows 34 icons and loads the next category on demand', asyn
     await expect.poll(() => icons.count()).toBe(34)
 
     const category = page.getByRole('button', { name: /Change icon category/ })
-    await expect(category).toHaveAttribute('aria-label', /Devices/)
+    await expect(category).toHaveAttribute('aria-label', /devices/)
     // The wheel is server rendered, so the first click can land before the
     // page is interactive.
     await expect(async () => {
         await category.click()
-        await expect(category).not.toHaveAttribute('aria-label', /Devices/, { timeout: 500 })
+        await expect(category).not.toHaveAttribute('aria-label', /devices/, { timeout: 500 })
     }).toPass()
     await expect.poll(() => icons.count()).toBe(34)
 
