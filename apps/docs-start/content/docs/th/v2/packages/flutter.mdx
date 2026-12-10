@@ -1,0 +1,93 @@
+---
+title: Flutter
+description: Solar Icons ในรูปแบบวิดเจ็ต Flutter ที่สร้างจากแค็ตตาล็อกแบบคงที่
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## วิดเจ็ตแบบคงที่ [#static-widgets]
+
+ไอคอนแต่ละตัวมาพร้อมวิดเจ็ตหนึ่งรายการต่อสไตล์ สไตล์จะอยู่ในเส้นทาง import และในชื่อของวิดเจ็ต และมีเฉพาะ SVG ของสไตล์นั้นเท่านั้นที่ถูกฝังไว้:
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+ไฟล์ barrel ของแต่ละสไตล์ (`linear.dart`, `bold.dart`, `bold_duotone.dart`, `broken.dart`, `line_duotone.dart`, `outline.dart`) และรากของแพ็กเกจจะส่งออกวิดเจ็ตชุดเดียวกันภายใต้ชื่อเดียวกัน
+
+## วิดเจ็ตแบบไดนามิก [#dynamic-widgets]
+
+วิดเจ็ตหนึ่งรายการครอบคลุมทุกไอคอนและทุกสไตล์ สำหรับชื่อหรือสไตล์ที่ทราบเฉพาะตอนรันไทม์เท่านั้น วิดเจ็ตนี้จะฝัง SVG ทั้งหกรายการ ดังนั้นควรเลือกใช้วิดเจ็ตแบบคงที่เมื่อทราบสไตล์ล่วงหน้า:
+
+```dart
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+วิดเจ็ตแบบไดนามิกแต่ละรายการยังเปิดเผยเพย์โหลดทั้งหกของตัวเองด้วย ส่งเพย์โหลดหนึ่งรายการไปยัง `SolarIcon` เมื่อคุณต้องการข้อมูลโดยตรง:
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## ธีม [#theme]
+
+`SolarProvider` กำหนดค่าเริ่มต้นให้กับไอคอนทุกตัวที่อยู่ใต้ตัวมัน ค่าพารามิเตอร์บนไอคอนจะชนะ จากนั้นเป็น provider แล้วจึงเป็น `IconTheme` แวดล้อม ความกว้างของเส้นจะกลับไปใช้ค่า `1.5` โดยอัตโนมัติ `style` ก็จะกลับไปใช้ provider เช่นกัน ดังนั้น wrapper เดียวจึงกำหนดสไตล์ให้กับวิดเจ็ตแบบไดนามิกทุกตัวข้างในได้ ส่วนวิดเจ็ตแบบคงที่จะวาดสไตล์ของตัวเองเสมอ:
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+ตั้งค่า `isolated: true` เพื่อละเว้น `SolarProvider` และ `IconTheme` แวดล้อม และใช้ค่าเริ่มต้นของแพ็กเกจ ได้แก่ 24px, `#1C274C` และเส้นกว้าง 1.5
+
+## Duotone
+
+`boldDuotone` และ `lineDuotone` จะทาสีที่สองลงบนชั้น accent ค่าเริ่มต้นของ `secondaryColor` คือสีหลัก และค่าเริ่มต้นของ `secondaryOpacity` คือ `0.5`:
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## ชื่อที่เลิกใช้แล้ว [#deprecated-names]
+
+ไอคอนที่เปลี่ยนชื่อยังคงใช้งานได้ผ่าน typedef `@Deprecated` ที่ชี้ไปยังวิดเจ็ตหลัก:
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## การเข้าถึง [#accessibility]
+
+ส่ง `semanticLabel` เพื่อให้โปรแกรมอ่านหน้าจอประกาศไอคอน ไอคอนที่ไม่มีป้ายกำกับจะถูกตัดออกจากระบบความหมาย:
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

@@ -1,0 +1,201 @@
+---
+title: Angular
+description: SolarProvider, useSolar, ตัวแปร CSS, duotone และความกว้างของเส้นสำหรับ Angular 17+
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/angular
+```
+
+คอมโพเนนต์แบบ standalone ที่มีอินพุตแบบใช้สัญญาณ ชื่อคอมโพเนนต์แบบ PascalCase ที่นำหน้าด้วย `Solar` พร้อมตัวเลือกแอตทริบิวต์บน `<svg>`
+
+## รูปแบบการ import [#import-patterns]
+
+```ts
+// Top-level (all icons + lib)
+import { SolarHeartBold, SolarProvider, useSolar } from '@solar-icons/angular'
+
+// Dynamic icons
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+## คอมโพเนนต์แบบคงที่ [#static-components]
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarHeartBold],
+    template: '<svg solarHeartBold color="#ef4444" [size]="32" />',
+})
+export class AppComponent {}
+```
+
+## Duotone
+
+```html
+<svg
+    solarHeartBoldDuotone
+    color="#3b82f6"
+    secondaryColor="#f59e0b"
+    [secondaryOpacity]="0.4"
+    [size]="48" />
+```
+
+## ความกว้างของเส้น [#stroke-width]
+
+สไตล์ Linear, LineDuotone และ Broken รองรับ `strokeWidth`:
+
+```html
+<svg solarSettingsLinear [strokeWidth]="2" [size]="24" />
+```
+
+## SolarProvider
+
+ครอบส่วนย่อยไว้เพื่อแชร์สไตล์ไอคอนผ่านคุณสมบัติ CSS แบบกำหนดเอง:
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+| อินพุต            | ตัวแปร CSS                 | ค่าสำรอง       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider ไม่ได้กำหนดค่าเริ่มต้น ไอคอนจะกลับไปใช้ค่าเหล่านี้ผ่าน CSS เมื่อไม่ได้ระบุ provider หรืออินพุต
+
+## useSolar
+
+เรียกใช้ `useSolar()` ภายในคอมโพเนนต์ที่เป็น **ลูกหลาน** ของ `<solar-provider>` เพื่อเข้าถึงสถานะของ provider provider ต้องเป็นบรรพบุรุษในเทมเพลต ไม่ใช่ลูก
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+const solar = useSolar()
+solar.setColor('#ef4444')
+solar.setSize(32)
+solar.setSecondaryColor('#f59e0b')
+solar.setSecondaryOpacity(0.4)
+```
+
+คอมโพเนนต์ที่ใช้ `useSolar()` ต้องถูกโปรเจกต์เข้าไปใน `<solar-provider>` (provider จะครอบคอมโพเนนต์นั้นไว้):
+
+```html
+<solar-provider>
+    <app-controls />
+</solar-provider>
+```
+
+<Callout type="warn">
+กำหนดค่าเริ่มต้นด้วย props ของ `<solar-provider>` ในคอมโพเนนต์ลูก ให้อ่านจาก `useSolar()` และเขียนทับค่า **เฉพาะ** เมื่อตอบสนองต่อเหตุการณ์ของผู้ใช้เท่านั้น การเขียนค่าเริ่มต้นในคอนสตรักเตอร์ของคอมโพเนนต์ลูกจะถูกอินพุตของ provider ทับ ควรหลีกเลี่ยงการทำเช่นนั้น
+</Callout>
+
+## ไอคอนแบบไดนามิก [#dynamic-icons]
+
+ฟีเจอร์เสริมสองรายการใช้ชื่อนี้ร่วมกัน แต่แก้ปัญหาคนละอย่าง
+
+### คอมโพเนนต์หลายสไตล์ [#multi-style-components]
+
+`import` คอมโพเนนต์ที่รวมสไตล์ทั้ง 6 รายการไว้ด้วยกันและสลับสไตล์ผ่าน `weight` ใช้ในเทมเพลตของคุณได้โดยตรง ไม่ต้องใช้ directive
+
+```ts
+import { Component } from '@angular/core'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+
+@Component({
+    standalone: true,
+    imports: [SolarHome],
+    template: '<svg solarHome weight="Bold" [size]="24" color="#ef4444" />',
+})
+export class AppComponent {}
+```
+
+พร้อมใช้งานจาก `@solar-icons/angular/dynamic` (barrel) หรือ `@solar-icons/angular/dynamic/home` (ไอคอนเดี่ยว)
+
+### การเรนเดอร์แบบไดนามิกด้วย `SolarIcon` [#dynamic-rendering-with-solaricon]
+
+directive `SolarIcon` จะสร้างไอคอนตอนรันไทม์จากคลาสคอมโพเนนต์หรือชื่อที่ลงทะเบียนไว้ ใช้เมื่อไอคอนที่จะเรนเดอร์ทราบเฉพาะตอนรันไทม์เท่านั้น (ขับเคลื่อนด้วยข้อมูล, CMS, การกำหนดค่าของผู้ใช้)
+
+```ts
+import { Component } from '@angular/core'
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHome } from '@solar-icons/angular/dynamic'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <ng-container [solarIcon]="icon" [weight]="'Bold'" [size]="24" color="red" />
+        <ng-container solarIcon="SolarHeartBold" [size]="24" />
+    `,
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {
+    icon = SolarHome
+}
+```
+
+| การใช้งาน                   | การ import       | ต้องใช้ registry   |
+| ---------------------------- | --------------- | ------------------- |
+| `[solarIcon]="SomeClass"`    | อ้างอิงคลาส      | ไม่                  |
+| `solarIcon="'RegisterName'"` | ชื่อแบบสตริง     | `provideSolarIcons` |
+
+`SolarIcon` รับค่า `size`, `color`, `strokeWidth`, `weight`, `secondaryColor`, `secondaryOpacity`, `alt`, `ariaLabel` และ `titleAttr` ทุกตัวจะถูกส่งต่อไปยังไอคอนที่สร้าง การล้างอินพุต (ตั้งค่าเป็น `undefined`) จะรีเซ็ตไอคอนกลับไปเป็นค่าเริ่มต้น
+
+## Props ของไอคอน [#icon-props]
+
+| อินพุต             | ประเภท             | คำอธิบาย                                             |
+| ------------------ | ------------------ | ---------------------------------------------------- |
+| `color`            | `string`           | สีของไอคอน                                           |
+| `size`             | `string \| number` | ความกว้างและความสูง                                  |
+| `strokeWidth`      | `string \| number` | ความกว้างของเส้น                                     |
+| `secondaryColor`   | `string`           | สี accent ของ duotone                                |
+| `secondaryOpacity` | `number`           | ความทึบของ accent แบบ duotone                        |
+| `isolated`         | `boolean`          | ละเว้น provider                                      |
+| `alt`              | `string`           | ป้ายกำกับการเข้าถึง เรนเดอร์ `<title>` ใน SVG         |
+| `ariaLabel`        | `string`           | แอตทริบิวต์ `aria-label`                             |
+| `titleAttr`        | `string`           | ข้อความ `<title>` แบบระบุชัดเจน                      |
+
+อินพุตของ Angular ใช้ camelCase ให้ผูกค่าในเทมเพลตด้วย `[strokeWidth]="2"` ไม่ใช่ `[stroke-width]`
+
+## ตัวแปร CSS [#css-variables]
+
+ไอคอนจะอ่านค่าจากคุณสมบัติ CSS แบบกำหนดเองเมื่อละเว้นอินพุตแบบระบุชัดเจน:
+
+```css
+:host {
+    --solar-color: #ef4444;
+    --solar-size: 32px;
+    --solar-stroke-width: 2;
+}
+```
+
+## คลาส CSS [#css-classes]
+
+ไอคอนทุกตัวเรนเดอร์ด้วยคลาส `solar` ร่วมกับ `solar-{kebab-name}-{style}` ตัวอย่างเช่น `SolarHeartBold` เรนเดอร์ด้วย `solar solar-heart-bold`
+
+## เฉพาะ ESM [#esm-only]
+
+`@solar-icons/angular` เป็น ESM เท่านั้น

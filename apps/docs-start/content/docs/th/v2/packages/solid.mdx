@@ -1,0 +1,172 @@
+---
+title: SolidJS
+description: SolarProvider, useSolar, ตัวแปร CSS, duotone และความหนาเส้นสำหรับ Solid 2 (@solar-icons/solid-v2) และ Solid 1 (@solar-icons/solid)
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs'
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```package-install
+@solar-icons/solid-v2
+```
+
+ต้องการ `solid-js` และ `@solidjs/web` `^2.0.0` รวมถึงการตั้งค่า JSX สำหรับ Solid 2 (`@solidjs/vite-plugin` 3 หรือ `unplugin-solid` 3 พร้อม `"jsxImportSource": "@solidjs/web"` ใน `tsconfig.json`)
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```package-install
+@solar-icons/solid
+```
+
+ต้องการ `solid-js` `^1.6.0`
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+    `v2` ใน `@solar-icons/solid-v2` หมายถึง **เวอร์ชันหลักของ Solid** ไม่ใช่เวอร์ชันหลักของ Solar
+    Icons ทั้ง `@solar-icons/solid-v2` และ `@solar-icons/solid` ใช้ Solar Icons v2 API เดียวกัน คือ
+    เส้นทางการนำเข้า ชื่อคอมโพเนนต์ พร็อพ ตัวแปร CSS และคลาส CSS เหมือนกันทุกอย่าง
+</Callout>
+
+## รูปแบบการนำเข้า [#import-patterns]
+
+<Tabs groupId="solid-version" persist items={['Solid 2 (@solar-icons/solid-v2)', 'Solid 1 (@solar-icons/solid)']}>
+<Tab value="Solid 2 (@solar-icons/solid-v2)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid-v2/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid-v2'
+```
+
+</Tab>
+<Tab value="Solid 1 (@solar-icons/solid)">
+
+```jsx
+// Per-style (no style suffix - style in path)
+import { HeartIcon } from '@solar-icons/solid/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/solid/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/solid'
+```
+
+</Tab>
+</Tabs>
+
+## การใช้งานพื้นฐาน [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/solid-v2/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## ความหนาเส้น [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/solid-v2/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+ใช้ Solid signals ภายใน
+
+```jsx
+import { SolarProvider } from '@solar-icons/solid-v2'
+import { HeartIcon } from '@solar-icons/solid-v2/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## useSolar
+
+คืนค่า `Accessor` ของ Solid ต้องเรียกใช้ภายใน `<SolarProvider>`
+
+```jsx
+import { useSolar } from '@solar-icons/solid-v2'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>ปัจจุบัน: {color()}</button>
+}
+```
+
+## พร็อพของไอคอน [#icon-props]
+
+| Prop               | Type               | คำอธิบาย                    |
+| ------------------ | ------------------ | --------------------------- |
+| `color`            | `string`           | สีของไอคอน                  |
+| `size`             | `string \| number` | ความกว้างและความสูง         |
+| `strokeWidth`      | `string \| number` | ความหนาเส้น                 |
+| `secondaryColor`   | `string`           | สีเน้น duotone               |
+| `secondaryOpacity` | `number`           | ความทึบแสงของสีเน้น duotone |
+| `isolated`         | `boolean`          | ไม่สนใจ provider            |
+| `alt`              | `string`           | ป้ายกำกับเพื่อการเข้าถึง     |
+
+แอตทริบิวต์ SVG มาตรฐานทั้งหมดจะถูกส่งต่อไป
+
+## ตัวแปร CSS [#css-variables]
+
+ใช้แบบเดียวกับ [React](/docs/v2/packages/react#css-variables)
+
+## คลาส CSS [#css-classes]
+
+ไอคอนทุกตัวเรนเดอร์ด้วยคลาส `solar` บวกกับ `solar-{name}-{style}` ดู [หน้า React](/docs/v2/packages/react#css-classes)
+
+## เฉพาะ ESM [#esm-only]
+
+ทั้ง `@solar-icons/solid-v2` และ `@solar-icons/solid` ใช้ได้เฉพาะ ESM `require()` ใช้ไม่ได้
+
+## Solid 2 กับ Solid 1 [#solid-2-vs-solid-1]
+
+Solid 1 และ Solid 2 ต่างกันที่ผลลัพธ์จากคอมไพเลอร์ รันไทม์ (`solid-js/web` กลายเป็น `@solidjs/web`) กฎการรีแอกทีฟ และชนิด JSX การบิลด์เดียวไม่สามารถรองรับทั้งสองเวอร์ชันได้โดยไม่มีข้อแลกเปลี่ยนในด้านการเรนเดอร์ฝั่งเซิร์ฟเวอร์ ไฮเดรชัน และการพิมพ์ชนิดข้อมูล จึงมีทั้งสองแพ็กเกจอยู่คู่กัน `@solar-icons/solid` ยังดูแลอย่างต่อเนื่องสำหรับ Solid 1 และไม่ได้เลิกใช้
+
+| หัวข้อ               | `@solar-icons/solid-v2` (Solid 2)                                                   | `@solar-icons/solid` (Solid 1) |
+| -------------------- | ----------------------------------------------------------------------------------- | ------------------------------ |
+| Peer dependency      | `solid-js` และ `@solidjs/web`, `^2.0.0`                                             | `solid-js` `^1.6.0`            |
+| ชนิด JSX             | `JSX` จาก `@solidjs/web`                                                            | `JSX` จาก `solid-js`           |
+| `class`              | สตริง อาร์เรย์ หรืออ็อบเจ็กต์ (ค่าคลาสของ Solid 2)                                  | สตริง                          |
+| เซ็ตเตอร์ของ `useSolar` | รวมชุดแบบเดียวกับการเขียน signal ของ Solid 2 โดย DOM จะอัปเดตในรอบ flush ถัดไป | ใช้ทันที                        |
+| ไม่มี provider       | `useSolar()` จะโยนข้อผิดพลาด context ของ Solid                                    | `useSolar()` จะโยนข้อผิดพลาด   |
+
+ดู README ของ [`@solar-icons/solid-v2`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid-v2) และ [`@solar-icons/solid`](https://github.com/saoudi-h/solar-icons/tree/main/packages/solid) สำหรับเมทาดาทาของแพ็กเกจฉบับเต็ม

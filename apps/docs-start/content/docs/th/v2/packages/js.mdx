@@ -1,0 +1,154 @@
+---
+title: JS
+description: ไลบรารี JavaScript แบบ vanilla สำหรับแทรก Solar Icons เข้า DOM แบบไดนามิกด้วย AST น้ำหนักเบา
+icon: js
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/js
+```
+
+## การใช้ CDN (ไม่มี bundler) [#using-a-cdn-no-bundler]
+
+เนื่องจาก Solar Icons มีไอคอนทั้งหมด 10,152 ไอคอนในหลายสไตล์ สคริปต์แบบ global แบบดั้งเดิม (UMD) จึงมีขนาดใหญ่มาก แพ็กเกจนี้จึงถูกแจกจ่ายในรูปแบบ ES Modules (ESM) โดยตรง
+
+คุณสามารถใช้แพ็กเกจนี้โดยตรงในเบราว์เซอร์ผ่าน CDN สมัยใหม่ เช่น [esm.sh](https://esm.sh/):
+
+```html
+<!DOCTYPE html>
+<html>
+    <body>
+        <i data-solar="heart-bold"></i>
+        <span data-solar="accessibility-line-duotone"></span>
+
+        <script type="module">
+            // Import only the icons you need, directly from the CDN!
+            import {
+                createIcons,
+                HeartBoldIcon,
+                AccessibilityLineDuotoneIcon,
+            } from 'https://esm.sh/@solar-icons/js'
+
+            createIcons({
+                icons: {
+                    HeartBoldIcon,
+                    AccessibilityLineDuotoneIcon,
+                },
+            })
+        </script>
+    </body>
+</html>
+```
+
+<Callout type="info">
+เราแนะนำอย่างยิ่งให้ใช้ `https://esm.sh/@solar-icons/js@<version>` แทน `@latest` เพื่อป้องกันการเปลี่ยนแปลงที่ทำให้เกิดข้อผิดพลาดโดยไม่คาดคิดในระบบ production
+</Callout>
+
+**สิ่งที่คุณทำได้:**
+
+- แทนที่ตำแหน่งสำรองใน DOM ด้วย Solar Icons แบบไดนามิกตอนรันไทม์
+- ส่งคุณสมบัติ CSS ความกว้างเส้น และสี แบบไดนามิก
+- สร้างแอปพลิเคชันโดยไม่ต้องตั้งค่าเฟรมเวิร์กที่ซับซ้อนหรือเสียค่าใช้จ่ายของ VDOM
+
+แพ็กเกจนี้ใช้แนวทาง AST แบบ Lucide ที่มีประสิทธิภาพสูง เพื่อสร้างองค์ประกอบ DOM โดยตรงผ่าน `document.createElementNS()` โดยหลีกเลี่ยงการใช้ `DOMParser` ที่ช้าและการแทรกด้วย `innerHTML`
+
+## การใช้งานพื้นฐาน [#basic-usage]
+
+ใส่ตำแหน่งสำรองใน HTML ของคุณ ใช้แอตทริบิวต์ `data-solar` ร่วมกับชื่อไอคอนแบบ kebab-case และสไตล์:
+
+```html
+<i data-solar="heart-bold"></i> <span data-solar="accessibility-line-duotone"></span>
+```
+
+จากนั้นเริ่มต้นใช้งานใน JavaScript โดยส่งไอคอนที่นำเข้าไปยัง `createIcons`:
+
+```ts
+import { createIcons, HeartBoldIcon, AccessibilityLineDuotoneIcon } from '@solar-icons/js'
+
+// This replaces the <i> and <span> tags with fully rendered <svg> elements
+createIcons({
+    icons: {
+        HeartBoldIcon,
+        AccessibilityLineDuotoneIcon,
+    },
+})
+```
+
+## การจัดสไตล์และแอตทริบิวต์ [#styling-and-attributes]
+
+คุณสามารถจัดสไตล์ไอคอนได้โดยตรงด้วยการส่งแอตทริบิวต์ไปยังองค์ประกอบแทนตำแหน่ง
+
+### แอตทริบิวต์แบบกำหนดเอง (แนะนำ) [#custom-attributes-recommended]
+
+เช่นเดียวกับแพ็กเกจ React หรือ Vue ของเรา คุณสามารถส่งแอตทริบิวต์แบบกำหนดเองไปยังองค์ประกอบแทนตำแหน่งได้โดยตรง แอตทริบิวต์เหล่านี้จะถูกแปลงเป็นสไตล์แบบอินไลน์บน SVG ที่แทรกเข้าไปโดยอัตโนมัติ:
+
+```html
+<i
+    data-solar="home-angle-bold-duotone"
+    size="48"
+    color="red"
+    secondary-color="blue"
+    secondary-opacity="0.6"
+    stroke-width="0.5"></i>
+```
+
+### คลาส CSS และการจัดสไตล์ทั่วทั้งเว็บ [#css-classes-and-global-styling]
+
+คลาสใด ๆ ที่อยู่บนองค์ประกอบแทนตำแหน่งจะถูกรักษาไว้และรวมเข้าด้วยกัน นอกจากนี้ SVG ที่แทรกเข้าไปจะได้รับคลาสทั่วไป \`solar\` และคลาสเฉพาะ เช่น \`solar-heart-bold\` โดยอัตโนมัติ
+
+```html
+<i data-solar="heart-bold" class="text-red-500 my-custom-class"></i>
+```
+
+ผลลัพธ์ที่ได้:
+
+```html
+<svg class="solar solar-heart-bold text-red-500 my-custom-class" ...></svg>
+```
+
+คุณสามารถกำหนดเป้าหมายคลาส \`solar\` ใน CSS ทั่วทั้งเว็บ เพื่อกำหนดขนาดเริ่มต้นหรือความกว้างเส้น:
+
+```css
+.solar {
+    /* Default styles for all Solar Icons */
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+```
+
+## เอกสารอ้างอิง API [#api-reference]
+
+### `createIcons(options)`
+
+- `icons` (Object): แผนที่จากชื่อไอคอนแบบ PascalCase ไปยังโครงสร้าง AST ที่นำเข้า **จำเป็น**
+- `nameAttr` (string): แอตทริบิวต์ HTML ที่ใช้ระบุองค์ประกอบแทนตำแหน่ง ค่าเริ่มต้นคือ `'data-solar'`
+- `attrs` (Object): แอตทริบิวต์เพิ่มเติมที่จะใช้กับ SVG _ทุกชิ้น_ ที่แทรก รองรับประเภทข้อมูลครบถ้วนและรองรับคุณสมบัติ Solar แบบกำหนดเอง **หมายเหตุ: คลาส CSS ที่ระบุที่นี่จะถูกรวมเข้าด้วยกัน ไม่ใช่เขียนทับ คลาส `solar` เริ่มต้นจะถูกรักษาไว้**
+
+```ts
+import { createIcons, HeartBoldIcon } from '@solar-icons/js'
+
+createIcons({
+    icons: { HeartBoldIcon },
+    nameAttr: 'data-custom-icon', // Optional
+    attrs: {
+        // Classes are safely appended alongside "solar solar-heart-bold"
+        class: 'my-custom-icon-class',
+
+        // Fully typed properties that map directly to SVG inline styles
+        size: 48,
+        color: '#ef4444',
+        'secondary-color': '#fca5a5',
+        'secondary-opacity': 0.8,
+        'stroke-width': 2,
+    },
+})
+```
+
+<Callout type="warn">
+    เนื่องจากแพ็กเกจนี้สร้างโหนด DOM แบบไดนามิก การทำ tree-shaking จึงรองรับอย่างเต็มรูปแบบ
+    ไอคอนที่คุณนำเข้าและส่งไปยัง `createIcons` อย่างชัดเจนเท่านั้นที่จะถูกรวมอยู่ในบันเดิลสุดท้ายของคุณ
+</Callout>

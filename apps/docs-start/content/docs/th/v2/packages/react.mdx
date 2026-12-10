@@ -1,0 +1,168 @@
+---
+title: React
+description: SolarProvider, useSolar ตัวแปร CSS ดูโทน และความกว้างเส้นสำหรับ React 18+
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react
+```
+
+## รูปแบบการนำเข้า [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name - style is in the path)
+import { HeartIcon } from '@solar-icons/react/bold'
+
+// Single icon (lighter on the dev server — avoids resolving ~8k modules)
+import { HeartIcon } from '@solar-icons/react/bold/heart'
+
+// Top-level (style suffix in name - path doesn't specify style)
+import { HeartBoldIcon } from '@solar-icons/react'
+
+// Dynamic (runtime style switching)
+import { HeartIcon } from '@solar-icons/react/dynamic'
+import { HeartIcon } from '@solar-icons/react/dynamic/heart'
+```
+
+## การใช้งานพื้นฐาน [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+## Duotone
+
+สไตล์ BoldDuotone และ LineDuotone จะแสดงพาธเน้นสีรอง ควบคุมได้ด้วย `secondaryColor` และ `secondaryOpacity`
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## ความกว้างเส้น [#stroke-width]
+
+ไอคอน Linear, Broken และ LineDuotone รองรับ `strokeWidth` ค่าเริ่มต้นคือ `1.5`
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+ครอบแอปของคุณด้วย `SolarProvider` เพื่อกำหนดค่าเริ่มต้น ไอคอนจะสืบทอดค่าผ่าน CSS cascade โดยไม่ต้องเรนเดอร์ใหม่
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+provider กำหนดคุณสมบัติ CSS แบบกำหนดเองบน `<div>` ด้วย `display: contents` การเปลี่ยนค่าจะอัปเดตเฉพาะตัวครอบเท่านั้น ไอคอนจะไม่เรนเดอร์ใหม่
+
+### Props ของ provider [#provider-props]
+
+| Prop               | ตัวแปร CSS                | ค่าสำรอง       |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+provider ไม่ได้กำหนดค่าเริ่มต้น ไอคอนจะใช้ค่าเหล่านี้ผ่าน CSS เมื่อไม่ได้ระบุ provider หรือ prop
+
+## useSolar
+
+เข้าถึงและเปลี่ยนค่า provider ได้จากองค์ประกอบลูกหลานใด ๆ ต้องเรียกใช้ภายใน `<SolarProvider>`
+
+```jsx
+import { useSolar } from '@solar-icons/react'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <button onClick={() => setColor('#ef4444')}>ปัจจุบัน: {color}</button>
+}
+```
+
+## Props ของไอคอน [#icon-props]
+
+ไอคอนทุกชิ้นรองรับ props เหล่านี้ พร้อมด้วยแอตทริบิวต์ SVG มาตรฐาน (`ref`, `className`, `style` เป็นต้น)
+
+| Prop               | ประเภท               | คำอธิบาย                                           |
+| ------------------ | ------------------ | ----------------------------------------------------- |
+| `color`            | `string`           | สีของไอคอน แทนที่ค่า provider                         |
+| `size`             | `string \| number` | ความกว้างและความสูง ตัวเลขจะกลายเป็น `{n}px`          |
+| `strokeWidth`      | `string \| number` | ความกว้างเส้นสำหรับ Linear/Broken/LineDuotone        |
+| `secondaryColor`   | `string`           | สีเน้นของดูโทน                                        |
+| `secondaryOpacity` | `number`           | ความทึบของสีเน้นดูโทน (0–1)                           |
+| `isolated`         | `boolean`          | ละเว้น provider ใช้ `24px`, `currentColor`, `1.5`     |
+| `alt`              | `string`           | ป้ายกำกับเพื่อการเข้าถึง แสดง `<title>` ใน SVG         |
+
+## ไอคอนแบบไดนามิก [#dynamic-icons]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+
+function App() {
+    return <HeartIcon weight="BoldDuotone" color="#3b82f6" size={32} />
+}
+```
+
+prop `weight` รองรับค่า `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'`
+
+## ตัวแปร CSS [#css-variables]
+
+ไอคอนจะกำหนดสไตล์ผ่านคุณสมบัติ CSS แบบกำหนดเอง
+
+| ตัวแปร                    | บทบาท                                       |
+| --------------------------- | ------------------------------------------ |
+| `--solar-color`             | สีเติมและสีเส้น                            |
+| `--solar-size`              | ความกว้างและความสูง                         |
+| `--solar-stroke-width`      | ความกว้างเส้นสำหรับ Linear/Broken/LineDuotone |
+| `--solar-secondary-color`   | สีรองสำหรับสไตล์ดูโทน                      |
+| `--solar-secondary-opacity` | ความทึบรองสำหรับสไตล์ดูโทน                  |
+
+## คลาส CSS [#css-classes]
+
+ไอคอนทุกชิ้นแสดงผลพร้อมด้วยสองคลาส:
+
+| คลาส                 | คำอธิบาย                                                       |
+| ---------------------- | ---------------------------------------------------------------- |
+| `solar`                | มีอยู่ในทุกไอคอน ใช้สำหรับการจัดสไตล์ทั่วทั้งเว็บ                |
+| `solar-{name}-{style}` | เฉพาะไอคอนและสไตล์นั้น (เช่น `solar-heart-bold`)                |
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## เฉพาะ ESM เท่านั้น [#esm-only]
+
+`@solar-icons/react` เป็นเฉพาะ ESM เท่านั้น `require()` ใช้งานไม่ได้ ให้ใช้ไวยากรณ์ `import` หรือ `await import()` แพ็กเกจ V2 ทั้งหมดใช้แนวทางเดียวกันนี้

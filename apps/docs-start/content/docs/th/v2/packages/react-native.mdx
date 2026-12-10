@@ -1,0 +1,130 @@
+---
+title: React Native
+description: SolarProvider ที่ใช้ React Context, duotone และความหนาเส้นสำหรับ React Native 0.72+ ต้องใช้ react-native-svg
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` เป็น peer dependency โปรดติดตั้งด้วยตนเองหากโปรเจกต์ของคุณยังไม่ได้ใช้งาน
+
+เรนเดอร์ `<Svg>` จาก `react-native-svg` ไม่ใช้ตัวแปร CSS ค่าจะถูก resolve ใน JavaScript
+
+## รูปแบบการนำเข้า [#import-patterns]
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## การใช้งานพื้นฐาน [#basic-usage]
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` เป็นตัวเลขเสมอ (หน่วยพิกเซล)
+
+## Duotone
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+## ความหนาเส้น [#stroke-width]
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+ใช้ React Context
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| Prop               | ค่าสำรอง         | คำอธิบาย                    |
+| ------------------ | ---------------- | --------------------------- |
+| `color`            | `'currentColor'` | สีของไอคอน                  |
+| `size`             | `24`             | ขนาดเป็นพิกเซล (ตัวเลข)      |
+| `strokeWidth`      | `1.5`            | ความหนาเส้น                 |
+| `secondaryColor`   | `'currentColor'` | สีเน้น duotone               |
+| `secondaryOpacity` | `0.5`            | ความทึบแสงของสีเน้น duotone |
+
+Provider ไม่ได้กำหนดค่าเริ่มต้น ไอคอนจะใช้ค่าสำรองเหล่านี้เมื่อไม่มี provider หรือพร็อพที่ระบุ
+
+## useSolar
+
+ต้องเรียกใช้ภายใน `<SolarProvider>`
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## พร็อพของไอคอน [#icon-props]
+
+| Prop               | Type               | ค่าสำรอง       | คำอธิบาย                                                                       |
+| ------------------ | ------------------ | -------------- | ------------------------------------------------------------------------------ |
+| `color`            | `string`           | `currentColor` | สีของไอคอน                                                                      |
+| `size`             | `number`           | `24`           | ขนาดเป็นพิกเซล (เฉพาะตัวเลข)                                                    |
+| `strokeWidth`      | `number \| string` | `1.5`          | ความหนาเส้น                                                                     |
+| `secondaryColor`   | `string`           | `currentColor` | สีเน้น duotone                                                                   |
+| `secondaryOpacity` | `number`           | `0.5`          | ความทึบแสงของสีเน้น duotone                                                     |
+| `isolated`         | `boolean`          | `false`        | ไม่สนใจ provider                                                                |
+| `alt`              | `string`           | —              | ป้ายกำกับเพื่อการเข้าถึง แมปกับ `accessible` + `accessibilityLabel` บน SVG |
+
+หากละเว้นพร็อพ จะใช้ค่าจาก `SolarProvider` ของพร็อพนั้นก่อน แล้วจึงใช้ค่าสำรองที่ระบุไว้ข้างต้น
+
+## ความแตกต่างจาก React เว็บ [#differences-from-web-react]
+
+- ไม่ใช้ตัวแปร CSS การ resolve คือ `prop → context → default`
+- `size` ใช้ `number` เท่านั้น (พิกเซล)
+- เรนเดอร์ `<Svg>` จาก `react-native-svg`
+
+## คลาส CSS [#css-classes]
+
+React Native ไม่ใช้คลาส CSS การจัดสไตล์ทำผ่านพร็อพ (`color`, `size`, `strokeWidth`) และ context ของ `SolarProvider`
+
+## เฉพาะ ESM [#esm-only]
+
+`@solar-icons/react-native` ใช้ได้เฉพาะ ESM

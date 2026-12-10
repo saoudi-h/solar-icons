@@ -413,26 +413,26 @@ export const siteSeo: Record<Locale, SiteSeo> = {
     },
     th: {
         home: {
-            title: 'Solar Icons: biểu tượng SVG cho ứng dụng và Figma của bạn',
-            description: `${catalogStats.iconCount.toLocaleString(numberLocales.th)} biểu tượng SVG mã nguồn mở trong ${styles} phong cách (Bold, Duotone, Broken, Linear, Outline) — cho React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI và MCP.`,
+            title: 'Solar Icons: ไอคอน SVG สำหรับแอปและ Figma ของคุณ',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales.th)} ไอคอน SVG โอเพนซอร์สใน ${styles} สไตล์ (Bold, Duotone, Broken, Linear, Outline) สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor, Figma, CLI และ MCP`,
         },
         icons: {
-            title: 'Danh mục biểu tượng SVG',
-            description: `Duyệt, lọc và sao chép ${catalogStats.iconCount.toLocaleString(numberLocales.th)} biểu tượng SVG trong ${styles} phong cách — cho React, Vue, Svelte, Flutter, Blade, Rails, Blazor và Figma.`,
+            title: 'แคตตาล็อกไอคอน SVG',
+            description: `เรียกดู กรอง และคัดลอกไอคอน SVG ${catalogStats.iconCount.toLocaleString(numberLocales.th)} รายการใน ${styles} สไตล์ สำหรับ React, Vue, Svelte, Flutter, Blade, Rails, Blazor และ Figma`,
         },
         blog: {
-            title: 'Blog',
-            titlePrefix: 'Blog Solar Icons',
+            title: 'บล็อก',
+            titlePrefix: 'บล็อก Solar Icons',
             description:
-                'Ghi chú kỹ thuật, hướng dẫn và bản phát hành Solar Icons cho web, ứng dụng di động, framework máy chủ, Figma và công cụ lập trình AI.',
+                'บันทึกทางเทคนิค คู่มือ และข่าวการเผยแพร่ Solar Icons สำหรับเว็บ แอปมือถือ เฟรมเวิร์กฝั่งเซิร์ฟเวอร์ Figma และเครื่องมือเขียนโค้ดด้วย AI',
         },
         notFound: {
-            title: 'Không tìm thấy trang',
-            description: 'Trang này không tồn tại.',
+            title: 'ไม่พบหน้า',
+            description: 'หน้านี้ไม่มีอยู่',
         },
         rss: {
-            title: 'Blog Solar Icons',
-            description: 'Câu chuyện, hướng dẫn và ghi chú sản phẩm từ Solar Icons.',
+            title: 'บล็อก Solar Icons',
+            description: 'เรื่องราว คู่มือ และบันทึกผลิตภัณฑ์จาก Solar Icons',
         },
     },
     zh: {

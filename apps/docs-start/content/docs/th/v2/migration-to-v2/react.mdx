@@ -1,0 +1,103 @@
+---
+title: การย้าย React ไปเป็น v2
+description: ย้ายจาก @solar-icons/react ไปเป็น v2 เลือกเส้นทางการนำเข้าแบบแยกสไตล์เป็นค่าเริ่มต้น และแบบไดนามิกสำหรับการสลับสไตล์ขณะรันไทม์
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`@solar-icons/react` แบบเดิมรวมไอคอนทุกตัวพร้อมทั้งหกสไตล์ไว้ในบันเดิล และสลับสไตล์ผ่าน `weight="Bold"` v2 แยกแพ็กเกจออกเป็นสองเส้นทางการนำเข้า ให้เลือกเส้นที่ตรงกับลักษณะการใช้งานของคุณ
+
+- **เส้นทางการนำเข้าแบบแยกสไตล์** (ค่าเริ่มต้น): หนึ่งสไตล์ต่อหนึ่งคอมโพเนนต์ และตัดส่วนที่ไม่ใช้ทิ้งได้ตั้งแต่ระดับการนำเข้า ใช้แบบนี้ได้กับกรณีส่วนใหญ่ แอปส่วนใหญ่แสดงไอคอนในสไตล์เดียวและไม่เคยสลับสไตล์ขณะรันไทม์
+- **เส้นทางการนำเข้าแบบไดนามิก**: คอมโพเนนต์เดียวต่อไอคอนหนึ่งตัว รวมทั้งหกสไตล์ไว้ในบันเดิลและสลับผ่าน `weight` ใช้เฉพาะเมื่อคุณสลับสไตล์ขณะรันไทม์เท่านั้น
+
+## ลองใช้ codemod ก่อน [#try-the-codemod-first]
+
+[codemod v2](/docs/v2/migration-to-v2/codemod) สามารถย้ายการนำเข้า React ที่กำหนดได้อย่างชัดเจนในโหมดดูตัวอย่าง และรายงานกรณีที่คลุมเครือได้ ให้รันด้วย `--react-v1-mode static` เพื่อให้ได้ผลลัพธ์แบบแยกสไตล์ตามคำแนะนำ หรือเลือก `dynamic` เมื่อค่า weight เปลี่ยนแปลงขณะรันไทม์ ทำตามคู่มือนี้ต่อสำหรับ provider, SSR และการเปลี่ยนแปลงด้วยมือที่รายงานไว้
+
+## เส้นทางการนำเข้า [#import-path]
+
+แพ็กเกจเดียวกัน แต่เส้นทางการนำเข้าต่างกัน
+
+**ก่อน (ก่อน v2):**
+
+```jsx
+import { Heart } from '@solar-icons/react'
+;<Heart weight="Bold" />
+```
+
+**หลัง (แนะนำ — แบบแยกสไตล์):**
+
+```jsx
+// One component, one style. The lightest bundle you can get.
+// Add `Icon` suffix to the component name (API rename, applies everywhere).
+import { HeartIcon } from '@solar-icons/react/bold'
+;<HeartIcon />
+```
+
+**หลัง (เฉพาะเมื่อสลับสไตล์ขณะรันไทม์ — แบบไดนามิก):**
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/dynamic'
+;<HeartIcon weight="Bold" />
+```
+
+สไตล์ทั้งหมดคือ `'Bold' | 'Linear' | 'Outline' | 'BoldDuotone' | 'LineDuotone' | 'Broken'` การนำเข้าแบบไดนามิกจะรวมทั้งหกสไตล์ไว้ในบันเดิล ไม่ว่าคุณจะแสดงห้าสไตล์หรือเพียงสไตล์เดียว ขนาดบันเดิลก็เท่ากัน
+
+## การตั้งชื่อคอมโพเนนต์ [#component-naming]
+
+คอมโพเนนต์ v2 ทุกตัวจะมีส่วนท้ายเป็น `Icon`
+
+- barrel แบบแยกสไตล์ (`@solar-icons/react/bold`) ส่งออก `HeartIcon`
+- barrel ระดับบนสุด (`@solar-icons/react`) ส่งออก `HeartBoldIcon` (แยกความกำกวมแล้ว)
+- barrel แบบไดนามิก (`@solar-icons/react/dynamic`) ส่งออก `HeartIcon`
+
+## ลบการส่งออก namespace แบบเริ่มต้นออก [#default-namespace-export-removed]
+
+```jsx
+// Before — pulls all 7000+ icons into the bundle
+import solar from '@solar-icons/react'
+;<solar.ArrowUp weight="Bold" />
+```
+
+สิ่งนี้ไม่มีอีกต่อไปแล้ว ให้ดึงไอคอนมาใช้ทีละตัวแยกตามสไตล์
+
+## ลบการนำเข้าแบบหมวดหมู่ออก [#category-imports-removed]
+
+```jsx
+// Before — imports the entire arrows category, defeats tree-shaking
+import { Arrows } from '@solar-icons/react/category'
+;<Arrows.ArrowUp weight="Bold" />
+```
+
+**หลัง (แนะนำ — แบบแยกสไตล์):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/bold/arrow-up'
+;<ArrowUpIcon />
+```
+
+**หลัง (เฉพาะสำหรับการสลับขณะรันไทม์ — แบบไดนามิก):**
+
+```jsx
+import { ArrowUpIcon } from '@solar-icons/react/dynamic/arrow-up'
+;<ArrowUpIcon weight="Bold" />
+```
+
+## ลบ subpath `/ssr` ออก [#ssr-subpath-removed]
+
+```jsx
+// Before
+import { Home } from '@solar-icons/react/ssr'
+```
+
+v2 ลบ subpath `/ssr` ออก ไอคอนทั้งหมดจะแสดงผลบนเซิร์ฟเวอร์เป็นค่าเริ่มต้น
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+```
+
+## ฟีเจอร์ใหม่ [#new-features]
+
+`SolarProvider`, `secondaryColor` / `secondaryOpacity` และ `strokeWidth` เป็นส่วนหนึ่งของทุกแพ็กเกจสำหรับเฟรมเวิร์กเว็บแล้ว ดู [หน้าแพ็กเกจ React](/docs/v2/packages/react) สำหรับ API ทั้งหมด

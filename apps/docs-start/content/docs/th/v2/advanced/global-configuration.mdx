@@ -1,0 +1,155 @@
+---
+title: การกำหนดค่าทั้งระบบ
+description: กำหนดสไตล์ไอคอนเริ่มต้นด้วย SolarProvider และ useSolar
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+`SolarProvider` กำหนดคุณสมบัติ CSS แบบกำหนดเองที่จะสืบทอดไปยังไอคอนทุกชิ้นภายใน ไอคอนรับค่าเริ่มต้นโดยไม่ต้องเรนเดอร์ใหม่
+
+## การสืบทอดจาก provider [#provider-cascade]
+
+วาง `SolarProvider` ไว้ใกล้รูท ซ้อน provider เพื่อแทนค่าสำหรับส่วนย่อย (subtree)
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## ตัวแปร CSS [#css-variables]
+
+| Prop ของ provider | ตัวแปร CSS | บทบาท |
+| ------------------ | --------------------------- | ------------------------------------------ |
+| `color` | `--solar-color` | สีเติมและสีเส้น |
+| `size` | `--solar-size` | ความกว้างและความสูง |
+| `strokeWidth` | `--solar-stroke-width` | ความหนาเส้นสำหรับ Linear/Broken/LineDuotone |
+| `secondaryColor` | `--solar-secondary-color` | สีเน้นรองของ duotone |
+| `secondaryOpacity` | `--solar-secondary-opacity` | ความทึบของสีเน้นรอง duotone |
+
+การแทนค่าตัวแปรบนไอคอนแต่ละชิ้นจะมีลำดับเหนือกว่า provider
+
+## ธีมสีแบบไดนามิก [#dynamic-color-themes]
+
+สร้างตัวสลับธีมด้วย `useSolar`
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                สว่าง
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                มืด
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## รูปแบบตามเฟรมเวิร์ก [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+props ของ provider เป็นแบบ `$bindable()`
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+ใช้ React Context แทนตัวแปร CSS
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## ไอคอนแบบแยกอิสระ [#isolated-icons]
+
+กำหนด `isolated` เพื่อตัดการเชื่อมต่อไอคอนออกจาก `SolarProvider` ไอคอนจะอ่าน `currentColor` จากพ่อแม่ใน CSS และใช้ค่าเริ่มต้นที่ฝังไว้ตายตัวสำหรับขนาดและความหนาเส้น
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+ดู[หน้าการจัดสไตล์ทั้งระบบ](/docs/v2/advanced/global-styling#isolated-mode) สำหรับรายการค่าทั้งหมดที่ `isolated` กำหนด

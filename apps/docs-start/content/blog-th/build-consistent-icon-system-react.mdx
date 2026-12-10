@@ -1,6 +1,6 @@
 ---
-title: How to Build a Consistent Icon System in React with Solar Icons
-description: Use style-specific imports, shared defaults, and accessible SVG labels to keep icons predictable across a React interface.
+title: วิธีสร้างระบบไอคอนที่สม่ำเสมอใน React ด้วย Solar Icons
+description: ใช้ import แยกตามสไตล์ ค่าเริ่มต้นที่ใช้ร่วมกัน และป้ายกำกับ SVG ที่เข้าถึงได้ เพื่อให้ไอคอนแสดงผลได้อย่างคาดเดาได้ทั่วทั้งอินเทอร์เฟซ React
 author: saoudi-h
 date: 2026-08-25
 tags:
@@ -10,25 +10,28 @@ tags:
     - Solar Icons
 featured: true
 status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-08
+reviewed: false
 ---
 
-An icon system starts to drift when each component makes its own decisions. One button renders a 16px icon, another uses 20px. A third picks a different style because the import was convenient. Colors come from a mix of CSS, hardcoded props, and inherited text styles.
+ระบบไอคอนจะเริ่มเบี่ยงเบนทันทีที่แต่ละคอมโพเนนต์ตัดสินใจเอง ปุ่มหนึ่งแสดงไอคอนขนาด 16px อีกปุ่มใช้ขนาด 20px ปุ่มที่สามเลือกสไตล์อื่นเพราะการ import สะดวกกว่า สีมาจาก CSS, props ที่กำหนดตายตัว และสไตล์ข้อความที่สืบทอดต่อกันปะปนกัน
 
-Solar Icons gives React applications a small set of boundaries for those decisions: choose the visual style in the import path, set shared defaults with `SolarProvider`, and override an individual icon only when the component needs a different value.
+Solar Icons มอบขอบเขตเล็ก ๆ ไม่กี่อย่างให้แอปพลิเคชัน React ใช้ตัดสินใจในเรื่องเหล่านี้ เลือกสไตล์ภาพจากเส้นทางการ import กำหนดค่าเริ่มต้นที่ใช้ร่วมกันด้วย `SolarProvider` และแทนที่ไอคอนแต่ละตัวเฉพาะเมื่อคอมโพเนนต์จำเป็นต้องใช้ค่าต่างออกไปเท่านั้น
 
-This article walks through that setup with the current `@solar-icons/react` API.
+บทความนี้จะอธิบายการตั้งค่านั้นด้วย API ปัจจุบันของ `@solar-icons/react`
 
-## Install the React package
+## ติดตั้งแพ็กเกจ React [#install-the-react-package]
 
 ```bash
 pnpm add @solar-icons/react
 ```
 
-The package includes 1,692 distinct icons in six styles. Each style has its own import path, so the import tells you which visual treatment the component uses.
+แพ็กเกจมีไอคอนที่แตกต่างกัน 1,692 รายการในหกสไตล์ แต่ละสไตล์มีเส้นทางการ import ของตัวเอง ดังนั้น import จึงบอกได้ทันทีว่าคอมโพเนนต์ใช้รูปแบบภาพแบบใด
 
-## Choose the style in the import path
+## เลือกสไตล์ในเส้นทางการ import [#choose-the-style-in-the-import-path]
 
-Start with a style-specific import:
+เริ่มต้นด้วย import แบบเฉพาะสไตล์:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear'
@@ -38,26 +41,26 @@ export function FavoriteButton() {
 }
 ```
 
-The same icon name exists in the other style paths:
+ชื่อไอคอนเดียวกันมีอยู่ในเส้นทางการ import ของสไตล์อื่นด้วย:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/bold'
 import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
 ```
 
-This import convention keeps style selection visible at the call site. It also lets the package expose tree-shakeable, style-specific entry points.
+แบบแผนการ import นี้ทำให้การเลือกสไตล์มองเห็นได้ที่จุดเรียกใช้ และยังช่วยให้แพ็กเกจเปิดเผยจุดเข้าใช้งานแบบ tree-shakeable เฉพาะแต่ละสไตล์ได้
 
-When you want to import one icon through a narrower module path, use the icon name in kebab case:
+เมื่อต้องการ import ไอคอนผ่านเส้นโมดูลที่แคบกว่า ให้ใช้ชื่อไอคอนแบบ kebab case:
 
 ```tsx
 import { HeartIcon } from '@solar-icons/react/linear/heart'
 ```
 
-The component keeps the `Icon` suffix in both forms. The style lives in the path, not in the component name.
+คอมโพเนนต์ยังคงคำต่อท้าย `Icon` ไว้ในทั้งสองรูปแบบ สไตล์อยู่ในเส้น path ไม่ได้อยู่ในชื่อคอมโพเนนต์
 
-## Set application-wide defaults once
+## กำหนดค่าเริ่มต้นทั่วทั้งแอปพลิเคชันไว้เพียงครั้งเดียว [#set-application-wide-defaults-once]
 
-Once the application has chosen its default visual language, set the common values at the boundary of the icon system:
+เมื่อแอปพลิเคชันเลือกภาษาภาพเริ่มต้นแล้ว ให้กำหนดค่าที่ใช้ร่วมกันไว้ที่ขอบเขตของระบบไอคอน:
 
 ```tsx
 import { SolarProvider } from '@solar-icons/react'
@@ -72,9 +75,9 @@ export function App() {
 }
 ```
 
-`SolarProvider` writes CSS custom properties to a wrapper with `display: contents`. Icons below it read those values through the normal CSS cascade. The provider controls color, size, stroke width, and the secondary color and opacity used by duotone styles.
+`SolarProvider` เขียนคุณสมบัติ CSS แบบกำหนดเองไปยัง wrapper ที่มี `display: contents` ไอคอนที่อยู่ใต้ wrapper จะอ่านค่าเหล่านั้นผ่าน CSS cascade ตามปกติ provider ควบคุมสี ขนาด ความหนาเส้น ตลอดจนสีรองและค่าความทึบแสงที่ใช้ในสไตล์ duotone
 
-The provider sets defaults. An explicit prop on an icon takes priority:
+provider กำหนดค่าเริ่มต้นไว้ ส่วน prop ที่ระบุไว้ชัดเจนบนไอคอนจะมีความสำคัญเหนือกว่า:
 
 ```tsx
 <SolarProvider color="#64748b" size={24}>
@@ -83,18 +86,18 @@ The provider sets defaults. An explicit prop on an icon takes priority:
 </SolarProvider>
 ```
 
-The first icon reads the provider values. The second icon uses its own color and size without changing the defaults for the rest of the tree.
+ไอคอนตัวแรกอ่านค่าจาก provider ส่วนตัวที่สองใช้สีและขนาดของตัวเอง โดยไม่เปลี่ยนค่าเริ่มต้นของไอคอนที่เหลือใน tree
 
-## Pick a stroke strategy that matches the style
+## เลือกกลยุทธ์ความหนาเส้นให้ตรงกับสไตล์ [#pick-a-stroke-strategy-that-matches-the-style]
 
-Solar Icons exposes `strokeWidth` for the styles that use configurable strokes:
+Solar Icons เปิดเผย `strokeWidth` สำหรับสไตล์ที่ใช้เส้นที่ปรับค่าได้:
 
-| Styles                            | Stroke width                           | Duotone controls                                                   |
-| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
-| `Linear`, `Broken`, `LineDuotone` | `strokeWidth`, with a default of `1.5` | `LineDuotone` also accepts `secondaryColor` and `secondaryOpacity` |
-| `Bold`, `Outline`, `BoldDuotone`  | Use the style's own geometry           | `BoldDuotone` accepts `secondaryColor` and `secondaryOpacity`      |
+| สไตล์                            | ความหนาเส้น                              | ตัวควบคุม duotone                                                    |
+| --------------------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| `Linear`, `Broken`, `LineDuotone` | `strokeWidth` โดยมีค่าเริ่มต้น `1.5`    | `LineDuotone` ยังรับ `secondaryColor` และ `secondaryOpacity`        |
+| `Bold`, `Outline`, `BoldDuotone`  | ใช้รูปทรงของสไตล์นั้นเอง                 | `BoldDuotone` รับ `secondaryColor` และ `secondaryOpacity`           |
 
-That distinction matters when a design system changes density. A thicker linear icon can use a different stroke width, while switching from `Linear` to `Bold` changes the asset's geometry instead of applying the same stroke setting.
+ความแตกต่างนี้สำคัญเมื่อระบบดีไซน์เปลี่ยนความหนาแน่น ไอคอนเชิงเส้นที่หนาขึ้นสามารถใช้ความหนาเส้นต่างออกไปได้ ส่วนการเปลี่ยนจาก `Linear` ไปเป็น `Bold` จะเปลี่ยนรูปทรงของไฟล์ภาพแทนที่จะใช้การตั้งค่าเส้นแบบเดียวกัน
 
 ```tsx
 import { SettingsIcon } from '@solar-icons/react/linear'
@@ -110,11 +113,11 @@ export function IconExamples() {
 }
 ```
 
-Use a provider when the value belongs to the whole interface. Use an icon prop when the value belongs to one component. That split keeps exceptions easy to find during a design review.
+ใช้ provider เมื่อค่าดังกล่าวเป็นของทั้งอินเทอร์เฟซ ใช้ prop บนไอคอนเมื่อค่าเป็นของคอมโพเนนต์เพียงตัวเดียว การแบ่งเช่นนี้ทำให้ค้นหาข้อยกเว้นระหว่างการตรวจงานออกแบบได้ง่าย
 
-## Make CSS inheritance work for the component
+## ทำให้การสืบทอด CSS ทำงานแทนคอมโพเนนต์ [#make-css-inheritance-work-for-the-component]
 
-Solar icons default to `currentColor` when no color prop or provider value exists. That makes them fit naturally inside text, links, and controls that already define a color:
+ไอคอน Solar ใช้ค่าเริ่มต้นเป็น `currentColor` เมื่อไม่มี prop สีหรือค่า provider ดังนั้นไอคอนจึงเข้ากับข้อความ ลิงก์ และคอนโทรลที่มีการกำหนดสีไว้แล้วได้อย่างเป็นธรรมชาติ:
 
 ```tsx
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
@@ -129,15 +132,15 @@ export function BackLink() {
 }
 ```
 
-An explicit `size` keeps the icon tied to the surrounding text size through `1em`. You can use any CSS length, such as `"1rem"` or `"20px"`, and a number becomes a pixel value.
+`size` ที่ระบุไว้ชัดเจนจะผูกไอคอนให้สัมพันธ์กับขนาดข้อความรอบข้างผ่าน `1em` ใช้ความยาว CSS แบบใดก็ได้ เช่น `"1rem"` หรือ `"20px"` และตัวเลขจะกลายเป็นค่าพิกเซล
 
-If one icon must ignore the values from an ancestor `SolarProvider`, pass `isolated`. The component then uses `currentColor` for its color and hardcoded defaults of `24px` and `1.5` for size and stroke width. Use this for a deliberate escape from a shared icon theme, not as a replacement for normal component-level props.
+หากไอคอนตัวใดต้องละเว้นค่าจาก `SolarProvider` ในระดับบน ให้ส่ง `isolated` คอมโพเนนต์จะใช้ `currentColor` สำหรับสี และค่าเริ่มต้นแบบตายตัว `24px` และ `1.5` สำหรับขนาดและความหนาเส้น ให้ใช้วิธีนี้เพื่อออกจากธีมไอคอนที่แชร์ร่วมกันอย่างจงใจ ไม่ใช่เพื่อแทนที่ prop ระดับคอมโพเนนต์ตามปกติ
 
-## Handle accessibility at the right layer
+## จัดการการเข้าถึงในชั้นที่ถูกต้อง [#handle-accessibility-at-the-right-layer]
 
-Solar icon components are decorative by default. When you omit `alt`, `aria-label`, and `title`, the component adds `aria-hidden="true"` to the SVG.
+คอมโพเนนต์ไอคอน Solar เป็นองค์ประกอบตกแต่งโดยค่าเริ่มต้น เมื่อละเว้น `alt`, `aria-label` และ `title` คอมโพเนนต์จะเพิ่ม `aria-hidden="true"` ให้กับ SVG
 
-That is the right behavior for an icon inside a labelled button:
+นั่นคือพฤติกรรมที่ถูกต้องสำหรับไอคอนภายในปุ่มที่มีป้ายกำกับแล้ว:
 
 ```tsx
 export function FavoriteButton() {
@@ -149,22 +152,22 @@ export function FavoriteButton() {
 }
 ```
 
-When the icon itself carries meaning, give it a label:
+เมื่อไอคอนมีความหมายในตัวเอง ให้ใส่ป้ายกำกับแก่ไอคอน:
 
 ```tsx
 <HeartIcon alt="Favorite" size={24} />
 ```
 
-The `alt` prop adds a `<title>` element inside the SVG and prevents the decorative `aria-hidden` attribute. For interactive behavior, keep the action on a semantic element such as `button` or `a`; the icon should support that control rather than replace it.
+prop `alt` เพิ่มองค์ประกอบ `<title>` ภายใน SVG และป้องกันแอตทริบิวต์ตกแต่ง `aria-hidden` สำหรับพฤติกรรมโต้ตอบ ให้คงแอ็กชันไว้บนองค์ประกอบเชิงความหมายอย่าง `button` หรือ `a` ไอคอนควรสนับสนุนคอนโทรลนั้น ไม่ใช่แทนที่คอนโทรล
 
-## A small set of rules scales further than a large set of exceptions
+## กฎเพียงเล็กน้อยยั่งยืนกว่าข้อยกเว้นจำนวนมาก [#a-small-set-of-rules-scales-further-than-a-large-set-of-exceptions]
 
-You can keep a React icon system predictable with three rules:
+รักษาระบบไอคอน React ให้คาดเดาได้ด้วยสามกฎนี้:
 
-1. Import the visual style from a style-specific path.
-2. Set shared color, size, and stroke defaults at the application boundary.
-3. Add a local prop only when a component has a real reason to differ.
+1. Import สไตล์ภาพจากเส้น path เฉพาะสไตล์
+2. กำหนดค่าเริ่มต้นร่วมด้านสี ขนาด และความหนาเส้นไว้ที่ขอบเขตของแอปพลิเคชัน
+3. เพิ่ม prop ภายในเฉพาะเมื่อคอมโพเนนต์มีเหตุผลจริงที่ต้องแตกต่าง
 
-Solar Icons provides 1,692 icons across six styles, plus packages for other frameworks and framework-free use. The same separation between style choice and shared defaults gives the team a stable starting point as the interface grows.
+Solar Icons มีไอคอน 1,692 รายการในหกสไตล์ พร้อมแพ็กเกจสำหรับเฟรมเวิร์กอื่นและการใช้งานแบบไม่มีเฟรมเวิร์ก การแยกการเลือกสไตล์ออกจากค่าเริ่มต้นที่ใช้ร่วมกันแบบนี้ให้จุดตั้งต้นที่มั่นคงแก่ทีม เมื่ออินเทอร์เฟซขยายใหญ่ขึ้น
 
-Read the [React package guide](/docs/v2/packages/react) for the full API, or [browse the icon catalog](/icons) to compare styles before you choose an import.
+อ่าน [คู่มือแพ็กเกจ React](/docs/v2/packages/react) สำหรับ API ฉบับเต็ม หรือ [เรียกดูแค็ตตาล็อกไอคอน](/icons) เพื่อเปรียบเทียบสไตล์ก่อนเลือก import

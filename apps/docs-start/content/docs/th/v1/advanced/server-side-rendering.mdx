@@ -1,0 +1,55 @@
+---
+title: การเรนเดอร์ฝั่งเซิร์ฟเวอร์ (SSR)
+description: ใช้ Solar Icons ในสภาพแวดล้อม SSR เช่น Next.js หรือ Remix
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-08
+reviewed: false
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+แพ็กเกจ `@solar-icons/react` รองรับการเรนเดอร์ทั้งฝั่งไคลเอนต์และฝั่งเซิร์ฟเวอร์
+
+<Callout title="หมายเหตุ">
+    คู่มือนี้ใช้กับ `@solar-icons/react` แพ็กเกจ `@solar-icons/react-perf` ทำงานกับ SSR
+    ได้ทันทีโดยไม่ต้องตั้งค่าอะไรเพิ่ม
+</Callout>
+
+## จุดเข้าหลักแบบมาตรฐานและแบบ SSR [#standard-vs-ssr-entry-points]
+
+แพ็กเกจ `@solar-icons/react` มีจุดเข้าหลักสองจุด:
+
+1. **`@solar-icons/react`**: จุดเข้าหลักแบบมาตรฐาน ใช้ React Context API (`SolarProvider` และ `useSolar`) เพื่อจัดการสไตล์เริ่มต้น คอมโพเนนต์เหล่านี้ใช้คำสั่ง `"use client"` เพื่อให้เข้ากันได้กับ Next.js App Router
+2. **`@solar-icons/react/ssr`**: จุดเข้าหลักเฉพาะสำหรับ SSR คอมโพเนนต์ไม่ใช้ React Context API และยังคงเป็น Server Components (ไม่มีคำสั่ง `"use client"`)
+
+### ทำไมจึงแตกต่างกัน [#why-the-difference]
+
+React Server Components ไม่สามารถใช้ Context API ได้ จุดเข้าหลัก `/ssr` ส่งออกคอมโพเนนต์แบบไม่มีสถานะที่อ่านพร็อพโดยตรง ทำให้บิลด์ฝั่งเซิร์ฟเวอร์มีขนาดเล็กและคาดเดาได้
+
+---
+
+## การใช้งานกับ Next.js App Router [#nextjs-app-router-usage]
+
+หากคุณใช้ `SolarProvider` ให้เรนเดอร์ในคอมโพเนนต์ฝั่งไคลเอนต์ สำหรับไอคอนแต่ละรายการ ให้ใช้การนำเข้าแบบมาตรฐาน
+
+หากต้องการเรนเดอร์ไอคอนเป็น Server Components ล้วนโดยไม่มี JavaScript ฝั่งไคลเอนต์ ให้นำเข้าจาก `/ssr`:
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>แดชบอร์ด</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### เมื่อใดควรใช้ `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- คุณเรนเดอร์ไอคอนบนเซิร์ฟเวอร์และไม่ใช้ `SolarProvider` สำหรับจัดสไตล์ทั่วทั้งระบบ
+- คุณต้องการลด JavaScript ฝั่งไคลเอนต์ให้เหลือน้อยที่สุด
