@@ -57,7 +57,9 @@ test('the page survives an element re-created outside React', async ({ page }) =
     // the commit, which dropped the tree and left the page almost empty.
     await page.evaluate(() => {
         const wheel = document.querySelector('[data-hero-rotation-wheel]')
-        const wrapper = wheel?.querySelector('svg.solar')?.parentElement
+        // The svg sits in a counter-rotation wrapper inside the icon element
+        // React owns; re-create that element, as a translator would.
+        const wrapper = wheel?.querySelector('svg.solar')?.parentElement?.parentElement
         if (wrapper?.parentNode) wrapper.parentNode.replaceChild(wrapper.cloneNode(true), wrapper)
     })
 

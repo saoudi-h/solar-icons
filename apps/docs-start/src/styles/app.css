@@ -295,14 +295,14 @@
     }
 
     .hero-rotation-ripple {
-        border: 2px solid rgb(117 134 164 / 0.72);
-        box-shadow: 0 0 26px rgb(117 134 164 / 0.3);
+        border: 1px solid rgb(117 134 164 / 0.5);
+        background: radial-gradient(circle, rgb(117 134 164 / 0.1) 0%, transparent 70%);
         will-change: transform, opacity;
     }
 
     .dark .hero-rotation-ripple {
-        border-color: rgb(174 187 221 / 0.84);
-        box-shadow: 0 0 30px rgb(145 164 213 / 0.34);
+        border-color: rgb(174 187 221 / 0.55);
+        background: radial-gradient(circle, rgb(145 164 213 / 0.09) 0%, transparent 70%);
     }
 }
 
