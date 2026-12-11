@@ -331,6 +331,79 @@ test.describe('mobile drawer touch gestures', () => {
     })
 })
 
+test('the colour picker opens above the mobile filter drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/icons')
+    await page.getByRole('button', { name: 'Filters and appearance', exact: true }).click()
+    const drawer = page.locator('[data-vaul-drawer]')
+    await expect(drawer).toBeVisible()
+
+    const topmostIsPicker = (picker: ReturnType<typeof page.locator>) =>
+        expect
+            .poll(
+                () =>
+                    picker.evaluate(el => {
+                        const rect = el.getBoundingClientRect()
+                        const topmost = document.elementFromPoint(
+                            rect.left + rect.width / 2,
+                            rect.top + rect.height / 2
+                        )
+                        return topmost !== null && el.contains(topmost)
+                    }),
+                { timeout: 5_000 }
+            )
+            .toBe(true)
+
+    // The drawer sits above the z-50 portal layer (z-80 overlay/content), so
+    // a popover at the default layer renders under it and cannot be used.
+    const primary = page.getByRole('button', { name: /^Primary color:/ })
+    await primary.click()
+    const picker = page.locator('[data-slot="popover-content"] .react-colorful')
+    await expect(picker).toBeVisible()
+    await topmostIsPicker(picker)
+
+    await page.getByLabel('Primary color hex value').fill('#ff0000')
+    await expect(primary).toHaveAttribute('aria-label', /^Primary color: #ff0000$/i)
+
+    // Escape closes the picker only; the drawer stays open underneath.
+    await page.keyboard.press('Escape')
+    await expect(picker).toBeHidden()
+    await expect(drawer).toBeVisible()
+
+    // Duotone colour, enabled by picking a duotone style in the drawer.
+    await page.getByRole('radio', { name: 'BoldDuotone', exact: true }).click()
+    const duotone = page.getByRole('button', { name: /^Duotone color:/ })
+    await expect(duotone).toBeEnabled()
+    await duotone.click()
+    await expect(picker).toBeVisible()
+    await topmostIsPicker(picker)
+    await page.getByLabel('Duotone color hex value').fill('#00ff00')
+    await expect(duotone).toHaveAttribute('aria-label', /^Duotone color: #00ff00$/i)
+
+    // Tooltips of drawer controls share the portal layer: they must also
+    // render above the drawer instead of underneath it.
+    await page.keyboard.press('Escape')
+    await expect(picker).toBeHidden()
+    await expect(drawer).toBeVisible()
+    await page.getByRole('radio', { name: 'Linear', exact: true }).hover()
+    const tooltip = page.locator('[data-slot="tooltip-content"]')
+    await expect(tooltip).toBeVisible()
+    await expect
+        .poll(
+            () =>
+                tooltip.evaluate(el => {
+                    const rect = el.getBoundingClientRect()
+                    const topmost = document.elementFromPoint(
+                        rect.left + rect.width / 2,
+                        rect.top + rect.height / 2
+                    )
+                    return topmost !== null && el.contains(topmost)
+                }),
+            { timeout: 5_000 }
+        )
+        .toBe(true)
+})
+
 test('initial previews are rendered in HTML without waiting for icon modules', async ({
     request,
 }) => {

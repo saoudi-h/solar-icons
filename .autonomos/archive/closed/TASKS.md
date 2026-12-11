@@ -233,3 +233,7 @@
 - [x] **[DOCS-I18N]** Localize the public site into French, with a shared header language menu and matching URLs for home, icon explorer, docs and blog. `Priority: 🟠` `Complexity: XL` `Completed: 2026-12-08` *See `.autonomos/decisions/ADR-002-docs-i18n-strategy.md`*
 - [x] **[DOCS-LANGUAGE-MENU]** Refine the global language menu with flags, a visible locale and clear active state. `Priority: 🟠` `Complexity: M` `Completed: 2026-12-08`
 - [x] **[DOCS-LANGUAGE-FLAGS]** Use bundled Iconify flags in the language picker and indicate the active language through styling. `Priority: 🟠` `Complexity: S` `Completed: 2026-12-08`
+
+## Closed 2026-12-11
+
+- [x] **[ICONS-MOBILE-COLOR-PICKER]** Fix the colour picker popover rendering under the mobile filter drawer on `/icons` (drawer at z-80, popover at z-50); add a Playwright regression and verify the other drawer controls. `Priority: 🟠` `Complexity: S` `Completed: 2026-12-11`
