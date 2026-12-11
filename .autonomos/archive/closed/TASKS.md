@@ -237,3 +237,4 @@
 ## Closed 2026-12-11
 
 - [x] **[ICONS-MOBILE-COLOR-PICKER]** Fix the colour picker popover rendering under the mobile filter drawer on `/icons` (drawer at z-80, popover at z-50); add a Playwright regression and verify the other drawer controls. `Priority: 🟠` `Complexity: S` `Completed: 2026-12-11`
+- [x] **[LANGUAGE-MENU-OVERFLOW]** Cap popover height to the viewport-available space and scroll internally, so the language menu (21 locales) never extends past the screen on small viewports, in the site header and the docs sidebar. `Priority: 🟠` `Complexity: S` `Completed: 2026-12-11`

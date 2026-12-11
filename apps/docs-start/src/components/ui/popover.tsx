@@ -27,10 +27,15 @@ const PopoverContent = React.forwardRef<
             data-slot="popover-content"
             align={align}
             sideOffset={sideOffset}
+            // Cap to the space Radix measured around the trigger and scroll
+            // internally: tall content (e.g. 21 language links) must never
+            // extend past the viewport where it cannot be reached.
             className={cn(
                 `
-                  z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md
-                  outline-hidden
+                  z-50 max-h-[var(--radix-popover-content-available-height)]
+                  max-w-[var(--radix-popover-content-available-width)] overflow-x-hidden
+                  overflow-y-auto overscroll-contain w-72 rounded-md border bg-popover p-4
+                  text-popover-foreground shadow-md outline-hidden
                   data-[side=bottom]:slide-in-from-top-2
                   data-[side=left]:slide-in-from-right-2
                   data-[side=right]:slide-in-from-left-2
