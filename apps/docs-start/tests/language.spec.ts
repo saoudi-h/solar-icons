@@ -65,6 +65,72 @@ test('the header language menu keeps the current page and explorer query', async
     await expect(page.getByRole('link', { name: 'English', exact: true })).toBeHidden()
 })
 
+test('the language menu fits the viewport and scrolls to every language', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const menu = page.locator('[data-slot="popover-content"]')
+    const openMenu = async (trigger: ReturnType<typeof page.getByRole>) => {
+        // Triggers stay inert until hydration, like the click above.
+        await expect(async () => {
+            await trigger.click()
+            await expect(menu).toBeVisible({ timeout: 1_000 })
+        }).toPass()
+    }
+    await openMenu(page.getByRole('button', { name: /Change language/ }))
+
+    // 21 locales at min-h-12 overflow an 844px viewport: the menu must cap
+    // its height to the available space and scroll internally instead of
+    // extending past the bottom of the screen.
+    const box = await menu.boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.y).toBeGreaterThanOrEqual(0)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+
+    const scroll = await menu.evaluate(el => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+    }))
+    expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight)
+
+    const last = menu.locator('a[hreflang="ur"]')
+    await last.focus()
+    await expect(last).toBeVisible()
+    const lastBox = await last.boundingBox()
+    const menuBox = await menu.boundingBox()
+    expect(lastBox!.y).toBeGreaterThanOrEqual(menuBox!.y)
+    expect(lastBox!.y + lastBox!.height).toBeLessThanOrEqual(menuBox!.y + menuBox!.height + 1)
+
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+})
+
+test('the docs sidebar language menu fits the viewport and scrolls', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/docs/v2')
+    const menu = page.locator('[data-slot="popover-content"]')
+    const trigger = page.getByRole('button', { name: /Change language/ }).first()
+
+    // On mobile the menu lives in the sidebar drawer.
+    await expect(async () => {
+        await page.getByRole('button', { name: 'Open Sidebar' }).click()
+        await expect(trigger).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+    await expect(async () => {
+        await trigger.click()
+        await expect(menu).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+
+    const box = await menu.boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.y).toBeGreaterThanOrEqual(0)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+    const scroll = await menu.evaluate(el => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+    }))
+    expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight)
+})
+
 test('the French site prerenders its pages and searches French documentation', async ({
     page,
     request,
@@ -132,14 +198,19 @@ test('the Spanish site prerenders its pages and searches Spanish documentation',
     const sitemap = await request.get('/sitemap.xml')
     const sitemapText = await sitemap.text()
     expect(sitemapText).toContain('https://solar-icons.dev/es/icons')
-    expect(sitemapText).toContain('https://solar-icons.dev/es/blog/build-consistent-icon-system-react')
+    expect(sitemapText).toContain(
+        'https://solar-icons.dev/es/blog/build-consistent-icon-system-react'
+    )
     expect(sitemapText).toContain('https://solar-icons.dev/es/docs/v2/packages/react')
 
     await page.goto('/es/docs/v2')
     const search = page.getByRole('combobox', { name: 'Buscar' })
     await expect(async () => {
         if (!(await search.isVisible())) {
-            await page.getByRole('button', { name: /Buscar/ }).first().click()
+            await page
+                .getByRole('button', { name: /Buscar/ })
+                .first()
+                .click()
         }
         await expect(search).toBeVisible({ timeout: 1_000 })
     }).toPass()
@@ -192,7 +263,10 @@ test('the Brazilian Portuguese documentation searches in Portuguese', async ({ p
     const search = page.getByRole('combobox', { name: 'Buscar' })
     await expect(async () => {
         if (!(await search.isVisible())) {
-            await page.getByRole('button', { name: /Buscar/ }).first().click()
+            await page
+                .getByRole('button', { name: /Buscar/ })
+                .first()
+                .click()
         }
         await expect(search).toBeVisible({ timeout: 1_000 })
     }).toPass()
@@ -209,7 +283,10 @@ test('the German documentation searches in German', async ({ page }) => {
     const search = page.getByRole('combobox', { name: 'Suchen' })
     await expect(async () => {
         if (!(await search.isVisible())) {
-            await page.getByRole('button', { name: /Suchen/ }).first().click()
+            await page
+                .getByRole('button', { name: /Suchen/ })
+                .first()
+                .click()
         }
         await expect(search).toBeVisible({ timeout: 1_000 })
     }).toPass()
@@ -255,7 +332,9 @@ test('the Chinese documentation searches in Chinese', async ({ page }) => {
     await expect(page).toHaveURL(/\/zh\/docs\/v2\/advanced\/accessibility(?:#.*)?$/)
 })
 
-test('the root sends a French browser to /fr and keeps an English one on /', async ({ browser }) => {
+test('the root sends a French browser to /fr and keeps an English one on /', async ({
+    browser,
+}) => {
     const french = await browser.newContext({ locale: 'fr-FR' })
     const frenchPage = await french.newPage()
     await frenchPage.goto('/')
@@ -270,7 +349,9 @@ test('the root sends a French browser to /fr and keeps an English one on /', asy
     await english.close()
 })
 
-test('switching language goes through the router and is remembered on the root', async ({ page }) => {
+test('switching language goes through the router and is remembered on the root', async ({
+    page,
+}) => {
     await page.goto('/')
     await page.evaluate(() => {
         ;(window as unknown as { __noReloadMarker: string }).__noReloadMarker = 'still-here'
