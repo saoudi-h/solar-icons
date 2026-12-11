@@ -79,12 +79,16 @@ export const ColorSwatch: React.FC<ColorSwatchProps> = ({
                     <p>{label}</p>
                 </TooltipContent>
             </Tooltip>
+            {/* Above the mobile filter drawer (content z-80, overlay z-70):
+                the swatch can live inside it, and the default z-50 portal
+                layer would render the picker underneath. `!` is required
+                because the drawer's z-index is important. */}
             <PopoverContent
                 align="center"
                 sideOffset={8}
                 className="
-                  flex w-60 flex-col gap-3 rounded-xl border-none bg-popover p-3 shadow-lg ring-1
-                  ring-foreground/10
+                  z-90! flex w-60 flex-col gap-3 rounded-xl border-none bg-popover p-3 shadow-lg
+                  ring-1 ring-foreground/10
                 ">
                 <HexColorPicker
                     color={color}

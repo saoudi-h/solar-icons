@@ -41,9 +41,12 @@ const TooltipContent = React.forwardRef<
             ref={ref}
             data-slot="tooltip-content"
             sideOffset={sideOffset}
+            // z-90!: a tooltip labels its trigger, so it must outrank every
+            // surface a trigger can live in — notably the mobile filter
+            // drawer (z-80), which the default z-50 layer rendered under.
             className={cn(
                 `
-                  z-50 overflow-hidden rounded-full bg-secondary px-3 py-1.5 text-xs
+                  z-90! overflow-hidden rounded-full bg-secondary px-3 py-1.5 text-xs
                   text-secondary-foreground shadow-xs animate-in fade-in-0 zoom-in-95
                   data-[side=bottom]:slide-in-from-top-2
                   data-[side=left]:slide-in-from-right-2
