@@ -18,7 +18,7 @@ enablePrePostScripts: true
 minimumReleaseAge: 0
 
 overrides:
-  sharp: 0.35.5
+  sharp: 0.35.6
   'xcode@3.0.1>uuid': 14.0.3
   # @analogjs/vite-plugin-angular@2.7.5 imports the @angular/build internal
   # `src/utils/hash.js`, which only exists in build 22.2.0+. pnpm otherwise

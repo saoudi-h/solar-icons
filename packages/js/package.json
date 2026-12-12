@@ -82,7 +82,7 @@
     },
     "devDependencies": {
         "@solar-icons/core": "workspace:*",
-        "@tala-tools/tsconfig": "0.1.2",
+        "@tala-tools/tsconfig": "0.2.0",
         "@types/node": "^26.6.5",
         "jsdom": "^31.0.0",
         "node-html-parser": "^9.0.5",
