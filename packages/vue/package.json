@@ -111,7 +111,7 @@
     "devDependencies": {
         "@solar-icons/core": "workspace:*",
         "@vitejs/plugin-vue": "^6.0.10",
-        "@vue/compiler-sfc": "3.5.44",
+        "@vue/compiler-sfc": "3.5.47",
         "@vue/test-utils": "^2.5.1",
         "jsdom": "^31.0.0",
         "picocolors": "^1.1.1",
@@ -121,7 +121,7 @@
         "vite": "^8.3.5",
         "vitest": "^5.0.5",
         "vue": "^3.5.44",
-        "vue-tsc": "3.3.14"
+        "vue-tsc": "3.4.0"
     },
     "peerDependencies": {
         "vue": ">=3.0.0"
