@@ -40,6 +40,19 @@ For authoritative inventory counts and update steps, follow `docs/ICON-INVENTORY
 - `scripts/` — root catalogue/release checks (`scripts/AGENT.md`).
 - `.autonomos/` & `.{agent,agents,claude,clinerules,opencode}/` — Autonomos workflow and harness mirrors.
 
+## Browser automation (Camoufox)
+
+Default agent browser is the T3 Code integrated browser. When a site
+blocks it (typical: Google properties such as YouTube Studio or Gmail
+rejecting the Electron signature), use Camoufox instead: MCP server
+`camoufox` registered in T3 Code and Muse, driven by
+`~/projects/one-for-all/scripts/camoufox_mcp.py`. Persistent named
+sessions live outside repos in
+`~/.local/share/one-for-all/browser-profiles/<name>/` (known session:
+`google`, already logged in). Full rule: one-for-all `ENVIRONMENT.md`,
+section "Navigateur pour les agents (Camoufox)". Never send passwords
+through MCP tools: the user types secrets in the Camoufox window.
+
 ## ⚠️ Known Constraints
 
 - **Maintained Figma source & plugin framing:** Corrected Figma workspace is the visual source of truth (published copy linked in `docs/FIGMA-PLUGIN-PUBLISHING.md`); keep 480 Design Community link as attribution. Present Solar Icons as the maintained distribution with standardized SVGs, editable 1.5px strokes (Linear/Broken/LineDuotone), and package parity.
