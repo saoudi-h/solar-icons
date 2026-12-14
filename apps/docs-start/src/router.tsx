@@ -85,6 +85,10 @@ export function getRouter() {
         routeTree,
         defaultPreload: 'intent',
         scrollRestoration: true,
+        // A language switch is the same page under another prefix, so every
+        // locale shares one scroll entry: restoration returns to the reading
+        // position instead of the top of the translated page.
+        getScrollRestorationKey: location => localizePath(location.href, 'en'),
         defaultOnCatch: error => {
             reportError(error)
         },

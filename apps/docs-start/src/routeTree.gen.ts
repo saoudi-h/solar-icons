@@ -13,13 +13,17 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as ApiSearchRouteImport } from './routes/api-search'
 import { Route as BlogRssXmlRouteImport } from './routes/blog-rss-xml'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as LlmsFullTxtRouteImport } from './routes/llms-full-txt'
 import { Route as LlmsTxtRouteImport } from './routes/llms-txt'
 import { Route as SitemapXmlRouteImport } from './routes/sitemap-xml'
 import { Route as LangBlogRssXmlRouteImport } from './routes/$lang.blog-rss-xml'
+import { Route as LangDocsRouteImport } from './routes/$lang/docs'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteIconsRouteImport } from './routes/_site/icons'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
+import { Route as LangDocsIndexRouteImport } from './routes/$lang/docs/index'
 import { Route as LangDocsSplatRouteImport } from './routes/$lang/docs/$'
 import { Route as SiteLangIndexRouteImport } from './routes/_site/$lang/index'
 import { Route as SiteLang404RouteImport } from './routes/_site/$lang/404'
@@ -50,6 +54,11 @@ const BlogRssXmlRoute = BlogRssXmlRouteImport.update({
   path: '/blog-rss-xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsFullTxtRoute = LlmsFullTxtRouteImport.update({
   id: '/llms-full-txt',
   path: '/llms-full-txt',
@@ -70,6 +79,11 @@ const LangBlogRssXmlRoute = LangBlogRssXmlRouteImport.update({
   path: '/$lang/blog-rss-xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangDocsRoute = LangDocsRouteImport.update({
+  id: '/$lang/docs',
+  path: '/$lang/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -80,15 +94,25 @@ const SiteIconsRoute = SiteIconsRouteImport.update({
   path: '/icons',
   getParentRoute: () => SiteRoute,
 } as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsSplatRoute = DocsSplatRouteImport.update({
-  id: '/docs/$',
-  path: '/docs/$',
-  getParentRoute: () => rootRouteImport,
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => DocsRoute,
+} as any)
+const LangDocsIndexRoute = LangDocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangDocsRoute,
 } as any)
 const LangDocsSplatRoute = LangDocsSplatRouteImport.update({
-  id: '/$lang/docs/$',
-  path: '/$lang/docs/$',
-  getParentRoute: () => rootRouteImport,
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => LangDocsRoute,
 } as any)
 const SiteLangIndexRoute = SiteLangIndexRouteImport.update({
   id: '/$lang/',
@@ -116,9 +140,9 @@ const SiteBlogSplatRoute = SiteBlogSplatRouteImport.update({
   getParentRoute: () => SiteRoute,
 } as any)
 const DocsPathMdxRoute = DocsPathMdxRouteImport.update({
-  id: '/docs/$path/mdx',
-  path: '/docs/$path/mdx',
-  getParentRoute: () => rootRouteImport,
+  id: '/$path/mdx',
+  path: '/$path/mdx',
+  getParentRoute: () => DocsRoute,
 } as any)
 const LlmsPageDocsSplatRoute = LlmsPageDocsSplatRouteImport.update({
   id: '/llms-page/docs/$',
@@ -141,18 +165,22 @@ export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/api-search': typeof ApiSearchRoute
   '/blog-rss-xml': typeof BlogRssXmlRoute
+  '/docs': typeof DocsRouteWithChildren
   '/llms-full-txt': typeof LlmsFullTxtRoute
   '/llms-txt': typeof LlmsTxtRoute
   '/sitemap-xml': typeof SitemapXmlRoute
   '/$lang/blog-rss-xml': typeof LangBlogRssXmlRoute
+  '/$lang/docs': typeof LangDocsRouteWithChildren
   '/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
+  '/docs/': typeof DocsIndexRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/$lang/404': typeof SiteLang404Route
   '/$lang/icons': typeof SiteLangIconsRoute
   '/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
+  '/$lang/docs/': typeof LangDocsIndexRoute
   '/$lang/': typeof SiteLangIndexRoute
   '/blog/': typeof SiteBlogIndexRoute
   '/$lang/blog/$': typeof SiteLangBlogSplatRoute
@@ -169,12 +197,14 @@ export interface FileRoutesByTo {
   '/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
   '/': typeof SiteIndexRoute
+  '/docs': typeof DocsIndexRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/$lang/404': typeof SiteLang404Route
   '/$lang/icons': typeof SiteLangIconsRoute
   '/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
+  '/$lang/docs': typeof LangDocsIndexRoute
   '/$lang': typeof SiteLangIndexRoute
   '/blog': typeof SiteBlogIndexRoute
   '/$lang/blog/$': typeof SiteLangBlogSplatRoute
@@ -186,19 +216,23 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/api-search': typeof ApiSearchRoute
   '/blog-rss-xml': typeof BlogRssXmlRoute
+  '/docs': typeof DocsRouteWithChildren
   '/llms-full-txt': typeof LlmsFullTxtRoute
   '/llms-txt': typeof LlmsTxtRoute
   '/sitemap-xml': typeof SitemapXmlRoute
   '/$lang/blog-rss-xml': typeof LangBlogRssXmlRoute
+  '/$lang/docs': typeof LangDocsRouteWithChildren
   '/_site/icons': typeof SiteIconsRoute
   '/docs/$': typeof DocsSplatRoute
   '/_site/': typeof SiteIndexRoute
+  '/docs/': typeof DocsIndexRoute
   '/$lang/docs/$': typeof LangDocsSplatRoute
   '/_site/$lang/404': typeof SiteLang404Route
   '/_site/$lang/icons': typeof SiteLangIconsRoute
   '/_site/blog/$': typeof SiteBlogSplatRoute
   '/docs/$path/mdx': typeof DocsPathMdxRoute
   '/llms-page/docs/$': typeof LlmsPageDocsSplatRoute
+  '/$lang/docs/': typeof LangDocsIndexRoute
   '/_site/$lang/': typeof SiteLangIndexRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
   '/_site/$lang/blog/$': typeof SiteLangBlogSplatRoute
@@ -211,18 +245,22 @@ export interface FileRouteTypes {
     | '/'
     | '/api-search'
     | '/blog-rss-xml'
+    | '/docs'
     | '/llms-full-txt'
     | '/llms-txt'
     | '/sitemap-xml'
     | '/$lang/blog-rss-xml'
+    | '/$lang/docs'
     | '/icons'
     | '/docs/$'
+    | '/docs/'
     | '/$lang/docs/$'
     | '/$lang/404'
     | '/$lang/icons'
     | '/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
+    | '/$lang/docs/'
     | '/$lang/'
     | '/blog/'
     | '/$lang/blog/$'
@@ -239,12 +277,14 @@ export interface FileRouteTypes {
     | '/icons'
     | '/docs/$'
     | '/'
+    | '/docs'
     | '/$lang/docs/$'
     | '/$lang/404'
     | '/$lang/icons'
     | '/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
+    | '/$lang/docs'
     | '/$lang'
     | '/blog'
     | '/$lang/blog/$'
@@ -255,19 +295,23 @@ export interface FileRouteTypes {
     | '/_site'
     | '/api-search'
     | '/blog-rss-xml'
+    | '/docs'
     | '/llms-full-txt'
     | '/llms-txt'
     | '/sitemap-xml'
     | '/$lang/blog-rss-xml'
+    | '/$lang/docs'
     | '/_site/icons'
     | '/docs/$'
     | '/_site/'
+    | '/docs/'
     | '/$lang/docs/$'
     | '/_site/$lang/404'
     | '/_site/$lang/icons'
     | '/_site/blog/$'
     | '/docs/$path/mdx'
     | '/llms-page/docs/$'
+    | '/$lang/docs/'
     | '/_site/$lang/'
     | '/_site/blog/'
     | '/_site/$lang/blog/$'
@@ -279,13 +323,12 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   ApiSearchRoute: typeof ApiSearchRoute
   BlogRssXmlRoute: typeof BlogRssXmlRoute
+  DocsRoute: typeof DocsRouteWithChildren
   LlmsFullTxtRoute: typeof LlmsFullTxtRoute
   LlmsTxtRoute: typeof LlmsTxtRoute
   SitemapXmlRoute: typeof SitemapXmlRoute
   LangBlogRssXmlRoute: typeof LangBlogRssXmlRoute
-  DocsSplatRoute: typeof DocsSplatRoute
-  LangDocsSplatRoute: typeof LangDocsSplatRoute
-  DocsPathMdxRoute: typeof DocsPathMdxRoute
+  LangDocsRoute: typeof LangDocsRouteWithChildren
   LlmsPageDocsSplatRoute: typeof LlmsPageDocsSplatRoute
 }
 
@@ -319,6 +362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRssXmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms-full-txt': {
       id: '/llms-full-txt'
       path: '/llms-full-txt'
@@ -347,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangBlogRssXmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/docs': {
+      id: '/$lang/docs'
+      path: '/$lang/docs'
+      fullPath: '/$lang/docs'
+      preLoaderRoute: typeof LangDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/': {
       id: '/_site/'
       path: '/'
@@ -361,19 +418,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteIconsRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/$': {
       id: '/docs/$'
-      path: '/docs/$'
+      path: '/$'
       fullPath: '/docs/$'
       preLoaderRoute: typeof DocsSplatRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/$lang/docs/': {
+      id: '/$lang/docs/'
+      path: '/'
+      fullPath: '/$lang/docs/'
+      preLoaderRoute: typeof LangDocsIndexRouteImport
+      parentRoute: typeof LangDocsRoute
     }
     '/$lang/docs/$': {
       id: '/$lang/docs/$'
-      path: '/$lang/docs/$'
+      path: '/$'
       fullPath: '/$lang/docs/$'
       preLoaderRoute: typeof LangDocsSplatRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof LangDocsRoute
     }
     '/_site/$lang/': {
       id: '/_site/$lang/'
@@ -412,10 +483,10 @@ declare module '@tanstack/react-router' {
     }
     '/docs/$path/mdx': {
       id: '/docs/$path/mdx'
-      path: '/docs/$path/mdx'
+      path: '/$path/mdx'
       fullPath: '/docs/$path/mdx'
       preLoaderRoute: typeof DocsPathMdxRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocsRoute
     }
     '/llms-page/docs/$': {
       id: '/llms-page/docs/$'
@@ -467,18 +538,45 @@ const SiteRouteChildren: SiteRouteChildren = {
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
+interface DocsRouteChildren {
+  DocsSplatRoute: typeof DocsSplatRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+  DocsPathMdxRoute: typeof DocsPathMdxRoute
+}
+
+const DocsRouteChildren: DocsRouteChildren = {
+  DocsSplatRoute: DocsSplatRoute,
+  DocsIndexRoute: DocsIndexRoute,
+  DocsPathMdxRoute: DocsPathMdxRoute,
+}
+
+const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
+
+interface LangDocsRouteChildren {
+  LangDocsSplatRoute: typeof LangDocsSplatRoute
+  LangDocsIndexRoute: typeof LangDocsIndexRoute
+}
+
+const LangDocsRouteChildren: LangDocsRouteChildren = {
+  LangDocsSplatRoute: LangDocsSplatRoute,
+  LangDocsIndexRoute: LangDocsIndexRoute,
+}
+
+const LangDocsRouteWithChildren = LangDocsRoute._addFileChildren(
+  LangDocsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   SiteRoute: SiteRouteWithChildren,
   ApiSearchRoute: ApiSearchRoute,
   BlogRssXmlRoute: BlogRssXmlRoute,
+  DocsRoute: DocsRouteWithChildren,
   LlmsFullTxtRoute: LlmsFullTxtRoute,
   LlmsTxtRoute: LlmsTxtRoute,
   SitemapXmlRoute: SitemapXmlRoute,
   LangBlogRssXmlRoute: LangBlogRssXmlRoute,
-  DocsSplatRoute: DocsSplatRoute,
-  LangDocsSplatRoute: LangDocsSplatRoute,
-  DocsPathMdxRoute: DocsPathMdxRoute,
+  LangDocsRoute: LangDocsRouteWithChildren,
   LlmsPageDocsSplatRoute: LlmsPageDocsSplatRoute,
 }
 export const routeTree = rootRouteImport

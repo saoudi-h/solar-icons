@@ -15,6 +15,16 @@ const srcDir = path.join(appRoot, 'src')
 
 const docsPaths = collectDocsPaths()
 
+// The bare docs addresses only redirect to `/docs/v2` (see the static
+// config); the crawler must not prerender them as pages.
+const bareDocsPaths = new Set([
+    '/docs',
+    '/docs/',
+    ...languages
+        .filter(locale => locale !== i18n.defaultLanguage)
+        .flatMap(locale => [`/${locale}/docs`, `/${locale}/docs/`]),
+])
+
 // Every page is prerendered for each locale the site publishes, so adding a
 // language adds files here, not lines: English is served without a prefix and is
 // discovered by the crawler.
@@ -123,7 +133,7 @@ export default defineConfig({
                 autoSubfolderIndex: false,
                 failOnError: true,
                 // Anchors and query strings do not change the static output.
-                filter: ({ path }) => !/[#?]|%23|%3F/i.test(path),
+                filter: ({ path }) => !/[#?]|%23|%3F/i.test(path) && !bareDocsPaths.has(path),
                 onSuccess: ({ page }) => {
                     console.log(`Prerendered ${page.path}`)
                 },

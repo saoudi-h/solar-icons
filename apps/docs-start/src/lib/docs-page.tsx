@@ -1,5 +1,4 @@
 import { notFound } from '@tanstack/react-router'
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'
 import {
     DocsPage,
     MarkdownCopyButton,
@@ -12,11 +11,9 @@ import { use } from 'react'
 import { DocsRate } from '~/components/docs/rate'
 import { TocActiveMarker } from '~/components/docs/toc-active-marker'
 import { useMDXComponents } from '~/components/mdx'
-import { VersionBanner } from '~/components/version-banner'
 import { languages, localeFromPath } from '~/lib/i18n'
 import { lastModifiedOf } from '~/lib/last-modified'
-import { docsOptions } from '~/lib/layout-options'
-import { useSiteCopy } from '~/lib/site-copy'
+import { preloadSiteCopy } from '~/lib/site-copy'
 import { source } from '~/lib/source'
 import { seo } from '~/utils/seo'
 
@@ -96,40 +93,34 @@ export function docsHead(page: DocPage) {
 }
 
 /**
- * Body and navigation for the locale carried by the page URL.
+ * Article of one documentation page. The layout around it lives in the
+ * docs layout routes (`DocsRoot`), so it stays mounted across pages and
+ * locale switches while only this article is swapped.
  */
 export function DocsPageView({ page }: { page: DocPage }) {
     const { toc } = use(page.data.load())
     const lastModified = lastModifiedOf(page)
     const MDX = page.data.body
     const markdownUrl = `${page.url}.mdx`
-    const locale = localeFromPath(page.url)
-    const copy = useSiteCopy(locale)
-    const tree = source.getPageTree(locale)
 
     return (
-        <>
-            <VersionBanner />
-            <DocsLayout tree={tree} {...docsOptions(locale, copy.nav)}>
-                <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
-                    <DocsTitle>{page.data.title}</DocsTitle>
-                    <DocsDescription>{page.data.description}</DocsDescription>
-                    <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
-                        <MarkdownCopyButton markdownUrl={markdownUrl} />
-                        <ViewOptionsPopover
-                            markdownUrl={markdownUrl}
-                            githubUrl={`https://github.com/saoudi-h/solar-icons/blob/main/apps/docs-start/content/docs/${page.path}`}
-                        />
-                    </div>
-                    <DocsBody>
-                        <TocActiveMarker />
-                        <MDX components={useMDXComponents()} />
-                    </DocsBody>
-                    <DocsRate />
-                    {lastModified ? <PageLastUpdate date={lastModified} /> : null}
-                </DocsPage>
-            </DocsLayout>
-        </>
+        <DocsPage tableOfContent={{ style: 'clerk' }} toc={toc} full={!!page.data.full}>
+            <DocsTitle>{page.data.title}</DocsTitle>
+            <DocsDescription>{page.data.description}</DocsDescription>
+            <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
+                <MarkdownCopyButton markdownUrl={markdownUrl} />
+                <ViewOptionsPopover
+                    markdownUrl={markdownUrl}
+                    githubUrl={`https://github.com/saoudi-h/solar-icons/blob/main/apps/docs-start/content/docs/${page.path}`}
+                />
+            </div>
+            <DocsBody>
+                <TocActiveMarker />
+                <MDX components={useMDXComponents()} />
+            </DocsBody>
+            <DocsRate />
+            {lastModified ? <PageLastUpdate date={lastModified} /> : null}
+        </DocsPage>
     )
 }
 
@@ -142,6 +133,8 @@ export async function loadDocPage(slugs: string[], locale: string): Promise<DocP
     const page = getDocPage(slugs, locale)
     if (!page) throw notFound()
 
-    await page.data.preload()
+    // The docs layout and this page read the locale's chrome with `use()`;
+    // settle its chunk alongside the page body, before the route commits.
+    await Promise.all([preloadSiteCopy(localeFromPath(page.url)), page.data.preload()])
     return page
 }

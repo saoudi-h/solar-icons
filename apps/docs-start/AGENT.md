@@ -32,3 +32,4 @@ The official Solar Icons documentation site, public at https://solar-icons.dev. 
 - Public repo: keep deployment and analytics details out of committed docs, PRs, and commit messages.
 - Never commit `.env*` files other than `.env.example`.
 - `src/generated/` holds ignored build artifacts; `generated/` holds the tracked catalogue.
+- Language switches settle the target locale at the root `beforeLoad` and in the menu before navigating; the docs layout is a layout route (`DocsRoot`), never inside a page leaf. Scroll restoration shares one entry across locales (`getScrollRestorationKey` in `src/router.tsx`).
