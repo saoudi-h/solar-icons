@@ -9,7 +9,7 @@ import { Toaster } from '~/components/ui/sonner'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { fumadocsTranslations } from '~/lib/fumadocs-fr'
 import { LOCALE_COOKIE, languages, localeDirection, localeFromPath, localizePath } from '~/lib/i18n'
-import { useSiteCopy } from '~/lib/site-copy'
+import { preloadSiteCopy, useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { site } from '~/utils/site'
 import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
@@ -17,6 +17,14 @@ import { umamiEnabled, umamiId, umamiUrl } from '~/utils/umami'
 import appCss from '~/styles/app.css?url'
 
 export const Route = createRootRoute({
+    // The header, the footer, the docs layout and the 404 read the chrome of
+    // the current locale with `use()`. Settling its chunk here, before any
+    // route commits, covers every branch — the documentation routes sit
+    // outside `_site`, so its `beforeLoad` never reaches them. The promise is
+    // cached per locale, so repeat navigations only await a settled import.
+    beforeLoad: async ({ location }) => {
+        await preloadSiteCopy(localeFromPath(location.pathname))
+    },
     head: () => {
         return {
             meta: [

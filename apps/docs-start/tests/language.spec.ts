@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { languages } from '../src/lib/i18n'
 
@@ -379,4 +379,91 @@ test('switching language goes through the router and is remembered on the root',
     // The remembered choice wins over the browser language on the next root visit.
     await page.goto('/')
     await expect(page).toHaveURL(/\/fr\/?$/)
+})
+
+// A native `scrollTo` is overridden by Lenis before it settles, so the
+// reading position is reached with real wheel steps, like a reader would.
+// Lenis only owns the scroll once the page has hydrated, which it signals
+// with its class on `<html>`; wheeling earlier scrolls natively and the
+// hydration resets the position to the top.
+async function wheelTo(page: Page, target = 750) {
+    await expect
+        .poll(() => page.evaluate(() => document.documentElement.classList.contains('lenis')))
+        .toBe(true)
+    await page.mouse.move(640, 450)
+    for (let i = 0; i < 40; i++) {
+        if ((await page.evaluate(() => window.scrollY)) >= target) break
+        await page.mouse.wheel(0, 150)
+        await page.waitForTimeout(60)
+    }
+    await page.waitForTimeout(900)
+}
+
+test('switching language on the home page keeps the reading position', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: /Change language/ })).toBeVisible()
+    await wheelTo(page)
+    const before = await page.evaluate(() => window.scrollY)
+    expect(before).toBeGreaterThanOrEqual(700)
+
+    const trigger = page.getByRole('button', { name: /Change language/ })
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+
+    await expect(page).toHaveURL(/\/fr\/?$/)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(700)
+})
+
+test('switching language on a docs page keeps position and layout', async ({ page }) => {
+    await page.goto('/docs/v2/packages/react')
+    await expect(page.getByRole('button', { name: /Change language/ }).first()).toBeVisible()
+    await page.evaluate(() => {
+        ;(window as unknown as { __noReloadMarker: string }).__noReloadMarker = 'still-here'
+        ;(window as unknown as { __sidebar: Element | null }).__sidebar =
+            document.querySelector('aside')
+    })
+    await wheelTo(page)
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(700)
+
+    const trigger = page.getByRole('button', { name: /Change language/ }).first()
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+
+    await expect(page).toHaveURL(/\/fr\/docs\/v2\/packages\/react$/)
+    const marker = await page.evaluate(
+        () => (window as unknown as { __noReloadMarker?: string }).__noReloadMarker
+    )
+    expect(marker).toBe('still-here')
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(700)
+
+    // Between two prefixed locales the docs layout route does not change, so
+    // its sidebar stays mounted: only the article and the texts swap.
+    await page.evaluate(() => {
+        ;(window as unknown as { __sidebar: Element | null }).__sidebar =
+            document.querySelector('aside')
+    })
+    const frTrigger = page.getByRole('button', { name: /Changer de langue/ })
+    await expect(async () => {
+        await frTrigger.click()
+        await expect(page.getByRole('link', { name: 'Deutsch', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Deutsch', exact: true }).click()
+
+    await expect(page).toHaveURL(/\/de\/docs\/v2\/packages\/react$/)
+    const sidebarKept = await page.evaluate(
+        () => (window as unknown as { __sidebar: Element | null }).__sidebar?.isConnected === true
+    )
+    expect(sidebarKept).toBe(true)
 })

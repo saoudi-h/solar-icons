@@ -1,11 +1,14 @@
 import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
 import { useRouter, useRouterState } from '@tanstack/react-router'
+import { useLenis } from 'lenis/react'
 import { useState, type MouseEvent } from 'react'
 
+import { preloadHomeCopy } from '~/components/home-page/copy'
+import { preloadIconsCopy } from '~/components/icons-page/copy'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover'
 import { languageNames, languages, localizePath, rememberLocale, type Locale } from '~/lib/i18n'
 import { Icon } from '~/lib/icons'
-import { useSiteCopy } from '~/lib/site-copy'
+import { preloadSiteCopy, useSiteCopy } from '~/lib/site-copy'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
 
@@ -54,6 +57,7 @@ export function LanguageMenu({
     const href = useRouterState({ select: state => state.location.href })
     const label = useSiteCopy(locale).languageMenu.label
     const router = useRouter()
+    const lenis = useLenis()
     const [open, setOpen] = useState(false)
 
     // The links keep their real href for crawlers and open-in-new-tab, but a
@@ -61,12 +65,46 @@ export function LanguageMenu({
     // full document reload just to swap the path prefix made the language
     // switch feel like a page restart. The choice is also remembered, so
     // the next visit to `/` lands in the same language.
-    const switchTo = (event: MouseEvent, language: Locale) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    //
+    // The target locale is settled before the navigation starts, while the
+    // current page stays on screen: its copy chunks and its route are
+    // preloaded first, so the commit swaps the texts in place instead of
+    // hiding the page behind the pending fallback. Only the language
+    // changes, so the reading position is kept: `resetScroll: false` stops
+    // the router from scrolling to the top, and the saved position is
+    // restored once the new page has painted, because scroll restoration
+    // still keys the target URL to the top. A fragment keeps the router's
+    // own scroll to the anchor instead.
+    const switchTo = async (event: MouseEvent, language: Locale) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+            return
         event.preventDefault()
         rememberLocale(language)
         setOpen(false)
-        void router.navigate({ href: localizePath(href, language) })
+        const target = localizePath(href, language)
+        const unprefixed = localizePath(target, 'en').replace(/\/$/, '') || '/'
+        const jobs: Promise<unknown>[] = [preloadSiteCopy(language)]
+        if (unprefixed === '/') jobs.push(preloadHomeCopy(language))
+        if (unprefixed === '/icons') jobs.push(preloadIconsCopy(language))
+        await Promise.allSettled(jobs)
+        await router.preloadRoute({ href: target } as never).catch(() => false)
+        const scrollY = window.scrollY
+        await router.navigate({ href: target, resetScroll: false })
+        if (!target.includes('#')) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    if (Math.abs(window.scrollY - scrollY) <= 2) return
+                    // Lenis owns the scroll position and animates back to
+                    // the top on its own, so a native jump is overridden;
+                    // restore through the instance when one is mounted.
+                    if (lenis) {
+                        lenis.scrollTo(scrollY, { immediate: true, force: true })
+                    } else {
+                        window.scrollTo({ top: scrollY, behavior: 'instant' })
+                    }
+                })
+            })
+        }
     }
 
     return (
