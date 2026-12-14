@@ -69,6 +69,18 @@ export function LanguageMenu({
         },
         []
     )
+    // The switch currently preloading, if any. Comparing only at wake time
+    // is not enough: navigating away and back to the origin page would make
+    // a stale switch look current again, so an intervening location
+    // invalidates it as soon as it appears.
+    const pendingSwitch = useRef<{ seq: number; originHref: string; target: string } | null>(null)
+    useEffect(() => {
+        const pending = pendingSwitch.current
+        if (pending && href !== pending.originHref && href !== pending.target) {
+            switchSeq.current++
+            pendingSwitch.current = null
+        }
+    }, [href])
 
     // The links keep their real href for crawlers and open-in-new-tab, but a
     // plain click goes through the router like every other navigation: a
@@ -94,6 +106,7 @@ export function LanguageMenu({
         const seq = ++switchSeq.current
         const originHref = href
         const target = localizePath(href, language)
+        pendingSwitch.current = { seq, originHref, target }
         const unprefixed = localizePath(target, 'en').replace(/\/$/, '') || '/'
         const jobs: Promise<unknown>[] = [preloadSiteCopy(language)]
         if (unprefixed === '/') jobs.push(preloadHomeCopy(language))
@@ -104,6 +117,7 @@ export function LanguageMenu({
         if (switchSeq.current !== seq || router.state.location.href !== originHref) return
         const scrollY = window.scrollY
         await router.navigate({ href: target, resetScroll: false })
+        if (pendingSwitch.current?.seq === seq) pendingSwitch.current = null
         if (!target.includes('#')) {
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
@@ -111,8 +125,7 @@ export function LanguageMenu({
                     // selection, an unmount, or a successor page wins.
                     if (switchSeq.current !== seq) return
                     const currentPath = router.state.location.pathname.replace(/\/$/, '') || '/'
-                    const targetPath =
-                        (target.split(/[?#]/)[0] ?? '').replace(/\/$/, '') || '/'
+                    const targetPath = (target.split(/[?#]/)[0] ?? '').replace(/\/$/, '') || '/'
                     if (currentPath !== targetPath) return
                     if (Math.abs(window.scrollY - scrollY) <= 2) return
                     // Lenis owns the scroll position and animates back to

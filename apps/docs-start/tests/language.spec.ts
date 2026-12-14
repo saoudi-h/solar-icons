@@ -495,3 +495,31 @@ test('a language switch superseded by another navigation does not navigate back'
     await page.waitForTimeout(2_500)
     await expect(page).toHaveURL(/\/blog\/?$/)
 })
+
+test('a language switch superseded by a round trip home does not navigate back', async ({
+    page,
+}) => {
+    await page.route(/\/fr(-[A-Za-z0-9_-]+\.js|\.ts)(\?|$)/, async route => {
+        await new Promise(resolve => setTimeout(resolve, 1_500))
+        await route.continue()
+    })
+    await page.goto('/')
+
+    const trigger = page.getByRole('button', { name: /Change language/ })
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+
+    // Leave and come back to the origin page while the switch preloads: the
+    // intervening location must cancel it even though the URL matches again.
+    await page.locator('[data-site-header] a[href="/blog"]').click()
+    await expect(page).toHaveURL(/\/blog\/?$/)
+    await page.locator('[data-site-header] a[href="/"]').first().click()
+    await expect(page).toHaveURL(/\/$/)
+    await page.waitForTimeout(2_500)
+    await expect(page).toHaveURL(/\/$/)
+})
