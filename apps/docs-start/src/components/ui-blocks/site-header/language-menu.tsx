@@ -1,7 +1,7 @@
 import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
 import { useRouter, useRouterState } from '@tanstack/react-router'
 import { useLenis } from 'lenis/react'
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 import { preloadHomeCopy } from '~/components/home-page/copy'
 import { preloadIconsCopy } from '~/components/icons-page/copy'
@@ -59,6 +59,16 @@ export function LanguageMenu({
     const router = useRouter()
     const lenis = useLenis()
     const [open, setOpen] = useState(false)
+    // Ownership token of the latest switch: a handler that is still
+    // preloading stops when a newer selection, another navigation, or an
+    // unmount supersedes it, instead of navigating to a stale destination.
+    const switchSeq = useRef(0)
+    useEffect(
+        () => () => {
+            switchSeq.current++
+        },
+        []
+    )
 
     // The links keep their real href for crawlers and open-in-new-tab, but a
     // plain click goes through the router like every other navigation: a
@@ -81,18 +91,29 @@ export function LanguageMenu({
         event.preventDefault()
         rememberLocale(language)
         setOpen(false)
+        const seq = ++switchSeq.current
+        const originHref = href
         const target = localizePath(href, language)
         const unprefixed = localizePath(target, 'en').replace(/\/$/, '') || '/'
         const jobs: Promise<unknown>[] = [preloadSiteCopy(language)]
         if (unprefixed === '/') jobs.push(preloadHomeCopy(language))
         if (unprefixed === '/icons') jobs.push(preloadIconsCopy(language))
         await Promise.allSettled(jobs)
+        if (switchSeq.current !== seq || router.state.location.href !== originHref) return
         await router.preloadRoute({ href: target } as never).catch(() => false)
+        if (switchSeq.current !== seq || router.state.location.href !== originHref) return
         const scrollY = window.scrollY
         await router.navigate({ href: target, resetScroll: false })
         if (!target.includes('#')) {
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
+                    // The restore belongs to this navigation only: a newer
+                    // selection, an unmount, or a successor page wins.
+                    if (switchSeq.current !== seq) return
+                    const currentPath = router.state.location.pathname.replace(/\/$/, '') || '/'
+                    const targetPath =
+                        (target.split(/[?#]/)[0] ?? '').replace(/\/$/, '') || '/'
+                    if (currentPath !== targetPath) return
                     if (Math.abs(window.scrollY - scrollY) <= 2) return
                     // Lenis owns the scroll position and animates back to
                     // the top on its own, so a native jump is overridden;

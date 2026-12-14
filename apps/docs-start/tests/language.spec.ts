@@ -467,3 +467,31 @@ test('switching language on a docs page keeps position and layout', async ({ pag
     )
     expect(sidebarKept).toBe(true)
 })
+
+test('a language switch superseded by another navigation does not navigate back', async ({
+    page,
+}) => {
+    // Slow the French copy chunks (production assets and dev modules) so the
+    // switch handlers stay in their preload window while the test navigates
+    // elsewhere; a stale handler must not yank the reader back afterwards.
+    await page.route(/\/fr(-[A-Za-z0-9_-]+\.js|\.ts)(\?|$)/, async route => {
+        await new Promise(resolve => setTimeout(resolve, 1_500))
+        await route.continue()
+    })
+    await page.goto('/')
+
+    const trigger = page.getByRole('button', { name: /Change language/ })
+    await expect(async () => {
+        await trigger.click()
+        await expect(page.getByRole('link', { name: 'Français', exact: true })).toBeVisible({
+            timeout: 1_000,
+        })
+    }).toPass()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
+
+    await page.locator('[data-site-header] a[href="/blog"]').click()
+    await expect(page).toHaveURL(/\/blog\/?$/)
+    // Let the delayed preloads finish: the superseded switch must stay silent.
+    await page.waitForTimeout(2_500)
+    await expect(page).toHaveURL(/\/blog\/?$/)
+})
