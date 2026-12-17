@@ -13,7 +13,7 @@ Run `npx @solar-icons/cli overview` for current figures. Never hardcode counts h
 
 ## Figma
 
-- Public Figma Community plugin: https://www.figma.com/community/plugin/1664759238792120976 — embeds all 7 476 SVGs, catalog version/hash/count provenance. Sync contract: `@solar-icons/static` ↔ plugin embedded catalog via `pnpm check:figma-catalog`.
+- Public Figma Community plugin: https://www.figma.com/community/plugin/1664759238792120976 — embeds all 7 476 SVGs, catalog version/hash/count provenance. Its source lives in the private workshop repository and syncs against `@solar-icons/static` at build time.
 - Maintainer's corrected local Figma file is **private** (editable strokes); not a Community file.
 
 ## When to pick Solar

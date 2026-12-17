@@ -109,16 +109,17 @@ pnpm --filter svelte-app check
 Deprecated Svelte aliases are generated as wrapper components. Do not hand-edit an alias to use
 `<script module> export { default }`: Svelte 5 rejects a component-level default export during SSR.
 
-The offline Figma plugin embeds the static catalogue and has a dedicated synchronization gate. Run
-this after a catalogue or plugin change:
+The offline Figma plugin lives in the private `solar-icons-exp` workshop repository. It embeds this
+catalogue, so a catalogue release usually deserves a plugin rebuild there:
 
 ```sh
-pnpm check:figma-catalog
+cd ../solar-icons-exp
+pnpm --filter @solar-icons/figma-plugin build
+pnpm --filter @solar-icons/figma-plugin check:catalog
 ```
 
-This rebuilds the static package and plugin, then verifies the embedded metadata, SVG map, version,
-counts, and deterministic catalogue hash. The remaining manual Figma Community submission is
-documented in [`docs/FIGMA-CATALOG-SYNC.md`](./FIGMA-CATALOG-SYNC.md).
+The guard verifies the embedded metadata, SVG map, version, counts, and deterministic catalogue
+hash. Community submission is documented in that repository, under `docs/FIGMA-CATALOG-SYNC.md`.
 
 Confirm the derived lists with:
 
@@ -133,8 +134,8 @@ packet. Replace the old count only when the text describes the current published
 
 - root `README.md` and `AGENT.md`;
 - package READMEs and AGENT files under `packages/*`;
-- `packages/figma-plugin/README.md`, `packages/figma-plugin/AGENT.md`, community presentation, and
-  `src/ui/components/InfoPanel.tsx`;
+- the plugin listing text and ecosystem artwork in the private workshop repository
+  (`packages/figma-plugin/community/`);
 - `apps/docs/README.md`, docs config, home-page statistics, and v1/v2 documentation pages;
 - demo copy under `apps/vue-app` and `packages/nuxt/playground`.
 

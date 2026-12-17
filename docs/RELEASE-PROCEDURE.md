@@ -6,7 +6,7 @@ Executable checklist for publishing any Solar Icons package. Run top to bottom. 
 
 1. Land the change on `main` via PR with a changeset file (`.changeset/<name>.md`). Patch for fixes, minor for features, major for breaking changes.
 2. Catalog changes (new icons, renames, metadata) go through the static package changeset. Dependents cascade automatically: `updateInternalDependencies: minor` bumps `@solar-icons/cli` on every static release and `@solar-icons/mcp` on every CLI release. Never hand-edit versions to force this.
-3. Push to `main`. CI runs the release gates (build, typecheck, lint, test, `check:exports`, `check:figma-catalog`, `check:skill-counts`). Fix red gates before proceeding.
+3. Push to `main`. CI runs the release gates (build, typecheck, lint, test, `check:exports`, `check:skill-counts`). Fix red gates before proceeding.
 4. Merge the Changesets version PR that CI opens; it also carries the version bumps and changelog entries of Blazor, Flutter and Rails, derived from the declaration made for `@solar-icons/static` (section 11). The next CI run publishes to npm on `latest`. The next CI run publishes to npm on `latest`.
 5. Verify: `npm view <pkg> version` matches, then `pnpm check:exports` green on main. Registry reads can lag for minutes behind the publish (one package can lag while another resolves instantly); trust the run log and the pushed tags, then re-check.
 
@@ -52,8 +52,14 @@ Changesets cascade the versions, but these need explicit verification:
 
 ## 7. Figma plugin (manual, exception)
 
-1. Rebuild from main, pull the refreshed catalog, regenerate community images from current sources (`packages/figma-plugin/community/`).
-2. Publish from Figma Desktop by hand. No API exists, so this step stays manual. See `docs/FIGMA-PLUGIN-PUBLISHING.md`.
+The plugin source moved to the private `solar-icons-exp` workshop repository, which reads this
+repository's catalogue and `registry.json` at build time.
+
+1. In `solar-icons-exp`, rebuild against the refreshed catalogue and verify it:
+   `pnpm --filter @solar-icons/figma-plugin build && pnpm --filter @solar-icons/figma-plugin check:catalog`
+   then regenerate the Community images from `packages/figma-plugin/community/`.
+2. Publish from Figma Desktop by hand. No API exists, so this step stays manual. See that
+   repository's `docs/FIGMA-PLUGIN-PUBLISHING.md`.
 
 ## 8. Post-release verification matrix
 
