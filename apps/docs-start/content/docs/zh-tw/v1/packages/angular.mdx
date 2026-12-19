@@ -16,9 +16,27 @@ import { Callout } from 'fumadocs-ui/components/callout'
 ## 安裝 [#installation]
 
 <Tabs items={['pnpm', 'npm', 'yarn']}>
-    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
-    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
-    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+    <Tab value="pnpm">
+
+```bash
+pnpm add @solar-icons/angular@1
+```
+
+    </Tab>
+    <Tab value="npm">
+
+```bash
+npm install @solar-icons/angular@1
+```
+
+    </Tab>
+    <Tab value="yarn">
+
+```bash
+yarn add @solar-icons/angular@1
+```
+
+    </Tab>
 </Tabs>
 
 ## 用法 [#usage]
@@ -41,7 +59,7 @@ export class App {}
 
 ## 動態算繪 [#dynamic-rendering]
 
-如需在執行階段查詢或動態切換名稱，請使用 `SolarIcon` 指令。
+如需在執行階段查詢或動態切換名稱，請使用 `SolarDynamicIcon` 指令。
 
 ### 1. 註冊圖示 [#1-register-icons]
 
@@ -58,14 +76,14 @@ bootstrapApplication(App, {
 
 ### 2. 算繪動態圖示 [#2-render-dynamic-icons]
 
-匯入 `SolarIcon`，並將名稱或元件類傳給 `solarIcon`：
+匯入 `SolarDynamicIcon`，並將名稱或元件類傳給 `solarIcon`：
 
 ```tsx
-import { SolarIcon, SunBold } from '@solar-icons/angular'
+import { SolarDynamicIcon, SunBold } from '@solar-icons/angular'
 
 @Component({
     standalone: true,
-    imports: [SolarIcon],
+    imports: [SolarDynamicIcon],
     template: `
         <!-- Lookup by registered name -->
         <ng-container [solarIcon]="'HeartBold'" />

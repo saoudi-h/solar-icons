@@ -7,10 +7,24 @@ translatedAt: 2026-12-19
 reviewed: true
 ---
 
+Claude Desktop 設定檔 `claude_desktop_config.json`：
+
 ```json
-// .vscode/mcp.json, claude_desktop_config.json, etc.
 {
     "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+VS Code 工作區使用 `.vscode/mcp.json`：
+
+```json
+{
+    "servers": {
         "solar-icons": {
             "command": "npx",
             "args": ["-y", "@solar-icons/mcp"]

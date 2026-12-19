@@ -106,7 +106,7 @@ const solar = useSolar()
 </template>
 ```
 
-請將 `solar` 保持為單個物件。在模板中通過 `solar.color` 讀取時，Vue 會自動解包 `Ref`。解構（`const { color } = useSolar()`）會使模板失去響應式。
+在模板中透過 `solar.color` 讀取時，Vue 會自動解包 `Ref`。解構 `const { color } = useSolar()` 仍會保留響應式的 `Ref`；若將 `color.value` 複製到變數，則可能失去響應式追蹤。
 
 ## Vue 外掛程式
 

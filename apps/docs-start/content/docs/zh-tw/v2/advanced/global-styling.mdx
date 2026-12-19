@@ -112,8 +112,12 @@ export default function Page() {
     return <HeartIcon color="#ef4444" />
 }
 
-// Client Component (only if you need useSolar):
-;('use client')
+```
+
+客戶端元件（需要使用 `useSolar` 時）：
+
+```tsx
+'use client'
 import { useSolar } from '@solar-icons/react'
 
 export function ThemeToggle() {

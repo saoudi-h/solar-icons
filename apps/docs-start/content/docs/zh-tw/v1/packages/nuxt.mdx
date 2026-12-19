@@ -9,9 +9,11 @@ reviewed: true
 
 使用 `@solar-icons/nuxt` 將 Solar 圖示整合到 Nuxt 3+ 應用中。它封裝 `@solar-icons/vue`，提供自動匯入、全域設定和 SSR 最佳化。
 
-```shell
-nuxi module add @solar-icons/nuxt
+```package-install
+@solar-icons/nuxt@1
 ```
+
+接著在 `nuxt.config.ts` 的 `modules` 加入 `'@solar-icons/nuxt'`。
 
 ## 功能 [#features]
 
@@ -93,7 +95,8 @@ import * as solar from '#solar-icons/category'
 
 <script setup>
 import { ref } from 'vue'
-import { ArrowUp, useSolar } from '#solar-icons/lib'
+import { ArrowUp } from '#solar-icons'
+import { useSolar } from '#solar-icons/lib'
 
 const { config, setSize } = useSolar()
 const iconSize = ref(24)

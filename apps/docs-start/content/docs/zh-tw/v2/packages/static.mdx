@@ -38,7 +38,7 @@ reviewed: true
     <use href="#heart-bold" />
 </svg>
 
-<script>
+<script type="module">
     const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
     document.getElementById('sprite').innerHTML = await res.text()
 </script>
@@ -91,6 +91,8 @@ reviewed: true
         --solar-secondary-color: currentColor;
         --solar-secondary-opacity: 0.5;
 
+        color: var(--solar-color);
+        stroke-width: var(--solar-stroke-width);
         width: var(--solar-size);
         height: var(--solar-size);
     }
@@ -177,6 +179,11 @@ const server = http.createServer((req, res) => {
             --solar-size: 64px;
             --solar-secondary-color: #fca5a5;
             --solar-secondary-opacity: 0.8;
+            color: var(--solar-color);
+          }
+          .solar-icon svg {
+            width: var(--solar-size);
+            height: var(--solar-size);
           }
         </style>
       </head>

@@ -69,7 +69,7 @@ import { SolarProvider } from '@solar-icons/solid'
 
 ## useSolar
 
-返回 Solid 的 `Accessor`。請將 `solar` 保留為單個物件。呼叫 `solar.color()` 會重新計算訊號。解構（`const { color } = useSolar()`）會固定該值並丟失響應性。
+回傳包含 Solid `Accessor` 函式的物件。解構後的 `color` 仍是 accessor，呼叫 `color()` 可追蹤響應式變化；若將 `solar.color()` 的結果存入變數，則只會取得當下的值。
 
 ```jsx
 import { useSolar } from '@solar-icons/solid'
