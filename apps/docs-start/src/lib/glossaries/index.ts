@@ -71,8 +71,9 @@ export function loadGlossary(locale: Locale): Promise<Glossary> {
 
     const promise = loaders[locale]().then(glossary => {
         fetched.set(locale, glossary)
-        pending.delete(locale)
         return glossary
+    }).finally(() => {
+        pending.delete(locale)
     })
     pending.set(locale, promise)
     return promise

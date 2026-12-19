@@ -118,7 +118,7 @@ function matchLocale(tag: string): Locale | undefined {
     const normalized = tag.toLowerCase().replace('_', '-')
     const exact = languages.find(language => language === normalized)
     if (exact) return exact
-    if (/^zh-hant(-|$)/.test(normalized)) return 'zh-tw'
+    if (/^zh-(hant|hk|mo)(-|$)/.test(normalized)) return 'zh-tw'
     const primary = normalized.split('-')[0]
     if (primary === 'pt') return 'pt-br'
     return languages.find(language => language === primary)
