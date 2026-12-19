@@ -62,7 +62,7 @@ jobs:
                   test "$COUNT" -eq "$EXPECTED"
 
             - name: Configure RubyGems credentials
-              uses: rubygems/configure-rubygems-credentials@v2.1.0
+              uses: rubygems/configure-rubygems-credentials@v2.2.0
 
             - name: Push the gem
               run: gem push solar_icons-*.gem
