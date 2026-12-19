@@ -15,6 +15,8 @@ describe('negotiateLocale', () => {
         expect(negotiateLocale(['pt-PT', 'en'])).toBe('pt-pt')
         expect(negotiateLocale(['fr-CA'])).toBe('fr')
         expect(negotiateLocale(['zh-Hans-CN'])).toBe('zh')
+        expect(negotiateLocale(['zh-TW'])).toBe('zh-tw')
+        expect(negotiateLocale(['zh-Hant-TW'])).toBe('zh-tw')
     })
 
     it('sends a bare pt to pt-br', () => {

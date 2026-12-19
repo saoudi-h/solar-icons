@@ -1,0 +1,132 @@
+---
+title: React Native
+description: 基於 React Context 的 SolarProvider、雙色調和筆畫粗細，適用於 React Native 0.72+。需要 react-native-svg。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+`react-native-svg` 是對等依賴。如果你的專案尚未使用它，請手動安裝。
+
+算繪 `react-native-svg` 的 `<Svg>`。沒有 CSS 變數。值在 JavaScript 中解析。
+
+## 匯入方式
+
+```jsx
+// Per-style (no style suffix in name)
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+// Single icon
+import { HeartIcon } from '@solar-icons/react-native/bold/heart'
+
+// Top-level (style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/react-native'
+```
+
+## 基本用法
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return <HeartIcon color="#ef4444" size={32} />
+}
+```
+
+`size` 始終為數字（畫素）。
+
+## 雙色調
+
+```jsx
+import { HeartIcon } from '@solar-icons/react-native/bold-duotone'
+
+function App() {
+    return <HeartIcon color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} size={48} />
+}
+```
+
+<a id="描邊寬度" />
+
+## 筆畫粗細
+
+```jsx
+import { SettingsIcon } from '@solar-icons/react-native/linear'
+
+function App() {
+    return <SettingsIcon strokeWidth={2} size={24} />
+}
+```
+
+## SolarProvider
+
+使用 React Context。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+import { HeartIcon } from '@solar-icons/react-native/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+| 屬性 | 回退值 | 說明 |
+| ------------------ | ---------------- | ----------------------- |
+| `color` | `'currentColor'` | 圖示顏色 |
+| `size` | `24` | 以畫素為單位的尺寸（數字） |
+| `strokeWidth` | `1.5` | 筆畫粗細 |
+| `secondaryColor` | `'currentColor'` | 雙色調強調色 |
+| `secondaryOpacity` | `0.5` | 雙色調強調色不透明度 |
+
+Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示會改用這些值。
+
+## useSolar
+
+必須在 `<SolarProvider>` 內呼叫。
+
+```jsx
+import { useSolar } from '@solar-icons/react-native'
+
+function ColorToggle() {
+    const { color, setColor } = useSolar()
+
+    return <Button title={`Color: ${color}`} onPress={() => setColor('#ef4444')} />
+}
+```
+
+## 圖示屬性
+
+| 屬性 | 型別 | 回退值 | 說明 |
+| ------------------ | ------------------ | -------------- | --------------------------------------------------------------------------- |
+| `color` | `string` | `currentColor` | 圖示顏色 |
+| `size` | `number` | `24` | 以畫素為單位的尺寸（僅數字） |
+| `strokeWidth` | `number \| string` | `1.5` | 筆畫粗細 |
+| `secondaryColor` | `string` | `currentColor` | 雙色調強調色 |
+| `secondaryOpacity` | `number` | `0.5` | 雙色調強調色不透明度 |
+| `isolated` | `boolean` | `false` | 忽略 Provider |
+| `alt` | `string` | — | 無障礙標籤。對映到 SVG 上的 `accessible` + `accessibilityLabel` |
+
+省略某個屬性時，會先改用 `SolarProvider` 的值，再改用上表列出的回退值。
+
+## 與網頁版 React 的差異
+
+- 沒有 CSS 變數。解析順序：`prop → context → default`。
+- `size` 僅為 `number`（畫素）。
+- 算繪 `react-native-svg` 的 `<Svg>`。
+
+## CSS 類
+
+React Native 不使用 CSS 類。樣式通過屬性（`color`、`size`、`strokeWidth`）和 `SolarProvider` 上下文完成。
+
+## 僅支援 ESM
+
+`@solar-icons/react-native` 僅支援 ESM。

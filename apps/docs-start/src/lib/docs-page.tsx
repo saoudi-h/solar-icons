@@ -79,7 +79,9 @@ export function docsHead(page: DocPage) {
         localeFromPath(page.url) === 'en' && isV2Package && packageSlug
             ? (PACKAGE_TITLES[packageSlug] ?? `${page.data.title} Package`)
             : isV2Index
-              ? 'Documentation (v2)'
+              ? localeFromPath(page.url) === 'zh-tw'
+                  ? '文件'
+                  : 'Documentation (v2)'
               : page.data.title
 
     return seo({

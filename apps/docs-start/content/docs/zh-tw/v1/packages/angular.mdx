@@ -1,0 +1,109 @@
+---
+title: 'Angular'
+description: 基於訊號的 Solar 圖示元件。針對 Angular 17+ 最佳化，支援原生 tree-shaking。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+使用 `@solar-icons/angular` 將 Solar 圖示整合到 Angular 17+ 應用中。基於訊號和獨立元件建置。
+
+## 安裝 [#installation]
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+    <Tab value="pnpm">```bash pnpm add @solar-icons/angular ```</Tab>
+    <Tab value="npm">```bash npm install @solar-icons/angular ```</Tab>
+    <Tab value="yarn">```bash yarn add @solar-icons/angular ```</Tab>
+</Tabs>
+
+## 用法 [#usage]
+
+### 元件 [#components]
+
+單獨匯入圖示元件：
+
+```tsx
+import { Component } from '@angular/core'
+import { HeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [HeartBold],
+    template: `<svg solarHeartBold [size]="24" color="#ef4444" />`,
+})
+export class App {}
+```
+
+## 動態算繪 [#dynamic-rendering]
+
+如需在執行階段查詢或動態切換名稱，請使用 `SolarIcon` 指令。
+
+### 1. 註冊圖示 [#1-register-icons]
+
+註冊圖示，使其可供動態查詢：
+
+```tsx
+import { provideSolarIcons } from '@solar-icons/angular'
+import { HeartBold, StarBold } from '@solar-icons/angular/like'
+
+bootstrapApplication(App, {
+    providers: [provideSolarIcons({ HeartBold, StarBold })],
+})
+```
+
+### 2. 算繪動態圖示 [#2-render-dynamic-icons]
+
+匯入 `SolarIcon`，並將名稱或元件類傳給 `solarIcon`：
+
+```tsx
+import { SolarIcon, SunBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: `
+        <!-- Lookup by registered name -->
+        <ng-container [solarIcon]="'HeartBold'" />
+
+        <!-- Direct class reference -->
+        <ng-container [solarIcon]="Sun" />
+    `,
+})
+export class App {
+    protected readonly Sun = SunBold
+}
+```
+
+<Callout type="info" title="IDE 警告">
+    直接引用類時，Angular 可能會警告該元件未使用（`NG8113`）。
+    你可以安全地忽略此警告。
+</Callout>
+
+## 輸入與 Props [#inputs--props]
+
+圖示元件支援以下輸入：
+
+| Input      | Type               | 預設值           | 說明                                        |
+| ---------- | ------------------ | ---------------- | -------------------------------------------------- |
+| `size`     | `string \| number` | `'1em'`          | 畫素或 CSS 單位（例如 `32`、`'2rem'`）。 |
+| `color`    | `string`           | `'currentColor'` | CSS 顏色值。                             |
+| `alt`      | `string`           | `undefined`      | 新增 `<title>` 和無障礙標籤。 |
+| `mirrored` | `boolean`          | `false`          | 水平翻轉圖示。                  |
+
+設定 `alt` 後，元件會為螢幕閱讀器算繪 `<title>` 標籤。否則，預設使用 `aria-hidden="true"`。
+
+## 屬性選擇器 [#attribute-selectors]
+
+該套件使用屬性選擇器定位 SVG（例如在 `<svg>` 上使用 `solarHeartBold`），而不是自訂包裹標籤。
+
+```html
+<!-- Native SVG element -->
+<svg solarHeartBold [size]="24" />
+```
+
+這使 DOM 樹保持簡潔，允許直接用 CSS 定位，並避免了包裹元素的開銷。

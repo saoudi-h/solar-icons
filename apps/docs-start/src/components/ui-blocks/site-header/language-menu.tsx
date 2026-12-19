@@ -25,6 +25,7 @@ const languageFlags = {
     pl: 'circle-flags:pl',
     ja: 'circle-flags:jp',
     zh: 'circle-flags:cn',
+    'zh-tw': 'circle-flags:tw',
     ar: 'circle-flags:ae',
     ko: 'circle-flags:kr',
     ru: 'circle-flags:ru',

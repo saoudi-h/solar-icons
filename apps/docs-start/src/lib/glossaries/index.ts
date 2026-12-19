@@ -36,6 +36,7 @@ const loaders: Record<Locale, () => Promise<Glossary>> = {
     fa: () => import('./fa').then(module => module.tagGlossaryFa),
     ur: () => import('./ur').then(module => module.tagGlossaryUr),
     zh: () => import('./zh').then(module => module.tagGlossaryZh),
+    'zh-tw': () => import('./zh-tw').then(module => module.tagGlossaryZhTw),
     ar: () => import('./ar').then(module => module.tagGlossaryAr),
 }
 

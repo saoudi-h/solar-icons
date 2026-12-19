@@ -160,6 +160,17 @@ const chineseBlog = defineCollections({
     },
 })
 
+const traditionalChineseBlog = defineCollections({
+    type: 'doc',
+    dir: './content/blog-zh-tw',
+    async: true,
+    schema: blogPageSchema,
+    postprocess: {
+        includeProcessedMarkdown: true,
+        extractLinkReferences: true,
+    },
+})
+
 const europeanPortugueseBlog = defineCollections({
     type: 'doc',
     dir: './content/blog-pt-pt',
@@ -347,6 +358,11 @@ const chineseBlogSource = loader({
     source: chineseBlog.toFumadocsSource(),
 })
 
+const traditionalChineseBlogSource = loader({
+    baseUrl: '/zh-tw/blog',
+    source: traditionalChineseBlog.toFumadocsSource(),
+})
+
 const arabicBlogSource = loader({
     baseUrl: '/ar/blog',
     source: arabicBlog.toFumadocsSource(),
@@ -411,6 +427,7 @@ const blogSources: Record<Locale, typeof blogSource> = {
     pl: polishBlogSource,
     ja: japaneseBlogSource,
     zh: chineseBlogSource,
+    'zh-tw': traditionalChineseBlogSource,
     ar: arabicBlogSource,
     ko: koreanBlogSource,
     ru: russianBlogSource,

@@ -1,0 +1,75 @@
+---
+title: 'React Native'
+description: 面向 React Native 的 Solar 圖示。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+使用 `@solar-icons/react-native` 將 Solar 圖示整合到 React Native 和 Expo 應用中。需要 `react-native-svg`。
+
+```package-install
+@solar-icons/react-native react-native-svg
+```
+
+## 功能 [#features]
+
+- **7,476 款圖示**：每個樣式變體都針對 React Native 編譯。
+- **相容 Expo**：在 Expo 環境中開箱即用。
+- **支援 TypeScript**：包含完整的型別定義。
+
+---
+
+## 匯入方式 [#import-methods]
+
+該套件提供三種匯入策略。所有方式都支援 tree-shaking。
+
+### 1. 按樣式匯入 [#1-import-by-style]
+
+匯入多種相同樣式的圖示：
+
+```tsx
+import { House, User, Settings } from '@solar-icons/react-native/Bold'
+```
+
+### 2. 按名稱全域匯入 [#2-import-globally-by-name]
+
+從根入口匯入帶樣式字尾的圖示：
+
+```tsx
+import { HouseBold, HouseLinear, HeartBroken } from '@solar-icons/react-native'
+```
+
+### 3. 按分類匯入 [#3-import-by-category]
+
+從特定分類和樣式路徑匯入：
+
+```tsx
+import { House } from '@solar-icons/react-native/category/buildings/Bold'
+```
+
+---
+
+## Props [#props]
+
+所有元件都接受源自 `react-native-svg` 的 `SvgProps` 的標準 props（除 `width` 和 `height` 外）：
+
+| Prop       | Type               | 預設值           | 說明                         |
+| :--------- | :----------------- | :--------------- | :---------------------------------- |
+| `size`     | `number \| string` | `24`             | 圖示的寬度和高度。      |
+| `color`    | `string`           | `'currentColor'` | 圖示填充色或筆畫色。 |
+| `mirrored` | `boolean`          | `false`          | 水平翻轉圖示。   |
+
+---
+
+## 技術細節 [#technical-details]
+
+### 套件入口 [#package-entry-points]
+
+| 入口           | 內容                                                       |
+| :------------- | :--------------------------------------------------------- |
+| `.`            | 全域匯出和型別。                                  |
+| `./[Style]`    | 特定樣式的捆綁套件（例如 `Bold`、`Linear`）。 |
+| `./category/*` | 單款圖示的直接匯入。                    |
+| `./lib/*`      | 核心邏輯、`IconBase` 和 TypeScript 型別。           |

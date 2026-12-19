@@ -235,6 +235,7 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['pl', 'Jak zbudować'],
         ['ja', 'Solar Icons で React', 'ブログ'],
         ['zh', '如何用 Solar Icons', '博客'],
+        ['zh-tw', '如何用 Solar Icons', '部落格'],
         ['ar', 'كيفية بناء نظام أيقونات', 'المدونة'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()

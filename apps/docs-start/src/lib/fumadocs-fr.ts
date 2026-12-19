@@ -6,6 +6,7 @@ import { fumadocsDutch } from './fumadocs-nl'
 import { fumadocsJapanese } from './fumadocs-ja'
 import { fumadocsPolish } from './fumadocs-pl'
 import { fumadocsChinese } from './fumadocs-zh'
+import { fumadocsTraditionalChinese } from './fumadocs-zh-tw'
 import { fumadocsArabic } from './fumadocs-ar'
 import { fumadocsKorean } from './fumadocs-ko'
 import { fumadocsRussian } from './fumadocs-ru'
@@ -94,6 +95,7 @@ export const fumadocsTranslations: Record<Locale, Partial<Translations> | undefi
     pl: fumadocsPolish,
     ja: fumadocsJapanese,
     zh: fumadocsChinese,
+    'zh-tw': fumadocsTraditionalChinese,
     ar: fumadocsArabic,
     ko: fumadocsKorean,
     ru: fumadocsRussian,

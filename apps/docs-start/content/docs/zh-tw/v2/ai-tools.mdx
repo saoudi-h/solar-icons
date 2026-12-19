@@ -1,0 +1,107 @@
+---
+title: AI 工具
+description: 從終端、MCP 客戶端和程式設計代理中搜尋、檢視和使用 Solar Icons。
+icon: solar:file-code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+Solar Icons 為開發者和程式設計代理提供本機工具。CLI 和 MCP 伺服器使用同一靜態目錄，因此圖示名稱、樣式和框架程式碼片段與各套件保持一致。
+
+## CLI
+
+使用 `@solar-icons/cli` 搜尋目錄、檢視圖示、生成匯入或 SVG，並列出可用類別和樣式。
+
+將其安裝為開發依賴：
+
+```bash
+pnpm add -D @solar-icons/cli
+```
+
+或不將其加入專案直接執行：
+
+```bash
+npx @solar-icons/cli search "shopping cart" --limit 10
+```
+
+常用命令：
+
+| 命令             | 用途                                 |
+| ---------------- | ------------------------------------ |
+| `search <query>` | 按名稱、標籤或類別查詢圖示。         |
+| `get <name>`     | 取得圖示匯入片段和 SVG 輸出。        |
+| `list`           | 列出圖示，可按類別或樣式過濾。       |
+| `info <name>`    | 顯示圖示的後設資料和匯入路徑。         |
+| `categories`     | 列出全部分類。                       |
+| `styles`         | 列出六種可用樣式和 provider 令牌。   |
+| `overview`       | 顯示目錄、套件、Figma 和文件資訊。     |
+
+傳入 `--framework` 取得特定框架的程式碼片段，傳入 `--json` 取得機器可讀輸出：
+
+```bash
+npx @solar-icons/cli search "arrow" --style linear --framework react --json
+npx @solar-icons/cli get home --style bold --framework vue
+npx @solar-icons/cli info arrow-up --json
+```
+
+目錄在本機從 `@solar-icons/static` 讀取。安裝該套件後，搜尋不需要 API 金鑰或網路請求。
+
+## MCP
+
+當你的 AI 客戶端支援 Model Context Protocol 時，使用 `@solar-icons/mcp`。伺服器通過標準輸入和輸出通訊，無需執行 Web 服務即可公開目錄。
+
+將此伺服器加入 MCP 客戶端設定：
+
+```json
+{
+    "mcpServers": {
+        "solar-icons": {
+            "command": "npx",
+            "args": ["-y", "@solar-icons/mcp"]
+        }
+    }
+}
+```
+
+伺服器公開以下工具：
+
+| 工具                    | 用途                                             |
+| ----------------------- | ------------------------------------------------ |
+| `solar_search_icons`    | 按名稱、標籤或類別搜尋。                         |
+| `solar_get_icon`        | 返回一款圖示的匯入片段、CDN URL 和 SVG。         |
+| `solar_list_icons`      | 列出圖示，可按類別過濾。                         |
+| `solar_info_icon`       | 顯示後設資料和全部框架匯入路徑。                   |
+| `solar_overview`        | 返回目錄、套件、Figma 和文件資訊。                 |
+| `solar_list_categories` | 列出 37 個目錄類別。                             |
+| `solar_list_styles`     | 列出六種樣式和 provider 令牌。                   |
+
+測試本機 MCP 設定時，可直接執行伺服器：
+
+```bash
+npx -y @solar-icons/mcp
+```
+
+該程序刻意保持標準輸出靜默，僅傳送 MCP 訊息。使用 MCP 檢查器或客戶端呼叫這些工具。
+
+## 技能 [#skills]
+
+在程式設計代理環境中安裝 Solar Icons 技能：
+
+```bash
+npx skills add saoudi-h/solar-icons --skill solar-icons
+```
+
+該技能教代理學會：
+
+- 檢測框架並選擇匹配的 Solar Icons 套件；
+- 使用 `npx @solar-icons/cli` 搜尋目錄，而不是猜測圖示名稱；
+- 選擇靜態或動態樣式匯入；
+- 正確使用 CSS 變數、`SolarProvider`、雙色屬性和筆畫粗細；
+- 當匯入或轉移需要更多細節時，載入特定框架的參考資料。
+
+原始碼和安裝詳情見 [skills.sh](https://skills.sh/saoudi-h/solar-icons)。
+
+## 轉移到 v2 [#migrate-to-v2]
+
+對於已有 v1 專案，在框架轉移指南之前使用 [`@solar-icons/codemod`](/docs/v2/migration-to-v2/codemod)。它會預覽確定性的變更，支援互動模式和 JSON 模式，並報告仍需手動決策的情況。
