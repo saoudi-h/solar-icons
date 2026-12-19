@@ -1,0 +1,75 @@
+---
+title: React-Perf 轉移
+description: 從 @solar-icons/react-perf 轉移到 @solar-icons/react v2。
+icon: react
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+`@solar-icons/react-perf` 是 v2 之前的效能套件：每個元件對應一種樣式、支援 Tree-shaking、沒有動態切換、沒有 provider。在 v2 中，此模式成為預設。請解除安裝 `react-perf` 並安裝 `react`。
+
+## 先試用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以將常見的 React-Perf 匯入模式重寫為 `@solar-icons/react` v2 匯入。在刪除 `@solar-icons/react-perf` 之前，請先審查它的診斷資訊；不常見的類別和名稱空間模式仍需要手動決策。
+
+## 套件 [#package]
+
+```bash
+npm uninstall @solar-icons/react-perf
+npm install @solar-icons/react
+```
+
+## 元件命名 [#component-naming]
+
+新增 `Icon` 字尾。樣式字尾取決於匯入路徑。
+
+**之前（頂層，名稱中帶有樣式字尾）：**
+
+```jsx
+import { HomeBold, SettingsLinear } from '@solar-icons/react-perf'
+;<HomeBold color="green" size={24} />
+```
+
+**之後：**
+
+```jsx
+import { HomeBoldIcon } from '@solar-icons/react'
+;<HomeBoldIcon color="green" size={24} />
+```
+
+**之前（按樣式劃分，名稱中沒有樣式字尾）：**
+
+```jsx
+import { Home } from '@solar-icons/react-perf/Bold'
+;<Home size={24} />
+```
+
+**之後：**
+
+```jsx
+import { HomeIcon } from '@solar-icons/react/bold'
+;<HomeIcon size={24} />
+```
+
+## 匯入路徑 [#import-paths]
+
+樣式目錄使用 連字寫法（kebab-case）：`Bold` → `bold`，`LineDuotone` → `line-duotone`。
+
+## 已刪除 `mirrored` [#mirrored-removed]
+
+```jsx
+// Before
+<ArrowRight mirrored />
+
+// After
+<ArrowRightIcon style={{ transform: 'scaleX(-1)' }} />
+```
+
+## `size` 預設值已更改 [#size-default-changed]
+
+原來預設為 `1em`，現在為 `24px`。顯式設定的大小仍按原來方式工作。
+
+## 新功能 [#new-features]
+
+`SolarProvider`、用於雙色調的 `secondaryColor`/`secondaryOpacity` 和 `strokeWidth` 現在都可用。請參閱 [React 套件頁面](/docs/v2/packages/react)。

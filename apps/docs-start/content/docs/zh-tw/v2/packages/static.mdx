@@ -1,0 +1,219 @@
+---
+title: Static
+description: 靜態 SVG 檔案、SVG 精靈圖和 Node.js 工具，可在沒有 JavaScript 框架的情況下使用 Solar Icons。
+icon: static
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```package-install
+@solar-icons/static
+```
+
+**你可以實現：**
+
+- 直接在 HTML 中嵌入原始 SVG 或 SVG 精靈圖
+- 在 Node.js 應用和伺服器端算繪中匯入 SVG 字串
+- 無需 JavaScript 框架依賴即可建置靜態網站和應用
+
+該套件包含以下 Solar Icons 實現：
+
+- 單個 SVG 檔案
+- SVG 精靈圖
+- 匯出 SVG 字串的 JavaScript 庫
+- JSON 後設資料
+
+## SVG 精靈圖
+
+該套件包含一個預建置的精靈圖，其中包含所有圖示。符號命名為 `{kebab-name}-{style}`（例如 `heart-bold`）。該精靈圖是外部符號檔案：將它內嵌到頁面中，然後用 `<use>` 引用符號。
+
+#### 精靈圖基本用法：
+
+```html
+<!-- Inline the sprite somewhere in the page, then reference symbols -->
+<div id="sprite" style="display: none;"></div>
+
+<svg class="solar-icon solar-heart-bold" aria-hidden="true">
+    <use href="#heart-bold" />
+</svg>
+
+<script type="module">
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/sprite.svg')
+    document.getElementById('sprite').innerHTML = await res.text()
+</script>
+```
+
+#### 通過 CDN 使用
+
+由於 `@solar-icons/static` 發布在 npm 上，你可以直接從 jsDelivr 或 unpkg 等 CDN 載入單個 SVG 或精靈圖：
+
+```html
+<!-- Load an individual SVG in an <img> -->
+<img
+    src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+    alt="Heart"
+    width="24"
+    height="24" />
+
+<!-- Load an individual SVG in a <figure> -->
+<figure>
+    <img
+        src="https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/heart.svg"
+        alt="Heart" />
+    <figcaption>Solar heart icon</figcaption>
+</figure>
+```
+
+`<img>` 無法導航到外部精靈圖內部的符號。符號請使用上方的內嵌 `<svg><use>` 模式。
+
+#### 與 CSS 輔助類一起內嵌
+
+如果你願意，可以用 CSS 儲存基礎 SVG 屬性。與標準 SVG 屬性不同，Solar Icons 依賴特定 CSS 變數控制其算繪，尤其是雙色調樣式。
+
+<CodeBlockTabs defaultValue="icon.css">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="icon.css">icon.css</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.html">index.html</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="index.js">index.js</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="icon.css">
+    ```css
+    .solar-icon {
+        /* Default variables */
+        --solar-color: currentColor;
+        --solar-size: 24px;
+
+        /* For Linear, Broken and LineDuotone */
+        --solar-stroke-width: 1.5;
+
+        /* For duotone styles */
+        --solar-secondary-color: currentColor;
+        --solar-secondary-opacity: 0.5;
+
+        color: var(--solar-color);
+        stroke-width: var(--solar-stroke-width);
+        width: var(--solar-size);
+        height: var(--solar-size);
+    }
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.html">
+    ```html
+    <!DOCTYPE html>
+    <html>
+        <body>
+            <!-- Use the CSS helper class along with the icon-specific class -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="solar-icon solar-heart-bold-duotone">
+                <use href="#heart-bold-duotone" />
+            </svg>
+
+            <!-- Inject the sprite here -->
+            <div id="sprite" style="display: none;"></div>
+
+            <script type="module" src="index.js"></script>
+        </body>
+    </html>
+    ```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="index.js">
+    ```js
+    import './icon.css'
+    // With bundlers like Vite, import the raw SVG string
+    import sprite from '@solar-icons/static/sprite?raw'
+
+    document.getElementById('sprite').innerHTML = sprite
+    ```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## 以字串形式使用 SVG 檔案
+
+將 SVG 作為字串匯入（例如用於模板）。適用於 Node.js 以及 Vite、Webpack 等打包工具：
+
+```js
+// Per-icon import: style is in the path, the export keeps the style suffix
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+
+// Top-level import: same export name
+import { HeartBoldIcon } from '@solar-icons/static'
+```
+
+原始 `.svg` 檔案本身不能從套件中匯入（只有匯出的子路徑可以解析）。如需直接嵌入 SVG 檔案，請按上文使用 `<img>` 中的 CDN URL。
+
+## Node.js
+
+你可以直接在 Node.js 專案中將 Solar Icons 作為 SVG 字串匯入。`@solar-icons/static` 是僅支援 ESM 的套件。
+
+```js [ESM]
+import { HeartBoldIcon } from '@solar-icons/static'
+
+// Per-icon import for lighter resolution
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart'
+```
+
+<Callout type="info">
+    每款圖示匯出名稱都是 PascalCase 並包含樣式字尾（例如 `HeartBoldIcon`、`HeartLinearIcon`），無論從頂層還是樣式子路徑匯入。
+</Callout>
+
+#### Node.js 範例
+
+```js
+import http from 'http'
+import { HeartBoldDuotoneIcon } from '@solar-icons/static'
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html')
+
+    res.end(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          .solar-icon {
+            --solar-color: #ef4444;
+            --solar-size: 64px;
+            --solar-secondary-color: #fca5a5;
+            --solar-secondary-opacity: 0.8;
+            color: var(--solar-color);
+          }
+          .solar-icon svg {
+            width: var(--solar-size);
+            height: var(--solar-size);
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Solar Icons</h1>
+        <p>This is a Solar icon:</p>
+        <div class="solar-icon">
+          ${HeartBoldDuotoneIcon}
+        </div>
+      </body>
+    </html>
+  `)
+})
+
+const hostname = '127.0.0.1'
+const port = 3000
+
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`)
+})
+```
+
+## 後設資料與合集
+
+如果你正在建置圖示選擇器或需要可搜尋的列表，可以匯入後設資料 JSON 檔案。
+
+```ts
+// Complete metadata with tags and categories
+import metadata from '@solar-icons/static/metadata.json' with { type: 'json' }
+
+// Just the list of icon names and styles
+import icons from '@solar-icons/static/icons.json' with { type: 'json' }
+```

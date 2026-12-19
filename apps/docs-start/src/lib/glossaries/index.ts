@@ -36,6 +36,7 @@ const loaders: Record<Locale, () => Promise<Glossary>> = {
     fa: () => import('./fa').then(module => module.tagGlossaryFa),
     ur: () => import('./ur').then(module => module.tagGlossaryUr),
     zh: () => import('./zh').then(module => module.tagGlossaryZh),
+    'zh-tw': () => import('./zh-tw').then(module => module.tagGlossaryZhTw),
     ar: () => import('./ar').then(module => module.tagGlossaryAr),
 }
 
@@ -70,8 +71,9 @@ export function loadGlossary(locale: Locale): Promise<Glossary> {
 
     const promise = loaders[locale]().then(glossary => {
         fetched.set(locale, glossary)
-        pending.delete(locale)
         return glossary
+    }).finally(() => {
+        pending.delete(locale)
     })
     pending.set(locale, promise)
     return promise

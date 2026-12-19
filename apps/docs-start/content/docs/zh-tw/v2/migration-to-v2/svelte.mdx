@@ -1,0 +1,128 @@
+---
+title: Svelte 轉移
+description: 將 @solar-icons/svelte 升級到 v2。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+## 先試用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以重寫常見的 Svelte 匯入，並報告需要手動轉移的舊版類別語法。在應用下面的 Svelte 5 和 API 變更之前，請先執行其預覽。
+
+## 前置要求 [#requirements]
+
+v2 要求 Svelte 5.0+（runes）。如果你使用的是 Svelte 4，請先升級 Svelte。
+
+## 匯入路徑 [#import-paths]
+
+樣式目錄使用連字寫法（kebab-case），單款圖示匯入不需加上 `.svelte` 副檔名：
+
+**之前：**
+
+```ts
+import Home from '@solar-icons/svelte/Bold/Home.svelte'
+```
+
+**之後（單款圖示）：**
+
+```ts
+import HomeIcon from '@solar-icons/svelte/bold/home'
+```
+
+**之後（按樣式劃分的 barrel）：**
+
+```ts
+import { HomeIcon } from '@solar-icons/svelte/bold'
+```
+
+**之後（頂層）：**
+
+```ts
+import { HomeBoldIcon } from '@solar-icons/svelte'
+```
+
+## 元件命名 [#component-naming]
+
+所有元件現在都使用 `Icon` 字尾（例如 `HomeIcon`、`HeartBoldIcon`）。按樣式劃分的 barrel 匯入（`@solar-icons/svelte/bold`）使用短名稱（`HomeIcon`），頂層匯入使用已消歧義的名稱（`HomeBoldIcon`）。
+
+單個檔案匯入使用預設匯出（Svelte 慣例）。請將 PascalCase 替換為 連字寫法（kebab-case）：`@solar-icons/svelte/bold/home`（`.svelte` 副檔名會自動解析）。
+
+## 已刪除類別匯入 [#category-imports-removed]
+
+**之前：**
+
+```ts
+import { Bold } from '@solar-icons/svelte/category/arrows'
+```
+
+**之後：**
+
+```ts
+import ArrowUpIcon from '@solar-icons/svelte/bold/arrow-up'
+```
+
+## 已棄用：已刪除 `mirrored` 屬性 [#deprecated-mirrored-prop-removed]
+
+v2 刪除了 `mirrored` 屬性。請改用 CSS `transform: scaleX(-1)`。
+
+## useSolar
+
+```ts
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>Red</button>
+```
+
+必須在 `<SolarProvider>` 內部呼叫。請將 `solar` 保持為單個物件；讀取 `solar.color` 具有響應性。解構會快照該值並丟失響應性。
+
+## 動態匯入 [#dynamic-imports]
+
+通過 `@solar-icons/svelte/dynamic` 實現執行階段可切換的圖示。僅當你在執行階段交換樣式時才使用這種方式。對於絕大多數應用，前面按樣式劃分的路徑才是正確選擇。
+
+```ts
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="BoldDuotone" color="#3b82f6" />
+```
+
+動態元件打包全部六種樣式。無論你算繪一種還是六種，打包大小都相同。
+
+## SolarProvider
+
+```ts
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HomeIcon from '@solar-icons/svelte/bold/home'
+</script>
+
+<SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+  <HomeIcon />
+</SolarProvider>
+```
+
+Provider props 為雙向繫結使用 `$bindable()`。
+
+## CSS 變數級聯 [#css-variable-cascade]
+
+`SolarProvider` 在包裝 `<div style="display: contents">` 上設定 CSS 自訂屬性。圖示通過 `var()` 回退值讀取這些值。你可以在父元素上覆蓋任意值：
+
+```ts
+<div style="--solar-color: #ef4444; --solar-size: 48px;">
+  <HomeIcon />
+</div>
+```
+
+## 雙色與筆畫粗細 [#duotone-and-stroke-width]
+
+```ts
+<HeartIcon secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+<SettingsIcon strokeWidth={2} />
+```

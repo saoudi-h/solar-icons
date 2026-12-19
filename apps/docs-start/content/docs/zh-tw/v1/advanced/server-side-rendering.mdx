@@ -1,0 +1,54 @@
+---
+title: 伺服器端算繪（SSR）
+description: 在 Next.js 或 Remix 等 SSR 環境中使用 Solar 圖示。
+icon: solar:server-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+`@solar-icons/react` 套件支援客戶端算繪和伺服器端算繪。
+
+<Callout title="注意">
+    本指南適用於 `@solar-icons/react`。`@solar-icons/react-perf` 套件開箱即支援 SSR。
+</Callout>
+
+## 標準入口與 SSR 入口 [#standard-vs-ssr-entry-points]
+
+`@solar-icons/react` 套件提供兩個入口：
+
+1. **`@solar-icons/react`**：標準入口。使用 React Context API（`SolarProvider` 和 `useSolar`）管理預設樣式。這些元件使用 `"use client"` 指令，以相容 Next.js App Router。
+2. **`@solar-icons/react/ssr`**：專用 SSR 入口。這些元件不使用 React Context API，且保持為 Server Components（無 `"use client"` 指令）。
+
+### 為什麼會有區別？ [#why-the-difference]
+
+React Server Components 不能使用 Context API。`/ssr` 入口匯出無狀態元件，直接讀取 props，從而保持伺服器端建置精簡且可預測。
+
+---
+
+## 在 Next.js App Router 中使用 [#nextjs-app-router-usage]
+
+如果你使用 `SolarProvider`，請在客戶端元件中算繪它。對於單款圖示，使用標準匯入。
+
+如需將圖示算繪為純 Server Components（不包含客戶端 JavaScript），請從 `/ssr` 匯入：
+
+```jsx
+// Renders on the server.
+import { ArrowUp } from '@solar-icons/react/ssr'
+
+export default function Page() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <ArrowUp size={48} weight="BoldDuotone" />
+        </div>
+    )
+}
+```
+
+### 何時使用 `@solar-icons/react/ssr` [#when-to-use-solar-iconsreactssr]
+
+- 你在伺服器端算繪圖示，且不使用 `SolarProvider` 進行全域樣式設定。
+- 你想盡量減少客戶端 JavaScript。

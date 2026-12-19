@@ -1,0 +1,17 @@
+{
+    "title": "V2",
+    "description": "目前版本支援 CSS 變數和雙色效果，各框架都有專屬套件。",
+    "icon": "solar:info-square-bold-duotone",
+    "root": true,
+    "pages": [
+        "index",
+        "figma-library",
+        "figma-plugin",
+        "packages",
+        "ai-tools",
+        "migration-to-v2",
+        "icon-reference",
+        "advanced",
+        "community"
+    ]
+}

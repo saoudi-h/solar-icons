@@ -1,0 +1,155 @@
+---
+title: 全域設定
+description: 使用 SolarProvider 和 useSolar 設定預設圖示樣式。
+icon: solar:settings-minimalistic-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+`SolarProvider` 設定 CSS 自訂屬性，這些屬性級聯到其中每款圖示。圖示繼承預設值且無需重新算繪。
+
+## Provider 級聯 [#provider-cascade]
+
+將 `SolarProvider` 放在接近根部的位置。巢狀 provider 可覆蓋子樹的值。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+import { SettingsIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24} strokeWidth={1.5}>
+            <Header />
+            <SolarProvider color="#ef4444">
+                <HeartIcon />
+            </SolarProvider>
+            <SettingsIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## CSS 變數 [#css-variables]
+
+| Provider 屬性      | CSS Variable                | 作用                                          |
+| ------------------ | --------------------------- | --------------------------------------------- |
+| `color`            | `--solar-color`             | 填充和筆畫顏色                                |
+| `size`             | `--solar-size`              | 寬度和高度                                    |
+| `strokeWidth`      | `--solar-stroke-width`      | Linear/Broken/LineDuotone 的筆畫粗細          |
+| `secondaryColor`   | `--solar-secondary-color`   | 雙色強調顏色                                  |
+| `secondaryOpacity` | `--solar-secondary-opacity` | 雙色強調透明度                                |
+
+在單款圖示上覆蓋變數，其優先順序高於 provider。
+
+## 動態顏色主題 [#dynamic-color-themes]
+
+使用 `useSolar` 建置主題切換器。
+
+```jsx
+import { useSolar, SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+function ThemeSwitcher() {
+    const { setColor, setSecondaryColor } = useSolar()
+
+    return (
+        <div>
+            <button
+                onClick={() => {
+                    setColor('#3b82f6')
+                    setSecondaryColor('#f59e0b')
+                }}>
+                Light
+            </button>
+            <button
+                onClick={() => {
+                    setColor('#93c5fd')
+                    setSecondaryColor('#fcd34d')
+                }}>
+                Dark
+            </button>
+        </div>
+    )
+}
+
+function App() {
+    return (
+        <SolarProvider>
+            <ThemeSwitcher />
+            <HeartIcon />
+        </SolarProvider>
+    )
+}
+```
+
+## 框架模式 [#framework-patterns]
+
+### Vue
+
+```vue
+<SolarProvider color="#3b82f6" :size="24" :stroke-width="1.5">
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Svelte
+
+Provider 屬性是 `$bindable()`：
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+```html
+<solar-provider color="#3b82f6" [size]="24">
+    <svg solarHeartBold></svg>
+</solar-provider>
+```
+
+### React Native
+
+使用 React Context 而不是 CSS 變數。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react-native'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6" size={24}>
+            <YourApp />
+        </SolarProvider>
+    )
+}
+```
+
+## 隔離圖示 [#isolated-icons]
+
+設定 `isolated` 可將圖示與 `SolarProvider` 斷開。圖示隨後從 CSS 父級讀取 `currentColor`，並對尺寸和筆畫使用寫死的預設值。
+
+```jsx
+import { HeartIcon } from '@solar-icons/react/bold'
+
+function App() {
+    return (
+        <SolarProvider color="#3b82f6">
+            <HeartIcon isolated color="#ef4444" size={32} />
+        </SolarProvider>
+    )
+}
+```
+
+`isolated` 設定的完整值列表見[全域樣式頁面](/docs/v2/advanced/global-styling#isolated-mode)。

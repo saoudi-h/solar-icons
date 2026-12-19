@@ -100,7 +100,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     // blocking script runs before the first paint instead, so a visitor
     // whose remembered choice or browser language is not English is sent to
     // that prefix before anything is drawn. It mirrors `negotiateLocale`.
-    const rootLocaleScript = `try{var L=${JSON.stringify(languages)};var m=document.cookie.match(new RegExp('(?:^|; )${LOCALE_COOKIE}=([^;]*)'));var c=m?decodeURIComponent(m[1]):null;var t=c&&L.indexOf(c)>=0?c:null;if(!t){var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var n=String(ls[i]).toLowerCase().replace('_','-');var f=null;for(var j=0;j<L.length;j++){if(L[j]===n){f=L[j];break}}if(!f&&n.split('-')[0]==='pt')f='pt-br';if(!f){var p=n.split('-')[0];if(L.indexOf(p)>=0)f=p}if(f){t=f;break}}}if(t&&t!=='en'){location.replace('/'+t+location.search+location.hash)}}catch(e){}`
+    const rootLocaleScript = `try{var L=${JSON.stringify(languages)};var m=document.cookie.match(new RegExp('(?:^|; )${LOCALE_COOKIE}=([^;]*)'));var c=m?decodeURIComponent(m[1]):null;var t=c&&L.indexOf(c)>=0?c:null;if(!t){var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var n=String(ls[i]).toLowerCase().replace('_','-');var f=null;for(var j=0;j<L.length;j++){if(L[j]===n){f=L[j];break}}if(!f&&/^zh-(hant|hk|mo)(-|$)/.test(n))f='zh-tw';if(!f&&n.split('-')[0]==='pt')f='pt-br';if(!f){var p=n.split('-')[0];if(L.indexOf(p)>=0)f=p}if(f){t=f;break}}}if(t&&t!=='en'){location.replace('/'+t+location.search+location.hash)}}catch(e){}`
 
     return (
         <html lang={lang} dir={localeDirection(lang)} suppressHydrationWarning>

@@ -154,6 +154,7 @@ const CATEGORY_SUFFIX: Record<string, string> = {
     pl: 'PL',
     ja: 'JA',
     zh: 'ZH',
+    'zh-tw': 'ZH_TW',
     ar: 'AR',
     ko: 'KO',
     ru: 'RU',

@@ -1,0 +1,10 @@
+{
+    "title": "進階",
+    "icon": "solar:settings-minimalistic-bold-duotone",
+    "defaultOpen": false,
+    "pages": [
+        "global-styling",
+        "accessibility",
+        "global-configuration"
+    ]
+}

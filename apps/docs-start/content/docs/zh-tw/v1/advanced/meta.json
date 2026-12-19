@@ -1,0 +1,10 @@
+{
+    "title": "進階",
+    "description": "瞭解如何在 React 專案中使用 Solar Icons。",
+    "icon": "solar:mouse-circle-bold-duotone",
+    "defaultOpen": false,
+    "pages": [
+        "server-side-rendering",
+        "global-configuration"
+    ]
+}

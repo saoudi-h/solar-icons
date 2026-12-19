@@ -1,0 +1,10 @@
+{
+    "title": "快速開始",
+    "icon": "solar:star-2-bold-duotone",
+    "defaultOpen": true,
+    "pages": [
+        "installation",
+        "usage",
+        "choosing-a-package"
+    ]
+}

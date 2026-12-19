@@ -1,0 +1,14 @@
+{
+    "title": "V1",
+    "description": "Solar Icons v1 文件，適用於先前的穩定版本。",
+    "icon": "solar:history-bold-duotone",
+    "root": true,
+    "pages": [
+        "index",
+        "getting-started",
+        "packages",
+        "icon-reference",
+        "advanced",
+        "community"
+    ]
+}
