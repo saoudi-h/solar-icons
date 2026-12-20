@@ -58,7 +58,7 @@ Linear、LineDuotone 和 Broken 樣式支援 `strokeWidth`：
 
 ## SolarProvider
 
-包裹一個子樹，通過 CSS 自訂屬性共享圖示樣式：
+包裹一個子樹，透過 CSS 自訂屬性共享圖示樣式：
 
 ```ts
 import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
@@ -83,7 +83,7 @@ export class AppComponent {}
 | `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
 | `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
 
-提供者不設定預設值。未指定提供者或輸入時，圖示會通過 CSS 改用這些值。
+提供者不設定預設值。未指定提供者或輸入時，圖示會透過 CSS 改用這些值。
 
 ## useSolar
 
@@ -108,7 +108,7 @@ solar.setSecondaryOpacity(0.4)
 ```
 
 <Callout type="warn">
-通過 `<solar-provider>` 的屬性設定預設值。在子元件中，從 `useSolar()` 讀取，並且**僅**在響應使用者事件時寫入。子元件建構函式中的初始寫入會被提供者的輸入覆蓋，請避免這樣做。
+透過 `<solar-provider>` 的屬性設定預設值。在子元件中，從 `useSolar()` 讀取，並且**僅**在響應使用者事件時寫入。子元件建構函式中的初始寫入會被提供者的輸入覆蓋，請避免這樣做。
 </Callout>
 
 ## 動態圖示 [#dynamic-icons]
@@ -117,7 +117,7 @@ solar.setSecondaryOpacity(0.4)
 
 ### 多樣式元件 [#multi-style-components]
 
-匯入一個打包了全部 6 種樣式並通過 `weight` 切換的元件。直接在模板中使用它，無需指令。
+匯入一個打包了全部 6 種樣式並透過 `weight` 切換的元件。直接在模板中使用它，無需指令。
 
 ```ts
 import { Component } from '@angular/core'
@@ -133,9 +133,9 @@ export class AppComponent {}
 
 可從 `@solar-icons/angular/dynamic`（桶檔案）或 `@solar-icons/angular/dynamic/home`（單款圖示）匯入。
 
-### 使用 `SolarIcon` 動態算繪 [#dynamic-rendering-with-solaricon]
+### 使用 `SolarIcon` 動態渲染 [#dynamic-rendering-with-solaricon]
 
-`SolarIcon` 指令可在執行階段根據元件類或已註冊名稱建立圖示。當要算繪的圖示僅在執行階段才確定時（資料驅動、CMS、使用者設定），請使用它。
+`SolarIcon` 指令可在執行階段根據元件類或已註冊名稱建立圖示。當要渲染的圖示僅在執行階段才確定時（資料驅動、CMS、使用者設定），請使用它。
 
 ```ts
 import { Component } from '@angular/core'
@@ -174,7 +174,7 @@ export class AppComponent {
 | `secondaryColor`   | `string`           | Duotone 強調色                            |
 | `secondaryOpacity` | `number`           | Duotone 強調色不透明度                    |
 | `isolated`         | `boolean`          | 忽略提供者                                |
-| `alt`              | `string`           | 無障礙標籤。會在 SVG 中算繪 `<title>`。   |
+| `alt`              | `string`           | 無障礙標籤。會在 SVG 中渲染 `<title>`。   |
 | `ariaLabel`        | `string`           | `aria-label` 屬性                         |
 | `titleAttr`        | `string`           | 顯式的 `<title>` 文字                     |
 
@@ -194,7 +194,7 @@ Angular 輸入為 camelCase。在模板中請用 `[strokeWidth]="2"` 繫結，�
 
 ## CSS 類 [#css-classes]
 
-每款圖示都會以類名 `solar` 以及 `solar-{kebab-name}-{style}` 算繪。例如，`SolarHeartBold` 會算繪為 `solar solar-heart-bold`。
+每款圖示都會以類名 `solar` 以及 `solar-{kebab-name}-{style}` 渲染。例如，`SolarHeartBold` 會渲染為 `solar solar-heart-bold`。
 
 ## 僅 ESM [#esm-only]
 

@@ -49,7 +49,7 @@ npx @solar-icons/codemod --react-v1-mode static --write
 
 </Steps>
 
-該命令會掃描應用原始檔，並忽略生成的檔案夾和諸如 `node_modules`、`dist` 和 `.git` 這類依賴。
+該命令會掃描應用原始檔，並忽略生成的資料夾和諸如 `node_modules`、`dist` 和 `.git` 這類依賴。
 
 ## 使用互動式助手 [#use-the-interactive-assistant]
 
@@ -92,7 +92,7 @@ import { ArrowUpIcon } from '@solar-icons/react/bold'
 
 ## 它能轉移什麼 [#what-it-can-migrate]
 
-codemod 包含 React、React-Perf、React Native、Vue、Nuxt、Svelte、Solid 和 Angular 的介面卡。它處理已知的圖示重新命名、常見的 v1 匯入路徑、React-Perf 套件合併、Nuxt 的 `namePrefix` 設定，以及內聯模板和可解析的外部模板中確定性的 Angular 選擇器。
+codemod 包含 React、React-Perf、React Native、Vue、Nuxt、Svelte、Solid 和 Angular 的轉接器。它處理已知的圖示重新命名、常見的 v1 匯入路徑、React-Perf 套件合併、Nuxt 的 `namePrefix` 設定，以及內聯模板和可解析的外部模板中確定性的 Angular 選擇器。
 
 它還會更新 `package.json` 中匹配的 v1 套件版本範圍。之後請安裝 v2 套件，然後刪除諸如 `@solar-icons/react-perf` 這類在 v2 中已不存在的套件。
 

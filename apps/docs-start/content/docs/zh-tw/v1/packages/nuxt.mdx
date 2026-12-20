@@ -19,7 +19,7 @@ reviewed: true
 
 - **自動匯入**：圖示註冊為全域 Vue 元件，可選字首。
 - **全域樣式**：直接在 `nuxt.config.ts` 中設定預設 props。
-- **SSR 最佳化**：針對 Nuxt 3 伺服器端算繪預先設定。
+- **SSR 最佳化**：針對 Nuxt 3 伺服器端渲染預先設定。
 
 ## 設定 [#configuration]
 
@@ -45,7 +45,7 @@ export default defineNuxtConfig({
 
 ### 自動匯入的元件 [#auto-imported-components]
 
-啟用自動匯入後，可直接使用帶字首的名稱算繪圖示（預設：`Solar` + 分類 + 圖示名）：
+啟用自動匯入後，可直接使用帶字首的名稱渲染圖示（預設：`Solar` + 分類 + 圖示名）：
 
 ```vue
 <template>

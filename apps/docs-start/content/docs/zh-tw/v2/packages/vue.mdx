@@ -88,7 +88,7 @@ import { HeartIcon } from '@solar-icons/vue/bold'
 | `secondary-color`   | `--solar-secondary-color`   | `currentColor` |
 | `secondary-opacity` | `--solar-secondary-opacity` | `0.5`          |
 
-Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示通過 CSS 改用這些值。
+Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示透過 CSS 改用這些值。
 
 ## useSolar
 
@@ -131,7 +131,7 @@ app.mount('#app')
 在應用任意位置呼叫 `useSolar().setColor(...)` 都會更新 `document.body` 上的變數，並重新設定每款圖示的樣式。
 
 <Callout type="info">
-    這些變數在客戶端寫入。在伺服器算繪的應用中，首次繪製使用 CSS 回退值，注水後才應用這些值。如需精確的首次繪製，請改用全域 `<SolarProvider>` 包裹應用，或在全域 CSS 中設定這些變數。
+    這些變數在客戶端寫入。在伺服器渲染的應用中，首次繪製使用 CSS 回退值，注水後才應用這些值。如需精確的首次繪製，請改用全域 `<SolarProvider>` 包裹應用，或在全域 CSS 中設定這些變數。
 </Callout>
 
 `<SolarProvider>` 是作用域版本：其變數應用於其子樹，並在該子樹內優先於外掛程式的變數。外掛程式和 Provider 可以一起使用。
@@ -168,7 +168,7 @@ import { HeartIcon } from '@solar-icons/vue/dynamic'
 
 ## CSS 類
 
-每款圖示都會算繪類 `solar` 和 `solar-{name}-{style}`（例如 `solar-heart-bold`）。範例見 [React 頁面](/docs/v2/packages/react#css-classes)。
+每款圖示都會渲染類 `solar` 和 `solar-{name}-{style}`（例如 `solar-heart-bold`）。範例見 [React 頁面](/docs/v2/packages/react#css-classes)。
 
 ## 僅支援 ESM
 

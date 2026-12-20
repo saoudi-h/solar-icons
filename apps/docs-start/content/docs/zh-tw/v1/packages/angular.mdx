@@ -57,7 +57,7 @@ import { HeartBold } from '@solar-icons/angular'
 export class App {}
 ```
 
-## 動態算繪 [#dynamic-rendering]
+## 動態渲染 [#dynamic-rendering]
 
 如需在執行階段查詢或動態切換名稱，請使用 `SolarDynamicIcon` 指令。
 
@@ -74,7 +74,7 @@ bootstrapApplication(App, {
 })
 ```
 
-### 2. 算繪動態圖示 [#2-render-dynamic-icons]
+### 2. 渲染動態圖示 [#2-render-dynamic-icons]
 
 匯入 `SolarDynamicIcon`，並將名稱或元件類傳給 `solarIcon`：
 
@@ -113,7 +113,7 @@ export class App {
 | `alt`      | `string`           | `undefined`      | 新增 `<title>` 和無障礙標籤。 |
 | `mirrored` | `boolean`          | `false`          | 水平翻轉圖示。                  |
 
-設定 `alt` 後，元件會為螢幕閱讀器算繪 `<title>` 標籤。否則，預設使用 `aria-hidden="true"`。
+設定 `alt` 後，元件會為螢幕閱讀器渲染 `<title>` 標籤。否則，預設使用 `aria-hidden="true"`。
 
 ## 屬性選擇器 [#attribute-selectors]
 

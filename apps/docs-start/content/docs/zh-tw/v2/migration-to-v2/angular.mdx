@@ -33,7 +33,7 @@ import { SolarHeartBold } from '@solar-icons/angular'
 
 ## SolarProvider
 
-v2 新增 `<solar-provider>`，可通過 CSS 自訂屬性共享樣式：
+v2 新增 `<solar-provider>`，可透過 CSS 自訂屬性共享樣式：
 
 ```ts
 import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
@@ -64,7 +64,7 @@ function MyComponent() {
 ```
 
 <Callout type="warn">
-請通過 `<solar-provider>` 的 props 設定預設值。在子元件中，從 `useSolar()` 讀取，並且**僅**在響應使用者事件時才向其寫入。子元件建構函式中的初始寫入會被 provider 的輸入覆蓋，請避免這樣做。
+請透過 `<solar-provider>` 的 props 設定預設值。在子元件中，從 `useSolar()` 讀取，並且**僅**在響應使用者事件時才向其寫入。子元件建構函式中的初始寫入會被 provider 的輸入覆蓋，請避免這樣做。
 </Callout>
 
 ## 雙色與筆畫粗細 [#duotone-and-stroke-width]
@@ -92,9 +92,9 @@ v2 圖示接受以下附加輸入：
 
 v2 之前，僅 `size`、`color`、`alt` 和 `mirrored` 可用。
 
-## 動態算繪（v2 之前） [#dynamic-rendering-pre-v2]
+## 動態渲染（v2 之前） [#dynamic-rendering-pre-v2]
 
-舊的 `SolarDynamicIcon` 指令 + `provideSolarIcons` 登錄檔仍然可用，現已重新命名為 `SolarIcon`。工作方式完全相同。請按名稱註冊圖示，然後按字串或類引用算繪。
+舊的 `SolarDynamicIcon` 指令 + `provideSolarIcons` 登錄檔仍然可用，現已重新命名為 `SolarIcon`。工作方式完全相同。請按名稱註冊圖示，然後按字串或類引用渲染。
 
 ```ts
 import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
@@ -111,7 +111,7 @@ export class AppComponent {}
 
 ## 多樣式動態元件 [#multi-style-dynamic-components]
 
-v2 新增多樣式元件：一個元件打包全部六種樣式，並通過 `weight` 輸入切換。
+v2 新增多樣式元件：一個元件打包全部六種樣式，並透過 `weight` 輸入切換。
 
 從新的 `@solar-icons/angular/dynamic` 入口匯入：
 

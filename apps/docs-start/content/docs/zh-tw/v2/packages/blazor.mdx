@@ -45,7 +45,7 @@ dotnet add package SolarIcons.Blazor
 
 ## Duotone
 
-`BoldDuotone` 和 `LineDuotone` 樣式會算繪一條次要強調路徑。用 `SecondaryColor` 和 `SecondaryOpacity` 控制它。
+`BoldDuotone` 和 `LineDuotone` 樣式會渲染一條次要強調路徑。用 `SecondaryColor` 和 `SecondaryOpacity` 控制它。
 
 ```razor
 <HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
@@ -63,7 +63,7 @@ dotnet add package SolarIcons.Blazor
 
 ## SolarProvider
 
-將應用的一部分包裹在 `SolarProvider` 中即可設定預設值。圖示通過 CSS 級聯繼承這些值。
+將應用的一部分包裹在 `SolarProvider` 中即可設定預設值。圖示透過 CSS 級聯繼承這些值。
 
 ```razor
 <SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
@@ -114,15 +114,15 @@ dotnet add package SolarIcons.Blazor
 }
 ```
 
-`SolarContext` 公開 `Size`、`Color`、`StrokeWidth`、`SecondaryColor` 和 `SecondaryOpacity`，當提供者未設定任何值時它們為 `null`。它還提供 `SetSizeAsync`、`SetColorAsync`、`SetStrokeWidthAsync`、`SetSecondaryColorAsync` 和 `SetSecondaryOpacityAsync`。傳入 `null` 可清除某個值。設定器會更新包裝器、觸發對應的 `Changed` 回撥，並重新算繪提供者下方的元件。
+`SolarContext` 公開 `Size`、`Color`、`StrokeWidth`、`SecondaryColor` 和 `SecondaryOpacity`，當提供者未設定任何值時它們為 `null`。它還提供 `SetSizeAsync`、`SetColorAsync`、`SetStrokeWidthAsync`、`SetSecondaryColorAsync` 和 `SetSecondaryOpacityAsync`。傳入 `null` 可清除某個值。設定器會更新包裝器、觸發對應的 `Changed` 回撥，並重新渲染提供者下方的元件。
 
 巢狀的提供者會替換父提供者的值。帶有 `Isolated="true"` 的圖示會忽略所有提供者。
 
-### 算繪模式 [#render-modes]
+### 渲染模式 [#render-modes]
 
-CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互動式元件。
+CSS 變數在每種渲染模式下都有效。上下文及其設定器需要互動式元件。
 
-| 算繪模式                | 變數 | 上下文值 | 設定器 |
+| 渲染模式                | 變數 | 上下文值 | 設定器 |
 | ----------------------- | ---- | -------- | ------ |
 | Static SSR              | 是   | 是       | 否     |
 | Interactive Server      | 是   | 是       | 是     |
@@ -143,13 +143,13 @@ CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互�
 | `SecondaryColor`   | `string`  | Duotone 強調色。                                                          |
 | `SecondaryOpacity` | `double?` | Duotone 強調色不透明度（0 到 1）。                                        |
 | `Isolated`         | `bool`    | 忽略提供者。使用 `24px`、`currentColor` 和 `1.5`。                        |
-| `Title`            | `string`  | 無障礙標籤。會在 SVG 中算繪 `<title>`。                                   |
+| `Title`            | `string`  | 無障礙標籤。會在 SVG 中渲染 `<title>`。                                   |
 | `Class`            | `string`  | CSS 類名，與 Solar 類名合併。                                             |
 | `Style`            | `string`  | 內聯 CSS。它在其他參數生成的 CSS 之後應用。                               |
 
 ## 動態圖示 [#dynamic-icons]
 
-動態元件通過 `Weight` 支援單款圖示的六種樣式，`Weight` 預設值為 `Linear`。
+動態元件透過 `Weight` 支援單款圖示的六種樣式，`Weight` 預設值為 `Linear`。
 
 ```razor
 <HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
@@ -159,7 +159,7 @@ CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互�
 
 ## CSS 變數 [#css-variables]
 
-圖示通過 CSS 自訂屬性解析樣式。將它們設定在任意父元素上即可。
+圖示透過 CSS 自訂屬性解析樣式。將它們設定在任意父元素上即可。
 
 | 變數                        | 作用                                      |
 | --------------------------- | ----------------------------------------- |
@@ -177,7 +177,7 @@ CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互�
 
 ## CSS 類 [#css-classes]
 
-每款圖示都以兩個類名算繪：
+每款圖示都以兩個類名渲染：
 
 | 類名                   | 說明                                       |
 | ---------------------- | ------------------------------------------ |
@@ -197,7 +197,7 @@ CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互�
 
 ## 無障礙 [#accessibility]
 
-沒有標籤的圖示屬於裝飾性元素：它們算繪為 `aria-hidden="true"`。傳入 `Title`、`aria-label` 或 `aria-labelledby`，即可向輔助技術公開圖示。
+沒有標籤的圖示屬於裝飾性元素：它們渲染為 `aria-hidden="true"`。傳入 `Title`、`aria-label` 或 `aria-labelledby`，即可向輔助技術公開圖示。
 
 ```razor
 <HomeLinearIcon Title="Home" />
@@ -208,9 +208,9 @@ CSS 變數在每種算繪模式下都有效。上下文及其設定器需要互�
 
 ## 託管 [#hosting]
 
-該庫算繪內聯 SVG，不使用 JavaScript 互操作。它適用於靜態 SSR、Interactive Server、Interactive WebAssembly 和 Interactive Auto，由你的應用選擇算繪模式。它面向 .NET 8，其算繪和裁剪後的 WebAssembly 輸出均已在 .NET 8 和 .NET 10 應用上驗證。
+該庫渲染內聯 SVG，不使用 JavaScript 互操作。它適用於靜態 SSR、Interactive Server、Interactive WebAssembly 和 Interactive Auto，由你的應用選擇渲染模式。它面向 .NET 8，其渲染和裁剪後的 WebAssembly 輸出均已在 .NET 8 和 .NET 10 應用上驗證。
 
-[圖示瀏覽器](/icons)中的 **Blazor** 標籤頁會顯示所選圖示和樣式的 Razor 程式碼。`apps/blazor-app` 中的演練場會在每種算繪模式下執行真實元件：
+[圖示瀏覽器](/icons)中的 **Blazor** 標籤頁會顯示所選圖示和樣式的 Razor 程式碼。`apps/blazor-app` 中的演練場會在每種渲染模式下執行真實元件：
 
 ```sh
 pnpm --dir packages/blazor dev:playground

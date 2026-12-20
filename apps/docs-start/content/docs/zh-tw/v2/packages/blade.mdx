@@ -38,7 +38,7 @@ Solar Icons Blade 在底層使用 [Blade Icons](https://github.com/driesvints/bl
 <x-solar-linear-heart width="48" height="48" stroke-width="2" />
 ```
 
-Duotone 樣式（`bold-duotone`、`line-duotone`）通過 CSS 變數公開第二種顏色，由瀏覽器在算繪時解析：
+Duotone 樣式（`bold-duotone`、`line-duotone`）透過 CSS 變數公開第二種顏色，由瀏覽器在渲染時解析：
 
 ```blade
 <x-solar-line-duotone-heart style="--solar-secondary-color: #2563eb; --solar-secondary-opacity: 0.5" />
@@ -46,7 +46,7 @@ Duotone 樣式（`bold-duotone`、`line-duotone`）通過 CSS 變數公開第二
 
 ## 動態圖示 [#dynamic-icons]
 
-一個元件即可覆蓋所有圖示和樣式。可在伺服器端切換樣式，或算繪來自資料庫的圖示名稱：
+一個元件即可覆蓋所有圖示和樣式。可在伺服器端切換樣式，或渲染來自資料庫的圖示名稱：
 
 ```blade
 <x-solar-icon name="heart" weight="linear" />
@@ -87,7 +87,7 @@ php artisan vendor:publish --tag=solar-icons-blade --force
 <img src="{{ asset('vendor/solar-icons-blade/linear-heart.svg') }}" width="10" height="10" />
 ```
 
-這些檔案已針對框架使用做規範化處理：與元件一樣，它們不帶內建的 `stroke-width`，因此獨立 `<img>` 會以 SVG 預設筆畫粗細算繪。請優先使用元件，或在需要帶自身預設值的原始圖稿時使用 `@solar-icons/static`。
+這些檔案已針對框架使用做規範化處理：與元件一樣，它們不帶內建的 `stroke-width`，因此獨立 `<img>` 會以 SVG 預設筆畫粗細渲染。請優先使用元件，或在需要帶自身預設值的原始圖稿時使用 `@solar-icons/static`。
 
 ## 設定
 

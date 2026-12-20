@@ -203,7 +203,7 @@ const TEXT: Record<
         title: '版本紀錄',
         description: '所有 Solar Icons 套件的完整發行紀錄。',
         onGitHub: '（GitHub）→',
-        releaseOnGitHub: '在 GitHub 查看版本 →',
+        releaseOnGitHub: '在 GitHub 檢視版本 →',
         empty: '目前沒有更新紀錄。',
         typeLabel: { major: '破壞性變更', minor: '新功能', patch: '修正', other: '其他' },
     },

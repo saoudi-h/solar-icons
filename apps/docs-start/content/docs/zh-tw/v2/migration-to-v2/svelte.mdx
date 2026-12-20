@@ -83,7 +83,7 @@ const solar = useSolar()
 
 ## 動態匯入 [#dynamic-imports]
 
-通過 `@solar-icons/svelte/dynamic` 實現執行階段可切換的圖示。僅當你在執行階段交換樣式時才使用這種方式。對於絕大多數應用，前面按樣式劃分的路徑才是正確選擇。
+透過 `@solar-icons/svelte/dynamic` 實現執行階段可切換的圖示。僅當你在執行階段交換樣式時才使用這種方式。對於絕大多數應用，前面按樣式劃分的路徑才是正確選擇。
 
 ```ts
 <script>
@@ -93,7 +93,7 @@ import { HeartIcon } from '@solar-icons/svelte/dynamic'
 <HeartIcon weight="BoldDuotone" color="#3b82f6" />
 ```
 
-動態元件打包全部六種樣式。無論你算繪一種還是六種，打包大小都相同。
+動態元件打包全部六種樣式。無論你渲染一種還是六種，打包大小都相同。
 
 ## SolarProvider
 
@@ -112,7 +112,7 @@ Provider props 為雙向繫結使用 `$bindable()`。
 
 ## CSS 變數級聯 [#css-variable-cascade]
 
-`SolarProvider` 在包裝 `<div style="display: contents">` 上設定 CSS 自訂屬性。圖示通過 `var()` 回退值讀取這些值。你可以在父元素上覆蓋任意值：
+`SolarProvider` 在包裝 `<div style="display: contents">` 上設定 CSS 自訂屬性。圖示透過 `var()` 回退值讀取這些值。你可以在父元素上覆蓋任意值：
 
 ```ts
 <div style="--solar-color: #ef4444; --solar-size: 48px;">

@@ -54,7 +54,7 @@ const copy: SiteCopy = {
             'Request an icon': '許願新圖示',
             Contribute: '參與貢獻',
             Issues: '問題',
-            'Figma library': 'Figma 組件庫',
+            'Figma library': 'Figma 元件庫',
             'Figma plugin': 'Figma 外掛程式',
             License: '授權條款',
             Changelog: '更新紀錄',

@@ -40,7 +40,7 @@ function App() {
 
 ## 雙色調
 
-BoldDuotone 和 LineDuotone 樣式會算繪一條次要強調路徑。使用 `secondaryColor` 和 `secondaryOpacity` 控制它。
+BoldDuotone 和 LineDuotone 樣式會渲染一條次要強調路徑。使用 `secondaryColor` 和 `secondaryOpacity` 控制它。
 
 ```jsx
 import { HeartIcon } from '@solar-icons/react/bold-duotone'
@@ -66,7 +66,7 @@ function App() {
 
 ## SolarProvider
 
-用 `SolarProvider` 包裹你的應用即可設定預設值。圖示通過 CSS 級聯繼承這些值，無需重新算繪。
+用 `SolarProvider` 包裹你的應用即可設定預設值。圖示透過 CSS 級聯繼承這些值，無需重新渲染。
 
 ```jsx
 import { SolarProvider } from '@solar-icons/react'
@@ -81,7 +81,7 @@ function App() {
 }
 ```
 
-Provider 會在帶有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。修改值只會更新該包裹元素，圖示不會重新算繪。
+Provider 會在帶有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。修改值只會更新該包裹元素，圖示不會重新渲染。
 
 ### Provider 屬性
 
@@ -93,7 +93,7 @@ Provider 會在帶有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性
 | `secondaryColor` | `--solar-secondary-color` | `currentColor` |
 | `secondaryOpacity` | `--solar-secondary-opacity` | `0.5` |
 
-Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示通過 CSS 改用這些值。
+Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示透過 CSS 改用這些值。
 
 ## useSolar
 
@@ -121,7 +121,7 @@ function ColorToggle() {
 | `secondaryColor` | `string` | 雙色調強調色。 |
 | `secondaryOpacity` | `number` | 雙色調強調色不透明度（0–1）。 |
 | `isolated` | `boolean` | 忽略 Provider。使用 `24px`、`currentColor`、`1.5`。 |
-| `alt` | `string` | 無障礙標籤。在 SVG 中算繪 `<title>`。 |
+| `alt` | `string` | 無障礙標籤。在 SVG 中渲染 `<title>`。 |
 
 ## 動態圖示
 
@@ -137,7 +137,7 @@ function App() {
 
 ## CSS 變數 [#css-variables]
 
-圖示通過 CSS 自訂屬性解析樣式。
+圖示透過 CSS 自訂屬性解析樣式。
 
 | 變數 | 作用 |
 | --------------------------- | ------------------------------------------ |
@@ -149,7 +149,7 @@ function App() {
 
 ## CSS 類 [#css-classes]
 
-每款圖示都會算繪兩個類：
+每款圖示都會渲染兩個類：
 
 | 類 | 說明 |
 | ---------------------- | ---------------------------------------------------------- |

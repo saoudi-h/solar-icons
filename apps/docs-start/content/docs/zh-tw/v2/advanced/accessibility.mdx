@@ -7,11 +7,11 @@ translatedAt: 2026-12-19
 reviewed: true
 ---
 
-Solar Icons 以合理預設值算繪 `<svg>` 元素，並提供屬性以便完全控制。
+Solar Icons 以合理預設值渲染 `<svg>` 元素，並提供屬性以便完全控制。
 
 ## 預設行為 [#default-behavior]
 
-每款圖示**預設是裝飾性的**。如果你不傳入無障礙標籤，SVG 會以 `aria-hidden="true"` 算繪。螢幕閱讀器會跳過它。
+每款圖示**預設是裝飾性的**。如果你不傳入無障礙標籤，SVG 會以 `aria-hidden="true"` 渲染。螢幕閱讀器會跳過它。
 
 ```jsx
 <HeartIcon color="#ef4444" size={24} />
@@ -42,7 +42,7 @@ Solar Icons 以合理預設值算繪 `<svg>` 元素，並提供屬性以便完�
 
 ## 顏色對比度 [#color-contrast]
 
-圖示通過 CSS 級聯繼承顏色。預設使用 `currentColor`，即圖示與周圍文字顏色一致。對文字使用標準 CSS 顏色對比技術即可，圖示會隨之適配。
+圖示透過 CSS 級聯繼承顏色。預設使用 `currentColor`，即圖示與周圍文字顏色一致。對文字使用標準 CSS 顏色對比技術即可，圖示會隨之適配。
 
 ```jsx
 <p className="text-gray-900 dark:text-gray-100">

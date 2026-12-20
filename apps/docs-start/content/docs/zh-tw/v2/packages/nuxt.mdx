@@ -132,13 +132,13 @@ import { useSolar } from '#solar-icons/lib'
 | `@solar-icons/nuxt/dynamic` | `@solar-icons/vue/dynamic` |
 | `@solar-icons/nuxt/lib` | `@solar-icons/vue/lib` |
 
-在 Nuxt 應用中，請優先使用 `#solar-icons` 別名。它們在建置時解析，並通過生成的 tsconfig 獲得 TypeScript 支援。
+在 Nuxt 應用中，請優先使用 `#solar-icons` 別名。它們在建置時解析，並透過生成的 tsconfig 獲得 TypeScript 支援。
 
 ## SolarProvider 與 useSolar
 
 Provider 和組合式函式的工作方式與 Vue 套件完全相同。屬性、CSS 變數和使用範例見 [Vue 文件](/docs/v2/packages/vue#solarprovider)。
 
-在 `provider: true`（預設）時，`useSolar()` 可在應用中的任何位置工作：該模組通過執行階段外掛程式提供全域上下文，預設值以 CSS 變數的形式位於 `document.body` 上。
+在 `provider: true`（預設）時，`useSolar()` 可在應用中的任何位置工作：該模組透過執行階段外掛程式提供全域上下文，預設值以 CSS 變數的形式位於 `document.body` 上。
 
 在 `provider: false` 時，`useSolar()` 必須在你自行放置的 `<SolarProvider>` 子樹內呼叫。Provider 使用作用域化的 `provide`/`inject`，沒有全域上下文。
 

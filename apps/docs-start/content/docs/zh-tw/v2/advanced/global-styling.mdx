@@ -11,7 +11,7 @@ Solar Icons v2 使用 CSS 自訂屬性（而非 React Context 或執行階段屬
 
 ## CSS 變數級聯 [#css-variable-cascade]
 
-`SolarProvider` 在具有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。其中每款圖示都通過標準 CSS 繼承讀取這些變數。
+`SolarProvider` 在具有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。其中每款圖示都透過標準 CSS 繼承讀取這些變數。
 
 ```jsx
 import { SolarProvider } from '@solar-icons/react'
@@ -51,7 +51,7 @@ Provider 在包裝元素上設定 `--solar-color: #3b82f6`。圖示讀取 `var(-
 
 ## 隔離模式 [#isolated-mode]
 
-在圖示上設定 `isolated` 可將其與 `SolarProvider` 斷開。圖示隨後從 CSS 父級讀取值（顏色通過 `currentColor`），並對尺寸和筆畫使用寫死的預設值。
+在圖示上設定 `isolated` 可將其與 `SolarProvider` 斷開。圖示隨後從 CSS 父級讀取值（顏色透過 `currentColor`），並對尺寸和筆畫使用寫死的預設值。
 
 ```jsx
 <SolarProvider color="red">
@@ -69,7 +69,7 @@ Provider 在包裝元素上設定 `--solar-color: #3b82f6`。圖示讀取 `var(-
 在以下情況使用 `isolated`：
 
 - 圖示位於已樣式化的父級（按鈕、連結、卡片）內，應匹配該父級顏色
-- 圖示在 portal 或 shadow DOM 中算繪，此時 CSS 變數繼承失效
+- 圖示在 portal 或 shadow DOM 中渲染，此時 CSS 變數繼承失效
 - 希望一棵子樹中的圖示偏離全域主題
 
 ## Provider 巢狀 [#provider-nesting]
@@ -103,7 +103,7 @@ CSS 變數級聯處理巢狀。由於位於 DOM 樹中更近的位置，最內�
 
 ## SSR 與伺服器元件 [#ssr-and-server-components]
 
-由於 provider 使用 CSS 變數，包裝 `<div>` 在掛載後不會變化。Provider 及其圖示在伺服器上以純 HTML 算繪。只有讀取和寫入 provider 狀態的 `useSolar` 目前需要客戶端元件。
+由於 provider 使用 CSS 變數，包裝 `<div>` 在掛載後不會變化。Provider 及其圖示在伺服器上以純 HTML 渲染。只有讀取和寫入 provider 狀態的 `useSolar` 目前需要客戶端元件。
 
 ```tsx
 // Server Component: ✅
@@ -137,7 +137,7 @@ export function ThemeToggle() {
 
 ## CSS 類 [#css-classes]
 
-每款圖示都以兩個類算繪：
+每款圖示都以兩個類渲染：
 
 | 類                     | 適用物件                   |
 | ---------------------- | -------------------------- |
@@ -146,7 +146,7 @@ export function ThemeToggle() {
 
 **靜態圖示**從匯入路徑繼承樣式：`@solar-icons/react/bold` 生成 `solar solar-heart-bold`。
 
-**動態圖示**（`@solar-icons/react/dynamic`）不新增自己的類。內部它們算繪一個帶匹配目前權重類的靜態元件。因此 `<HeartIcon weight="Linear" />` 生成 `solar solar-heart-linear`，切換到 `weight="Bold"` 會變為 `solar solar-heart-bold`。
+**動態圖示**（`@solar-icons/react/dynamic`）不新增自己的類。內部它們渲染一個帶匹配目前權重類的靜態元件。因此 `<HeartIcon weight="Linear" />` 生成 `solar solar-heart-linear`，切換到 `weight="Bold"` 會變為 `solar solar-heart-bold`。
 
 使用 `.solar` 進行全域圖示樣式。使用 `.solar-heart-bold` 定位特定樣式中的特定圖示。
 
@@ -164,7 +164,7 @@ export function ThemeToggle() {
 
 ### React, Vue, Solid
 
-`SolarProvider` 算繪帶 `display: contents` 的 `<div>`，並將 CSS 變數設為行內 `style` 值。`useSolar()` 返回更新這些變數的設定函式。
+`SolarProvider` 渲染帶 `display: contents` 的 `<div>`，並將 CSS 變數設為行內 `style` 值。`useSolar()` 返回更新這些變數的設定函式。
 
 ### Svelte
 
@@ -182,7 +182,7 @@ let color = $state('#3b82f6')
 
 ### Angular
 
-`<solar-provider>` 是帶訊號輸入的獨立元件。它注入 `SolarService`，後者以 Angular `signal` 儲存值。`useSolar()` 函式返回相同的 `SolarService` 例項。
+`<solar-provider>` 是帶訊號輸入的獨立元件。它注入 `SolarService`，後者以 Angular `signal` 儲存值。`useSolar()` 函式返回相同的 `SolarService` 實例。
 
 ### React Native
 

@@ -34,7 +34,7 @@ export const fumadocsTraditionalChinese: Partial<Translations> = {
     'Open in Scira AI(page actions)': '在 Scira AI 中開啟',
     'Open(page actions)': '開啟',
     'Options(aria-label)': '選項',
-    'Parameters(type table)': '引數',
+    'Parameters(type table)': '參數',
     'Previous Page(pagination)': '上一頁',
     'Prop(type table)': '屬性',
     'Read {url}, I want to ask questions about it.(page actions)':

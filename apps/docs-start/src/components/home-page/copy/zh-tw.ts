@@ -46,9 +46,9 @@ const copy: HomeCopy = {
                     '在 VS Code 或 Cursor 設定圖示粗細時，編輯器會自動列出選項，並顯示 JSDoc 說明與語法醒目提示。',
             },
             figmaLibrary: {
-                title: 'Figma 組件庫',
-                description: '每款圖示的六種風格都能當作組件編輯。',
-                action: '開啟組件庫',
+                title: 'Figma 元件庫',
+                description: '每款圖示的六種風格都能當作元件編輯。',
+                action: '開啟元件庫',
             },
             figmaPlugin: {
                 title: 'Figma 外掛程式',
@@ -62,7 +62,7 @@ const copy: HomeCopy = {
         },
         stylesCarousel: '依序展示每款圖示的六種風格。可用方向鍵切換。',
         figmaLibraryPreview: '收錄 Solar 圖示的 Figma 檔案',
-        figmaLibraryFile: '/ 組件庫',
+        figmaLibraryFile: '/ 元件庫',
         figmaPluginPreview: 'Solar Icons 外掛程式：輸入詞語即可看到圖示',
         figmaPluginSearch: '搜尋圖示',
         docsPreview: {
