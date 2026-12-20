@@ -1,0 +1,114 @@
+---
+title: 'Solid'
+description: 面向 SolidJS 的 Solar 圖示元件。
+icon: solid
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+在 SolidJS 應用中使用 `@solar-icons/solid`。它提供針對最小打包大小最佳化的響應式元件。
+
+```package-install
+@solar-icons/solid@1
+```
+
+## 功能 [#features]
+
+- **支援 SolidJS**：響應性經過最佳化。
+- **可 tree-shaking**：只捆綁你匯入的圖示。
+- **支援 TypeScript**：包含完整的型別定義。
+
+## 用法 [#usage]
+
+從某種樣式匯入圖示，並將其用作 Solid 元件：
+
+```tsx
+import { House } from '@solar-icons/solid/Bold'
+
+function App() {
+    return <House size={32} color="purple" />
+}
+```
+
+## Props [#props]
+
+除了標準 SVG 屬性外，圖示元件還接受以下 props：
+
+| Prop       | Type               | 預設值         | 說明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | 設定圖示顏色。              |
+| `size`     | `string \| number` | `1em`          | 設定寬度和高度。           |
+| `mirrored` | `boolean`          | `false`        | 當為 `true` 時，水平翻轉圖示。 |
+| `alt`      | `string`           | `undefined`    | 無障礙標題。                      |
+
+---
+
+## 匯入模式 [#import-patterns]
+
+### 按樣式匯入 [#import-by-style]
+
+匯入某種樣式的全部圖示：
+
+```tsx
+import { House, Settings, User } from '@solar-icons/solid/Bold'
+import { House as HouseLinear } from '@solar-icons/solid/Linear'
+
+function App() {
+    return (
+        <>
+            <House size={24} />
+            <HouseLinear size={24} />
+        </>
+    )
+}
+```
+
+可用樣式：`Bold`、`Linear`、`Outline`、`BoldDuotone`、`LineDuotone`、`Broken`。
+
+### 按分類匯入 [#import-by-category]
+
+匯入某個分類的圖示：
+
+```tsx
+import { Bold, Linear } from '@solar-icons/solid/category/arrows'
+
+function App() {
+    return (
+        <>
+            <Bold.ArrowUp size={24} />
+            <Linear.ArrowDown size={24} />
+        </>
+    )
+}
+```
+
+### 直接匯入元件 [#direct-component-import]
+
+直接匯入單個元件：
+
+```tsx
+import { House } from '@solar-icons/solid/category/building/Bold'
+
+function App() {
+    return <House size={24} color="#f59e0b" />
+}
+```
+
+---
+
+## IconBase 元件 [#iconbase-component]
+
+使用 `IconBase` 建置自訂圖示：
+
+```tsx
+import { IconBase } from '@solar-icons/solid'
+
+function App() {
+    return (
+        <IconBase size={24} color="red">
+            <path d="M12 2L15.09 8.26..." fill="currentColor" />
+        </IconBase>
+    )
+}
+```

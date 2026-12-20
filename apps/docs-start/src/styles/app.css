@@ -166,6 +166,12 @@
     html {
         scrollbar-gutter: stable;
     }
+    html:lang(zh-tw) {
+        --font-body: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC',
+            sans-serif;
+        --font-heading: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC',
+            sans-serif;
+    }
     body {
         @apply bg-background text-foreground;
     }

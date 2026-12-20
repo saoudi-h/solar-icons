@@ -1,0 +1,221 @@
+---
+title: Blazor
+description: 適用於 .NET 8 及更高版本 Blazor 的 SolarProvider、SolarContext、CSS 變數、duotone 和筆畫粗細。
+icon: blazor
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```sh
+dotnet add package SolarIcons.Blazor
+```
+
+將名稱空間新增到 `_Imports.razor`：
+
+```razor
+@using SolarIcons.Blazor
+```
+
+## 匯入模式 [#import-patterns]
+
+每款圖示都是 `SolarIcons.Blazor` 名稱空間中的元件。一次匯入即可覆蓋整個目錄。
+
+```razor
+@* Static: the style is part of the name *@
+<HeartBoldIcon />
+
+@* Dynamic: the style comes from the Weight parameter *@
+<HeartIcon Weight="IconWeight.Bold" />
+```
+
+當另一款圖示庫定義了相同名稱時，請限定元件和列舉的名稱空間：
+
+```razor
+<SolarIcons.Blazor.HeartIcon Weight="SolarIcons.Blazor.IconWeight.Bold" />
+```
+
+## 基本用法 [#basic-usage]
+
+```razor
+<HeartBoldIcon Color="#ef4444" Size="32" />
+```
+
+每款圖示都有 `Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone` 和 `Outline` 形式。由於 .NET 裁剪會移除其餘圖示，靜態元件僅保留你使用的圖示。
+
+## Duotone
+
+`BoldDuotone` 和 `LineDuotone` 樣式會渲染一條次要強調路徑。用 `SecondaryColor` 和 `SecondaryOpacity` 控制它。
+
+```razor
+<HeartBoldDuotoneIcon Color="#3b82f6" SecondaryColor="#f59e0b" SecondaryOpacity="0.4" Size="48" />
+```
+
+`SecondaryOpacity` 接受 0 到 1 之間的值，包括 0。
+
+## 筆畫粗細 [#stroke-width]
+
+`Linear`、`Broken` 和 `LineDuotone` 圖示接受 `StrokeWidth`。預設值為 `1.5`。
+
+```razor
+<SettingsLinearIcon StrokeWidth="2" Size="24" />
+```
+
+## SolarProvider
+
+將應用的一部分包裹在 `SolarProvider` 中即可設定預設值。圖示透過 CSS 級聯繼承這些值。
+
+```razor
+<SolarProvider Color="#3b82f6" Size="24" StrokeWidth="1.5">
+    <HeartBoldIcon />
+</SolarProvider>
+```
+
+提供者會在一個 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。該包裝器不會在佈局中增加盒子。`class` 和 `style` 等額外屬性應放在該 `<div>` 上。
+
+### 提供者參數 [#provider-parameters]
+
+| 參數               | CSS 變數                    | 回退值         |
+| ------------------ | --------------------------- | -------------- |
+| `Color`            | `--solar-color`             | `currentColor` |
+| `Size`             | `--solar-size`              | `24px`         |
+| `StrokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `SecondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `SecondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+提供者僅設定你傳入的值。未提供提供者或參數時，圖示使用回退列中的值。數字型 `Size` 會轉換為畫素。
+
+每個參數都有對應的 `Changed` 回撥，因此 `@bind-Color`、`@bind-Size` 及其他繫結均可使用。
+
+```razor
+<SolarProvider @bind-Color="color">
+    <HeartBoldIcon />
+</SolarProvider>
+
+@code {
+    private string color = "#3b82f6";
+}
+```
+
+## SolarContext
+
+提供者內部的任何元件都可以讀取和修改提供者值。Blazor 沒有鉤子，因此上下文以級聯參數形式傳入。
+
+```razor
+@using SolarIcons.Blazor
+
+<button @onclick="Toggle">Toggle color</button>
+
+@code {
+    [CascadingParameter] private SolarContext? Solar { get; set; }
+
+    private Task Toggle() =>
+        Solar!.SetColorAsync(Solar.Color == "#ef4444" ? "#3b82f6" : "#ef4444");
+}
+```
+
+`SolarContext` 公開 `Size`、`Color`、`StrokeWidth`、`SecondaryColor` 和 `SecondaryOpacity`，當提供者未設定任何值時它們為 `null`。它還提供 `SetSizeAsync`、`SetColorAsync`、`SetStrokeWidthAsync`、`SetSecondaryColorAsync` 和 `SetSecondaryOpacityAsync`。傳入 `null` 可清除某個值。設定器會更新包裝器、觸發對應的 `Changed` 回撥，並重新渲染提供者下方的元件。
+
+巢狀的提供者會替換父提供者的值。帶有 `Isolated="true"` 的圖示會忽略所有提供者。
+
+### 渲染模式 [#render-modes]
+
+CSS 變數在每種渲染模式下都有效。上下文及其設定器需要互動式元件。
+
+| 渲染模式                | 變數 | 上下文值 | 設定器 |
+| ----------------------- | ---- | -------- | ------ |
+| Static SSR              | 是   | 是       | 否     |
+| Interactive Server      | 是   | 是       | 是     |
+| Interactive WebAssembly | 是   | 是       | 是     |
+| Interactive Auto        | 是   | 是       | 是     |
+
+級聯值不會跨越靜態元件與互動式元件之間的邊界。請將提供者放在使用上下文的互動式元件內部，或放在本身為互動式的佈局中。靜態佈局中的提供者仍會為下方的一切設定 CSS 變數。
+
+## 圖示參數 [#icon-parameters]
+
+每款圖示都接受這些參數以及任意 SVG 屬性，Blazor 會將它們轉發到 `<svg>` 元素。
+
+| 參數               | 型別      | 說明                                                                      |
+| ------------------ | --------- | ------------------------------------------------------------------------- |
+| `Color`            | `string`  | 圖示顏色。覆蓋提供者。                                                    |
+| `Size`             | `string`  | 寬度和高度。數字會轉換為畫素；`2rem` 等 CSS 長度同樣可用。               |
+| `StrokeWidth`      | `string`  | Linear、Broken 和 LineDuotone 的筆畫粗細。                                |
+| `SecondaryColor`   | `string`  | Duotone 強調色。                                                          |
+| `SecondaryOpacity` | `double?` | Duotone 強調色不透明度（0 到 1）。                                        |
+| `Isolated`         | `bool`    | 忽略提供者。使用 `24px`、`currentColor` 和 `1.5`。                        |
+| `Title`            | `string`  | 無障礙標籤。會在 SVG 中渲染 `<title>`。                                   |
+| `Class`            | `string`  | CSS 類名，與 Solar 類名合併。                                             |
+| `Style`            | `string`  | 內聯 CSS。它在其他參數生成的 CSS 之後應用。                               |
+
+## 動態圖示 [#dynamic-icons]
+
+動態元件透過 `Weight` 支援單款圖示的六種樣式，`Weight` 預設值為 `Linear`。
+
+```razor
+<HeartIcon Weight="IconWeight.BoldDuotone" Color="#3b82f6" Size="32" />
+```
+
+`IconWeight` 的取值為 `Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone` 和 `Outline`。動態圖示會在編譯後的應用中保留該圖示的全部六種樣式，因此樣式不變時請優先使用靜態元件。
+
+## CSS 變數 [#css-variables]
+
+圖示透過 CSS 自訂屬性解析樣式。將它們設定在任意父元素上即可。
+
+| 變數                        | 作用                                      |
+| --------------------------- | ----------------------------------------- |
+| `--solar-color`             | 填充色和筆畫色                            |
+| `--solar-size`              | 寬度和高度                                |
+| `--solar-stroke-width`      | Linear/Broken/LineDuotone 的筆畫粗細      |
+| `--solar-secondary-color`   | Duotone 樣式的次要顏色                    |
+| `--solar-secondary-opacity` | Duotone 樣式的次要不透明度                |
+
+```razor
+<div style="--solar-size:32px;--solar-color:#172c29;--solar-secondary-color:#27a782">
+    <HeartLineDuotoneIcon />
+</div>
+```
+
+## CSS 類 [#css-classes]
+
+每款圖示都以兩個類名渲染：
+
+| 類名                   | 說明                                       |
+| ---------------------- | ------------------------------------------ |
+| `solar`                | 每款圖示都有。用作全域樣式。               |
+| `solar-{name}-{style}` | 圖示和樣式專屬（例如 `solar-heart-bold`）。 |
+
+動態圖示使用 `solar-{name}`，不帶樣式字尾。
+
+```css
+.solar {
+    vertical-align: middle;
+}
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## 無障礙 [#accessibility]
+
+沒有標籤的圖示屬於裝飾性元素：它們渲染為 `aria-hidden="true"`。傳入 `Title`、`aria-label` 或 `aria-labelledby`，即可向輔助技術公開圖示。
+
+```razor
+<HomeLinearIcon Title="Home" />
+<HeartIcon aria-label="Favorite" />
+```
+
+該庫會編碼標題文字，並保留你設定的任意 `aria-hidden` 或 `role` 屬性。已棄用的圖示名稱帶有 C# 的 `[Obsolete]` 屬性，並註明替換名稱。
+
+## 託管 [#hosting]
+
+該庫渲染內聯 SVG，不使用 JavaScript 互操作。它適用於靜態 SSR、Interactive Server、Interactive WebAssembly 和 Interactive Auto，由你的應用選擇渲染模式。它面向 .NET 8，其渲染和裁剪後的 WebAssembly 輸出均已在 .NET 8 和 .NET 10 應用上驗證。
+
+[圖示瀏覽器](/icons)中的 **Blazor** 標籤頁會顯示所選圖示和樣式的 Razor 程式碼。`apps/blazor-app` 中的演練場會在每種渲染模式下執行真實元件：
+
+```sh
+pnpm --dir packages/blazor dev:playground
+```
+
+## 許可 [#license]
+
+程式碼採用 MIT 許可。圖示採用 CC BY 4.0，來自 [480 Design](https://www.figma.com/community/file/1166831539721848736)；須註明出處。NuGet 套件包含程式碼授權條款和第三方署名宣告。

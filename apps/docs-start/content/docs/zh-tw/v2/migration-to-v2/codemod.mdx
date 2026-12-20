@@ -1,0 +1,117 @@
+---
+title: V2 Codemod
+description: 預覽並應用從 Solar Icons v1 到 v2 的保守原始碼轉移。
+icon: solar:code-scan-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Steps, Step } from 'fumadocs-ui/components/steps'
+
+`@solar-icons/codemod` 可幫助將專案從 v1 轉移到 v2。它會重寫確定性的匯入和元件名稱，然後報告需要手動決策的模式。它是一種轉移輔助工具，並不保證每個應用都已完全轉移。
+
+<Callout type="warn" title="審查轉移差異">
+    codemod 無法證明某個應用行為正確。請從乾淨的工作樹執行它，檢查差異，然後執行你的型別檢查、測試和生產建置。
+</Callout>
+
+## 轉移專案 [#migrate-a-project]
+
+<Steps>
+    <Step>
+        ### 預覽轉移
+
+        從你的專案根目錄執行 codemod。第一次執行是隻讀的：它會列印將要更改的檔案和所有診斷資訊。
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static
+```
+
+    </Step>
+
+    <Step>
+        ### 應用已審查的更改
+
+        只有在審查完預覽後，才新增 `--write`。請先提交或暫存你的工作，以便輕鬆檢查生成的差異。
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+    </Step>
+
+    <Step>
+        ### 安裝並驗證 v2
+
+        安裝 v2 依賴，刪除諸如 `@solar-icons/react-perf` 這類在 v2 中已不存在的套件，並執行你專案的檢查。
+    </Step>
+
+</Steps>
+
+該命令會掃描應用原始檔，並忽略生成的資料夾和諸如 `node_modules`、`dist` 和 `.git` 這類依賴。
+
+## 使用互動式助手 [#use-the-interactive-assistant]
+
+手動轉移時，可以讓助手檢測專案並引導你的選擇。只有在存在相應框架時，它才會要求你選擇 React 或 Vue 策略，並且在寫入檔案前會要求確認。
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+對於指令碼和 CI，請改用參數。位置參數目錄是可選的，`--cwd` 仍可供現有指令碼使用，`--json` 會寫出機器可讀的報告。
+
+```bash
+npx @solar-icons/codemod ./apps/web --react-v1-mode static --write
+npx @solar-icons/codemod --json > solar-icons-migration.json
+```
+
+## 選擇轉移模式 [#choose-the-migration-mode]
+
+React 和 Vue v1 元件可以變成按樣式劃分的 v2 匯入，也可以變成動態的 v2 匯入。
+
+- `--react-v1-mode static` 是預設模式。字面量 `weight` 值會變成按樣式劃分的匯入，從而只在套件中保留該樣式。
+- `--react-v1-mode dynamic` 會保留一個動態圖示元件及其 `weight` 屬性。當樣式在執行階段確實會變化時，請選擇此模式。
+- `--vue-v1-mode static` 和 `--vue-v1-mode dynamic` 為 Vue 提供相同的選擇。
+
+例如，靜態 React 轉移會將以下程式碼：
+
+```tsx
+import { ArrowUp } from '@solar-icons/react'
+
+;<ArrowUp weight="Bold" />
+```
+
+轉換為：
+
+```tsx
+import { ArrowUpIcon } from '@solar-icons/react/bold'
+
+;<ArrowUpIcon />
+```
+
+## 它能轉移什麼 [#what-it-can-migrate]
+
+codemod 包含 React、React-Perf、React Native、Vue、Nuxt、Svelte、Solid 和 Angular 的轉接器。它處理已知的圖示重新命名、常見的 v1 匯入路徑、React-Perf 套件合併、Nuxt 的 `namePrefix` 設定，以及內聯模板和可解析的外部模板中確定性的 Angular 選擇器。
+
+它還會更新 `package.json` 中匹配的 v1 套件版本範圍。之後請安裝 v2 套件，然後刪除諸如 `@solar-icons/react-perf` 這類在 v2 中已不存在的套件。
+
+## 審查每一條診斷資訊 [#review-every-diagnostic]
+
+一些 v1 模式沒有單一、安全且等價的 v2 替代方案。codemod 會將這些決策留給你，並列印包含檔案、行和列的警告。請特別注意：
+
+- 可能包含遠超預期數量圖示的類別匯入和名稱空間匯入；
+- 其 v2 設計與 v1 不同的 provider 和上下文 API；
+- 使用靜態模式時的執行階段依賴樣式；
+- 已刪除的 `mirrored` 屬性；
+- 無法從元件源解析的 Angular 模板。
+
+請使用對應框架的轉移指南手動完成這些情況。codemod 有意選擇明確警告，而不是猜測並悄悄改變應用行為。
+
+## 驗證結果 [#verify-the-result]
+
+codemod 執行成功並不能替代應用層面的驗證。請在使用這些功能的專案中檢查模板、provider、動態元件的用法和打包大小。
+
+## 框架指南 [#framework-guides]
+
+自動處理完成後，請參照匹配的[轉移指南](/docs/v2/migration-to-v2)。其中記錄了每個框架的 API 更改和手動步驟。

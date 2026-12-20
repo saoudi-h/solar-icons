@@ -1,0 +1,40 @@
+---
+title: 選擇套件
+description: 比較標準版與效能最佳化版的 Solar 圖示套件。
+icon: solar:palette-bold-duotone
+translatedFrom: 40108901d0e1a8afff92d8b092d8c723f482820a
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+import { Cards, Card } from 'fumadocs-ui/components/card'
+
+某些框架套件有兩種變體：**標準版**和**效能版**（`-perf`）。
+
+---
+
+## 對比 [#comparison]
+
+| 功能                    | 標準套件                              | 效能套件（`-perf`）                  |
+| ------------------------- | ----------------------------------- | ---------------------------------- |
+| **動態樣式**              | ✅ 支援                             | ❌ 不支援                          |
+| **打包大小**                | 更大                                | ✅ 更小                            |
+| **全域設定**              | ✅ 支援                             | ❌ 不支援                          |
+| **主要使用場景**          | 開發、動態樣式                      | 生產環境、效能關鍵型應用           |
+
+---
+
+## 它們如何工作 [#how-they-work]
+
+- **標準套件**在每個元件中捆綁全部六種樣式。你可以透過 `weight` prop 在執行階段切換樣式，或使用上下文 provider 全域設定預設值。
+- **效能套件**每個元件只包含一種樣式（例如 `HomeBold`）。未使用的樣式會被 tree-shaking 並從建置中排除。
+
+---
+
+## React 範例 [#react-example]
+
+- `@solar-icons/react`：標準套件。每款圖示都包含全部樣式。支援全域設定。
+- `@solar-icons/react-perf`：效能套件。每款圖示只包含一種樣式，從而減小打包大小。
+
+[**@solar-icons/react 文件 →**](/docs/v1/packages/react)<br />
+[**@solar-icons/react-perf 文件 →**](/docs/v1/packages/react-perf)

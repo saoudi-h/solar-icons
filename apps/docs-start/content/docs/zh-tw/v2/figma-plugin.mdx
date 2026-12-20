@@ -1,0 +1,49 @@
+---
+title: Figma 外掛程式
+description: 在 Figma 中瀏覽、預覽並匯入完整的 Solar Icons 圖示。
+icon: solar:figma-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+Solar Icons Figma 外掛程式提供與 Solar Icons 套件中相同的標準化 SVG。搜尋分類、預覽每種樣式，並直接將圖示匯入目前頁面，無需離開 Figma。
+
+[從 Figma 社群安裝 Solar Icons 外掛](https://www.figma.com/community/plugin/1664759238792120976)
+
+比較偏好可編輯主元件的 Figma 檔案？請開啟 [Figma 元件庫](/docs/v2/figma-library)。
+
+## 瀏覽集合 [#browse-the-collection]
+
+你可用圖示名稱、分類和相關術語搜尋。依照六種樣式任意一種篩選 1,692 種圖示：
+
+- Linear
+- Broken
+- Line Duotone
+- Outline
+- Bold
+- Bold Duotone
+
+## 匯入圖示 [#insert-icons]
+
+選擇 **Insert on click**，在選中圖示後立即新增。
+
+選擇 **Select first**，選中多款圖示後再一起新增。外掛程式會將選中的圖示放在畫布中心，並將整個操作合併為一次復原。
+
+## 匯入前設定幾何 [#set-geometry-before-insertion]
+
+使用幾何控制元件將圖示尺寸設為 8 到 256 px。橫向拖動每個值、使用方向鍵，或雙擊恢復預設值。
+
+Linear、Broken 和 Line Duotone 圖示還支援 0.5 到 4 px 的筆畫粗細。調整值時，檢視網格會更新預覽。匯入的圖示將保留可編輯的 Figma 筆畫。
+
+Outline、Bold 和 Bold Duotone 使用平面化填色，因此不適用筆畫粗細設定。
+
+## 偏好設定與本機資料 [#preferences-and-local-data]
+
+跟隨 Figma 外觀，或強制外掛程式使用淺、深色模式。**Reset settings** 會將匯入模式、主題、圖示尺寸和筆畫粗細恢復為初始值。
+
+外掛程式內嵌了圖示庫，不發起網路請求。它僅在 Figma 本機儲存中儲存這些偏好設定。它不收集、傳輸或分析你的文件內容。
+
+## 設計與程式碼使用相同資源 [#design-and-code-use-the-same-assets]
+
+外掛程式匯入的 SVG 與持續維護的 Solar Icons 發行版一致，該發行版供 React、Vue、Svelte、Solid、Angular、Nuxt、React Native、JavaScript 和 Static 套件使用。

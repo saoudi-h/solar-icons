@@ -1,0 +1,26 @@
+---
+title: Codemod
+description: 從 Solar Icons v1 到 v2 的保守、可選轉移。
+icon: glyphs-poly:code
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```bash
+npx @solar-icons/codemod --interactive
+```
+
+## 互動式助手 [#interactive-assistant]
+
+互動模式會檢測受支援的框架，在相關時詢問 React 和 Vue 策略，並在寫入檔案前要求確認。
+
+## 指令碼轉移 [#scripted-migrations]
+
+對指令碼、CI 或可重複的轉移，請使用參數。除非傳入 `--write`，否則命令僅預覽變更：
+
+```bash
+npx @solar-icons/codemod --react-v1-mode static --write
+```
+
+完整轉移參考見 [`@solar-icons/codemod`](https://www.npmjs.com/package/@solar-icons/codemod)。

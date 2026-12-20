@@ -1,0 +1,94 @@
+---
+title: Flutter
+description: 以 Flutter Widget形式提供的 Solar Icons，由靜態目錄生成。
+icon: flutter
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```bash
+flutter pub add flutter_solar_icons
+```
+
+## 靜態Widget [#static-widgets]
+
+每款圖示在每種樣式下都有一個Widget。樣式包含在匯入路徑和Widget名稱中，且僅嵌入該樣式的 SVG：
+
+```dart
+import 'package:flutter_solar_icons/linear/home.dart';
+
+HomeLinearIcon(
+  size: 32,
+  color: Color(0xFF1C274C),
+  strokeWidth: 2,
+)
+```
+
+樣式桶檔案（`linear.dart`、`bold.dart`、`bold_duotone.dart`、`broken.dart`、`line_duotone.dart`、`outline.dart`）和套件根匯出均匯出同名Widget。
+
+## 動態Widget [#dynamic-widgets]
+
+當名稱或樣式僅在執行階段才確定時，一個Widget即可覆蓋所有圖示和樣式。它會嵌入全部六種 SVG，因此如果樣式事先已知，請優先使用靜態Widget：
+
+```dart
+import 'package:flutter_solar_icons/flutter_solar_icons.dart' show SolarIconStyle;
+import 'package:flutter_solar_icons/dynamic/arrow_right.dart';
+
+ArrowRightIcon(
+  style: SolarIconStyle.boldDuotone,
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.5,
+)
+```
+
+每個動態Widget還會公開其六個負載。需要直接取得資料時，可將其中一個傳給 `SolarIcon`：
+
+```dart
+SolarIcon(HomeIcon.outline, size: 20)
+```
+
+## 主題 [#theme]
+
+`SolarProvider` 為其下方的圖示設定預設值。圖示自身的參數優先，其次是提供者，再其次是環境中的 `IconTheme`。筆畫粗細預設為 `1.5`。`style` 也會改用提供者，因此一個包裝器即可為內部所有動態Widget設定樣式；靜態Widget始終繪製自身樣式：
+
+```dart
+SolarProvider(
+  size: 24,
+  color: Color(0xFF111827),
+  strokeWidth: 1.5,
+  style: SolarIconStyle.bold,
+  child: HomeIcon(),
+)
+```
+
+設定 `isolated: true` 可忽略 `SolarProvider` 和環境中的 `IconTheme`，改用套件預設值：24px、`#1C274C` 和 1.5 的筆畫粗細。
+
+## Duotone
+
+`boldDuotone` 和 `lineDuotone` 在強調層上繪製第二種顏色。`secondaryColor` 預設為主要顏色，`secondaryOpacity` 預設為 `0.5`：
+
+```dart
+HeartLineDuotoneIcon(
+  color: Color(0xFF1C274C),
+  secondaryColor: Color(0xFF94A3B8),
+  secondaryOpacity: 0.4,
+)
+```
+
+## 已棄用的名稱 [#deprecated-names]
+
+已重新命名的圖示仍可透過指向規範Widget的 `@Deprecated` typedef 使用：
+
+```dart
+// Deprecated: use ChatSquareUnreadLinearIcon instead.
+ChatUnreadLinearIcon()
+```
+
+## 無障礙 [#accessibility]
+
+傳入 `semanticLabel` 可向螢幕閱讀器播報圖示。沒有標籤的圖示會被排除在語義之外：
+
+```dart
+HomeLinearIcon(semanticLabel: 'Home')
+```

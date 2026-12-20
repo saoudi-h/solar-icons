@@ -1,0 +1,99 @@
+---
+title: 如何把 Figma 裡的 Solar Icons 用在網頁和 App？
+description: 設計師在 Figma 裡選好圖示後，開發人員如何在網頁和 App 裡找到同一款圖示，讓畫面和設計稿一致？
+author: saoudi-h
+date: 2026-11-14
+tags:
+    - Solar Icons
+    - Figma
+    - SVG
+    - Design systems
+image: /images/blog/solar-icons-design-to-code/cover.png
+imageWidth: 1600
+imageHeight: 900
+featured: true
+status: published
+translatedFrom: 97af7a81e0e10a79ff7b0ab1fb41734a7b34df54
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+挑選圖示庫時，就算找齊了工具列上的幾個圖示，還有個問題要解決。設計師需要能修改的原始檔，開發人員需要專案能用的套件，雙方又該怎麼確認自己找到的是同一款圖示，連樣式也一樣？
+
+Solar Icons 把 480 Design 繪製的 Solar 圖示整理成一套持續更新的圖示庫，提供六種樣式、圖示瀏覽器和 Figma 檔案。無論你要開發網頁、在伺服器上產生頁面，或是製作 App，都有對應的套件。你可以挑一個正要設計的畫面，跟著下面的步驟試試看這套圖示合不合用。
+
+## 同一款圖示，六種樣式有什麼差別？
+
+下圖把同一顆行星畫成 Solar 的六種樣式，從 Linear、Outline、Broken 到 Bold、LineDuotone 和 BoldDuotone。把它們並排一看，就能比較輪廓有什麼不同，以及哪種的存在感較重。
+
+<img
+    src="/images/blog/solar-icons-design-to-code/six-styles.png"
+    alt="同一顆行星的六種圖示樣式，依序為 Linear、Outline、Broken、Bold、LineDuotone 和 BoldDuotone。"
+    width={1200}
+    height={675}
+    loading="lazy"
+/>
+
+Linear 用線條勾勒外形，線條之間留有空隙，Bold 則把更多區域填滿。兩種雙色樣式（Line Duotone 與 BoldDuotone）還能讓圖示的部分區域呈現不同的透明度。即使各個畫面需要的視覺效果不同，團隊也能沿用同一套圖示。
+
+試著列出產品裡會用到的幾款圖示。以設定頁為例，你可能需要 `user-circle`、`bell`、`shield-check`、`wallet` 和 `monitor`。把它們找齊，調成正式上線時的大小，放在對應的文字旁邊看看。比方說，「外觀」旁邊放螢幕圖示，會讓人想到顯示設定，換成月亮，卻容易讓人以為這裡只能切換深色模式。
+
+同一個畫面不必用上全部六種樣式，可以先選一種當作預設樣式，等到有明確的用途再加入另一種。看範例圖方便比較畫法，至於哪種最合適，還是得放回實際畫面來看。
+
+## 在 Figma 裡選好圖示，交給開發人員
+
+[Solar 的 Figma 元件庫](/docs/v2/figma-library)把各種樣式排在一起，方便對照。複製檔案後，你可以在自己的設計稿裡放入主元件的實例（Instance），也就是和原元件保持連結的副本，再用檔案內的變數調整圖示顏色、線條粗細和雙色圖示的不透明度。
+
+Linear、Broken 和 LineDuotone 的線條都能調整粗細。Outline、Bold 和 BoldDuotone 則用填色的形狀來構圖，無法用同樣的方式調整。舉例來說，把 Linear 的線條加粗，也畫不出 Bold 的造型。
+
+交付設計稿時，記得同時標明圖示名稱和樣式。只要寫清楚圖示是 `shield-check`、樣式是 BoldDuotone，開發人員就能在套件文件裡找到相同的圖示。
+
+從 Figma Community 複製的檔案只會保留當時的版本，之後不會自動更新。需要最新版時，請回到原作者發布的檔案查看。
+
+## 專案該用哪個套件？
+
+Solar 為不同框架提供專用套件，專案不一定要用 React。要選哪個套件，得看你的應用程式如何產生畫面。
+
+以 React 為例，每種樣式都有自己的匯入路徑。下面這段程式碼會在「Security」旁邊顯示剛才選好的盾牌圖示。
+
+```tsx
+import { ShieldCheckIcon } from '@solar-icons/react/bold-duotone'
+
+export function SecurityLabel() {
+    return (
+        <span>
+            <ShieldCheckIcon size={24} /> Security
+        </span>
+    )
+}
+```
+
+[React 指南](/docs/v2/packages/react)說明如何設定共用的預設值、調整顏色和線條粗細，以及替圖示加上螢幕閱讀器能讀出的文字標籤。Vue、Nuxt、Svelte、Solid、Angular 和 React Native 也各有專屬指南。
+
+如果你用 Laravel 製作網頁，請先透過 Composer 安裝 `solar-icons/blade`，再用 Blade Icons 元件把 SVG 圖形直接放進頁面。
+
+```blade
+<x-solar-bold-duotone-shield-check />
+```
+
+如果你用的是 Rails，可以呼叫 `solar_icons` 套件（gem）提供的輔助函式。
+
+```erb
+<%= solar_icon("shield-check", weight: "bold-duotone") %>
+```
+
+這兩種做法都由伺服器把圖示嵌入網頁，瀏覽器不必另外執行 JavaScript 來繪製圖示。安裝步驟、尺寸調整和其他設定，請參閱 [Blade 指南](/docs/v2/packages/blade)或 [Rails 指南](/docs/v2/packages/rails)。
+
+Flutter 專案可以用 [`flutter_solar_icons`](/docs/v2/packages/flutter)，Blazor 專案可以用 [`SolarIcons.Blazor`](/docs/v2/packages/blazor)。如果沒用框架，[靜態套件](/docs/v2/packages/static)提供個別的 SVG 檔案，以及把多款圖示合在一個檔案裡的圖集（Sprite）。
+
+各套件使用同一套圖稿，程式寫法卻各有不同。React 元件的屬性、Rails 輔助函式的選項和 Flutter 元件的參數不能直接互換，請查閱專案所用框架的指南，別靠猜測改寫其他框架的範例。
+
+## 採用前，先用產品裡的幾款圖示試試
+
+從產品裡挑幾款常見的、操作用的系統層級圖示，也別忘了那些只有你的領域才會用到、很難用通用符號代替的圖案。把它們調成實際顯示的大小，放在一起比較。如果一個圖示可能有好幾種解讀，就把說明文字留在旁邊。
+
+接著，用專案選定的套件顯示這幾款圖示，核對名稱和樣式，再確認能否依照設計稿調整外觀。比方說，線條式圖示要看粗細能不能調，雙色圖示則要確認第二種顏色和不透明度。比起只看圖示庫收錄了多少款，實際試過這幾款更能幫你判斷是否合用。
+
+Solar 的原始圖稿出自 [480 Design](https://www.figma.com/community/file/1166831539721848736)，這批圖示和後續修正版沿用 CC BY 4.0 授權，後來新增的原創圖示和套件程式碼則採用 MIT 授權。想知道如何在專案裡使用圖示、標註作者，請參閱[授權指南](/docs/v2/community/license)。
+
+[在 Solar Icons 尋找適合介面的圖示](/icons)

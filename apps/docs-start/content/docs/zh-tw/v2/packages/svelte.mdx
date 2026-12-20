@@ -1,0 +1,150 @@
+---
+title: Svelte
+description: 適用於 Svelte 5 的 SolarProvider、useSolar、CSS 變數、雙色調和筆畫粗細。
+icon: svelte
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+```package-install
+@solar-icons/svelte
+```
+
+需要 Svelte 5.0+。使用 runes（`$props`、`$derived`、`$bindable`）。
+
+## 匯入方式
+
+```ts
+// Per-style (named, no style suffix - style is in the path)
+import { HeartIcon } from '@solar-icons/svelte/bold'
+
+// Single icon (default export, lighter on the dev server)
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+// Top-level (named, style suffix in name)
+import { HeartBoldIcon } from '@solar-icons/svelte'
+```
+
+## 基本用法
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+</script>
+
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## 雙色調
+
+```svelte
+<script>
+import HeartIcon from '@solar-icons/svelte/bold-duotone/heart'
+</script>
+
+<HeartIcon
+  color="#3b82f6"
+  secondaryColor="#f59e0b"
+  secondaryOpacity={0.4}
+  size={48}
+/>
+```
+
+<a id="描邊寬度" />
+
+## 筆畫粗細
+
+```svelte
+<script>
+import SettingsIcon from '@solar-icons/svelte/linear/settings'
+</script>
+
+<SettingsIcon strokeWidth={2} size={24} />
+```
+
+## SolarProvider
+
+Provider 屬性支援雙向繫結（`$bindable`）。
+
+```svelte
+<script>
+import { SolarProvider } from '@solar-icons/svelte'
+import HeartIcon from '@solar-icons/svelte/bold/heart'
+
+let color = $state('#3b82f6')
+</script>
+
+<SolarProvider bind:color size={24} strokeWidth={1.5}>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+| 屬性 | CSS 變數 | 回退值 |
+| ------------------ | --------------------------- | -------------- |
+| `color`            | `--solar-color`             | `currentColor` |
+| `size`             | `--solar-size`              | `24px`         |
+| `strokeWidth`      | `--solar-stroke-width`      | `1.5`          |
+| `secondaryColor`   | `--solar-secondary-color`   | `currentColor` |
+| `secondaryOpacity` | `--solar-secondary-opacity` | `0.5`          |
+
+Provider 本身不設定預設值。當未指定 Provider 或屬性時，圖示透過 CSS 改用這些值。
+
+## 動態圖示
+
+`@solar-icons/svelte/dynamic` 路徑匯出可在執行階段切換的圖示（每個邏輯圖示一個元件，帶 `weight` 屬性）：
+
+```svelte
+<script>
+import { HeartIcon } from '@solar-icons/svelte/dynamic'
+</script>
+
+<HeartIcon weight="Bold" color="#ef4444" size={32} />
+```
+
+可用權重：`Bold`、`BoldDuotone`、`Broken`、`Linear`、`LineDuotone`、`Outline`。
+
+## useSolar
+
+必須在 `<SolarProvider>` 內呼叫。
+
+```svelte
+<script>
+import { useSolar } from '@solar-icons/svelte'
+
+const solar = useSolar()
+</script>
+
+<button onclick={() => solar.setColor('#ef4444')}>
+  Current: {solar.color}
+</button>
+```
+
+請將 `solar` 保持為單個物件。讀取 `solar.color` 是響應式的，因為 Provider 的 getter 會在每次訪問時重新求值該屬性。解構（`const { color } = useSolar()`）會快照初始值並失去響應式。
+
+## 圖示屬性
+
+| 屬性 | 型別 | 說明 |
+| ------------------ | ------------------ | ---------------------- |
+| `color`            | `string`           | 圖示顏色             |
+| `size`             | `string \| number` | 寬度和高度       |
+| `strokeWidth`      | `string \| number` | 筆畫粗細           |
+| `secondaryColor`   | `string`           | 雙色調強調色   |
+| `secondaryOpacity` | `number`           | 雙色調強調色不透明度 |
+| `isolated`         | `boolean`          | 忽略 Provider       |
+| `alt`              | `string`           | 無障礙標籤    |
+
+所有標準 SVG 屬性都會透傳到 `<svg>` 元素（`class`、`style`、`data-*`、`role`、`aria-*` 等）。
+
+## CSS 變數
+
+與 [React](/docs/v2/packages/react#css-variables) 相同。
+
+## CSS 類
+
+每款圖示都會渲染類 `solar` 和 `solar-{name}-{style}`。見 [React 頁面](/docs/v2/packages/react#css-classes)。
+
+## 僅支援 ESM
+
+`@solar-icons/svelte` 僅支援 ESM。`require()` 無法使用。

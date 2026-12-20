@@ -1,0 +1,189 @@
+---
+title: 全域樣式
+description: Solar Icons 如何處理樣式、CSS 變數級聯、優先順序規則、provider 巢狀和隔離模式。
+icon: solar:code-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+Solar Icons v2 使用 CSS 自訂屬性（而非 React Context 或執行階段屬性）傳遞預設值。屬性變更時包裝元素不會更新。瀏覽器原生 CSS 級聯負責傳播。
+
+## CSS 變數級聯 [#css-variable-cascade]
+
+`SolarProvider` 在具有 `display: contents` 的 `<div>` 上設定 CSS 自訂屬性。其中每款圖示都透過標準 CSS 繼承讀取這些變數。
+
+```jsx
+import { SolarProvider } from '@solar-icons/react'
+import { HeartIcon } from '@solar-icons/react/bold'
+;<SolarProvider color="#3b82f6">
+    <HeartIcon />
+</SolarProvider>
+```
+
+Provider 在包裝元素上設定 `--solar-color: #3b82f6`。圖示讀取 `var(--solar-color, currentColor)` 作為填充和筆畫顏色。
+
+## 優先順序規則 [#priority-rules]
+
+多個來源設定同一屬性時，勝出者遵循以下規則。
+
+1. **圖示上的顯式屬性**（最高優先順序）。在 SVG 上設定行內樣式。
+2. **SolarProvider**（CSS 變數）。圖示讀取 `var(--solar-color, currentColor)`。Provider 設定變數後，該變數已定義，圖示使用它。
+3. **直接 CSS 父級**（僅當圖示 `isolated` 或不存在 provider 時）。`isolated` 屬性強制圖示使用 `currentColor`，它解析為最近 CSS 祖先的 `color` 屬性。
+4. **系統預設值**（`24px`、`currentColor`、`1.5`）。
+
+### 範例 [#example]
+
+```jsx
+<SolarProvider color="red">
+    <button className="text-blue-600">
+        <ArrowUpIcon /> {/* → red (provider) */}
+        <ArrowDownIcon isolated />{' '}
+        {/* → blue (isolated resets var, inherits currentColor from button) */}
+        <ArrowLeftIcon color="yellow" /> {/* → yellow (prop wins over everything) */}
+    </button>
+</SolarProvider>
+```
+
+- `ArrowUpIcon` 讀取 `var(--solar-color, currentColor)`。Provider 設定 `--solar-color: red`。變數已定義，因此圖示使用**紅色**。
+- `ArrowDownIcon isolated` 完全跳過 provider 的 CSS 變數。SVG 的 `color` 屬性設定為 `currentColor`，解析為按鈕的 `color: blue`。圖示使用**藍色**。
+- `ArrowLeftIcon color="yellow"` 在 SVG 上設定行內 `color: yellow`。行內樣式優於一切。圖示使用**黃色**。
+
+## 隔離模式 [#isolated-mode]
+
+在圖示上設定 `isolated` 可將其與 `SolarProvider` 斷開。圖示隨後從 CSS 父級讀取值（顏色透過 `currentColor`），並對尺寸和筆畫使用寫死的預設值。
+
+```jsx
+<SolarProvider color="red">
+    <HeartIcon isolated />
+</SolarProvider>
+```
+
+當 `isolated` 為 `true` 時：
+
+- 顏色：`currentColor`。解析為最近 CSS 祖先的 `color` 屬性
+- 尺寸：`24px`（寫死的）
+- 筆畫粗細：`1.5`（寫死的）
+- 雙色 CSS 變數：`initial`（重新初始化為瀏覽器預設值）
+
+在以下情況使用 `isolated`：
+
+- 圖示位於已樣式化的父級（按鈕、連結、卡片）內，應匹配該父級顏色
+- 圖示在 portal 或 shadow DOM 中渲染，此時 CSS 變數繼承失效
+- 希望一棵子樹中的圖示偏離全域主題
+
+## Provider 巢狀 [#provider-nesting]
+
+巢狀 `SolarProvider` 元件可覆蓋子樹的值。
+
+```jsx
+<SolarProvider color="#3b82f6" size={24}>
+    <Header />
+    {/* Icons here: blue, 24px */}
+
+    <SolarProvider color="#ef4444" size={16}>
+        <Sidebar />
+        {/* Icons here: red, 16px */}
+    </SolarProvider>
+
+    <Footer />
+    {/* Icons here: blue, 24px — back to the outer provider */}
+</SolarProvider>
+```
+
+CSS 變數級聯處理巢狀。由於位於 DOM 樹中更近的位置，最內層 provider 的包裝 `<div>` 對其中圖示的特異性高於外層 provider。
+
+## Provider 可選 [#provider-is-optional]
+
+`SolarProvider` 不是必需的。每款圖示先從屬性、再從 CSS 變數、最後從系統預設值解析樣式。省略 provider 直接傳入屬性：
+
+```jsx
+<HeartIcon color="#ef4444" size={32} />
+```
+
+## SSR 與伺服器元件 [#ssr-and-server-components]
+
+由於 provider 使用 CSS 變數，包裝 `<div>` 在掛載後不會變化。Provider 及其圖示在伺服器上以純 HTML 渲染。只有讀取和寫入 provider 狀態的 `useSolar` 目前需要客戶端元件。
+
+```tsx
+// Server Component: ✅
+import { HeartIcon } from '@solar-icons/react/bold'
+export default function Page() {
+    return <HeartIcon color="#ef4444" />
+}
+
+```
+
+客戶端元件（需要使用 `useSolar` 時）：
+
+```tsx
+'use client'
+import { useSolar } from '@solar-icons/react'
+
+export function ThemeToggle() {
+    const { setColor } = useSolar()
+    return <button onClick={() => setColor('#ef4444')}>Red</button>
+}
+```
+
+## 雙色預設值 [#duotone-defaults]
+
+雙色圖示（`BoldDuotone`、`LineDuotone`）有一條次要強調路徑。該強調路徑的 CSS 變數有內建回退：
+
+- `--solar-secondary-color` 預設改用 `currentColor`。沒有 provider 時，強調色繼承圖示的主色。
+- `--solar-secondary-opacity` 預設改用 `0.5`。這是 Solar 雙色的標準外觀。
+
+在 provider 或單款圖示上設定 `secondaryColor` 和 `secondaryOpacity` 進行覆蓋。
+
+## CSS 類 [#css-classes]
+
+每款圖示都以兩個類渲染：
+
+| 類                     | 適用物件                   |
+| ---------------------- | -------------------------- |
+| `solar`                | 每款圖示                   |
+| `solar-{name}-{style}` | 每款圖示（靜態或動態）     |
+
+**靜態圖示**從匯入路徑繼承樣式：`@solar-icons/react/bold` 生成 `solar solar-heart-bold`。
+
+**動態圖示**（`@solar-icons/react/dynamic`）不新增自己的類。內部它們渲染一個帶匹配目前權重類的靜態元件。因此 `<HeartIcon weight="Linear" />` 生成 `solar solar-heart-linear`，切換到 `weight="Bold"` 會變為 `solar solar-heart-bold`。
+
+使用 `.solar` 進行全域圖示樣式。使用 `.solar-heart-bold` 定位特定樣式中的特定圖示。
+
+```css
+.solar {
+    vertical-align: middle;
+}
+
+.solar-heart-bold {
+    color: #ef4444;
+}
+```
+
+## 框架說明 [#framework-notes]
+
+### React, Vue, Solid
+
+`SolarProvider` 渲染帶 `display: contents` 的 `<div>`，並將 CSS 變數設為行內 `style` 值。`useSolar()` 返回更新這些變數的設定函式。
+
+### Svelte
+
+Provider 屬性是 `$bindable()`。雙向繫結讓你從外部狀態驅動 provider：
+
+```svelte
+<script>
+let color = $state('#3b82f6')
+</script>
+<SolarProvider bind:color>
+  <input type="color" bind:value={color} />
+  <HeartIcon />
+</SolarProvider>
+```
+
+### Angular
+
+`<solar-provider>` 是帶訊號輸入的獨立元件。它注入 `SolarService`，後者以 Angular `signal` 儲存值。`useSolar()` 函式返回相同的 `SolarService` 實例。
+
+### React Native
+
+React Native 沒有 CSS 變數。`SolarProvider` 使用 React Context 和 `useState`。值按 `prop → context → default` 解析。級聯模型不適用。每款圖示從最近的祖先 provider 顯式讀取其值。

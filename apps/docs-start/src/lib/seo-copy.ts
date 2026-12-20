@@ -507,6 +507,30 @@ export const siteSeo: Record<Locale, SiteSeo> = {
             description: 'Solar Icons 的故事、指南与产品动态。',
         },
     },
+    'zh-tw': {
+        home: {
+            title: 'Solar Icons：適用於應用程式和 Figma 的 SVG 圖示',
+            description: `${catalogStats.iconCount.toLocaleString(numberLocales['zh-tw'])} 款開放原始碼的 SVG 圖示，提供 ${styles} 種風格，適用於應用程式和 Figma 設計。`,
+        },
+        icons: {
+            title: '瀏覽 SVG 圖示',
+            description: `瀏覽、篩選並複製 ${catalogStats.iconCount.toLocaleString(numberLocales['zh-tw'])} 款 SVG 圖示，提供 ${styles} 種風格，適用於應用程式和 Figma。`,
+        },
+        blog: {
+            title: '部落格',
+            titlePrefix: 'Solar Icons 部落格',
+            description:
+                '探索 Solar Icons 的開發筆記、指南與最新消息，涵蓋網頁、行動裝置、伺服器端框架、Figma 和 AI 程式設計工具。',
+        },
+        notFound: {
+            title: '找不到頁面',
+            description: '此頁面不存在。',
+        },
+        rss: {
+            title: 'Solar Icons 部落格',
+            description: 'Solar Icons 的故事、指南與產品動態。',
+        },
+    },
     ar: {
         home: {
             title: 'Solar Icons: أيقونات SVG للتطبيقات وFigma',

@@ -1,0 +1,147 @@
+---
+title: Angular 轉移
+description: 將 @solar-icons/angular 升級到 v2。
+icon: angular
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+## 先試用 codemod [#try-the-codemod-first]
+
+[V2 codemod](/docs/v2/migration-to-v2/codemod) 可以在內聯模板或可解析的外部模板中重新命名確定性的 Angular 匯入和選擇器。它會報告無法安全推斷的模板和 API 變更，你應參照本指南完成這些變更。
+
+## 獨立元件 [#standalone-components]
+
+v2 元件都是獨立元件。它們在 v2 之前就已經是獨立元件。無需移除模組。
+
+## 元件名稱 [#component-names]
+
+v2 使用帶樣式字尾的 `Solar` 字首 PascalCase 匯入。v2 之前，圖示使用不帶字首的樣式字尾名稱。
+
+**之前（v2 之前）：**
+
+```ts
+import { HeartBold } from '@solar-icons/angular'
+```
+
+**之後（v2）：**
+
+```ts
+import { SolarHeartBold } from '@solar-icons/angular'
+```
+
+## SolarProvider
+
+v2 新增 `<solar-provider>`，可透過 CSS 自訂屬性共享樣式：
+
+```ts
+import { SolarProvider, SolarHomeBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarProvider, SolarHomeBold],
+    template: `
+        <solar-provider color="#3b82f6" [size]="24" [strokeWidth]="1.5">
+            <svg solarHomeBold></svg>
+        </solar-provider>
+    `,
+})
+export class AppComponent {}
+```
+
+## useSolar
+
+適用於 `<solar-provider>` 內部元件的子元件驅動 API：
+
+```ts
+import { useSolar } from '@solar-icons/angular'
+
+function MyComponent() {
+    const solar = useSolar()
+    solar.setColor('#ef4444')
+}
+```
+
+<Callout type="warn">
+請透過 `<solar-provider>` 的 props 設定預設值。在子元件中，從 `useSolar()` 讀取，並且**僅**在響應使用者事件時才向其寫入。子元件建構函式中的初始寫入會被 provider 的輸入覆蓋，請避免這樣做。
+</Callout>
+
+## 雙色與筆畫粗細 [#duotone-and-stroke-width]
+
+v2 為線性樣式新增了雙色支援和筆畫粗細控制：
+
+```html
+<svg solarHeartBoldDuotone secondaryColor="#f59e0b" [secondaryOpacity]="0.4" />
+<svg solarSettingsLinear [strokeWidth]="2" />
+```
+
+## 附加輸入 [#additional-inputs]
+
+v2 圖示接受以下附加輸入：
+
+| 輸入               | 型別               | 說明                   |
+| ------------------ | ------------------ | ---------------------- |
+| `strokeWidth`      | `string \| number` | 筆畫粗細（僅線性樣式） |
+| `secondaryColor`   | `string`           | 雙色強調色             |
+| `secondaryOpacity` | `number`           | 雙色強調色不透明度     |
+| `isolated`         | `boolean`          | 忽略 provider 的 CSS 變數 |
+| `alt`              | `string`           | 無障礙標籤             |
+| `ariaLabel`        | `string`           | `aria-label` 屬性      |
+| `titleAttr`        | `string`           | 顯式的 `<title>` 文字  |
+
+v2 之前，僅 `size`、`color`、`alt` 和 `mirrored` 可用。
+
+## 動態渲染（v2 之前） [#dynamic-rendering-pre-v2]
+
+舊的 `SolarDynamicIcon` 指令 + `provideSolarIcons` 登錄檔仍然可用，現已重新命名為 `SolarIcon`。工作方式完全相同。請按名稱註冊圖示，然後按字串或類引用渲染。
+
+```ts
+import { SolarIcon, provideSolarIcons } from '@solar-icons/angular'
+import { SolarHeartBold } from '@solar-icons/angular'
+
+@Component({
+    standalone: true,
+    imports: [SolarIcon],
+    template: '<ng-container solarIcon="SolarHeartBold" [size]="24" />',
+    providers: [provideSolarIcons({ SolarHeartBold })],
+})
+export class AppComponent {}
+```
+
+## 多樣式動態元件 [#multi-style-dynamic-components]
+
+v2 新增多樣式元件：一個元件打包全部六種樣式，並透過 `weight` 輸入切換。
+
+從新的 `@solar-icons/angular/dynamic` 入口匯入：
+
+```ts
+import { SolarHome } from '@solar-icons/angular/dynamic'
+```
+
+直接在模板中使用：
+
+```html
+<svg solarHome weight="Bold" [size]="24" color="#ef4444" />
+```
+
+這些元件與 `SolarIcon` 相互獨立。無需指令、登錄檔或 provider。
+
+### 如何選擇 [#which-to-choose]
+
+| 需求                                     | 方案                                             |
+| ---------------------------------------- | ------------------------------------------------ |
+| 單一樣式、單個檔案、最小打包大小           | 靜態元件（`SolarHomeBold`）                      |
+| 在執行階段對已知圖示切換樣式               | 多樣式元件（來自 `./dynamic` 的 `SolarHome`）    |
+| 來自 API / CMS / 使用者設定的圖示          | `SolarIcon` 指令 + `provideSolarIcons`           |
+
+## CSS 類 [#css-classes]
+
+v2 為每款圖示增加了基礎 CSS 類 `solar` 以及按圖示劃分的變體類 `solar-{kebab}-{style}`：
+
+```html
+<svg solarHomeBold></svg>
+<!-- renders with: class="solar solar-home-bold" -->
+```
+
+v2 之前，圖示沒有任何 CSS 類。

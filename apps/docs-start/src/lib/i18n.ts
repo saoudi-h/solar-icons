@@ -1,6 +1,6 @@
 import type { I18nConfig } from 'fumadocs-core/i18n'
 
-export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh', 'ar', 'ko', 'ru', 'hi', 'tr', 'vi', 'th', 'fa', 'ur'] as const
+export const languages = ['en', 'fr', 'es', 'pt-br', 'pt-pt', 'it', 'id', 'de', 'nl', 'pl', 'ja', 'zh', 'zh-tw', 'ar', 'ko', 'ru', 'hi', 'tr', 'vi', 'th', 'fa', 'ur'] as const
 
 export type Locale = (typeof languages)[number]
 
@@ -32,6 +32,7 @@ export const languageNames: Record<Locale, string> = {
     pl: 'Polski',
     ja: '日本語',
     zh: '简体中文',
+    'zh-tw': '繁體中文',
     ar: 'العربية',
     ko: '한국어',
     ru: 'Русский',
@@ -63,6 +64,7 @@ export const numberLocales: Record<Locale, string> = {
     pl: 'pl-PL',
     ja: 'ja-JP',
     zh: 'zh-CN',
+    'zh-tw': 'zh-TW',
     ar: 'ar-EG-u-nu-latn',
     ko: 'ko-KR',
     ru: 'ru-RU',
@@ -116,6 +118,7 @@ function matchLocale(tag: string): Locale | undefined {
     const normalized = tag.toLowerCase().replace('_', '-')
     const exact = languages.find(language => language === normalized)
     if (exact) return exact
+    if (/^zh-(hant|hk|mo)(-|$)/.test(normalized)) return 'zh-tw'
     const primary = normalized.split('-')[0]
     if (primary === 'pt') return 'pt-br'
     return languages.find(language => language === primary)

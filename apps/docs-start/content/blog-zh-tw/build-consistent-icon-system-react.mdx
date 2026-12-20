@@ -1,0 +1,173 @@
+---
+title: 如何用 Solar Icons 讓 React 介面中的圖示風格一致？
+description: 匯入圖示時選好樣式，統一設定顏色和大小，再為需要說明的 SVG 圖示加上螢幕閱讀器能讀出的標籤。
+author: saoudi-h
+date: 2026-08-25
+tags:
+    - React
+    - SVG
+    - Design systems
+    - Solar Icons
+featured: true
+status: published
+translatedFrom: d8b05151781eb068b06492a7e0ac8cedd3b37988
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+同一個畫面上，為什麼有的按鈕用了 16px 的圖示，有的卻用 20px，還有一個連樣式都不一樣？如果每個元件各自決定圖示的外觀，開發人員可能順手匯入了另一種樣式。顏色也可能有好幾個來源，有些由 CSS 控制，有些直接寫在元件屬性裡，有些則沿用旁邊的文字色彩。
+
+在 React 專案裡使用 Solar Icons 時，可以在匯入圖示時選定樣式，再用 `SolarProvider` 統一設定預設值。只有某個元件需要不同的外觀時，才單獨調整那一款圖示。
+
+以下範例使用目前 `@solar-icons/react` 套件提供的功能（API）。
+
+## 安裝 React 套件
+
+```bash
+pnpm add @solar-icons/react
+```
+
+套件收錄了 1,692 款圖示，每款都有六種樣式。每種樣式都有自己的匯入路徑，光看程式碼裡的路徑，就知道元件用了哪種樣式。
+
+## 匯入圖示時選擇樣式
+
+以「加入收藏」按鈕為例，先從 `linear` 路徑匯入線條樣式的愛心圖示。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear'
+
+export function FavoriteButton() {
+    return <HeartIcon size={24} />
+}
+```
+
+想換成實心或雙色的愛心，只要改用對應的路徑，圖示名稱仍然是 `HeartIcon`。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/bold'
+import { HeartIcon as DuotoneHeartIcon } from '@solar-icons/react/bold-duotone'
+```
+
+每種樣式都有自己的匯入路徑，讀程式碼的人一眼就能看出選了哪種樣式。封裝程式時，工具也能自動移除沒用到的程式碼，這種做法稱為 tree shaking。
+
+如果只想匯入一款圖示，也可以在路徑最後加上圖示名稱。名稱用小寫，多個單字之間用連字號隔開，這種寫法稱為連字命名法（kebab case）。
+
+```tsx
+import { HeartIcon } from '@solar-icons/react/linear/heart'
+```
+
+不管用哪一種匯入方式，元件名稱都保留 `Icon` 字尾，樣式則寫在路徑裡。
+
+## 統一設定整個應用程式的預設值
+
+決定好介面裡的圖示要長什麼樣子後，就可以用 `SolarProvider` 包住應用程式的各個頁面，讓它們共用同一組設定。
+
+```tsx
+import { SolarProvider } from '@solar-icons/react'
+import { AppRoutes } from './app-routes'
+
+export function App() {
+    return (
+        <SolarProvider color="currentColor" size={24} strokeWidth={1.5}>
+            <AppRoutes />
+        </SolarProvider>
+    )
+}
+```
+
+`SolarProvider` 會把設定寫成 CSS 自訂屬性，放在一個設為 `display: contents` 的外層元素上。裡面的圖示會依照 CSS 的層疊規則讀取這些設定，包括顏色、大小、線條粗細，以及雙色圖示的第二種顏色和不透明度。
+
+如果直接在某個圖示上指定屬性（prop），這個圖示就會優先使用你指定的值。看看下面兩顆愛心的差別。
+
+```tsx
+<SolarProvider color="#64748b" size={24}>
+    <HeartIcon />
+    <HeartIcon color="#e11d48" size={32} />
+</SolarProvider>
+```
+
+第一顆愛心沿用 `SolarProvider` 的設定，顏色是 `#64748b`，大小是 24px。第二顆愛心改用 `#e11d48`，大小也改成 32px，其他圖示的預設值都不受影響。
+
+## 哪些樣式能調整線條粗細？
+
+有些樣式可以用 `strokeWidth` 調整線條粗細，有些則是靠圖形本身的輪廓和填色來表現粗細。
+
+| 樣式 | 線條粗細 | 雙色設定 |
+| --- | --- | --- |
+| `Linear`、`Broken`、`LineDuotone` | 可調整 `strokeWidth`，預設值為 `1.5` | `LineDuotone` 也能設定 `secondaryColor` 和 `secondaryOpacity` |
+| `Bold`、`Outline`、`BoldDuotone` | 由圖形本身決定 | `BoldDuotone` 能設定 `secondaryColor` 和 `secondaryOpacity` |
+
+調整畫面上各個元素的間距時，可能也得調整圖示的線條粗細。想讓 `Linear` 的線條粗一點，可以調高 `strokeWidth`，如果改用 `Bold`，連圖示的形狀也會跟著改變。
+
+```tsx
+import { SettingsIcon } from '@solar-icons/react/linear'
+import { HeartIcon } from '@solar-icons/react/bold-duotone'
+
+export function IconExamples() {
+    return (
+        <div>
+            <SettingsIcon size={24} strokeWidth={2} />
+            <HeartIcon size={32} color="#3b82f6" secondaryColor="#f59e0b" secondaryOpacity={0.4} />
+        </div>
+    )
+}
+```
+
+整個介面共用的設定放在 `SolarProvider` 裡，只有個別元件才需要的設定就寫在圖示上。這樣在檢查設計稿和實際畫面時，很容易就能找出哪些地方用了例外設定。
+
+## 讓圖示跟著文字改變顏色和大小
+
+如果圖示和 `SolarProvider` 都沒指定顏色，Solar 圖示就會使用 `currentColor`，也就是目前的文字色彩。把圖示放進文字、連結或按鈕裡，圖示的顏色與文字色彩是一模一樣的。
+
+```tsx
+import { ArrowLeftIcon } from '@solar-icons/react/linear'
+
+export function BackLink() {
+    return (
+        <a className="text-slate-700 hover:text-slate-950" href="/settings">
+            <ArrowLeftIcon size="1em" />
+            Back to settings
+        </a>
+    )
+}
+```
+
+上例把 `size` 設為 `"1em"`，所以文字變大，箭頭也會跟著變大。你也可以用其他 CSS 長度值，例如 `"1rem"` 或 `"20px"`，如果只填數字，單位就是像素（px）。
+
+如果希望某個圖示完全不受外層 `SolarProvider` 的設定影響，可以加上 `isolated`，讓圖示改用 `currentColor`，大小和線條粗細也回到內建的 `24px` 和 `1.5`。如果只是想單獨調整其中一項，直接設定對應的屬性就好。
+
+## 螢幕閱讀器該讀出按鈕名稱，還是圖示的意思？
+
+Solar 預設把圖示當作裝飾。如果沒有設定 `alt`、`aria-label` 或 `title`，元件就會在 SVG 上加上 `aria-hidden="true"`，讓螢幕閱讀器略過這個圖示。
+
+下面的按鈕已經有 `Add to favorites`（加入收藏）這個標籤，螢幕閱讀器讀出按鈕的用途就夠了，不必再描述愛心圖示。
+
+```tsx
+export function FavoriteButton() {
+    return (
+        <button type="button" aria-label="Add to favorites">
+            <HeartIcon size={20} />
+        </button>
+    )
+}
+```
+
+如果愛心圖示本身就代表「收藏」，需要讓使用者知道它的意思，就替圖示加上標籤。
+
+```tsx
+<HeartIcon alt="Favorite" size={24} />
+```
+
+設定 `alt` 後，元件會在 SVG 裡加入 `<title>`，也不再加上裝飾用圖示的 `aria-hidden` 屬性。要讓使用者點選圖示來執行操作或開啟連結，請把操作交給能表明用途的元素，例如按鈕（`button`）或連結（`a`），再把圖示放進去。
+
+## 讓團隊沿用同一套規則
+
+想讓 React 介面裡的圖示保持一致，可以從三件事做起。
+
+1. 依照要用的樣式，選擇對應的匯入路徑。
+2. 在應用程式最外層，統一設定圖示的顏色、大小和線條粗細。
+3. 只有個別元件需要不同的外觀時，才直接在圖示上指定屬性。
+
+Solar Icons 的 1,692 款圖示各有六種樣式，也提供適用於其他框架和無框架專案的套件。把樣式選擇和共用預設值分開處理，日後介面增加新功能時，團隊就能沿用同一套做法。
+
+想查完整的 API，請參閱 [React 套件指南](/docs/v2/packages/react)。如果還在挑選樣式，可以先[瀏覽圖示目錄](/icons)，比較過再決定要匯入哪一種。

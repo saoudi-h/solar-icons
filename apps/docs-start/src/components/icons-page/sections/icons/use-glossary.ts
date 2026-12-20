@@ -23,9 +23,14 @@ export function useGlossaryReady(locale: Locale): boolean {
 
         let cancelled = false
         setReady(false)
-        void loadGlossary(locale).then(() => {
-            if (!cancelled) setReady(true)
-        })
+        void loadGlossary(locale).then(
+            () => {
+                if (!cancelled) setReady(true)
+            },
+            () => {
+                // Keep English search available; a later visit can retry.
+            },
+        )
 
         return () => {
             cancelled = true

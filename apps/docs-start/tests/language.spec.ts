@@ -235,6 +235,7 @@ test('the pt-BR, Italian, Indonesian, German, Dutch and Polish sites prerender a
         ['pl', 'Jak zbudować'],
         ['ja', 'Solar Icons で React', 'ブログ'],
         ['zh', '如何用 Solar Icons', '博客'],
+        ['zh-tw', '如何用 Solar Icons 讓 React 介面中的圖示風格一致', '部落格'],
         ['ar', 'كيفية بناء نظام أيقونات', 'المدونة'],
     ] as const
     const sitemap = await (await request.get('/sitemap.xml')).text()
@@ -347,6 +348,17 @@ test('the root sends a French browser to /fr and keeps an English one on /', asy
     await englishPage.goto('/')
     await expect(englishPage).toHaveURL(/\/$/)
     await english.close()
+})
+
+test('the root sends Hong Kong and Macau browsers to Traditional Chinese', async ({ browser }) => {
+    for (const locale of ['zh-HK', 'zh-MO']) {
+        const context = await browser.newContext({ locale })
+        const page = await context.newPage()
+        await page.goto('/')
+        await expect(page).toHaveURL(/\/zh-tw\/?$/)
+        await expect(page.locator('html')).toHaveAttribute('lang', 'zh-tw')
+        await context.close()
+    }
 })
 
 test('switching language goes through the router and is remembered on the root', async ({

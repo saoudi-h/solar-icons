@@ -1,0 +1,98 @@
+---
+title: 基本用法
+description: 在 React 中匯入和使用 Solar 圖示。
+icon: solar:mouse-circle-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+## 標準套件（`@solar-icons/react`） [#standard-package-solar-iconsreact]
+
+標準套件元件捆綁全部六種樣式。使用 `weight` prop 切換樣式。
+
+### 匯入與使用 [#import-and-use]
+
+直接匯入任意圖示：
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home />
+}
+```
+
+### 樣式（`weight`） [#style-weight]
+
+使用 `weight` prop 更改樣式。可選值包括：`Bold`、`Linear`、`Outline`、`BoldDuotone`、`LineDuotone` 和 `Broken`（預設為 `Linear`）。
+
+```jsx
+import { Home } from '@solar-icons/react'
+
+export default function App() {
+    return <Home weight="Bold" />
+}
+```
+
+### Props [#props]
+
+除了標準 HTML SVG 屬性外，標準元件還接受以下 props：
+
+| Prop       | Type               | 預設值         | 說明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | 設定圖示顏色。              |
+| `size`     | `string \| number` | `1em`          | 設定寬度和高度。           |
+| `weight`   | `IconWeight`       | `Linear`       | 設定圖示樣式。                |
+| `mirrored` | `boolean`          | `false`        | 當為 `true` 時，水平翻轉圖示。 |
+| `alt`      | `string`           | `undefined`    | 無障礙標籤。                    |
+
+---
+
+## 效能套件（`@solar-icons/react-perf`） [#performance-package-solar-iconsreact-perf]
+
+效能套件元件只包含一種樣式。
+
+### 匯入與使用 [#import-and-use-1]
+
+匯入特定樣式的圖示。元件名由圖示名和樣式組合而成（例如 `Home` + `Bold` = `HomeBold`）。
+
+```jsx
+import { HomeBold, HomeLinear } from '@solar-icons/react-perf'
+
+export default function App() {
+    return (
+        <div>
+            <HomeBold size={32} />
+            <HomeLinear size={32} color="blue" />
+        </div>
+    )
+}
+```
+
+你也可以從特定樣式的入口匯入，從而使用基礎圖示名：
+
+```jsx
+import { Home } from '@solar-icons/react-perf/bold'
+import { Settings } from '@solar-icons/react-perf/linear'
+
+export default function App() {
+    return (
+        <div>
+            <Home size={32} />
+            <Settings size={32} />
+        </div>
+    )
+}
+```
+
+### Props [#props-1]
+
+這些元件接受更精簡的 props 集合：
+
+| Prop       | Type               | 預設值         | 說明                                 |
+| ---------- | ------------------ | -------------- | ------------------------------------------- |
+| `color`    | `string`           | `currentColor` | 設定圖示顏色。              |
+| `size`     | `string \| number` | `1em`          | 設定寬度和高度。           |
+| `mirrored` | `boolean`          | `false`        | 當為 `true` 時，水平翻轉圖示。 |
+| `alt`      | `string`           | `undefined`    | 無障礙標籤。                    |

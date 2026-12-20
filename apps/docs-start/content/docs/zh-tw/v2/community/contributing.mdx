@@ -1,0 +1,67 @@
+---
+title: 參與貢獻
+description: 貢獻程式碼、提議新增圖示，或提交可編輯的圖示設計稿。
+icon: solar:hand-pills-bold-duotone
+translatedFrom: 72d7fa63accb3e7743541ad56450b9aa18f4e040
+translatedAt: 2026-12-19
+reviewed: true
+---
+
+歡迎為程式碼、文件和圖示目錄貢獻內容。
+
+## 提議新增圖示 [#request-an-icon]
+
+你不必自己畫圖示。只要[提議新增圖示](/docs/v2/community/request-an-icon)，並說明你會在哪裡使用它。
+
+## 貢獻程式碼或文件 [#contribute-code-or-documentation]
+
+1. 對於重大變更或新套件，請先建立一個 issue 並商定範圍。聚焦的缺陷修復和文件更正無需單獨討論範圍。
+2. Fork 該儲存庫，並從 `main` 建立一個分支。
+3. 使用 `pnpm install` 安裝相依套件，然後建置你的變更所需的套件。該儲存庫的[開發環境搭建](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md#development-setup)說明了完整設定。
+4. 請編輯原始檔，而不是生成的圖示元件。為行為變更新增有意義的測試，並執行受影響套件的檢查。
+5. 建立一個聚焦的 pull request，並關聯相關的 issue，說明問題、最終行為以及你的驗證方式。對於視覺變更請附上螢幕截圖；當已發布的套件行為發生變化時，請附上 Changeset。
+
+## 貢獻一款圖示 [#contribute-an-icon]
+
+1. 在繪製或提交 pull request 之前，請先建立一個[圖示請求或設計提案](/docs/v2/community/request-an-icon)。說明需求、現有的替代方案，以及你希望貢獻的相關圖示。
+2. 等待商定範圍。
+3. 先繪製一個可編輯的 **Linear** 版本，並以[維護中的 Figma 元件庫](/docs/v2/figma-library)為參考。
+4. 在同一個 GitHub issue 中，使用下述方法之一分享你可編輯的 Linear 設計稿和預覽圖。
+5. Linear 獲得批准後，準備 Broken、Line Duotone、Outline、Bold 和 Bold Duotone。將六種樣式放在一起審閱。
+6. 被接受的設計稿會被整合到維護中的 Figma 原始檔中，然後匯出併為各套件進行驗證。僅提交 SVG 的 pull request 並不算完成此整合。
+
+### 分享可編輯的設計稿 [#share-editable-artwork]
+
+GitHub 是我們討論需求、審閱設計稿和追蹤決定的地方。Figma 是我們圖示目錄的事實來源；貢獻時你無需擁有其編輯許可權，也無需付費的 Figma 計劃。
+
+**如果你使用 Figma：**
+
+1. 在你自己的草稿中工作。你可以複製 [Figma 元件庫](/docs/v2/figma-library)中的相關元件和關鍵線作為參考。
+2. 將提議的圖示保留在一個命名清晰的 24 × 24 畫框或元件中。
+3. 在 GitHub issue 中分享該畫框的連結，並允許檢視和複製。我們需要向量幾何，而不僅僅是原型圖或螢幕截圖。
+4. 在 issue 中附上預覽圖，以便無需每次都開啟檔案即可討論設計稿。隨著審閱推進，請更新同一個提案。
+
+**如果你使用其他向量編輯器：**
+
+在 issue 中以 `svg` 程式碼塊分享 SVG 原始檔，並附上視覺預覽。請保持筆畫可編輯，並標明任何參考設計稿。我們可以將向量匯入 Figma 進行審閱；直接將 SVG 新增到儲存庫並不算完成圖示目錄整合。
+
+無論哪種情況，都請先從 Linear 開始。獲得批准後，將其餘五種樣式新增到同一個提案中。我們會將被接受的向量整合到維護中的 Figma 檔案中，然後匯出並驗證套件資源。
+
+### 最低技術要求 [#minimum-technical-expectations]
+
+- 一個 24 × 24 的元件，其比例和視覺平衡與整套圖示一致。
+- Linear、Broken 和 Line Duotone 的筆畫應可編輯；1.5 px 為標準粗細，包括圓點在內。
+- 露出的端點應為圓形端帽，且相交處處理得當。封閉路徑沒有露出的端帽。
+- Outline、Bold 和 Bold Duotone 使用填充幾何。
+- 雙色調元素使用 100% 和 50% 的不透明度。請勿僅為通過某項檢查而新增隱藏幾何。
+- 命名清晰、分類恰當，並且不與現有圖示重複。
+
+關鍵線是有用的參考，而不是通用的吸附要求。視覺審閱仍然必不可少；僅通過自動化檢查並不能證明一款圖示適合 Solar。
+
+### 原創性與署名 [#originality-and-attribution]
+
+我們希望設計稿為原創作品，並符合 Solar 的視覺語言。請披露你改編的任何現有設計，並標明參考來源。被接受後若發現未披露的抄襲，該圖示可能會被移除，並替換為原創設計。
+
+480 Design 的原創設計稿（包括更正）仍採用 CC BY 4.0。新的原創圖示採用 MIT 許可，並註明其作者。被接受的作品可按其許可進行維護、修改、替換或移除；貢獻並不會賦予治理角色。
+
+請參閱該儲存庫的[貢獻政策](https://github.com/saoudi-h/solar-icons/blob/main/CONTRIBUTING.md)、[行為準則](https://github.com/saoudi-h/solar-icons/blob/main/CODE_OF_CONDUCT.md)和[許可指南](/docs/v2/community/license)。
