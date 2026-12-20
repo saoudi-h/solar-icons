@@ -2,7 +2,7 @@
 title: Static
 description: Arquivos SVG estáticos, sprites SVG e utilitários Node.js para usar o Solar Icons sem um framework JavaScript.
 icon: static
-translatedFrom: fcb35ad3c
+translatedFrom: b6a1518c1
 translatedAt: 2026-12-08
 reviewed: false
 ---
@@ -80,22 +80,11 @@ Se preferir, você pode usar CSS para guardar as propriedades básicas do seu SV
   <CodeBlockTab value="icon.css">
     ```css
     .solar-icon {
-        /* Default variables */
-        --solar-color: currentColor;
-        --solar-size: 24px;
-
-        /* For Linear, Broken and LineDuotone */
-        --solar-stroke-width: 1.5;
-
-        /* For duotone styles */
-        --solar-secondary-color: currentColor;
-        --solar-secondary-opacity: 0.5;
-
-        color: var(--solar-color);
+        color: var(--solar-color, currentColor);
         fill: none;
-        stroke-width: var(--solar-stroke-width);
-        width: var(--solar-size);
-        height: var(--solar-size);
+        stroke-width: var(--solar-stroke-width, 1.5);
+        width: var(--solar-size, 24px);
+        height: var(--solar-size, 24px);
     }
     ```
 
