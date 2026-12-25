@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Попробуйте другой запрос или запросите иконку для вашей задачи. Рисовать самостоятельно не нужно.',
         emptyAction: 'Запросить иконку',
+        excludedBrandTitle: 'Без логотипов брендов и соцсетей',
+        excludedBrandDescription:
+            'Solar Icons не включает логотипы компаний и соцсетей из-за прав на товарные знаки и шести производных стилей.',
+        excludedBrandAction: 'Открыть Simple Icons',
+        excludedFlagTitle: 'Без флагов стран',
+        excludedFlagDescription:
+            'Флаги стран опираются на цвет и не подходят для шести монохромных стилей.',
+        excludedFlagAction: 'Открыть Circle Flags',
+        excludedReadMore: 'Узнать почему',
     },
     detail: {
         region: 'Сведения об иконке',

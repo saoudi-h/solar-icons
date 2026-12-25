@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'کوئی اور تلاش آزمائیں یا اپنے استعمال کے لیے آئیکون کی درخواست کریں۔ ڈرائنگ کرنا ضروری نہیں ہے۔',
         emptyAction: 'آئیکون کی درخواست کریں',
+        excludedBrandTitle: 'برانڈ یا سوشل میڈیا لوگو شامل نہیں ہیں',
+        excludedBrandDescription:
+            'ٹریڈ مارک قوانین اور ہمارے چھ اسٹائلز کی وجہ سے Solar Icons میں کمپنیوں یا سوشل میڈیا کے لوگو شامل نہیں ہیں۔',
+        excludedBrandAction: 'Simple Icons دیکھیں',
+        excludedFlagTitle: 'ممالک کے جھنڈے شامل نہیں ہیں',
+        excludedFlagDescription:
+            'جھنڈوں کی شناخت رنگوں پر منحصر ہے اور وہ چھ مونوکروم اسٹائلز میں واضح نہیں رہتے۔',
+        excludedFlagAction: 'Circle Flags دیکھیں',
+        excludedReadMore: 'وجہ پڑھیں',
     },
     detail: {
         region: 'آئیکون کی تفصیلات',

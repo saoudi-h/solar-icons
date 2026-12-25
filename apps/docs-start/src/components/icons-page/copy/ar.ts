@@ -64,6 +64,15 @@ const copy: IconsCopy = {
         emptyTitle: 'لا توجد أيقونات',
         emptyDescription: 'جرّب بحثًا آخر أو اطلب أيقونة لحالتك. لا حاجة للرسم.',
         emptyAction: 'طلب أيقونة',
+        excludedBrandTitle: 'لا توجد شعارات علامات تجارية أو شبكات تواصل',
+        excludedBrandDescription:
+            'لا يضم Solar Icons شعارات الشركات أو منصات التواصل بسبب حقوق العلامات التجارية وأنماطنا الستة المشتقة.',
+        excludedBrandAction: 'تصفح Simple Icons',
+        excludedFlagTitle: 'لا توجد أعلام دول',
+        excludedFlagDescription:
+            'تعتمد أعلام الدول على الألوان للتمييز ولا تتناسب مع ستة أنماط أحادية اللون.',
+        excludedFlagAction: 'تصفح Circle Flags',
+        excludedReadMore: 'اقرأ السبب',
     },
     detail: {
         region: 'تفاصيل الأيقونة',

@@ -64,6 +64,14 @@ const copy: IconsCopy = {
         emptyTitle: '未找到图标',
         emptyDescription: '试试其他搜索词，或为您的用途提交图标请求。无需自己绘制。',
         emptyAction: '请求一个图标',
+        excludedBrandTitle: '不包含品牌或社交媒体徽标',
+        excludedBrandDescription:
+            '出于商标规则以及六种衍生风格的限制，Solar Icons 不收录公司或社交媒体徽标。',
+        excludedBrandAction: '前往 Simple Icons',
+        excludedFlagTitle: '不包含国家旗帜',
+        excludedFlagDescription: '国旗依赖颜色进行区分，不适合转换为六种单色风格。',
+        excludedFlagAction: '前往 Circle Flags',
+        excludedReadMore: '了解原因',
     },
     detail: {
         region: '图标详情',

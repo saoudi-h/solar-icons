@@ -65,6 +65,14 @@ const copy: IconsCopy = {
         emptyDescription:
             'कोई और खोज आज़माएँ या अपने इस्तेमाल के लिए आइकन का अनुरोध करें। खुद ड्रॉ करने की ज़रूरत नहीं है।',
         emptyAction: 'आइकन का अनुरोध करें',
+        excludedBrandTitle: 'ब्रांड या सोशल मीडिया लोगो शामिल नहीं हैं',
+        excludedBrandDescription:
+            'ट्रेडमार्क नियमों और हमारे छह स्टाइल के कारण Solar Icons में कंपनी या सोशल मीडिया के लोगो शामिल नहीं हैं।',
+        excludedBrandAction: 'Simple Icons देखें',
+        excludedFlagTitle: 'देशों के झंडे शामिल नहीं हैं',
+        excludedFlagDescription: 'झंडों की पहचान रंगों से होती है और वे छह मोनोक्रोम स्टाइल में स्पष्ट नहीं रहते।',
+        excludedFlagAction: 'Circle Flags देखें',
+        excludedReadMore: 'कारण पढ़ें',
     },
     detail: {
         region: 'आइकन विवरण',

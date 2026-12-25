@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             '別の検索を試すか、用途に合ったアイコンをリクエストしてください。描く必要はありません。',
         emptyAction: 'アイコンをリクエスト',
+        excludedBrandTitle: 'ブランドやSNSのロゴは含まれません',
+        excludedBrandDescription:
+            '商標ルールと6つの派生スタイルの方針により、Solar Iconsでは企業やSNSのロゴを収録していません。',
+        excludedBrandAction: 'Simple Iconsを見る',
+        excludedFlagTitle: '国旗は含まれません',
+        excludedFlagDescription:
+            '国旗は色が識別に不可欠なため、6つの単色スタイルには適していません。',
+        excludedFlagAction: 'Circle Flagsを見る',
+        excludedReadMore: '理由を読む',
     },
     detail: {
         region: 'アイコンの詳細',

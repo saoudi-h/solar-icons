@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Thử tìm kiếm khác hoặc yêu cầu một biểu tượng cho nhu cầu của bạn. Không cần tự vẽ.',
         emptyAction: 'Yêu cầu biểu tượng',
+        excludedBrandTitle: 'Không có logo thương hiệu hoặc mạng xã hội',
+        excludedBrandDescription:
+            'Solar Icons không bao gồm logo công ty hoặc mạng xã hội do quy định nhãn hiệu và sáu kiểu thiết kế của bộ biểu tượng.',
+        excludedBrandAction: 'Mở Simple Icons',
+        excludedFlagTitle: 'Không có quốc kỳ',
+        excludedFlagDescription:
+            'Quốc kỳ dựa vào màu sắc để nhận diện và không phù hợp với sáu kiểu đơn sắc.',
+        excludedFlagAction: 'Mở Circle Flags',
+        excludedReadMore: 'Xem lý do',
     },
     detail: {
         region: 'Chi tiết biểu tượng',

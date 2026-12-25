@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Probeer een andere zoekopdracht of vraag een icoon aan voor je use case. Tekenen is niet nodig.',
         emptyAction: 'Icoon aanvragen',
+        excludedBrandTitle: 'Geen merk- of socialmedia-logo’s',
+        excludedBrandDescription:
+            'Solar Icons bevat geen bedrijfs- of socialmedia-logo’s vanwege merkrechten en onze zes afgeleide stijlen.',
+        excludedBrandAction: 'Naar Simple Icons',
+        excludedFlagTitle: 'Geen landenvlaggen',
+        excludedFlagDescription:
+            'Landenvlaggen zijn afhankelijk van kleur en werken niet in zes monochrome stijlen.',
+        excludedFlagAction: 'Naar Circle Flags',
+        excludedReadMore: 'Lees waarom',
     },
     detail: {
         region: 'Icoondetails',

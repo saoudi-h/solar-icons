@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Tenta outra pesquisa ou solicita um ícone para o teu caso de uso. Não precisas de desenhar.',
         emptyAction: 'Solicitar um ícone',
+        excludedBrandTitle: 'Sem logótipos de marcas ou redes sociais',
+        excludedBrandDescription:
+            'O Solar Icons não inclui logótipos de empresas ou redes sociais devido a direitos de marca e aos nossos seis estilos derivados.',
+        excludedBrandAction: 'Ver Simple Icons',
+        excludedFlagTitle: 'Sem bandeiras de países',
+        excludedFlagDescription:
+            'As bandeiras dependem da cor para identificação e não se adaptam a seis estilos monocromáticos.',
+        excludedFlagAction: 'Ver Circle Flags',
+        excludedReadMore: 'Saber porquê',
     },
     detail: {
         region: 'Detalhes do ícone',

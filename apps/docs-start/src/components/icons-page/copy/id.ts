@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Coba pencarian lain atau minta ikon untuk kebutuhan Anda. Tidak perlu menggambar.',
         emptyAction: 'Minta ikon',
+        excludedBrandTitle: 'Tidak ada logo merek atau media sosial',
+        excludedBrandDescription:
+            'Solar Icons tidak menyertakan logo perusahaan atau media sosial karena aturan merek dagang dan enam gaya turunan kami.',
+        excludedBrandAction: 'Buka Simple Icons',
+        excludedFlagTitle: 'Tidak ada bendera negara',
+        excludedFlagDescription:
+            'Bendera negara bergantung pada warna sebagai identitas dan tidak cocok untuk enam gaya monokrom.',
+        excludedFlagAction: 'Buka Circle Flags',
+        excludedReadMore: 'Baca alasannya',
     },
     detail: {
         region: 'Detail ikon',

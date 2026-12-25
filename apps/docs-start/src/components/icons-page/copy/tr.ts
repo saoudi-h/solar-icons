@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Başka bir arama deneyin veya kullanım durumunuza uygun bir ikon isteyin. Çizim yapmanız gerekmez.',
         emptyAction: 'İkon isteyin',
+        excludedBrandTitle: 'Marka ve sosyal medya logoları yok',
+        excludedBrandDescription:
+            'Solar Icons, marka hakları ve altı türetilmiş stilimiz nedeniyle şirket veya sosyal medya logolarını içermez.',
+        excludedBrandAction: 'Simple Icons’a git',
+        excludedFlagTitle: 'Ülke bayrakları yok',
+        excludedFlagDescription:
+            'Ülke bayrakları kimlik için renge dayanır ve altı tek renkli stile uyum sağlamaz.',
+        excludedFlagAction: 'Circle Flags’a git',
+        excludedReadMore: 'Nedenini oku',
     },
     detail: {
         region: 'İkon ayrıntıları',

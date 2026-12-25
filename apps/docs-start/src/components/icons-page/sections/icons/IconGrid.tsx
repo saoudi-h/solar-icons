@@ -22,6 +22,7 @@ import type { IconData } from '~generated/descriptions'
 
 import { Button } from '~/components/ui/button'
 import { Link } from '~/components/ui/link'
+import { localizePath } from '~/lib/i18n'
 import { projectLinks } from '~/lib/project-links'
 import { useSiteLocale } from '~/lib/use-site-locale'
 import { cn } from '~/lib/utils'
@@ -44,6 +45,7 @@ import {
     useShowNamesURL,
     useViewModeURL,
 } from './context'
+import { matchExcludedSearch } from './excluded-search'
 import { IconCard } from './IconCard'
 import { useGlossaryReady } from './use-glossary'
 import { iconsInRankOrder, searchIcons } from './utils'
@@ -328,6 +330,40 @@ export const IconGridVirtualized: React.FC<IconGridVirtualizedProps> = ({
     }, [cellHeight, cellWidth, columnCount])
 
     if (filteredIcons.length === 0) {
+        const excluded = sketchIds ? null : matchExcludedSearch(keyword)
+
+        if (excluded === 'brand' || excluded === 'flag') {
+            const isBrand = excluded === 'brand'
+            const title = isBrand ? copy.grid.excludedBrandTitle : copy.grid.excludedFlagTitle
+            const description = isBrand
+                ? copy.grid.excludedBrandDescription
+                : copy.grid.excludedFlagDescription
+            const actionLabel = isBrand
+                ? copy.grid.excludedBrandAction
+                : copy.grid.excludedFlagAction
+            const actionHref = isBrand ? projectLinks.simpleIcons : projectLinks.circleFlags
+
+            return (
+                <div
+                    ref={wrapperRef}
+                    style={{ width: '100%', height }}
+                    className="flex flex-col items-center justify-center gap-4 px-4 text-center">
+                    <h2 className="font-heading text-xl">{title}</h2>
+                    <p className="max-w-md text-sm/relaxed text-muted-foreground">{description}</p>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                        <Button asChild className="rounded-full">
+                            <Link href={actionHref}>{actionLabel}</Link>
+                        </Button>
+                        <Button asChild variant="outline" className="rounded-full">
+                            <Link href={localizePath(projectLinks.scopeDoc, locale)}>
+                                {copy.grid.excludedReadMore}
+                            </Link>
+                        </Button>
+                    </div>
+                </div>
+            )
+        }
+
         return (
             <div
                 ref={wrapperRef}

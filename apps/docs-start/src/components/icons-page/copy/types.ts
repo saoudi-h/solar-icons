@@ -74,6 +74,13 @@ export interface IconsCopy {
         emptyTitle: string
         emptyDescription: string
         emptyAction: string
+        excludedBrandTitle: string
+        excludedBrandDescription: string
+        excludedBrandAction: string
+        excludedFlagTitle: string
+        excludedFlagDescription: string
+        excludedFlagAction: string
+        excludedReadMore: string
     }
     detail: {
         region: string

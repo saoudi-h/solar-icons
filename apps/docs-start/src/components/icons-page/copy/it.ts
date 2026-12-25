@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'Prova un’altra ricerca o richiedi un’icona per il tuo caso d’uso. Non devi disegnarla.',
         emptyAction: 'Richiedi un’icona',
+        excludedBrandTitle: 'Nessun logo di brand o social',
+        excludedBrandDescription:
+            'Solar Icons non include loghi di aziende o social network per motivi di marchio registrato e per i nostri sei stili derivati.',
+        excludedBrandAction: 'Vai su Simple Icons',
+        excludedFlagTitle: 'Nessuna bandiera nazionale',
+        excludedFlagDescription:
+            'Le bandiere dipendono dal colore per essere riconosciute e non si adattano a sei stili monocromatici.',
+        excludedFlagAction: 'Vai su Circle Flags',
+        excludedReadMore: 'Scopri perché',
     },
     detail: {
         region: 'Dettagli icona',

@@ -65,6 +65,15 @@ const copy: IconsCopy = {
         emptyDescription:
             'جستجوی دیگری را امتحان کنید یا برای مورد استفاده خود آیکونی درخواست کنید. نیازی به طراحی نیست.',
         emptyAction: 'درخواست آیکون',
+        excludedBrandTitle: 'لوگوی برندها و شبکه‌های اجتماعی موجود نیست',
+        excludedBrandDescription:
+            'Solar Icons به دلیل قوانین علامت تجاری و شش سبک مشتق‌شده، لوگوی شرکت‌ها و شبکه‌های اجتماعی را شامل نمی‌شود.',
+        excludedBrandAction: 'مشاهده Simple Icons',
+        excludedFlagTitle: 'پرچم کشورها موجود نیست',
+        excludedFlagDescription:
+            'پرچم کشورها برای تشخیص به رنگ وابسته‌اند و با شش سبک تک‌رنگ سازگار نیستند.',
+        excludedFlagAction: 'مشاهده Circle Flags',
+        excludedReadMore: 'دلیل را بخوانید',
     },
     detail: {
         region: 'جزئیات آیکون',
