@@ -941,67 +941,6 @@ importers:
         specifier: ^5.0.5
         version: 5.1.0(@types/node@26.6.6)(@vitest/coverage-v8@5.1.0)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/figma-plugin:
-    dependencies:
-      '@base-ui/react':
-        specifier: ^1.9.0
-        version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      fflate:
-        specifier: ^0.8.3
-        version: 0.8.3
-      fuse.js:
-        specifier: ^7.5.0
-        version: 7.5.0
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@figma/plugin-typings':
-        specifier: ^1.142.0
-        version: 1.142.0
-      '@fontsource-variable/aleo':
-        specifier: ^5.3.0
-        version: 5.3.0
-      '@fontsource-variable/host-grotesk':
-        specifier: ^5.3.0
-        version: 5.3.0
-      '@iconify-json/devicon':
-        specifier: ^1.2.71
-        version: 1.2.77
-      '@iconify-json/glyphs-poly':
-        specifier: ^1.2.0
-        version: 1.2.0
-      '@iconify-json/grommet-icons':
-        specifier: ^1.2.4
-        version: 1.2.4
-      '@iconify-json/vscode-icons':
-        specifier: ^1.2.92
-        version: 1.2.96
-      '@solar-icons/static':
-        specifier: workspace:*
-        version: link:../static
-      '@types/react':
-        specifier: ^19.3.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      esbuild:
-        specifier: ^0.28.2
-        version: 0.28.2
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
-      vite:
-        specifier: ^8.3.5
-        version: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
-      vitest:
-        specifier: ^5.0.5
-        version: 5.1.0(@types/node@26.6.6)(@vitest/coverage-v8@5.1.0)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
-
   packages/js:
     devDependencies:
       '@solar-icons/core':
@@ -3604,9 +3543,6 @@ packages:
     resolution: {integrity: sha512-EbxYllZ7/ozONVZd425cm4XnolfW+AmSFT5aP7Jdno6oc3WrYQcHz2CO20z/2rwWwYgztmV2PXvYH+BQ8YFjqg==}
     hasBin: true
 
-  '@figma/plugin-typings@1.142.0':
-    resolution: {integrity: sha512-Loa9P4bUZi/pQejic8OYQSU4Zz9izJdIiDUkkKddq5Bfc5JPRV6pCeg3C8owovbX9lKshaFym86PlMhKZgLeBw==}
-
   '@figma/rest-api-spec@0.45.0':
     resolution: {integrity: sha512-MnovFeiLW49e+oBdvb9t8kRhO0B47ucaroEdRqQT7NkYua0BHlpA49twNuXC7v8mPt2rAxqxP396vDhpoXP9Nw==}
 
@@ -3629,12 +3565,6 @@ packages:
     resolution: {integrity: sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==}
     peerDependencies:
       vue: '>=3.3.0'
-
-  '@fontsource-variable/aleo@5.3.0':
-    resolution: {integrity: sha512-sioAD9WnAYM3L8MDXy8/c1wSOo31xFVwdurJbGm1dnHZmr7X7BfOT7QrE5oV0WjAyiSSn8hIZxtNrD4CuznAzg==}
-
-  '@fontsource-variable/host-grotesk@5.3.0':
-    resolution: {integrity: sha512-WvdqilphrdjYLeCHXny9gkdpIZgzyeHpgRWB8T4LSKs5nVnCs6pYYeCeMiRshxcuB6djqL6CSdF1Hq0BvMNCwA==}
 
   '@fontsource/aleo@5.3.0':
     resolution: {integrity: sha512-HaDP0Ac6pej4H75ljAFFSueE1te66s+sCxuGQtSOcbKRbbPbjvab6n1ZqMv+EC428afijlpMfagO/pes9hk2/w==}
@@ -3691,21 +3621,6 @@ packages:
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
-
-  '@iconify-json/devicon@1.2.77':
-    resolution: {integrity: sha512-yH3tZ5ypBUHVTkZOUh+IzkC9qrUH+1bYGgpfMVScXvKJpjVFb6qvi0TidyX54G3rlXBQyg3ilF4zYeE4araNDg==}
-
-  '@iconify-json/glyphs-poly@1.2.0':
-    resolution: {integrity: sha512-jFR16jUBUf49FfZ2VEDuqY+OFcUS9LGys9MehFonNjKT4jn1XV68xqvTvuQ2uQfS6XuqyybiE8xNHACnLvMcFg==}
-
-  '@iconify-json/grommet-icons@1.2.4':
-    resolution: {integrity: sha512-Muj6ViEbR235PWxDe3oM3AFVG4BtaeIihfJPhQiHWPShy24MAscq02+T1IFwIMy0MoTw+V71p5EbNa69xF7SmA==}
-
-  '@iconify-json/vscode-icons@1.2.96':
-    resolution: {integrity: sha512-JkH2lqzkp1dimpiZH5X7NmMo5ppPaQHf3ABTDc7BCahT1rHsmfkxroGBtl3JKVY3PwTnN6Sv0ehoR4ScHyOeOg==}
-
-  '@iconify/types@2.0.0':
-    resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -9782,9 +9697,6 @@ packages:
 
   fflate@0.7.3:
     resolution: {integrity: sha512-0Zz1jOzJWERhyhsimS54VTqOteCNwRtIlh8isdL0AXLo0g7xNTfTL7oWrkmCnPhZGocKIkWHBistBrrpoNH3aw==}
-
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
   figma-api@2.2.1-beta:
     resolution: {integrity: sha512-gK/8/O0fj+kqJglJHzVVktXo299aYt2NHXpIrQ0mlb2N+CqK1npqhdqUss51QXTafUdMA4MJqwCBZMsxQuff+Q==}
@@ -17498,8 +17410,6 @@ snapshots:
       chalk: 4.1.2
       js-yaml: 4.3.2
 
-  '@figma/plugin-typings@1.142.0': {}
-
   '@figma/rest-api-spec@0.45.0': {}
 
   '@floating-ui/core@1.8.0':
@@ -17524,10 +17434,6 @@ snapshots:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/utils': 0.2.12
       vue: 3.5.44(typescript@6.0.3)
-
-  '@fontsource-variable/aleo@5.3.0': {}
-
-  '@fontsource-variable/host-grotesk@5.3.0': {}
 
   '@fontsource/aleo@5.3.0': {}
 
@@ -17578,24 +17484,6 @@ snapshots:
   '@hono/node-server@2.1.5(hono@4.13.13)':
     dependencies:
       hono: 4.13.13
-
-  '@iconify-json/devicon@1.2.77':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/glyphs-poly@1.2.0':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/grommet-icons@1.2.4':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/vscode-icons@1.2.96':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify/types@2.0.0': {}
 
   '@img/colour@1.1.0': {}
 
@@ -24184,8 +24072,6 @@ snapshots:
   fetchdts@0.2.0: {}
 
   fflate@0.7.3: {}
-
-  fflate@0.8.3: {}
 
   figma-api@2.2.1-beta(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:

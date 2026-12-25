@@ -115,10 +115,6 @@ jobs:
             - name: Validate duotone output
               run: pnpm check:duotone-output
 
-            # Also checked in release.yml; here it fails before the merge.
-            - name: Validate Figma catalog synchronization
-              run: pnpm --filter @solar-icons/figma-plugin check:catalog
-
     # Every committed file derived from the catalogue (Blazor manifest, Ruby
     # payload, Angular names, docs counts, Flutter widgets, Figma plugin...) is
     # regenerated in one pass and compared with what was committed. It lists

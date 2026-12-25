@@ -10,9 +10,10 @@ import path from 'node:path'
  *
  * - the README registry table (link, version badge, summary, row count)
  * - the package documentation pages and their sidebar meta.json
- * - the Figma plugin Info tab (embedded by the build from this file)
- * - the Community ecosystem artwork
  * - the agent skill document
+ *
+ * The Figma, Framer and Webflow plugins read this file from the private
+ * workshop repository, which keeps its own guards.
  *
  * Adding a package means adding one registry.json entry, then fixing
  * whatever this script flags. Nothing is listed by vigilance.
@@ -41,13 +42,11 @@ type RegistryManifest = { packages: RegistryPackage[]; skills: RegistrySkill[] }
 
 const REGISTRY_PATH = path.join(REPOSITORY_ROOT, 'registry.json')
 const README_PATH = path.join(REPOSITORY_ROOT, 'README.md')
-const PRESENTATION_PATH = path.join(
+const DOCS_PAGES_DIRECTORY = path.join(
     REPOSITORY_ROOT,
-    'packages/figma-plugin/community/presentation.html'
+    'apps/docs-start/content/docs/en/v2/packages'
 )
-const DOCS_PAGES_DIRECTORY = path.join(REPOSITORY_ROOT, 'apps/docs-start/content/docs/en/v2/packages')
 const DOCS_META_PATH = path.join(DOCS_PAGES_DIRECTORY, 'meta.json')
-const UI_HTML_PATH = path.join(REPOSITORY_ROOT, 'packages/figma-plugin/dist/ui.html')
 
 const problems: string[] = []
 
@@ -172,31 +171,6 @@ for (const entry of registry.packages) {
 for (const skill of registry.skills) {
     if (!readme.includes(`skills add ${skill.package}`)) {
         problems.push(`README is missing the install command for skill ${skill.package}`)
-    }
-}
-
-// Community ecosystem artwork lists every package by name.
-const presentation = fs.readFileSync(PRESENTATION_PATH, 'utf8')
-for (const entry of registry.packages) {
-    if (!presentation.includes(`<span>${entry.name}</span>`)) {
-        problems.push(`ecosystem artwork is missing ${entry.name}`)
-    }
-}
-
-// A built plugin embeds the same manifest, when a build exists.
-if (fs.existsSync(UI_HTML_PATH)) {
-    const uiHtml = fs.readFileSync(UI_HTML_PATH, 'utf8')
-    const match = uiHtml.match(
-        /<script id="solar-registry" type="application\/json">([\s\S]*?)<\/script>/
-    )
-    if (!match) {
-        problems.push(
-            'dist/ui.html has no embedded registry block; rebuild with pnpm check:figma-catalog'
-        )
-    } else if (JSON.stringify(JSON.parse(match[1])) !== JSON.stringify(registry)) {
-        problems.push(
-            'the plugin bundle embeds a registry that differs from registry.json; rebuild with pnpm check:figma-catalog'
-        )
     }
 }
 

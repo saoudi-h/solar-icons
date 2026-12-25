@@ -58,9 +58,6 @@ jobs:
             - name: Validate bundle imports
               run: pnpm check:dist-imports
 
-            - name: Validate Figma catalog synchronization
-              run: pnpm check:figma-catalog
-
             - name: Publish Beta to NPM
               id: changesets
               uses: changesets/action@v2

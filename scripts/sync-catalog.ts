@@ -48,7 +48,6 @@ const main = () => {
         '--concurrency=1',
         '--filter=@solar-icons/static...',
     ])
-    run('Synchronizing Figma plugin catalog', 'pnpm', ['check:figma-catalog'])
     run('Regenerating test app icon lists', 'pnpm', ['generate:test-catalogs'])
     run('Regenerating docs-start catalog and categories table', 'pnpm', [
         '--filter',

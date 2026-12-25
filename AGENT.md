@@ -35,14 +35,28 @@ For authoritative inventory counts and update steps, follow `docs/ICON-INVENTORY
 - `packages/{react,react-native,vue,nuxt,svelte,solid,solid-v2,angular}` — public npm framework packages (`packages/solid-v2` targets Solid 2 as a deliberate duplicate of `solid`).
 - `packages/{static,js,cli,mcp,codemod}` — public non-framework/tooling packages (`@solar-icons/react-perf` is deprecated/removed; downloads still summed on docs homepage).
 - `packages/{flutter,rails}` — non-workspace polyglot packages (`flutter_solar_icons` on pub.dev; Ruby gem `solar_icons`). `solar-icons/blade` lives in a separate repo.
-- `packages/figma-plugin` — Figma Community plugin (`docs/FIGMA-PLUGIN-PUBLISHING.md`).
 - `apps/docs-start` & `apps/*-app` (including `apps/solid-v2-app`) — docs site and local visual test apps (test apps are excluded from CI).
 - `scripts/` — root catalogue/release checks (`scripts/AGENT.md`).
+- The Figma, Framer and Webflow plugins live in the private `solar-icons-exp` workshop repository; this
+  repository keeps their catalogue and `registry.json` as the read-only source they build from.
 - `.autonomos/` & `.{agent,agents,claude,clinerules,opencode}/` — Autonomos workflow and harness mirrors.
+
+## Browser automation (Camoufox)
+
+Default agent browser is the T3 Code integrated browser. When a site
+blocks it (typical: Google properties such as YouTube Studio or Gmail
+rejecting the Electron signature), use Camoufox instead: MCP server
+`camoufox` registered in T3 Code and Muse, driven by
+`~/projects/one-for-all/scripts/camoufox_mcp.py`. Persistent named
+sessions live outside repos in
+`~/.local/share/one-for-all/browser-profiles/<name>/` (known session:
+`google`, already logged in). Full rule: one-for-all `ENVIRONMENT.md`,
+section "Navigateur pour les agents (Camoufox)". Never send passwords
+through MCP tools: the user types secrets in the Camoufox window.
 
 ## ⚠️ Known Constraints
 
-- **Maintained Figma source & plugin framing:** Corrected Figma workspace is the visual source of truth (published copy linked in `docs/FIGMA-PLUGIN-PUBLISHING.md`); keep 480 Design Community link as attribution. Present Solar Icons as the maintained distribution with standardized SVGs, editable 1.5px strokes (Linear/Broken/LineDuotone), and package parity.
+- **Maintained Figma source & plugin framing:** Corrected Figma workspace is the visual source of truth (the published Community listing is the plugin at https://www.figma.com/community/plugin/1664759238792120976); keep 480 Design Community link as attribution. Present Solar Icons as the maintained distribution with standardized SVGs, editable 1.5px strokes (Linear/Broken/LineDuotone), and package parity.
 - **Naming:** Current version line is `"v2"` (never `"v3"`). Docs install snippets stay unpinned while stable.
 - **Codegen contract (Path A):** Framework `scripts/parser-hook.ts` and `generate-assets.ts` import helpers from `@solar-icons/core` (`dist/`), never relative `../../core/src/` paths. Style dirs are kebab-case (`bold/`); rebuild (`pnpm build`) after renames. `copy:licenses` copies root `LICENSE` files on build.
 - **Static CSS classes:** Web framework static icons emit `solar solar-{kebabName}-{kebabStyle}`; dynamic icons emit `solar solar-{kebabName}`.
