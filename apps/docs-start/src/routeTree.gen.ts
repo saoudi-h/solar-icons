@@ -34,6 +34,9 @@ import { Route as DocsPathMdxRouteImport } from './routes/docs/$path.mdx'
 import { Route as LlmsPageDocsSplatRouteImport } from './routes/llms-page/docs/$'
 import { Route as SiteLangBlogIndexRouteImport } from './routes/_site/$lang/blog/index'
 import { Route as SiteLangBlogSplatRouteImport } from './routes/_site/$lang/blog/$'
+import { Route as SiteLegalWebflowIndexRouteImport } from './routes/_site/legal/webflow/index'
+import { Route as SiteLegalWebflowPrivacyRouteImport } from './routes/_site/legal/webflow/privacy'
+import { Route as SiteLegalWebflowTermsRouteImport } from './routes/_site/legal/webflow/terms'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -159,6 +162,21 @@ const SiteLangBlogSplatRoute = SiteLangBlogSplatRouteImport.update({
   path: '/$lang/blog/$',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteLegalWebflowIndexRoute = SiteLegalWebflowIndexRouteImport.update({
+  id: '/legal/webflow/',
+  path: '/legal/webflow/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteLegalWebflowPrivacyRoute = SiteLegalWebflowPrivacyRouteImport.update({
+  id: '/legal/webflow/privacy',
+  path: '/legal/webflow/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteLegalWebflowTermsRoute = SiteLegalWebflowTermsRouteImport.update({
+  id: '/legal/webflow/terms',
+  path: '/legal/webflow/terms',
+  getParentRoute: () => SiteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/404': typeof R404Route
@@ -184,7 +202,10 @@ export interface FileRoutesByFullPath {
   '/$lang/': typeof SiteLangIndexRoute
   '/blog/': typeof SiteBlogIndexRoute
   '/$lang/blog/$': typeof SiteLangBlogSplatRoute
+  '/legal/webflow/privacy': typeof SiteLegalWebflowPrivacyRoute
+  '/legal/webflow/terms': typeof SiteLegalWebflowTermsRoute
   '/$lang/blog/': typeof SiteLangBlogIndexRoute
+  '/legal/webflow/': typeof SiteLegalWebflowIndexRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
@@ -208,7 +229,10 @@ export interface FileRoutesByTo {
   '/$lang': typeof SiteLangIndexRoute
   '/blog': typeof SiteBlogIndexRoute
   '/$lang/blog/$': typeof SiteLangBlogSplatRoute
+  '/legal/webflow/privacy': typeof SiteLegalWebflowPrivacyRoute
+  '/legal/webflow/terms': typeof SiteLegalWebflowTermsRoute
   '/$lang/blog': typeof SiteLangBlogIndexRoute
+  '/legal/webflow': typeof SiteLegalWebflowIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -236,7 +260,10 @@ export interface FileRoutesById {
   '/_site/$lang/': typeof SiteLangIndexRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
   '/_site/$lang/blog/$': typeof SiteLangBlogSplatRoute
+  '/_site/legal/webflow/privacy': typeof SiteLegalWebflowPrivacyRoute
+  '/_site/legal/webflow/terms': typeof SiteLegalWebflowTermsRoute
   '/_site/$lang/blog/': typeof SiteLangBlogIndexRoute
+  '/_site/legal/webflow/': typeof SiteLegalWebflowIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -264,7 +291,10 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/blog/'
     | '/$lang/blog/$'
+    | '/legal/webflow/privacy'
+    | '/legal/webflow/terms'
     | '/$lang/blog/'
+    | '/legal/webflow/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
@@ -288,7 +318,10 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/blog'
     | '/$lang/blog/$'
+    | '/legal/webflow/privacy'
+    | '/legal/webflow/terms'
     | '/$lang/blog'
+    | '/legal/webflow'
   id:
     | '__root__'
     | '/404'
@@ -315,7 +348,10 @@ export interface FileRouteTypes {
     | '/_site/$lang/'
     | '/_site/blog/'
     | '/_site/$lang/blog/$'
+    | '/_site/legal/webflow/privacy'
+    | '/_site/legal/webflow/terms'
     | '/_site/$lang/blog/'
+    | '/_site/legal/webflow/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -509,6 +545,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteLangBlogSplatRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/legal/webflow/': {
+      id: '/_site/legal/webflow/'
+      path: '/legal/webflow'
+      fullPath: '/legal/webflow/'
+      preLoaderRoute: typeof SiteLegalWebflowIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/legal/webflow/privacy': {
+      id: '/_site/legal/webflow/privacy'
+      path: '/legal/webflow/privacy'
+      fullPath: '/legal/webflow/privacy'
+      preLoaderRoute: typeof SiteLegalWebflowPrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/legal/webflow/terms': {
+      id: '/_site/legal/webflow/terms'
+      path: '/legal/webflow/terms'
+      fullPath: '/legal/webflow/terms'
+      preLoaderRoute: typeof SiteLegalWebflowTermsRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
@@ -521,7 +578,10 @@ interface SiteRouteChildren {
   SiteLangIndexRoute: typeof SiteLangIndexRoute
   SiteBlogIndexRoute: typeof SiteBlogIndexRoute
   SiteLangBlogSplatRoute: typeof SiteLangBlogSplatRoute
+  SiteLegalWebflowPrivacyRoute: typeof SiteLegalWebflowPrivacyRoute
+  SiteLegalWebflowTermsRoute: typeof SiteLegalWebflowTermsRoute
   SiteLangBlogIndexRoute: typeof SiteLangBlogIndexRoute
+  SiteLegalWebflowIndexRoute: typeof SiteLegalWebflowIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -533,7 +593,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteLangIndexRoute: SiteLangIndexRoute,
   SiteBlogIndexRoute: SiteBlogIndexRoute,
   SiteLangBlogSplatRoute: SiteLangBlogSplatRoute,
+  SiteLegalWebflowPrivacyRoute: SiteLegalWebflowPrivacyRoute,
+  SiteLegalWebflowTermsRoute: SiteLegalWebflowTermsRoute,
   SiteLangBlogIndexRoute: SiteLangBlogIndexRoute,
+  SiteLegalWebflowIndexRoute: SiteLegalWebflowIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
