@@ -5834,18 +5834,6 @@
         ]
     },
     {
-        "name": "folder-error",
-        "category": "folders",
-        "categoryTags": ["folders", "directories", "organization", "storage"],
-        "tags": ["error-folder", "directory", "cross", "x", "cancel", "invalid"]
-    },
-    {
-        "name": "remove-folder",
-        "category": "folders",
-        "categoryTags": ["folders", "directories", "organization", "storage"],
-        "tags": ["delete-folder", "directory", "minus", "delete", "subtract", "remove"]
-    },
-    {
         "name": "move-to-folder",
         "category": "folders",
         "categoryTags": ["folders", "directories", "organization", "storage"],
@@ -5858,12 +5846,6 @@
             "export",
             "send"
         ]
-    },
-    {
-        "name": "add-folder",
-        "category": "folders",
-        "categoryTags": ["folders", "directories", "organization", "storage"],
-        "tags": ["plus-folder", "file-addition", "directory", "plus", "new", "create"]
     },
     {
         "name": "folder-favorite-bookmark",
@@ -21207,7 +21189,15 @@
         "state": "beta",
         "useCases": ["folder remove or decrement action", "status indicator", "toolbar action"],
         "priority": "high",
-        "priorityReason": "Completes the geometric -minus modifier family for subtraction and removal flows."
+        "priorityReason": "Completes the geometric -minus modifier family for subtraction and removal flows.",
+        "deprecatedAliases": [
+            {
+                "name": "remove-folder",
+                "replacement": "folder-minus",
+                "reason": "Deprecated legacy duplicate in favor of the shape-based folder-minus icon.",
+                "deprecatedSince": "2026-12-26"
+            }
+        ]
     },
     {
         "name": "folder-plus",
@@ -21220,7 +21210,15 @@
         "state": "beta",
         "useCases": ["folder add or create action", "status indicator", "toolbar action"],
         "priority": "high",
-        "priorityReason": "Completes the geometric -plus modifier family for creation and addition flows."
+        "priorityReason": "Completes the geometric -plus modifier family for creation and addition flows.",
+        "deprecatedAliases": [
+            {
+                "name": "add-folder",
+                "replacement": "folder-plus",
+                "reason": "Deprecated legacy duplicate in favor of the shape-based folder-plus icon.",
+                "deprecatedSince": "2026-12-26"
+            }
+        ]
     },
     {
         "name": "folder-x",
@@ -21233,7 +21231,15 @@
         "state": "beta",
         "useCases": ["folder remove or dismiss action", "status indicator", "toolbar action"],
         "priority": "high",
-        "priorityReason": "Completes the geometric -x modifier family for remove, cancel, and error states."
+        "priorityReason": "Completes the geometric -x modifier family for remove, cancel, and error states.",
+        "deprecatedAliases": [
+            {
+                "name": "folder-error",
+                "replacement": "folder-x",
+                "reason": "Deprecated semantic duplicate in favor of the shape-based folder-x icon.",
+                "deprecatedSince": "2026-12-26"
+            }
+        ]
     },
     {
         "name": "git-branch-minus",

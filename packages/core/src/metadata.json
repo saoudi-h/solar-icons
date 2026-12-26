@@ -463,7 +463,6 @@
         "folders": {
             "tags": ["folders"],
             "icons": [
-                "add-folder",
                 "folder",
                 "folder-2",
                 "folder-check",
@@ -474,7 +473,6 @@
                 "folder-dot",
                 "folder-dot-open",
                 "folder-down",
-                "folder-error",
                 "folder-favorite-bookmark",
                 "folder-favorite-star",
                 "folder-git",
@@ -496,8 +494,7 @@
                 "folder-x",
                 "folder-zip",
                 "folders",
-                "move-to-folder",
-                "remove-folder"
+                "move-to-folder"
             ]
         },
         "food": {
