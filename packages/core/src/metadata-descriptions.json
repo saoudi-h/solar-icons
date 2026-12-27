@@ -4950,6 +4950,12 @@
                 "replacement": "file-zip",
                 "reason": "Normalized the legacy *-file name to the file-* naming convention.",
                 "deprecatedSince": "2026-09-11"
+            },
+            {
+                "name": "win-rar",
+                "replacement": "file-zip",
+                "reason": "Removed the WinRAR brand icon in favor of the generic file-zip icon.",
+                "deprecatedSince": "2026-12-27"
             }
         ],
         "origin": "upstream"
@@ -7941,12 +7947,6 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["balloon"]
-    },
-    {
-        "name": "win-rar",
-        "category": "ui",
-        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["file-compression", "storage-utility"]
     },
     {
         "name": "flag",
