@@ -1,10 +1,10 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4 18V6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M20 6V15.4521" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M4 6C4 8.2091 7.5817 10 12 10C16.4183 10 20 8.2091 20 6C20 3.7909 16.4183 2 12 2C7.5817 2 4 3.7909 4 6Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M19.9999 12C19.9999 13.0171 19.2407 13.9455 17.9902 14.6513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M15.6974 15.5481C14.5916 15.8368 13.3339 16 12 16C7.5817 16 4 14.2091 4 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M13.399 21.939C12.9447 21.9791 12.4772 22 12 22C7.5817 22 4 20.2091 4 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M15.7998 19.8999H19.9998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M17.8999 17.8V22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M20 6V14.2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M12 2C16.4183 2 20 3.79086 20 6C20 8.20914 16.4183 10 12 10C7.58172 10 4 8.20914 4 6C4 3.79086 7.58172 2 12 2Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M19.9999 12L19.9799 12.28L19.9199 12.56L19.8299 12.83L19.6899 13.1L19.5199 13.37L19.3099 13.63L19.1899 13.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15.51 15.6L15 15.71L14.47 15.8L13.94 15.88L13.39 15.94L12.84 15.98L12.28 16H11.72L11.16 15.98L10.61 15.94L10.06 15.88L9.53 15.8L9 15.71L8.49 15.6L8 15.46L7.53 15.32L7.07 15.15L6.65 14.97L6.25 14.78L5.87 14.57L5.53 14.35L5.22 14.12L4.94 13.88L4.69 13.63L4.48 13.37L4.31 13.1L4.17 12.83L4.08 12.56L4.02 12.28L4 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M14.21 21.85L13.66 21.91L13.11 21.96L12.56 21.99L12 22L11.44 21.99L10.89 21.96L10.34 21.91L9.79 21.85L9.26 21.76L8.75 21.65L8.24 21.53L7.76 21.39L7.3 21.24L6.86 21.06L6.44 20.88L6.05 20.68L5.7 20.46L5.37 20.24L5.07 20L4.81 19.75L4.58 19.5L4.39 19.24L4.24 18.97L4.12 18.69L4.04 18.42L4 18.14V18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15.7998 19.2H20.7998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M18.2998 16.7V21.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 </svg>
