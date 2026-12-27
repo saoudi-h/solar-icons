@@ -84,7 +84,7 @@ const FORBIDDEN_TAGS_BY_ICON: Record<string, readonly string[]> = {
     'shock-absorber': ['engine-lift-supporter'],
     'user-plus': ['user edit', 'profile settings'],
     'shield-keyhole-minimalistic': ['search'],
-    'list-cross-minimalistic': ['iconography', 'signifier'],
+    'list-x-minimalistic': ['iconography', 'signifier'],
     'bookmark-opened': ['eye', 'goggle'],
     'colour-tuning': ['equalizer', 'audio'],
     'plus-minus': ['crossing-out-symbols', 'deletion-symbol', 'addition-and-deletion-icon'],

@@ -7267,10 +7267,18 @@
         ]
     },
     {
-        "name": "list-cross-minimalistic",
+        "name": "list-x-minimalistic",
         "category": "list",
         "categoryTags": ["menu", "organize", "order", "sort", "lines", "rows"],
-        "tags": ["list", "cross", "cancel", "remove", "minimalist"]
+        "tags": ["list", "cross", "cancel", "remove", "minimalist"],
+        "deprecatedAliases": [
+            {
+                "name": "list-cross-minimalistic",
+                "replacement": "list-x-minimalistic",
+                "reason": "Normalized modifier suffix to geometric convention (-cross -> -x).",
+                "deprecatedSince": "2026-12-27"
+            }
+        ]
     },
     {
         "name": "sort-alphabetically",
