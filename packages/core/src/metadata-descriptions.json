@@ -14759,10 +14759,18 @@
         "tags": ["gear", "angle", "tire", "auto", "drive", "car"]
     },
     {
-        "name": "suspension-cross",
+        "name": "suspension-x",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
-        "tags": ["suspension", "cross-link"]
+        "tags": ["suspension", "cross-link"],
+        "deprecatedAliases": [
+            {
+                "name": "suspension-cross",
+                "replacement": "suspension-x",
+                "reason": "Normalized modifier suffix to geometric convention (-cross -> -x).",
+                "deprecatedSince": "2026-12-27"
+            }
+        ]
     },
     {
         "name": "suspension",
@@ -14983,6 +14991,16 @@
         "tags": ["video camera off", "camera disabled", "no video", "video off", "privacy"],
         "origin": "extended",
         "addedAt": "2026-08-21",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "videocamera-x",
+        "category": "video",
+        "categoryTags": ["video", "camera", "communication", "privacy"],
+        "tags": ["videocamera", "video camera", "x", "cancel", "disabled", "no video"],
+        "origin": "extended",
+        "addedAt": "2026-12-27",
         "author": "Hakim Saoudi",
         "state": "beta"
     },
@@ -16810,6 +16828,16 @@
         ],
         "origin": "extended",
         "addedAt": "2026-09-13",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "camera-x",
+        "category": "video",
+        "categoryTags": ["video", "camera", "communication", "privacy"],
+        "tags": ["camera", "x", "cancel", "disabled", "no camera", "video call"],
+        "origin": "extended",
+        "addedAt": "2026-12-27",
         "author": "Hakim Saoudi",
         "state": "beta"
     },
