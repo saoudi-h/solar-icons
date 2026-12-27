@@ -10946,6 +10946,21 @@
         ]
     },
     {
+        "name": "cart-minus",
+        "category": "shopping",
+        "categoryTags": ["ecommerce", "buy", "purchase", "store", "market", "retail"],
+        "tags": [
+            "remove-from-cart",
+            "cart minus",
+            "trolley",
+            "basket",
+            "buy",
+            "purchase",
+            "checkout",
+            "ecommerce"
+        ]
+    },
+    {
         "name": "cart-plus",
         "category": "shopping",
         "categoryTags": ["ecommerce", "buy", "purchase", "store", "market", "retail"],
