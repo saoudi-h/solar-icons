@@ -10,4 +10,5 @@
 <path d="M17.9832 17.9832C17.9371 19.5467 17.7649 20.4777 17.1213 21.1213C16.48 21.7626 15.5535 21.9359 14 21.9827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 <path d="M6 15V16C6 18.8284 6 20.2426 6.8787 21.1213C7.52 21.7626 8.4466 21.9359 10 21.9827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 <path d="M2 2L22 22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M17 10H17.0001" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 </svg>
