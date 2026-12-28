@@ -2402,10 +2402,18 @@
         ]
     },
     {
-        "name": "muted",
+        "name": "volume-x",
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
-        "tags": ["mute", "silence"]
+        "tags": ["mute", "silence"],
+        "deprecatedAliases": [
+            {
+                "name": "muted",
+                "replacement": "volume-x",
+                "reason": "Normalized muted speaker with x glyph to geometric convention (volume-x).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "repeat-one-minimalistic",
@@ -3570,10 +3578,18 @@
         ]
     },
     {
-        "name": "i-phone",
+        "name": "smartphone-notch",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
-        "tags": ["smartphone", "cell phone"]
+        "tags": ["smartphone", "cell phone"],
+        "deprecatedAliases": [
+            {
+                "name": "i-phone",
+                "replacement": "smartphone-notch",
+                "reason": "Removed proprietary brand name.",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "smartphone-2",
@@ -4190,7 +4206,7 @@
         ]
     },
     {
-        "name": "gameboy",
+        "name": "handheld-console",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
         "tags": [
@@ -4202,6 +4218,14 @@
             "play",
             "portable",
             "videogame"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "gameboy",
+                "replacement": "handheld-console",
+                "reason": "Removed proprietary brand name.",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -6897,7 +6921,7 @@
         ]
     },
     {
-        "name": "alarm-turn-off",
+        "name": "alarm-x",
         "category": "time",
         "categoryTags": ["clock", "schedule", "date", "hour", "minute", "timer"],
         "tags": [
@@ -6912,6 +6936,14 @@
             "wake",
             "bell",
             "ring"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "alarm-turn-off",
+                "replacement": "alarm-x",
+                "reason": "Normalized modifier suffix to geometric convention (-turn-off -> -x).",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -7342,8 +7374,8 @@
     },
     {
         "name": "bill-2",
-        "category": "list",
-        "categoryTags": ["menu", "organize", "order", "sort", "lines", "rows"],
+        "category": "money",
+        "categoryTags": ["finance", "payment", "cash", "currency", "wealth", "economy", "price"],
         "tags": ["bill", "receipt", "invoice", "document", "paper"]
     },
     {
@@ -7389,10 +7421,18 @@
         "tags": ["approval", "confirmation", "approve", "ok", "yes", "success", "tick", "valid"]
     },
     {
-        "name": "close-circle",
+        "name": "x-circle",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["circle-close", "x-sign", "cancel", "no", "exit", "stop", "reject", "x"]
+        "tags": ["circle-close", "x-sign", "cancel", "no", "exit", "stop", "reject", "x"],
+        "deprecatedAliases": [
+            {
+                "name": "close-circle",
+                "replacement": "x-circle",
+                "reason": "Normalized geometric x symbol name (close -> x).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "info-circle",
@@ -7401,10 +7441,18 @@
         "tags": ["information", "help", "details", "about", "hint", "guide"]
     },
     {
-        "name": "add-circle",
+        "name": "plus-circle",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["plus-circle", "addition", "addition symbol", "plus", "new", "create", "insert"]
+        "tags": ["plus-circle", "addition", "addition symbol", "plus", "new", "create", "insert"],
+        "deprecatedAliases": [
+            {
+                "name": "add-circle",
+                "replacement": "plus-circle",
+                "reason": "Normalized geometric plus symbol name (add -> plus).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "question-circle",
@@ -7475,16 +7523,32 @@
         ]
     },
     {
-        "name": "close-square",
+        "name": "x-square",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["cross", "square-close", "cancel", "no", "exit", "stop", "reject", "x"]
+        "tags": ["cross", "square-close", "cancel", "no", "exit", "stop", "reject", "x"],
+        "deprecatedAliases": [
+            {
+                "name": "close-square",
+                "replacement": "x-square",
+                "reason": "Normalized geometric x symbol name (close -> x).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
-        "name": "add-square",
+        "name": "plus-square",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["plus square", "square plus", "input", "plus", "new", "create", "insert"]
+        "tags": ["plus square", "square plus", "input", "plus", "new", "create", "insert"],
+        "deprecatedAliases": [
+            {
+                "name": "add-square",
+                "replacement": "plus-square",
+                "reason": "Normalized geometric plus symbol name (add -> plus).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "question-square",
@@ -7604,7 +7668,7 @@
         "tags": ["house", "roof", "main", "start", "dashboard"]
     },
     {
-        "name": "home-add-angle",
+        "name": "home-plus-angle",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": [
@@ -7618,6 +7682,14 @@
             "new",
             "create",
             "insert"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "home-add-angle",
+                "replacement": "home-plus-angle",
+                "reason": "Normalized modifier suffix to geometric convention (-add -> -plus).",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -7847,10 +7919,18 @@
         "tags": ["connect", "collaborate", "network", "social", "send", "link", "distribute"]
     },
     {
-        "name": "trash-bin-trash",
+        "name": "trash-bin",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
-        "tags": ["trashcan", "wastebasket", "delete", "remove", "garbage", "bin", "recycle"]
+        "tags": ["trashcan", "wastebasket", "delete", "remove", "garbage", "bin", "recycle"],
+        "deprecatedAliases": [
+            {
+                "name": "trash-bin-trash",
+                "replacement": "trash-bin",
+                "reason": "Removed redundant suffix for naming consistency with trash-bin-2.",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "target",
@@ -8362,7 +8442,7 @@
         "tags": ["hamburger", "menu"]
     },
     {
-        "name": "call-cancel-rounded",
+        "name": "call-x-rounded",
         "category": "call",
         "categoryTags": [
             "communication",
@@ -8387,6 +8467,14 @@
             "block",
             "circle-button",
             "x-mark"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "call-cancel-rounded",
+                "replacement": "call-x-rounded",
+                "reason": "Normalized modifier suffix to geometric convention (-cancel -> -x).",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -8547,7 +8635,7 @@
         ]
     },
     {
-        "name": "call-cancel",
+        "name": "call-x",
         "category": "call",
         "categoryTags": [
             "communication",
@@ -8571,6 +8659,14 @@
             "block",
             "cross",
             "x"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "call-cancel",
+                "replacement": "call-x",
+                "reason": "Normalized modifier suffix to geometric convention (-cancel -> -x).",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -10185,7 +10281,7 @@
         ]
     },
     {
-        "name": "text-underline-cross",
+        "name": "text-underline-square",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
         "tags": [
@@ -10201,6 +10297,14 @@
             "format",
             "emphasis",
             "line-below"
+        ],
+        "deprecatedAliases": [
+            {
+                "name": "text-underline-cross",
+                "replacement": "text-underline-square",
+                "reason": "Renamed to match rounded square container shape.",
+                "deprecatedSince": "2026-12-28"
+            }
         ]
     },
     {
@@ -13887,20 +13991,13 @@
         "name": "bell-off",
         "category": "notifications",
         "categoryTags": ["alert", "alarm", "notice", "message", "attention"],
-        "tags": [
-            "off-bell",
-            "silence",
-            "alert",
-            "alarm",
-            "chime",
-            "reminder",
-            "sound",
-            "silent",
-            "mute",
-            "quiet",
-            "disabled",
-            "no-sound"
-        ]
+        "tags": ["bell", "off", "muted", "disabled", "silent", "no notifications", "slash"]
+    },
+    {
+        "name": "bell-snooze",
+        "category": "notifications",
+        "categoryTags": ["alert", "alarm", "notice", "message", "attention"],
+        "tags": ["bell", "snooze", "zzz", "sleep", "mute", "quiet", "notification", "alarm"]
     },
     {
         "name": "notification-lines-x",
@@ -14865,14 +14962,22 @@
         "tags": ["kick scooter", "scooter", "two-wheeler", "ride", "vehicle"]
     },
     {
-        "name": "add",
+        "name": "plus",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["plus", "new", "increase", "addition", "create", "positive", "math", "more"],
         "origin": "extended",
         "addedAt": "2026-08-14",
         "author": "Hakim Saoudi",
-        "state": "beta"
+        "state": "beta",
+        "deprecatedAliases": [
+            {
+                "name": "add",
+                "replacement": "plus",
+                "reason": "Normalized geometric plus symbol name (add -> plus).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "minus",
@@ -14887,7 +14992,7 @@
         "priorityReason": "Primitive control symbol and direct counterpart to the extended add icon."
     },
     {
-        "name": "close",
+        "name": "x",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["close", "cancel", "dismiss", "remove", "exit", "x"],
@@ -14896,7 +15001,15 @@
         "author": "Hakim Saoudi",
         "state": "beta",
         "priority": "critical",
-        "priorityReason": "Primitive dismissal and cancellation control used throughout interactive interfaces."
+        "priorityReason": "Primitive dismissal and cancellation control used throughout interactive interfaces.",
+        "deprecatedAliases": [
+            {
+                "name": "close",
+                "replacement": "x",
+                "reason": "Normalized geometric x symbol name (close -> x).",
+                "deprecatedSince": "2026-12-28"
+            }
+        ]
     },
     {
         "name": "exclamation-mark",
