@@ -1,7 +1,8 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M13.5 21H10C6.22876 21 4.34315 21 3.17157 19.8284C2 18.6569 2 16.7712 2 13V11C2 7.22876 2 5.34315 3.17157 4.17157C4.34315 3 6.22876 3 10 3H14C17.7712 3 19.6569 3 20.8284 4.17157C21.8929 5.23608 22 6.8901 22 10V12.2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M15.333 11.8V3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-<path d="M8.66603 21L8.66602 3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M8.66602 21V3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M2 11V13C2 16.7712 2 18.6569 3.1716 19.8284C4.3431 21 6.2288 21 10 21H13.186" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M22.0001 12.1864V11C22.0001 7.2288 22.0001 5.3431 20.8285 4.1716C19.657 3 17.7713 3 14.0001 3H10.0001C6.22886 3 4.34316 3 3.17166 4.1716C2.51846 4.8247 2.22946 5.6999 2.10156 7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15.333 3V11.8376" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 <path d="M20.4 17.2C20.4 18.415 19.415 19.4 18.2 19.4C16.985 19.4 16 18.415 16 17.2C16 15.985 16.985 15 18.2 15C19.415 15 20.4 15.985 20.4 17.2Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 <path d="M20.4004 17.2H21.3504" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
 <path d="M19.7559 18.756L20.4269 19.427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
