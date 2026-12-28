@@ -4405,6 +4405,22 @@
         "priorityReason": "Project timeline and schedule bar visualization for planning views."
     },
     {
+        "name": "chart-radar",
+        "category": "business",
+        "categoryTags": [
+            "finance",
+            "statistics",
+            "analytics",
+            "data",
+            "corporate",
+            "economy",
+            "growth",
+            "presentation",
+            "metrics"
+        ],
+        "tags": ["chart", "radar", "spider", "analytics", "metrics", "comparison"]
+    },
+    {
         "name": "chart-scatter",
         "category": "business",
         "categoryTags": [
@@ -8538,6 +8554,12 @@
         "tags": ["twist", "spiral", "wine", "opener", "tool", "bottle-opener", "kitchen"]
     },
     {
+        "name": "croissant",
+        "category": "food",
+        "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
+        "tags": ["croissant", "pastry", "bakery", "breakfast", "bread", "food"]
+    },
+    {
         "name": "cup-hot",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -9164,6 +9186,12 @@
         "state": "beta"
     },
     {
+        "name": "brain-circuit",
+        "category": "it",
+        "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
+        "tags": ["brain", "circuit", "ai", "neural", "machine-learning", "intelligence"]
+    },
+    {
         "name": "bug",
         "category": "it",
         "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
@@ -9755,6 +9783,12 @@
             "command-prompt",
             "arrow"
         ]
+    },
+    {
+        "name": "regex",
+        "category": "it",
+        "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
+        "tags": ["regex", "regexp", "pattern", "search", "code", "wildcard"]
     },
     {
         "name": "rss",
@@ -11891,6 +11925,12 @@
         "category": "medicine",
         "categoryTags": ["health", "medical", "doctor", "hospital", "clinic", "pharmacy", "care"],
         "tags": ["microbe", "germ", "pathogen", "covid", "germs", "infection", "illness", "disease"]
+    },
+    {
+        "name": "at-sign",
+        "category": "messages",
+        "categoryTags": ["chat", "communication", "talk", "dialog", "conversation", "text", "mail"],
+        "tags": ["at", "email", "mention", "handle", "username", "address"]
     },
     {
         "name": "chat-round",
@@ -16546,6 +16586,12 @@
         ]
     },
     {
+        "name": "package-open",
+        "category": "shopping",
+        "categoryTags": ["ecommerce", "buy", "purchase", "store", "market", "retail"],
+        "tags": ["package", "box", "open", "unbox", "delivery", "parcel"]
+    },
+    {
         "name": "shop",
         "category": "shopping",
         "categoryTags": ["ecommerce", "buy", "purchase", "store", "market", "retail"],
@@ -17362,6 +17408,12 @@
         "tags": ["backspace", "delete", "cancel", "remove", "keyboard key", "close"]
     },
     {
+        "name": "corner-radius",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["corner", "radius", "border", "round", "curve", "design"]
+    },
+    {
         "name": "eraser",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -17378,6 +17430,12 @@
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
         "tags": ["writing eraser", "stationery eraser", "delete", "remove", "clear", "wipe", "rub"]
+    },
+    {
+        "name": "heading-1",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["heading", "h1", "title", "typography", "text", "markdown"]
     },
     {
         "name": "highlighter",
@@ -19906,6 +19964,12 @@
         "tags": ["Creative Commons", "Copyright"]
     },
     {
+        "name": "crosshair",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["crosshair", "target", "aim", "precision", "reticle", "focus"]
+    },
+    {
         "name": "crown",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20546,6 +20610,12 @@
         "addedAt": "2026-09-12",
         "author": "Hakim Saoudi",
         "state": "beta"
+    },
+    {
+        "name": "group",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["group", "objects", "selection", "frame", "design", "editor"]
     },
     {
         "name": "hamburger-menu",
@@ -21334,6 +21404,12 @@
         "tags": ["shirt", "top"]
     },
     {
+        "name": "table-2",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["table", "grid", "spreadsheet", "rows", "columns", "data"]
+    },
+    {
         "name": "target",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21411,6 +21487,12 @@
         "useCases": ["umbrella disabled or off toggle state", "status indicator", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the -off slashed state family for toggle and disabled controls."
+    },
+    {
+        "name": "ungroup",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["ungroup", "objects", "separate", "split", "design", "editor"]
     },
     {
         "name": "waterdrop",
@@ -21742,6 +21824,12 @@
             "record",
             "cd"
         ]
+    },
+    {
+        "name": "aperture",
+        "category": "video",
+        "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
+        "tags": ["aperture", "lens", "iris", "camera", "shutter", "photography"]
     },
     {
         "name": "camera",
