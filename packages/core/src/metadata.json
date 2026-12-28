@@ -1,7 +1,9 @@
 {
     "categories": {
         "arrows": {
-            "tags": ["arrows"],
+            "tags": [
+                "arrows"
+            ],
             "icons": [
                 "alt-arrow-down",
                 "alt-arrow-left",
@@ -82,7 +84,9 @@
             ]
         },
         "arrows-action": {
-            "tags": ["arrows-action"],
+            "tags": [
+                "arrows-action"
+            ],
             "icons": [
                 "arrow-down-from-line",
                 "arrow-down-to-line",
@@ -160,7 +164,9 @@
             ]
         },
         "astronomy": {
-            "tags": ["astronomy"],
+            "tags": [
+                "astronomy"
+            ],
             "icons": [
                 "asteroid",
                 "atom",
@@ -197,7 +203,10 @@
             ]
         },
         "building": {
-            "tags": ["building", "infrastructure"],
+            "tags": [
+                "building",
+                "infrastructure"
+            ],
             "icons": [
                 "bank",
                 "buildings",
@@ -211,7 +220,10 @@
             ]
         },
         "business": {
-            "tags": ["business", "statistic"],
+            "tags": [
+                "business",
+                "statistic"
+            ],
             "icons": [
                 "chart",
                 "chart-2",
@@ -248,7 +260,9 @@
             ]
         },
         "call": {
-            "tags": ["call"],
+            "tags": [
+                "call"
+            ],
             "icons": [
                 "call-chat",
                 "call-chat-rounded",
@@ -274,7 +288,10 @@
             ]
         },
         "devices": {
-            "tags": ["devices", "electronic"],
+            "tags": [
+                "devices",
+                "electronic"
+            ],
             "icons": [
                 "airbuds",
                 "airbuds-case",
@@ -337,6 +354,7 @@
                 "monitor-check",
                 "monitor-cog",
                 "monitor-off",
+                "monitor-plus",
                 "monitor-smartphone",
                 "monitor-x",
                 "mouse",
@@ -349,6 +367,7 @@
                 "printer-2",
                 "printer-check",
                 "printer-minimalistic",
+                "printer-minus",
                 "printer-off",
                 "printer-plus",
                 "printer-x",
@@ -362,7 +381,9 @@
                 "server-2",
                 "server-check",
                 "server-cog",
+                "server-lock",
                 "server-minimalistic",
+                "server-minus",
                 "server-off",
                 "server-path",
                 "server-plus",
@@ -398,7 +419,11 @@
             ]
         },
         "faces": {
-            "tags": ["faces", "emotions", "stickers"],
+            "tags": [
+                "faces",
+                "emotions",
+                "stickers"
+            ],
             "icons": [
                 "confounded-circle",
                 "confounded-square",
@@ -424,7 +449,9 @@
             ]
         },
         "files": {
-            "tags": ["files"],
+            "tags": [
+                "files"
+            ],
             "icons": [
                 "file",
                 "file-audio",
@@ -444,6 +471,7 @@
                 "file-left",
                 "file-lock",
                 "file-minus",
+                "file-off",
                 "file-pen",
                 "file-pen-tool",
                 "file-play",
@@ -470,7 +498,9 @@
             ]
         },
         "folders": {
-            "tags": ["folders"],
+            "tags": [
+                "folders"
+            ],
             "icons": [
                 "folder",
                 "folder-2",
@@ -488,6 +518,7 @@
                 "folder-kanban",
                 "folder-lock",
                 "folder-minus",
+                "folder-off",
                 "folder-open",
                 "folder-output",
                 "folder-path-connect",
@@ -507,7 +538,10 @@
             ]
         },
         "food": {
-            "tags": ["food", "kitchen"],
+            "tags": [
+                "food",
+                "kitchen"
+            ],
             "icons": [
                 "apple",
                 "bottle",
@@ -537,7 +571,9 @@
             ]
         },
         "hands": {
-            "tags": ["hands"],
+            "tags": [
+                "hands"
+            ],
             "icons": [
                 "hand",
                 "hand-grab",
@@ -549,7 +585,10 @@
             ]
         },
         "home": {
-            "tags": ["home", "furniture"],
+            "tags": [
+                "home",
+                "furniture"
+            ],
             "icons": [
                 "armchair",
                 "armchair-2",
@@ -590,7 +629,11 @@
             ]
         },
         "it": {
-            "tags": ["it", "network", "programming"],
+            "tags": [
+                "it",
+                "network",
+                "programming"
+            ],
             "icons": [
                 "braces",
                 "brackets",
@@ -672,7 +715,9 @@
             ]
         },
         "like": {
-            "tags": ["like"],
+            "tags": [
+                "like"
+            ],
             "icons": [
                 "dislike",
                 "heart",
@@ -704,7 +749,9 @@
             ]
         },
         "list": {
-            "tags": ["list"],
+            "tags": [
+                "list"
+            ],
             "icons": [
                 "checklist",
                 "checklist-minimalistic",
@@ -748,7 +795,10 @@
             ]
         },
         "map": {
-            "tags": ["map", "location"],
+            "tags": [
+                "map",
+                "location"
+            ],
             "icons": [
                 "branching-paths-down",
                 "branching-paths-up",
@@ -801,7 +851,9 @@
             ]
         },
         "medicine": {
-            "tags": ["medicine"],
+            "tags": [
+                "medicine"
+            ],
             "icons": [
                 "adhesive-plaster",
                 "adhesive-plaster-2",
@@ -842,7 +894,10 @@
             ]
         },
         "messages": {
-            "tags": ["messages", "conversation"],
+            "tags": [
+                "messages",
+                "conversation"
+            ],
             "icons": [
                 "chat-round",
                 "chat-round-call",
@@ -877,6 +932,7 @@
                 "chat-square-question-mark",
                 "chat-square-quote",
                 "chat-square-replay",
+                "chat-square-search",
                 "chat-square-unread",
                 "chat-square-warning",
                 "chat-square-x",
@@ -919,26 +975,33 @@
             ]
         },
         "money": {
-            "tags": ["money"],
+            "tags": [
+                "money"
+            ],
             "icons": [
                 "banknote",
                 "banknote-2",
                 "banknote-check",
+                "banknote-minus",
+                "banknote-plus",
                 "banknote-x",
                 "bill",
                 "bill-2",
                 "bill-check",
                 "bill-list",
+                "bill-plus",
                 "bill-x",
                 "bitcoin",
                 "card",
                 "card-2",
+                "card-check",
                 "card-minus",
                 "card-plus",
                 "card-receive",
                 "card-search",
                 "card-send",
                 "card-transfer",
+                "card-x",
                 "cardholder",
                 "cash-out",
                 "coins",
@@ -977,7 +1040,10 @@
             ]
         },
         "nature": {
-            "tags": ["nature", "travel"],
+            "tags": [
+                "nature",
+                "travel"
+            ],
             "icons": [
                 "bird",
                 "bonfire",
@@ -1006,7 +1072,9 @@
             ]
         },
         "notes": {
-            "tags": ["notes"],
+            "tags": [
+                "notes"
+            ],
             "icons": [
                 "archive",
                 "archive-check",
@@ -1014,6 +1082,7 @@
                 "archive-down-minimalistic",
                 "archive-minimalistic",
                 "archive-minimalistic-x",
+                "archive-plus",
                 "archive-up",
                 "archive-up-minimalistic",
                 "archive-x",
@@ -1032,6 +1101,7 @@
                 "clipboard-x",
                 "document",
                 "document-add",
+                "document-check",
                 "document-medicine",
                 "document-text",
                 "documents",
@@ -1043,7 +1113,9 @@
             ]
         },
         "notifications": {
-            "tags": ["notifications"],
+            "tags": [
+                "notifications"
+            ],
             "icons": [
                 "bell",
                 "bell-check",
@@ -1061,7 +1133,11 @@
             ]
         },
         "parts": {
-            "tags": ["parts", "service", "transport"],
+            "tags": [
+                "parts",
+                "service",
+                "transport"
+            ],
             "icons": [
                 "airplane",
                 "anchor",
@@ -1091,7 +1167,9 @@
             ]
         },
         "school": {
-            "tags": ["school"],
+            "tags": [
+                "school"
+            ],
             "icons": [
                 "backpack",
                 "book",
@@ -1136,7 +1214,9 @@
             ]
         },
         "search": {
-            "tags": ["search"],
+            "tags": [
+                "search"
+            ],
             "icons": [
                 "magnifier",
                 "magnifier-bug",
@@ -1162,7 +1242,9 @@
             ]
         },
         "security": {
-            "tags": ["security"],
+            "tags": [
+                "security"
+            ],
             "icons": [
                 "barcode",
                 "barcode-scan",
@@ -1220,7 +1302,10 @@
             ]
         },
         "settings": {
-            "tags": ["settings", "fine-tuning"],
+            "tags": [
+                "settings",
+                "fine-tuning"
+            ],
             "icons": [
                 "columns-2",
                 "columns-3",
@@ -1263,7 +1348,10 @@
             ]
         },
         "shopping": {
-            "tags": ["shopping", "ecommerce"],
+            "tags": [
+                "shopping",
+                "ecommerce"
+            ],
             "icons": [
                 "bag",
                 "bag-2",
@@ -1272,6 +1360,7 @@
                 "bag-5",
                 "bag-check",
                 "bag-heart",
+                "bag-minus",
                 "bag-music",
                 "bag-music-2",
                 "bag-plus",
@@ -1293,11 +1382,14 @@
                 "cart-x",
                 "shop",
                 "shop-2",
-                "shop-minimalistic"
+                "shop-minimalistic",
+                "shop-off"
             ]
         },
         "sports": {
-            "tags": ["sports"],
+            "tags": [
+                "sports"
+            ],
             "icons": [
                 "balls",
                 "baseball",
@@ -1363,7 +1455,9 @@
             ]
         },
         "text-formatting": {
-            "tags": ["text-formatting"],
+            "tags": [
+                "text-formatting"
+            ],
             "icons": [
                 "backspace",
                 "eraser",
@@ -1413,7 +1507,9 @@
             ]
         },
         "time": {
-            "tags": ["time"],
+            "tags": [
+                "time"
+            ],
             "icons": [
                 "alarm",
                 "alarm-check",
@@ -1458,7 +1554,10 @@
             ]
         },
         "tools": {
-            "tags": ["tools", "design"],
+            "tags": [
+                "tools",
+                "design"
+            ],
             "icons": [
                 "align-bottom",
                 "align-horizontal-center",
@@ -1528,7 +1627,9 @@
             ]
         },
         "ui": {
-            "tags": ["ui"],
+            "tags": [
+                "ui"
+            ],
             "icons": [
                 "accessibility",
                 "asterisk",
@@ -1725,7 +1826,9 @@
             ]
         },
         "users": {
-            "tags": ["users"],
+            "tags": [
+                "users"
+            ],
             "icons": [
                 "user",
                 "user-block",
@@ -1757,7 +1860,11 @@
             ]
         },
         "video": {
-            "tags": ["video", "audio", "sound"],
+            "tags": [
+                "video",
+                "audio",
+                "sound"
+            ],
             "icons": [
                 "album",
                 "camera",
@@ -1882,7 +1989,9 @@
             ]
         },
         "weather": {
-            "tags": ["weather"],
+            "tags": [
+                "weather"
+            ],
             "icons": [
                 "cloud",
                 "cloud-bolt",
