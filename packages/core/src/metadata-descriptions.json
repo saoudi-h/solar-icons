@@ -5697,6 +5697,32 @@
         ]
     },
     {
+        "name": "airbuds-off",
+        "category": "devices",
+        "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
+        "tags": [
+            "airbuds",
+            "earbuds",
+            "headphones",
+            "audio",
+            "off",
+            "muted",
+            "disconnected",
+            "disabled"
+        ],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "indicate earbuds are disconnected or turned off",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the airbuds modifier family for device states."
+    },
+    {
         "name": "airbuds-right",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -5933,6 +5959,53 @@
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
         "tags": ["floppy", "drive", "save", "storage", "retro", "data", "disk"]
+    },
+    {
+        "name": "diskette-check",
+        "category": "devices",
+        "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
+        "tags": ["diskette", "floppy", "save", "storage", "check", "saved", "verified", "done"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "indicate saved or verified disk storage",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the diskette modifier family for save actions."
+    },
+    {
+        "name": "diskette-off",
+        "category": "devices",
+        "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
+        "tags": ["diskette", "floppy", "save", "storage", "off", "disabled", "unsaved", "readonly"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "indicate saving is disabled or unavailable",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the diskette modifier family for save actions."
+    },
+    {
+        "name": "diskette-plus",
+        "category": "devices",
+        "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
+        "tags": ["diskette", "floppy", "save", "storage", "plus", "add", "new", "create"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["save as or create a new saved file", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the diskette modifier family for save actions."
     },
     {
         "name": "display",
@@ -10955,6 +11028,19 @@
         ]
     },
     {
+        "name": "map-point-check",
+        "category": "map",
+        "categoryTags": ["location", "navigation", "gps", "place", "destination", "pin", "travel"],
+        "tags": ["map", "pin", "location", "marker", "check", "verified", "confirmed", "done"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["confirm or verify a map location pin", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the map-point modifier family for location actions."
+    },
+    {
         "name": "map-point-favorite",
         "category": "map",
         "categoryTags": ["location", "navigation", "gps", "place", "destination", "pin", "travel"],
@@ -11018,6 +11104,19 @@
         "priority": "normal",
         "priorityReason": "Disabled geolocation counterpart to map-point for privacy and permission controls.",
         "useCases": ["location permission off", "disable gps tracking", "privacy settings"]
+    },
+    {
+        "name": "map-point-pen",
+        "category": "map",
+        "categoryTags": ["location", "navigation", "gps", "place", "destination", "pin", "travel"],
+        "tags": ["map", "pin", "location", "marker", "pen", "edit", "update"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["edit a map location pin", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the map-point modifier family for location actions."
     },
     {
         "name": "map-point-plus",
@@ -11103,6 +11202,19 @@
             "destination",
             "drop"
         ]
+    },
+    {
+        "name": "map-point-x",
+        "category": "map",
+        "categoryTags": ["location", "navigation", "gps", "place", "destination", "pin", "travel"],
+        "tags": ["map", "pin", "location", "marker", "remove", "delete", "close", "x"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["remove or clear a map location pin", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the map-point modifier family for location actions."
     },
     {
         "name": "people-nearby",
@@ -11308,6 +11420,23 @@
         "addedAt": "2026-08-21",
         "author": "Hakim Saoudi",
         "state": "beta"
+    },
+    {
+        "name": "brain-cog",
+        "category": "medicine",
+        "categoryTags": ["health", "medical", "doctor", "hospital", "clinic", "pharmacy", "care"],
+        "tags": ["brain", "mind", "cognition", "settings", "cog", "gear", "configure", "logic"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "configure cognitive, memory, or neural settings",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the brain modifier family for cognitive and settings contexts."
     },
     {
         "name": "dna",
@@ -13498,6 +13627,19 @@
             "book",
             "pages"
         ]
+    },
+    {
+        "name": "notebook-pen",
+        "category": "notes",
+        "categoryTags": ["document", "paper", "write", "record", "clipboard", "text"],
+        "tags": ["notebook", "pen", "edit", "write", "notes", "journal", "diary"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["edit or write notes in a notebook", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the notes modifier family for common editing actions."
     },
     {
         "name": "notes",
@@ -19064,10 +19206,79 @@
         "tags": ["container", "storage", "package", "cube", "3d", "shipping"]
     },
     {
+        "name": "box-check",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["box", "package", "parcel", "cube", "check", "delivered", "verified", "done"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "indicate a package is confirmed or delivered",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the box modifier family for inventory and package actions."
+    },
+    {
         "name": "box-minimalistic",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["cube", "prism", "package", "3d", "container", "shipping"]
+    },
+    {
+        "name": "box-minus",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["box", "package", "parcel", "cube", "minus", "remove", "subtract", "delete"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["remove a package or item", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the box modifier family for inventory and package actions."
+    },
+    {
+        "name": "box-plus",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["box", "package", "parcel", "cube", "plus", "add", "new", "create"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["add a new package or item", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the box modifier family for inventory and package actions."
+    },
+    {
+        "name": "box-search",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["box", "package", "parcel", "cube", "search", "find", "lookup", "track"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["search or track a package or item", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the box modifier family for inventory and package actions."
+    },
+    {
+        "name": "box-x",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["box", "package", "parcel", "cube", "x", "close", "cancel", "remove", "delete"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["cancel or remove a package or item", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the box modifier family for inventory and package actions."
     },
     {
         "name": "broom",
@@ -19636,6 +19847,19 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["funnel", "filtration"]
+    },
+    {
+        "name": "filter-plus",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["filter", "funnel", "sort", "refine", "plus", "add", "new", "create"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["add a new filter condition", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the filter modifier family for data filtering actions."
     },
     {
         "name": "filter-x",
@@ -20597,6 +20821,23 @@
         "tags": ["subtitle", "captions", "closed captions", "text", "dialogue"]
     },
     {
+        "name": "subtitles-off",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["subtitles", "captions", "cc", "text", "off", "disabled", "hide", "muted"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": [
+            "disable or hide subtitles and captions",
+            "status indicator",
+            "toolbar action"
+        ],
+        "priority": "high",
+        "priorityReason": "Completes the subtitles modifier family for media controls."
+    },
+    {
         "name": "t-shirt",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21252,6 +21493,19 @@
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
         "tags": ["picture", "image", "images", "photos", "album", "collection", "pictures"]
+    },
+    {
+        "name": "gallery-minus",
+        "category": "video",
+        "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
+        "tags": ["gallery", "image", "photo", "picture", "media", "minus", "remove", "delete"],
+        "origin": "extended",
+        "addedAt": "2026-12-28",
+        "author": "Hakim Saoudi",
+        "state": "beta",
+        "useCases": ["remove an image from a gallery", "status indicator", "toolbar action"],
+        "priority": "high",
+        "priorityReason": "Completes the gallery modifier family for media library actions."
     },
     {
         "name": "gallery-off",
