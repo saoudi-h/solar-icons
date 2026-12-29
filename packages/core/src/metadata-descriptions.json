@@ -4622,6 +4622,12 @@
         "tags": ["diagram", "flowchart", "workflow", "process", "nodes", "horizontal"]
     },
     {
+        "name": "diagram-flow-vertical",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["diagram", "flowchart", "workflow", "process", "nodes", "vertical"]
+    },
+    {
         "name": "diagram-up",
         "category": "business",
         "categoryTags": [
@@ -5128,6 +5134,12 @@
         "addedAt": "2026-09-11",
         "author": "Hakim Saoudi",
         "state": "beta"
+    },
+    {
+        "name": "waypoints",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["network", "nodes", "path", "route", "connections", "graph"]
     },
     {
         "name": "call-chat",
@@ -9592,6 +9604,12 @@
         "state": "beta"
     },
     {
+        "name": "panel-left-dashed",
+        "category": "it",
+        "categoryTags": ["it", "network", "programming"],
+        "tags": ["sidebar", "panel", "left", "dashed", "layout", "navigation"]
+    },
+    {
         "name": "panel-left-open",
         "category": "it",
         "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
@@ -10914,6 +10932,12 @@
         "priority": "high",
         "priorityReason": "Adds an item to a list while preserving the minimalistic family style.",
         "useCases": ["add list item", "create row", "append entry"]
+    },
+    {
+        "name": "list-tree",
+        "category": "list",
+        "categoryTags": ["list"],
+        "tags": ["tree", "hierarchy", "nested", "outline", "list", "branches"]
     },
     {
         "name": "list-unordered",
@@ -19128,6 +19152,18 @@
         "state": "beta"
     },
     {
+        "name": "gap-horizontal",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["spacing", "gap", "horizontal", "layout", "flexbox", "grid"]
+    },
+    {
+        "name": "gap-vertical",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["spacing", "gap", "vertical", "layout", "flexbox", "grid"]
+    },
+    {
         "name": "gradient",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19249,6 +19285,12 @@
         "useCases": ["remove or dismiss layer", "clear layer stack", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the layers modifier family alongside layers-plus and layers-minus."
+    },
+    {
+        "name": "margin",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["spacing", "margin", "padding", "layout", "box model", "css"]
     },
     {
         "name": "mirror-left",
@@ -19578,6 +19620,18 @@
         "addedAt": "2026-11-03",
         "author": "Grand Magus",
         "state": "beta"
+    },
+    {
+        "name": "stretch-horizontal",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["align", "stretch", "horizontal", "expand", "layout", "width"]
+    },
+    {
+        "name": "stretch-vertical",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["align", "stretch", "vertical", "expand", "layout", "height"]
     },
     {
         "name": "subtract",
@@ -20858,6 +20912,12 @@
         "tags": ["information", "square", "help", "details", "about", "hint", "guide"]
     },
     {
+        "name": "inspection-panel",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["panel", "hatch", "inspect", "cover", "rivets", "maintenance"]
+    },
+    {
         "name": "justice-scale",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20870,6 +20930,12 @@
         "useCases": ["terms and legal", "comparison balance", "governance policy"],
         "priority": "normal",
         "priorityReason": "Standard legal balance, equity and compliance symbol."
+    },
+    {
+        "name": "layout-template",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["layout", "grid", "template", "wireframe", "page", "design"]
     },
     {
         "name": "magic-wand",
@@ -21232,6 +21298,12 @@
         "useCases": ["browser extension", "plugin marketplace", "module builder"],
         "priority": "high",
         "priorityReason": "Standard extension, plugin and modular integration icon."
+    },
+    {
+        "name": "pyramid",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "3d", "triangle", "geometry", "prism"]
     },
     {
         "name": "question-circle",
