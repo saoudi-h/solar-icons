@@ -4240,6 +4240,12 @@
         ]
     },
     {
+        "name": "hotel",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["lodging", "accommodation", "travel", "stay", "hospitality", "inn"]
+    },
+    {
         "name": "house",
         "category": "building",
         "categoryTags": [
@@ -6010,6 +6016,12 @@
         "tags": ["cassette", "audio", "tape", "music", "retro", "recording", "vintage", "alt"]
     },
     {
+        "name": "circuit-board",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["pcb", "motherboard", "electronics", "hardware", "microchip", "traces"]
+    },
+    {
         "name": "cloud-storage",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -6029,6 +6041,12 @@
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
         "tags": ["central", "processor", "chip", "hardware", "computer", "microchip"]
+    },
+    {
+        "name": "cpu-ai",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["processor", "chip", "artificial intelligence", "neural", "compute", "hardware"]
     },
     {
         "name": "cpu-bolt",
@@ -6189,6 +6207,12 @@
             "retro",
             "classic"
         ]
+    },
+    {
+        "name": "gpu",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["graphics card", "video card", "hardware", "rendering", "compute", "gaming"]
     },
     {
         "name": "handheld-console",
@@ -6386,6 +6410,12 @@
             "charge",
             "cable"
         ]
+    },
+    {
+        "name": "memory-stick",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["ram", "memory", "dimm", "hardware", "module", "computer"]
     },
     {
         "name": "monitor",
@@ -13488,6 +13518,12 @@
         "priorityReason": "Popular generalist nature and insect icon."
     },
     {
+        "name": "cactus",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["desert", "succulent", "plant", "arid", "flora", "nature"]
+    },
+    {
         "name": "dog",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -13714,6 +13750,18 @@
         "useCases": ["park map", "environmental report", "outdoor guide"],
         "priority": "normal",
         "priorityReason": "Common forest, park and environmental category icon."
+    },
+    {
+        "name": "tree-palm",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["palm", "tropical", "beach", "island", "vacation", "plant"]
+    },
+    {
+        "name": "trees",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["forest", "woods", "park", "environment", "outdoors", "foliage"]
     },
     {
         "name": "turtle",
@@ -14326,6 +14374,12 @@
         "tags": ["charging", "plug-in"]
     },
     {
+        "name": "ev-charger",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["electric vehicle", "charging station", "power", "plug", "green energy", "car"]
+    },
+    {
         "name": "gas-station",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -14416,6 +14470,12 @@
                 "deprecatedSince": "2026-12-27"
             }
         ]
+    },
+    {
+        "name": "traffic-cone",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["roadwork", "warning", "construction", "safety", "barrier", "pylon"]
     },
     {
         "name": "tram",
@@ -19268,6 +19328,12 @@
         "state": "beta"
     },
     {
+        "name": "drafting-compass",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["geometry", "circle", "architecture", "measure", "drafting", "drawing"]
+    },
+    {
         "name": "ellipse",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19850,6 +19916,12 @@
         "state": "beta"
     },
     {
+        "name": "spray-can",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["aerosol", "paint", "graffiti", "coating", "art", "color"]
+    },
+    {
         "name": "stretch-horizontal",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19914,6 +19986,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["stick figure", "inclusive"]
+    },
+    {
+        "name": "anvil",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["forge", "blacksmith", "metalwork", "craft", "heavy", "workshop"]
     },
     {
         "name": "asterisk",
@@ -20724,6 +20802,12 @@
         "useCases": ["calculator", "math toolbar", "formula builder", "ratio display"]
     },
     {
+        "name": "drill",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["power tool", "cordless", "construction", "repair", "workshop", "bore"]
+    },
+    {
         "name": "equal",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20829,6 +20913,12 @@
                 "deprecatedSince": "2026-11-28"
             }
         ]
+    },
+    {
+        "name": "fire-extinguisher",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["safety", "emergency", "fire", "protection", "rescue", "hazard"]
     },
     {
         "name": "flag",
@@ -21046,6 +21136,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["clothing hanger", "wardrobe accessory"]
+    },
+    {
+        "name": "hard-hat",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["helmet", "construction", "safety", "worker", "protection", "site"]
     },
     {
         "name": "help",
@@ -21654,6 +21750,12 @@
         "tags": ["scissors", "square-cutting-tool", "cut", "clip", "trim", "snip"]
     },
     {
+        "name": "screwdriver",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["tool", "repair", "fix", "hardware", "maintenance", "fastener"]
+    },
+    {
         "name": "send-to-back",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21689,6 +21791,12 @@
         "useCases": ["disable sharing state", "stop sharing content", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the share modifier family for unshared or disabled states."
+    },
+    {
+        "name": "shovel",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["spade", "dig", "garden", "construction", "tool", "excavate"]
     },
     {
         "name": "skirt",
@@ -21904,6 +22012,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["aiming", "sight", "focus"]
+    },
+    {
+        "name": "tool-case",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["toolbox", "kit", "repair", "maintenance", "equipment", "storage"]
     },
     {
         "name": "toolbox",
