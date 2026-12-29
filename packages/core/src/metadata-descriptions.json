@@ -10934,6 +10934,12 @@
         "useCases": ["add list item", "create row", "append entry"]
     },
     {
+        "name": "list-sort-ascending",
+        "category": "list",
+        "categoryTags": ["list"],
+        "tags": ["sort", "ascending", "order", "list", "rank", "filter"]
+    },
+    {
         "name": "list-tree",
         "category": "list",
         "categoryTags": ["list"],
@@ -15330,6 +15336,30 @@
         ]
     },
     {
+        "name": "scan-barcode",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["scan", "barcode", "upc", "inventory", "checkout", "code"]
+    },
+    {
+        "name": "scan-line",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["scan", "laser", "line", "reader", "capture"]
+    },
+    {
+        "name": "scan-search",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["scan", "search", "find", "lookup", "inspect", "lens"]
+    },
+    {
+        "name": "scan-text",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["scan", "ocr", "text", "read", "extract", "document"]
+    },
+    {
         "name": "barcode",
         "category": "security",
         "categoryTags": ["security", "commerce", "retail", "inventory"],
@@ -19126,6 +19156,18 @@
         "tags": ["Crop", "Minimalist", "cut", "trim", "resize", "frame", "photo", "edit", "tool"]
     },
     {
+        "name": "diameter",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["geometry", "diameter", "circle", "measure", "math"]
+    },
+    {
+        "name": "dimensions",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["size", "width", "height", "measure", "dimensions", "layout"]
+    },
+    {
         "name": "distort",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19513,6 +19555,12 @@
         ]
     },
     {
+        "name": "pencil-line",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["edit", "write", "draw", "pencil", "line", "rename"]
+    },
+    {
         "name": "pipette",
         "category": "tools",
         "categoryTags": ["design", "edit", "create", "draw", "measure", "art"],
@@ -19523,6 +19571,12 @@
         "category": "tools",
         "categoryTags": ["design", "edit", "create", "draw", "measure", "art"],
         "tags": ["radial blur", "focus", "effect", "photo", "lens", "motion", "blur"]
+    },
+    {
+        "name": "radius",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["geometry", "radius", "circle", "measure", "math"]
     },
     {
         "name": "rectangle",
@@ -20072,6 +20126,12 @@
         "useCases": ["pending status", "progress placeholder", "dashed selection"]
     },
     {
+        "name": "cone",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "3d", "cone", "geometry", "solid"]
+    },
+    {
         "name": "confetti",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20206,6 +20266,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["crowned", "starred", "king", "premium", "pro", "royal", "vip", "leader"]
+    },
+    {
+        "name": "cuboid",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "3d", "cuboid", "box", "prism", "geometry"]
     },
     {
         "name": "cup",
@@ -20708,6 +20774,12 @@
         "tags": ["flashlight", "torch", "lamp", "light"]
     },
     {
+        "name": "focus",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["focus", "target", "center", "camera", "aim", "viewfinder"]
+    },
+    {
         "name": "forbidden",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21205,6 +21277,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["trash can", "wastepaper basket"]
+    },
+    {
+        "name": "parallelogram",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "geometry", "parallelogram", "quadrilateral", "skew"]
     },
     {
         "name": "paw",
@@ -21754,6 +21832,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["triangle", "polygon", "shape", "geometry", "three-sides"]
+    },
+    {
+        "name": "triangle-dashed",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "triangle", "dashed", "outline", "geometry", "placeholder"]
     },
     {
         "name": "umbrella",
