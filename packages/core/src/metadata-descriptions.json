@@ -9166,6 +9166,12 @@
         "tags": ["laundry machine", "washer", "dryer", "laundry", "clean", "appliance", "simple"]
     },
     {
+        "name": "binary",
+        "category": "it",
+        "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
+        "tags": ["binary", "code", "bits", "zeros", "ones", "data"]
+    },
+    {
         "name": "braces",
         "category": "it",
         "categoryTags": ["it", "network", "programming", "development", "computing", "tech"],
@@ -17438,6 +17444,18 @@
         "tags": ["heading", "h1", "title", "typography", "text", "markdown"]
     },
     {
+        "name": "heading-2",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["heading", "h2", "subtitle", "typography", "text", "markdown"]
+    },
+    {
+        "name": "heading-3",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["heading", "h3", "subheading", "typography", "text", "markdown"]
+    },
+    {
         "name": "highlighter",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -17459,6 +17477,12 @@
         "useCases": ["rich text toolbar", "pdf annotation", "note taking"],
         "priority": "normal",
         "priorityReason": "Standard rich-text and PDF annotation marker tool."
+    },
+    {
+        "name": "line-thickness",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["stroke", "weight", "thickness", "line", "width", "border"]
     },
     {
         "name": "link",
@@ -17603,6 +17627,12 @@
         "addedAt": "2026-09-11",
         "author": "Hakim Saoudi",
         "state": "beta"
+    },
+    {
+        "name": "spline",
+        "category": "text-formatting",
+        "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
+        "tags": ["spline", "curve", "bezier", "path", "vector", "anchor"]
     },
     {
         "name": "subscript",
@@ -18855,6 +18885,12 @@
         ]
     },
     {
+        "name": "angle",
+        "category": "tools",
+        "categoryTags": ["design", "edit", "create", "draw", "measure", "art"],
+        "tags": ["angle", "degree", "geometry", "measure", "corner", "protractor"]
+    },
+    {
         "name": "blend",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19106,7 +19142,6 @@
         "category": "tools",
         "categoryTags": ["tools", "design"],
         "tags": ["send to back", "bottom layer", "arrange", "order", "stack", "background"],
-        "aliases": ["send-to-back"],
         "origin": "extended",
         "addedAt": "2026-11-03",
         "author": "Grand Magus",
@@ -19117,7 +19152,6 @@
         "category": "tools",
         "categoryTags": ["tools", "design"],
         "tags": ["bring to front", "top layer", "arrange", "order", "stack", "foreground"],
-        "aliases": ["bring-to-front"],
         "origin": "extended",
         "addedAt": "2026-11-03",
         "author": "Grand Magus",
@@ -19756,6 +19790,12 @@
         "priorityReason": "Completes the box modifier family for inventory and package actions."
     },
     {
+        "name": "bring-to-front",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["bring", "front", "layer", "z-index", "order", "arrange"]
+    },
+    {
         "name": "broom",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20055,6 +20095,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["pointer", "navigation"]
+    },
+    {
+        "name": "cylinder",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["cylinder", "tube", "3d", "shape", "geometry", "volume"]
     },
     {
         "name": "danger",
@@ -20981,6 +21027,12 @@
         "tags": ["Pawprint", "Footprint"]
     },
     {
+        "name": "pentagon",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["pentagon", "polygon", "shape", "geometry", "five-sides"]
+    },
+    {
         "name": "percent",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21158,6 +21210,12 @@
         "tags": ["query", "inquiry", "help", "ask", "unknown", "faq", "support"]
     },
     {
+        "name": "ratio",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["ratio", "aspect", "proportion", "dimensions", "frame", "crop"]
+    },
+    {
         "name": "reorder",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21180,6 +21238,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["scissors", "square-cutting-tool", "cut", "clip", "trim", "snip"]
+    },
+    {
+        "name": "send-to-back",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["send", "back", "layer", "z-index", "order", "arrange"]
     },
     {
         "name": "share",
@@ -21468,6 +21532,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["delete", "remove", "garbage", "bin", "recycle"]
+    },
+    {
+        "name": "triangle",
+        "category": "ui",
+        "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
+        "tags": ["triangle", "polygon", "shape", "geometry", "three-sides"]
     },
     {
         "name": "umbrella",
