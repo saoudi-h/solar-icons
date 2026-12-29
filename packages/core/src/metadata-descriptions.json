@@ -4366,6 +4366,12 @@
         "tags": ["chart", "bar", "stacked", "comparison", "analytics", "data"]
     },
     {
+        "name": "chart-bell-curve",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "bell curve", "gaussian", "distribution", "statistics", "normal"]
+    },
+    {
         "name": "chart-candlestick",
         "category": "business",
         "categoryTags": [
@@ -4494,6 +4500,12 @@
         "useCases": ["data science", "distribution plot", "statistical analysis"],
         "priority": "normal",
         "priorityReason": "Statistical scatter-plot visualization for distribution and analytics views."
+    },
+    {
+        "name": "chart-spline",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "spline", "curve", "trend", "analytics", "smooth"]
     },
     {
         "name": "chart-square",
@@ -4626,6 +4638,12 @@
         "category": "business",
         "categoryTags": ["business", "statistic"],
         "tags": ["diagram", "flowchart", "workflow", "process", "nodes", "vertical"]
+    },
+    {
+        "name": "diagram-sankey",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["sankey", "flow", "diagram", "analytics", "funnel", "distribution"]
     },
     {
         "name": "diagram-up",
@@ -4772,6 +4790,18 @@
             "arrow-up",
             "dashboard"
         ]
+    },
+    {
+        "name": "graph-path",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["graph", "path", "nodes", "route", "sequence", "network"]
+    },
+    {
+        "name": "graph-ring",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["graph", "ring", "topology", "network", "nodes", "cycle"]
     },
     {
         "name": "graph-up",
@@ -17516,6 +17546,12 @@
         "tags": ["and", "symbol", "typography", "character", "ampersand"]
     },
     {
+        "name": "asterism",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["asterism", "stars", "typography", "section break", "divider"]
+    },
+    {
         "name": "backspace",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -17538,6 +17574,12 @@
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
         "tags": ["corner", "radius", "border", "round", "curve", "design"]
+    },
+    {
+        "name": "equal-not",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["not equal", "inequality", "math", "operator", "comparison"]
     },
     {
         "name": "eraser",
@@ -17582,6 +17624,18 @@
         "tags": ["heading", "h4", "title", "typography", "markdown", "editor"]
     },
     {
+        "name": "heading-5",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["heading", "h5", "title", "typography", "markdown", "editor"]
+    },
+    {
+        "name": "heading-6",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["heading", "h6", "title", "typography", "markdown", "editor"]
+    },
+    {
         "name": "highlighter",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -17605,10 +17659,22 @@
         "priorityReason": "Standard rich-text and PDF annotation marker tool."
     },
     {
+        "name": "lambda",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["lambda", "greek", "function", "math", "programming", "symbol"]
+    },
+    {
         "name": "line-height",
         "category": "text-formatting",
         "categoryTags": ["text-formatting"],
         "tags": ["leading", "spacing", "line height", "paragraph", "typography"]
+    },
+    {
+        "name": "line-style",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["stroke", "border", "dashed", "dotted", "solid", "line style"]
     },
     {
         "name": "line-thickness",
@@ -17761,6 +17827,12 @@
         "state": "beta"
     },
     {
+        "name": "radical",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["square root", "radical", "math", "formula", "symbol"]
+    },
+    {
         "name": "remove-formatting",
         "category": "text-formatting",
         "categoryTags": ["text-formatting"],
@@ -17771,6 +17843,12 @@
         "category": "text-formatting",
         "categoryTags": ["text-formatting"],
         "tags": ["find", "replace", "swap", "substitute", "editor", "text"]
+    },
+    {
+        "name": "replace-all",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["replace", "replace all", "find", "substitute", "batch", "editor"]
     },
     {
         "name": "spell-check",
@@ -17999,6 +18077,12 @@
         "category": "text-formatting",
         "categoryTags": ["text-formatting"],
         "tags": ["cursor", "caret", "ibeam", "input", "typing", "editor"]
+    },
+    {
+        "name": "text-cursor-input",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["input", "field", "text box", "cursor", "rename", "form"]
     },
     {
         "name": "text-field",
@@ -19065,6 +19149,12 @@
         "tags": ["angle", "degree", "geometry", "measure", "corner", "protractor"]
     },
     {
+        "name": "axis-3d",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["3d", "axes", "xyz", "coordinates", "spatial", "transform"]
+    },
+    {
         "name": "blend",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19307,6 +19397,18 @@
         "addedAt": "2026-11-03",
         "author": "Grand Magus",
         "state": "beta"
+    },
+    {
+        "name": "lasso",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["lasso", "selection", "freehand", "tool", "design", "crop"]
+    },
+    {
+        "name": "lasso-select",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["lasso", "select", "cursor", "freehand", "tool", "design"]
     },
     {
         "name": "layer-arrow-down",
@@ -19960,6 +20062,12 @@
         "priorityReason": "Completes the box modifier family for inventory and package actions."
     },
     {
+        "name": "box-dashed",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["box", "3d", "dashed", "wireframe", "bounding box", "placeholder"]
+    },
+    {
         "name": "box-minimalistic",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -20016,6 +20124,12 @@
         "useCases": ["cancel or remove a package or item", "status indicator", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the box modifier family for inventory and package actions."
+    },
+    {
+        "name": "boxes",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["boxes", "cubes", "packages", "inventory", "warehouse", "3d"]
     },
     {
         "name": "bring-to-front",
@@ -20218,6 +20332,12 @@
                 "deprecatedSince": "2026-11-28"
             }
         ]
+    },
+    {
+        "name": "copyleft",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["copyleft", "license", "open source", "free", "creative commons"]
     },
     {
         "name": "copyright",
@@ -21074,6 +21194,18 @@
         "useCases": ["terms and legal", "comparison balance", "governance policy"],
         "priority": "normal",
         "priorityReason": "Standard legal balance, equity and compliance symbol."
+    },
+    {
+        "name": "layout-grid-circles",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["grid", "circles", "layout", "apps", "menu", "dots"]
+    },
+    {
+        "name": "layout-panel-top",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["layout", "header", "columns", "panel", "template", "grid"]
     },
     {
         "name": "layout-template",
