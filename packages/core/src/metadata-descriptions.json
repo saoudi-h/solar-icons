@@ -4348,6 +4348,24 @@
         "priorityReason": "Core area-chart visualization alongside existing bar and pie charts."
     },
     {
+        "name": "chart-bar-decreasing",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "bar", "descending", "analytics", "statistics", "data"]
+    },
+    {
+        "name": "chart-bar-increasing",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "bar", "ascending", "analytics", "statistics", "data"]
+    },
+    {
+        "name": "chart-bar-stacked",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "bar", "stacked", "comparison", "analytics", "data"]
+    },
+    {
         "name": "chart-candlestick",
         "category": "business",
         "categoryTags": [
@@ -4381,6 +4399,24 @@
         "priorityReason": "Dedicated financial OHLC and trading market chart visualization."
     },
     {
+        "name": "chart-column-decreasing",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "column", "descending", "analytics", "statistics", "data"]
+    },
+    {
+        "name": "chart-column-increasing",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "column", "ascending", "analytics", "statistics", "data"]
+    },
+    {
+        "name": "chart-column-stacked",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["chart", "column", "stacked", "comparison", "analytics", "data"]
+    },
+    {
         "name": "chart-gantt",
         "category": "business",
         "categoryTags": [
@@ -4403,6 +4439,12 @@
         "useCases": ["project timeline", "sprint planning", "roadmap view"],
         "priority": "normal",
         "priorityReason": "Project timeline and schedule bar visualization for planning views."
+    },
+    {
+        "name": "chart-network",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["network", "graph", "nodes", "connections", "analytics", "topology"]
     },
     {
         "name": "chart-radar",
@@ -4572,6 +4614,12 @@
             "decline",
             "trend"
         ]
+    },
+    {
+        "name": "diagram-flow-horizontal",
+        "category": "business",
+        "categoryTags": ["business", "statistic"],
+        "tags": ["diagram", "flowchart", "workflow", "process", "nodes", "horizontal"]
     },
     {
         "name": "diagram-up",
@@ -21216,6 +21264,18 @@
         "tags": ["ratio", "aspect", "proportion", "dimensions", "frame", "crop"]
     },
     {
+        "name": "rectangle-horizontal",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "rectangle", "landscape", "box", "geometry"]
+    },
+    {
+        "name": "rectangle-vertical",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "rectangle", "portrait", "box", "geometry"]
+    },
+    {
         "name": "reorder",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -21244,6 +21304,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["send", "back", "layer", "z-index", "order", "arrange"]
+    },
+    {
+        "name": "shapes",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["geometry", "triangle", "circle", "square", "objects", "design"]
     },
     {
         "name": "share",
@@ -21437,6 +21503,12 @@
         "priority": "normal",
         "priorityReason": "Completes the dashed square primitive for pending and selection states.",
         "useCases": ["pending status", "progress placeholder", "dashed selection"]
+    },
+    {
+        "name": "squircle",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["shape", "superellipse", "rounded square", "geometry", "ios"]
     },
     {
         "name": "subtitles",
