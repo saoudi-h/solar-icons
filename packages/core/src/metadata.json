@@ -1408,7 +1408,10 @@
         "text-formatting": {
             "tags": ["text-formatting"],
             "icons": [
+                "ampersand",
                 "backspace",
+                "baseline",
+                "case-sensitive",
                 "corner-radius",
                 "eraser",
                 "eraser-circle",
@@ -1416,7 +1419,9 @@
                 "heading-1",
                 "heading-2",
                 "heading-3",
+                "heading-4",
                 "highlighter",
+                "line-height",
                 "line-thickness",
                 "link",
                 "link-circle",
@@ -1430,6 +1435,9 @@
                 "quote",
                 "quote-circle",
                 "quote-square",
+                "remove-formatting",
+                "replace",
+                "spell-check",
                 "spline",
                 "subscript",
                 "superscript",
@@ -1443,6 +1451,7 @@
                 "text-cross",
                 "text-cross-circle",
                 "text-cross-square",
+                "text-cursor",
                 "text-field",
                 "text-field-focus",
                 "text-format",
@@ -1450,15 +1459,18 @@
                 "text-italic",
                 "text-italic-circle",
                 "text-italic-square",
+                "text-search",
                 "text-selection",
                 "text-square",
                 "text-square-2",
                 "text-underline",
                 "text-underline-circle",
                 "text-underline-square",
+                "text-wrap",
                 "translate",
                 "unlink",
-                "unlink-minimalistic"
+                "unlink-minimalistic",
+                "whole-word"
             ]
         },
         "time": {

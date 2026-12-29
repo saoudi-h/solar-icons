@@ -17480,10 +17480,28 @@
         "priorityReason": "Common wellness and yoga equipment complementing the meditation icons."
     },
     {
+        "name": "ampersand",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["and", "symbol", "typography", "character", "ampersand"]
+    },
+    {
         "name": "backspace",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
         "tags": ["backspace", "delete", "cancel", "remove", "keyboard key", "close"]
+    },
+    {
+        "name": "baseline",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["text", "baseline", "typography", "alignment", "font"]
+    },
+    {
+        "name": "case-sensitive",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["case", "uppercase", "lowercase", "search", "match", "typography"]
     },
     {
         "name": "corner-radius",
@@ -17528,6 +17546,12 @@
         "tags": ["heading", "h3", "subheading", "typography", "text", "markdown"]
     },
     {
+        "name": "heading-4",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["heading", "h4", "title", "typography", "markdown", "editor"]
+    },
+    {
         "name": "highlighter",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -17549,6 +17573,12 @@
         "useCases": ["rich text toolbar", "pdf annotation", "note taking"],
         "priority": "normal",
         "priorityReason": "Standard rich-text and PDF annotation marker tool."
+    },
+    {
+        "name": "line-height",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["leading", "spacing", "line height", "paragraph", "typography"]
     },
     {
         "name": "line-thickness",
@@ -17699,6 +17729,24 @@
         "addedAt": "2026-09-11",
         "author": "Hakim Saoudi",
         "state": "beta"
+    },
+    {
+        "name": "remove-formatting",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["clear", "format", "reset", "text", "strip", "editor"]
+    },
+    {
+        "name": "replace",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["find", "replace", "swap", "substitute", "editor", "text"]
+    },
+    {
+        "name": "spell-check",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["spelling", "grammar", "proofread", "check", "editor", "text"]
     },
     {
         "name": "spline",
@@ -17917,6 +17965,12 @@
         ]
     },
     {
+        "name": "text-cursor",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["cursor", "caret", "ibeam", "input", "typing", "editor"]
+    },
+    {
         "name": "text-field",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -18047,6 +18101,12 @@
         ]
     },
     {
+        "name": "text-search",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["find", "search", "text", "document", "lookup", "query"]
+    },
+    {
         "name": "text-selection",
         "category": "text-formatting",
         "categoryTags": ["editor", "type", "font", "style", "typography", "write"],
@@ -18139,6 +18199,12 @@
         ]
     },
     {
+        "name": "text-wrap",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["wrap", "word wrap", "newline", "paragraph", "editor", "text"]
+    },
+    {
         "name": "translate",
         "category": "text-formatting",
         "categoryTags": ["text-formatting"],
@@ -18188,6 +18254,12 @@
             "separate",
             "remove-link"
         ]
+    },
+    {
+        "name": "whole-word",
+        "category": "text-formatting",
+        "categoryTags": ["text-formatting"],
+        "tags": ["word", "search", "match", "editor", "regex", "text"]
     },
     {
         "name": "alarm",
