@@ -6138,6 +6138,12 @@
         "tags": ["monitor", "screen", "tv", "presentation"]
     },
     {
+        "name": "drone",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["quadcopter", "uav", "aerial", "camera", "flight", "remote"]
+    },
+    {
         "name": "flash-drive",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -20024,6 +20030,12 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["AR app", "Augmented reality"]
+    },
+    {
+        "name": "axe",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["hatchet", "chop", "wood", "tool", "lumber", "blade"]
     },
     {
         "name": "balloon",
