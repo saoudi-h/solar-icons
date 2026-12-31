@@ -7,10 +7,13 @@ import {
     toPascalCase,
     WEIGHT_MAP,
     WEIGHTS,
+    type IconDescription,
 } from '@solar-icons/core'
-import descriptions from '@solar-icons/core/metadata-descriptions.json' with { type: 'json' }
+import rawDescriptions from '@solar-icons/core/metadata-descriptions.json' with { type: 'json' }
 import { init, parse } from 'es-module-lexer'
 import { beforeAll, describe, expect, it } from 'vitest'
+
+const descriptions = rawDescriptions as readonly IconDescription[]
 
 const rootDir = path.resolve(import.meta.dirname, '../..')
 const distDir = path.join(rootDir, 'dist')
