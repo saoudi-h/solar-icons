@@ -5965,6 +5965,76 @@
         "state": "beta"
     },
     {
+        "name": "bot-angry",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "frustrated", "blocked", "refused", "annoyed"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-confused",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "unsure", "unclear", "misunderstood", "uncertain"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-error",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "crash", "broken", "failed", "down"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-expressionless",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "neutral", "idle", "waiting", "indifferent"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-happy",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "success", "joy", "satisfied", "cheerful"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-laugh",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "funny", "joke", "joy", "humor"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-love",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "favorite", "like", "heart", "enjoy"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bot-off",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -5989,6 +6059,66 @@
         "useCases": ["bot add or create action", "status indicator", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the geometric -plus modifier family for creation and addition flows."
+    },
+    {
+        "name": "bot-sad",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "failure", "unhappy", "sorry", "negative"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-sleeping",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "inactive", "offline", "paused", "standby"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-smile",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "friendly", "assistant", "welcome", "positive"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-surprised",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "shocked", "unexpected", "wow", "alert"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-thinking",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "reasoning", "processing", "loading", "pending"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bot-wink",
+        "category": "devices",
+        "categoryTags": ["devices", "technology", "automation", "ai"],
+        "tags": ["bot", "robot", "ai agent", "playful", "tip", "hint", "friendly"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "bot-x",
@@ -10221,6 +10351,16 @@
         "state": "beta"
     },
     {
+        "name": "webhook",
+        "category": "it",
+        "categoryTags": ["it", "network", "programming"],
+        "tags": ["callback", "api", "integration", "event", "automation", "trigger"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "wi-fi",
         "category": "it",
         "categoryTags": ["technology", "network", "internet", "connectivity"],
@@ -13783,6 +13923,26 @@
         "priorityReason": "Recognizable generalist animal icon for nature and pace indicators."
     },
     {
+        "name": "vegan",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["plant based", "vegetarian", "leaf", "diet", "organic", "food"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "wheat",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["grain", "cereal", "gluten", "harvest", "farming", "crop"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "archive",
         "category": "notes",
         "categoryTags": ["document", "paper", "write", "record", "clipboard", "text"],
@@ -14396,6 +14556,26 @@
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
         "tags": ["kick scooter", "scooter", "two-wheeler", "ride", "vehicle"]
+    },
+    {
+        "name": "motorcycle",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["motorbike", "bike", "delivery", "ride", "vehicle", "courier"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "sailboat",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["boat", "sailing", "yacht", "sea", "marine", "vessel"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "scooter",
@@ -19763,6 +19943,16 @@
         "state": "beta"
     },
     {
+        "name": "rotate-3d",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["orbit", "turn", "spin", "cube", "perspective", "transform"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "rotate-anticlockwise",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -19888,6 +20078,16 @@
             "ink",
             "tool"
         ]
+    },
+    {
+        "name": "scale-3d",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["resize", "enlarge", "cube", "transform", "dimension", "expand"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "selection",
