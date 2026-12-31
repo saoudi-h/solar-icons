@@ -6274,6 +6274,16 @@
         "tags": ["quadcopter", "uav", "aerial", "camera", "flight", "remote"]
     },
     {
+        "name": "ethernet-port",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["lan", "network", "rj45", "socket", "wired"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "flash-drive",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -6714,6 +6724,26 @@
         "priorityReason": "Completes the -off slashed state family for toggle and disabled controls."
     },
     {
+        "name": "nfc",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["contactless", "tap to pay", "near field", "wireless", "pairing"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "pc-case",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["tower", "desktop", "computer", "hardware", "workstation"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "plug",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -6942,6 +6972,16 @@
         ],
         "priority": "normal",
         "priorityReason": "Completes the -cog modifier family for item-level configuration actions."
+    },
+    {
+        "name": "server-crash",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["outage", "down", "failure", "incident", "infrastructure"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "server-lock",
@@ -7327,6 +7367,26 @@
         "useCases": ["turn off television display", "disabled screen state", "toolbar action"],
         "priority": "high",
         "priorityReason": "Completes the tv modifier family for disabled display states."
+    },
+    {
+        "name": "unplug",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["disconnect", "power", "cable", "socket", "offline"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "vr-headset",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["virtual reality", "xr", "goggles", "immersive", "metaverse"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "wireless-charge",
@@ -8675,6 +8735,36 @@
         "priorityReason": "Common fruit, nutrition and grocery category icon."
     },
     {
+        "name": "avocado",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["fruit", "healthy", "guacamole", "brunch", "grocery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "banana",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["fruit", "tropical", "snack", "grocery", "potassium"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "beer",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["pint", "mug", "bar", "pub", "alcohol", "brewery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bottle",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -8688,6 +8778,16 @@
             "plastic",
             "soda"
         ]
+    },
+    {
+        "name": "bread",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["toast", "slice", "bakery", "gluten", "loaf"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "burger",
@@ -8734,6 +8834,16 @@
         "useCases": ["birthday reminder", "bakery menu", "celebration event"],
         "priority": "normal",
         "priorityReason": "Common birthday, celebration and bakery menu icon."
+    },
+    {
+        "name": "carrot",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["vegetable", "root", "healthy", "grocery", "garden"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "chef-hat",
@@ -8868,6 +8978,16 @@
         ]
     },
     {
+        "name": "egg-fried",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["breakfast", "yolk", "allergen", "protein", "brunch"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "fork-knife",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -8902,10 +9022,30 @@
         "tags": ["spoon", "ladle", "stew ladle", "soup", "kitchen", "cooking", "tool", "scoop"]
     },
     {
+        "name": "milk",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["dairy", "bottle", "lactose", "allergen", "drink"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "mug",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
         "tags": ["coffee mug", "cup on saucer", "coffee", "tea", "drink", "beverage", "cup"]
+    },
+    {
+        "name": "mushroom",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["fungus", "vegetable", "foraging", "forest", "ingredient"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "oven-mitts",
@@ -8941,6 +9081,16 @@
         "useCases": ["food delivery", "restaurant menu", "party food"],
         "priority": "normal",
         "priorityReason": "Common food-delivery, menu and quick-meal category icon."
+    },
+    {
+        "name": "popcorn",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["cinema", "movie", "snack", "theater"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "rolling-pin",
@@ -11994,6 +12144,16 @@
         ]
     },
     {
+        "name": "ear",
+        "category": "medicine",
+        "categoryTags": ["medicine"],
+        "tags": ["hearing", "listen", "audio", "accessibility", "sound"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "flask",
         "category": "medicine",
         "categoryTags": ["health", "medical", "doctor", "hospital", "clinic", "pharmacy", "care"],
@@ -13748,6 +13908,16 @@
         "priorityReason": "Common botanical, garden and seasonal theme icon."
     },
     {
+        "name": "horse",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["equestrian", "pony", "farm", "riding", "animal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "leaf",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -13882,6 +14052,16 @@
             "offer",
             "shopping"
         ]
+    },
+    {
+        "name": "tent",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["camping", "outdoors", "shelter", "campsite"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "tree",
@@ -14552,6 +14732,16 @@
         "tags": ["fuel", "pump", "petrol", "oil", "car"]
     },
     {
+        "name": "helicopter",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["chopper", "aircraft", "rescue", "flight", "rotor"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "kick-scooter",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -14632,6 +14822,16 @@
         "tags": ["speedometer", "dashboard", "speed", "velocity", "medium", "gauge", "meter"]
     },
     {
+        "name": "steering-wheel",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["driving", "car", "driver", "control", "vehicle"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "suspension",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -14656,6 +14856,16 @@
                 "deprecatedSince": "2026-12-27"
             }
         ]
+    },
+    {
+        "name": "tractor",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["farm", "agriculture", "vehicle", "field", "machinery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "traffic-cone",
@@ -15958,6 +16168,16 @@
         "category": "security",
         "categoryTags": ["protection", "safe", "guard", "defend", "private", "lock"],
         "tags": ["QR code", "square barcode", "barcode", "read", "digital", "camera", "matrix"]
+    },
+    {
+        "name": "radiation",
+        "category": "security",
+        "categoryTags": ["security"],
+        "tags": ["radioactive", "nuclear", "hazard", "warning", "danger"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "scanner",
