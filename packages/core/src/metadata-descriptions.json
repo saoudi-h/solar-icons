@@ -8891,6 +8891,16 @@
         ]
     },
     {
+        "name": "cherry",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["fruit", "berry", "dessert", "sweet", "grocery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "cookie",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -9000,6 +9010,16 @@
         "useCases": ["restaurant finder", "dining category", "meal planner"],
         "priority": "high",
         "priorityReason": "Canonical dining, restaurant and food-service category icon."
+    },
+    {
+        "name": "grape",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["fruit", "wine", "vineyard", "bunch", "grocery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "ice-cream-cone",
@@ -14726,6 +14746,16 @@
         "tags": ["electric vehicle", "charging station", "power", "plug", "green energy", "car"]
     },
     {
+        "name": "forklift",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["warehouse", "logistics", "pallet", "lift", "vehicle"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "gas-station",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -14752,6 +14782,26 @@
         "category": "parts",
         "categoryTags": ["parts", "service", "transport"],
         "tags": ["motorbike", "bike", "delivery", "ride", "vehicle", "courier"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "plane-landing",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["arrival", "flight", "airport", "travel", "airplane"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "plane-takeoff",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["departure", "flight", "airport", "travel", "airplane"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -15866,6 +15916,16 @@
         "state": "beta"
     },
     {
+        "name": "biohazard",
+        "category": "security",
+        "categoryTags": ["security"],
+        "tags": ["biological", "hazard", "infectious", "laboratory", "medical waste", "danger"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bomb",
         "category": "security",
         "categoryTags": ["security", "danger", "warning", "threat", "error"],
@@ -16190,6 +16250,16 @@
         "category": "security",
         "categoryTags": ["protection", "safe", "guard", "defend", "private", "lock"],
         "tags": ["scanner", "document"]
+    },
+    {
+        "name": "security-camera",
+        "category": "security",
+        "categoryTags": ["security"],
+        "tags": ["cctv", "surveillance", "monitoring", "video", "camera"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "shield",
@@ -20458,6 +20528,16 @@
         "tags": ["hatchet", "chop", "wood", "tool", "lumber", "blade"]
     },
     {
+        "name": "baby-carriage",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["stroller", "pram", "child", "family", "newborn"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "balloon",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -22547,6 +22627,16 @@
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
         "tags": ["water", "droplet"]
+    },
+    {
+        "name": "wheelchair",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["accessibility", "disabled", "mobility", "handicap", "accessible"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "x",
