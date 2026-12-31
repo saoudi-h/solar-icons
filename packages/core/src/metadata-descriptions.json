@@ -4092,6 +4092,26 @@
         "priorityReason": "Standard banking, finance and institutional facility symbol."
     },
     {
+        "name": "brick-wall",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["bricks", "masonry", "construction", "barrier", "firewall"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "bridge",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["arch", "river", "crossing", "architecture", "landmark"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "buildings",
         "category": "building",
         "categoryTags": [
@@ -4163,6 +4183,16 @@
         "state": "beta"
     },
     {
+        "name": "church",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["religion", "christian", "chapel", "worship", "architecture"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "city",
         "category": "building",
         "categoryTags": [
@@ -4208,6 +4238,16 @@
         "useCases": ["supply chain", "industrial dashboard", "production status"],
         "priority": "normal",
         "priorityReason": "Common manufacturing, industry and production facility symbol."
+    },
+    {
+        "name": "fence",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["picket", "garden", "barrier", "yard", "enclosure"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "garage",
@@ -4297,6 +4337,16 @@
         "category": "building",
         "categoryTags": ["building", "infrastructure"],
         "tags": ["beacon", "coast", "sea", "navigation", "maritime"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "mosque",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["religion", "islam", "minaret", "worship", "architecture"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -8966,10 +9016,30 @@
         "state": "beta"
     },
     {
+        "name": "candy-cane",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["christmas", "sweet", "peppermint", "holiday", "treat"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "carrot",
         "category": "food",
         "categoryTags": ["food", "kitchen"],
         "tags": ["vegetable", "root", "healthy", "grocery", "garden"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "champagne-glasses",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["cheers", "toast", "celebration", "new year", "party"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -9127,6 +9197,16 @@
         ]
     },
     {
+        "name": "cup-soda",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["drink", "straw", "soft drink", "beverage", "juice"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "cupcake",
         "category": "food",
         "categoryTags": ["food", "kitchen"],
@@ -9168,6 +9248,16 @@
         "state": "beta"
     },
     {
+        "name": "egg",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["breakfast", "protein", "easter", "cooking", "ingredient"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "egg-fried",
         "category": "food",
         "categoryTags": ["food", "kitchen"],
@@ -9202,6 +9292,16 @@
         "state": "beta"
     },
     {
+        "name": "ice-cream-bowl",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["sundae", "scoops", "dessert", "gelato", "frozen"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "ice-cream-cone",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -9220,6 +9320,16 @@
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
         "tags": ["spoon", "ladle", "stew ladle", "soup", "kitchen", "cooking", "tool", "scoop"]
+    },
+    {
+        "name": "lollipop",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["candy", "sweet", "sugar", "treat", "confectionery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "milk",
@@ -9293,6 +9403,16 @@
         "state": "beta"
     },
     {
+        "name": "popsicle",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["ice lolly", "ice pop", "summer", "frozen", "dessert"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "rolling-pin",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -9306,6 +9426,26 @@
             "pastry",
             "tool"
         ]
+    },
+    {
+        "name": "sandwich",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["lunch", "snack", "bread", "meal", "club sandwich"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "shrimp",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["seafood", "prawn", "shellfish", "crustacean", "ocean"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "tea-cup",
@@ -9814,6 +9954,16 @@
         "category": "home",
         "categoryTags": ["home", "furniture"],
         "tags": ["bathroom", "wc", "restroom", "lavatory", "sanitary"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "toothbrush",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["teeth", "dental", "hygiene", "bathroom", "brush"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -14140,6 +14290,16 @@
         "tags": ["desert", "succulent", "plant", "arid", "flora", "nature"]
     },
     {
+        "name": "clover",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["luck", "lucky", "four leaf", "shamrock", "plant"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "cow",
         "category": "nature",
         "categoryTags": ["nature", "travel"],
@@ -14330,6 +14490,16 @@
         "state": "beta"
     },
     {
+        "name": "parasol",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["beach", "sunshade", "summer", "holiday", "umbrella"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "paw-print",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -14354,6 +14524,16 @@
         "useCases": ["pet apps", "nature categories", "children UI"],
         "priority": "normal",
         "priorityReason": "Companion animal head icon matching the cat and dog family."
+    },
+    {
+        "name": "rose",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["flower", "love", "romance", "valentine", "plant"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "shark",
@@ -15148,6 +15328,16 @@
         ]
     },
     {
+        "name": "cable-car",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["gondola", "ski lift", "mountain", "ropeway", "travel"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "car",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -15162,6 +15352,16 @@
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
         "tags": ["battery", "power source", "power", "engine", "auto", "energy"]
+    },
+    {
+        "name": "caravan",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["camper", "trailer", "camping", "travel", "holiday"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "electric-refueling",
@@ -15276,6 +15476,16 @@
         "useCases": ["sea freight", "ferry schedule", "cruise booking"],
         "priority": "normal",
         "priorityReason": "Common maritime shipping, ferry and sea-freight transport icon."
+    },
+    {
+        "name": "ship-wheel",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["helm", "rudder", "navigation", "boat", "nautical"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "shock-absorber",
@@ -17824,6 +18034,16 @@
         "tags": ["basket", "b-ball", "ball", "game", "match", "play", "team", "court", "hoop"]
     },
     {
+        "name": "beach-ball",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["summer", "beach", "play", "holiday", "inflatable"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "biceps-flexed",
         "category": "sports",
         "categoryTags": ["fitness", "exercise", "activity", "game", "athletics", "workout"],
@@ -17905,10 +18125,60 @@
         "priorityReason": "Core combat-sport equipment icon for gyms and fight apps."
     },
     {
+        "name": "chess-bishop",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "play"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "chess-king",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "checkmate"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "chess-knight",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "horse"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "chess-pawn",
         "category": "sports",
         "categoryTags": ["sports"],
         "tags": ["game", "strategy", "board game", "piece", "play"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "chess-queen",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "play"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "chess-rook",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "tower"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -23921,6 +24191,16 @@
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
         "tags": ["folder", "library"]
+    },
+    {
+        "name": "metronome",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["tempo", "rhythm", "beat", "music", "practice"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "microphone",
