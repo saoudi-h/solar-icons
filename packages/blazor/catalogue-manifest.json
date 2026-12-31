@@ -1,10 +1,10 @@
 {
-    "logicalIcons": 1692,
-    "svgPayloads": 10152,
-    "componentTypes": 13328,
+    "logicalIcons": 2027,
+    "svgPayloads": 12162,
+    "componentTypes": 15827,
     "styles": ["Bold", "BoldDuotone", "Broken", "Linear", "LineDuotone", "Outline"],
-    "sourceIcons": 10152,
-    "generatedHash": "c41834239322f4a99674c5ebb3386c8993be01f8dd6fb932e014107658432d30",
-    "playgroundHash": "eaf6c79a9f7f6fdbbf619f8aff26c3cc9750036309beed24011eb590f6288f68",
-    "probeHash": "45ca2f97d5650ceed05cd21c239d0343f29a6d5c6f7173dd321c6cfdd9199c01"
+    "sourceIcons": 12162,
+    "generatedHash": "258470b990b9da6cf6792758a7cde029c9c390c8fcc4c5c8fd98c5529ea5bf6e",
+    "playgroundHash": "207f7ea74f44631c8596f04b388678327526aba34806b7f92170e1e76d42a59e",
+    "probeHash": "455b63ae87792c64cf9d706e4a862c62d7195b98291f8e8353c9fa4b088315fa"
 }

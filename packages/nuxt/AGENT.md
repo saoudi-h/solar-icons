@@ -8,7 +8,7 @@ status: 'active'
 
 ## 🧠 Role
 
-`@solar-icons/nuxt` (v2 stable). Nuxt 3/4 module wiring `@solar-icons/vue` auto-imports (1,692 icons in 6 styles = 10,152 SVGs; ~11,844 auto-imports registered with `Solar` prefix), `SolarProvider`, and `useSolar` via `@nuxt/kit` and `@nuxt/module-builder`. See [src/runtime/AGENT.md](src/runtime/AGENT.md) for runtime plugin/provider behavior.
+`@solar-icons/nuxt` (v2 stable). Nuxt 3/4 module wiring `@solar-icons/vue` auto-imports (2,027 icons in 6 styles = 12,162 SVGs; ~14,189 auto-imports registered with `Solar` prefix), `SolarProvider`, and `useSolar` via `@nuxt/kit` and `@nuxt/module-builder`. See [src/runtime/AGENT.md](src/runtime/AGENT.md) for runtime plugin/provider behavior.
 
 ## ⚙️ Conventions & Stack
 

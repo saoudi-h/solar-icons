@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-calendar-pen-line-duotone"><path d="M2.03516 8.75H21.965M7 3.785V2.25M17 3.785V2.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" style="color: var(--solar-secondary-color, currentColor); opacity: var(--solar-secondary-opacity, 0.5)"/>
+
+<path d="M12 12.75H12.0001" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" style="color: var(--solar-secondary-color, currentColor); opacity: var(--solar-secondary-opacity, 0.5)"/>
+
+<path d="M7 12.75H7.0001" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" style="color: var(--solar-secondary-color, currentColor); opacity: var(--solar-secondary-opacity, 0.5)"/>
+
+<path d="M7 16.7734H7.0001" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" style="color: var(--solar-secondary-color, currentColor); opacity: var(--solar-secondary-opacity, 0.5)"/><path d="M22 13.112V11.75C22 7.9788 22 6.0931 20.8284 4.9216C19.6569 3.75 17.7712 3.75 14 3.75H10C6.2288 3.75 4.3431 3.75 3.1716 4.9216C2 6.0931 2 7.9788 2 11.75V13.75C2 17.5212 2 19.4069 3.1716 20.5784C4.3431 21.75 6.2288 21.75 10 21.75H12.7976" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.4395 16.4992L19.7099 16.2287C20.1581 15.7805 20.8848 15.7805 21.333 16.2287C21.7812 16.6769 21.7812 17.4036 21.333 17.8518L21.0624 18.1222" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.4395 16.4992C19.4395 16.4992 19.4733 17.0741 19.9805 17.5812C20.4877 18.0884 21.0624 18.1222 21.0624 18.1222" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.4392 16.4992L16.9523 18.986C16.7839 19.1545 16.6997 19.2388 16.6272 19.3315C16.5418 19.4412 16.4685 19.5597 16.4088 19.6851C16.3581 19.7914 16.3204 19.9044 16.2451 20.1304L16.0039 20.8539" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M16.0039 20.8539L15.8479 21.3221C15.8108 21.4332 15.8398 21.5559 15.9226 21.6388C16.0055 21.7217 16.1281 21.7506 16.2394 21.7135L16.7075 21.5574L17.431 21.3163C17.657 21.241 17.77 21.2033 17.8763 21.1526C18.0018 21.0928 18.1202 21.0196 18.2298 20.9342C18.3226 20.8617 18.4069 20.7775 18.5754 20.6091L21.0621 18.1222" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M16.7075 21.5574L16.0039 20.8539" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>

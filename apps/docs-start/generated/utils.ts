@@ -45,11 +45,11 @@ export const categories = [
 export type Category = (typeof categories)[number]
 
 export const catalogStats = {
-    iconCount: 1692,
+    iconCount: 2027,
     styleCount: 6,
-    variationCount: 10152,
+    variationCount: 12162,
     categoryCount: 37,
     packageCount: 17,
-    formattedIconCount: '1,692',
-    formattedVariationCount: '10,152',
+    formattedIconCount: '2,027',
+    formattedVariationCount: '12,162',
 } as const

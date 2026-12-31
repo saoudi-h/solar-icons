@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-brick-wall-linear"><path d="M12 22C7.2859 22 4.9289 22 3.4645 20.5355C2 19.0711 2 16.714 2 12C2 7.2859 2 4.9289 3.4645 3.4645C4.9289 2 7.2859 2 12 2C16.714 2 19.0711 2 20.5355 3.4645C22 4.9289 22 7.2859 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M2.02881 8.67H21.9712" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M2.02881 15.33H21.9712" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 2V8.67" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7.5 8.67V15.33" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M16.5 8.67V15.33" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 15.33V22" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
