@@ -4153,6 +4153,16 @@
         ]
     },
     {
+        "name": "castle",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["fortress", "medieval", "tower", "kingdom", "landmark"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "city",
         "category": "building",
         "categoryTags": [
@@ -4281,6 +4291,16 @@
             "roof",
             "chimney"
         ]
+    },
+    {
+        "name": "lighthouse",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["beacon", "coast", "sea", "navigation", "maritime"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "school",
@@ -6951,6 +6971,16 @@
         "priorityReason": "Completes the -off slashed state family for toggle and disabled controls."
     },
     {
+        "name": "robot-arm",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["robotics", "automation", "industry", "manufacturing", "machine"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "scale",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -7319,6 +7349,16 @@
             "wall",
             "energy"
         ]
+    },
+    {
+        "name": "solar-panel",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["photovoltaic", "renewable", "energy", "sun", "electricity"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "ssd-round",
@@ -8830,6 +8870,16 @@
         ]
     },
     {
+        "name": "bowl-chopsticks",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["noodles", "rice", "ramen", "asian food", "meal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bread",
         "category": "food",
         "categoryTags": ["food", "kitchen"],
@@ -8906,10 +8956,30 @@
         "state": "beta"
     },
     {
+        "name": "candy",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["sweet", "sugar", "bonbon", "treat", "confectionery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "carrot",
         "category": "food",
         "categoryTags": ["food", "kitchen"],
         "tags": ["vegetable", "root", "healthy", "grocery", "garden"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "cheese",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["dairy", "wedge", "slice", "gouda", "snack"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -9057,6 +9127,16 @@
         ]
     },
     {
+        "name": "cupcake",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["muffin", "dessert", "pastry", "bakery", "sweet"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "donut",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -9076,6 +9156,16 @@
             "eaten",
             "bite"
         ]
+    },
+    {
+        "name": "drumstick",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["chicken", "meat", "poultry", "leg", "meal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "egg-fried",
@@ -9464,6 +9554,16 @@
         ]
     },
     {
+        "name": "clothes-iron",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["ironing", "laundry", "press", "steam", "appliance"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "conditioner",
         "category": "home",
         "categoryTags": ["home", "furniture", "house", "interior", "living", "appliances"],
@@ -9508,6 +9608,26 @@
         "priorityReason": "Access-control, room-status and entrance state icon."
     },
     {
+        "name": "fan",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["ventilation", "air", "cooling", "ventilator", "breeze"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "faucet",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["tap", "water", "sink", "plumbing", "kitchen"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "floor-lamp",
         "category": "home",
         "categoryTags": ["home", "furniture", "house", "interior", "living", "appliances"],
@@ -9548,6 +9668,16 @@
         ]
     },
     {
+        "name": "lamp-desk",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["desk lamp", "light", "office", "reading", "study"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "microwave",
         "category": "home",
         "categoryTags": ["home", "furniture"],
@@ -9570,6 +9700,16 @@
             "looking-glass",
             "oval"
         ]
+    },
+    {
+        "name": "plant-pot",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["houseplant", "potted plant", "gardening", "decoration", "green"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "remote-controller",
@@ -9668,6 +9808,16 @@
         "category": "home",
         "categoryTags": ["home", "furniture", "house", "interior", "living", "appliances"],
         "tags": ["speaker", "audio", "sound", "music", "loudspeaker", "simple"]
+    },
+    {
+        "name": "toilet",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["bathroom", "wc", "restroom", "lavatory", "sanitary"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "vanity",
@@ -13477,6 +13627,16 @@
         "priorityReason": "Completes the money modifier family for common interface actions."
     },
     {
+        "name": "card-reader",
+        "category": "money",
+        "categoryTags": ["money"],
+        "tags": ["payment", "terminal", "pos", "checkout", "contactless"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "card-receive",
         "category": "money",
         "categoryTags": ["finance", "payment", "cash", "currency", "wealth", "economy", "price"],
@@ -14023,6 +14183,16 @@
         "priorityReason": "Core companion animal icon pairing with the existing cat icon."
     },
     {
+        "name": "duck",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["bird", "pond", "animal", "farm", "waterfowl"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "feather",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -14148,6 +14318,16 @@
         "useCases": ["night mode themes", "learning apps", "wildlife guides"],
         "priority": "normal",
         "priorityReason": "Recognizable nocturnal bird icon for nature and learning apps."
+    },
+    {
+        "name": "panda",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["bear", "bamboo", "animal", "wildlife", "cute"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "paw-print",
@@ -14294,6 +14474,16 @@
         "tags": ["palm", "tropical", "beach", "island", "vacation", "plant"]
     },
     {
+        "name": "tree-pine",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["conifer", "fir", "forest", "evergreen", "christmas"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "trees",
         "category": "nature",
         "categoryTags": ["nature", "travel"],
@@ -14317,6 +14507,16 @@
         "category": "nature",
         "categoryTags": ["nature", "travel"],
         "tags": ["plant based", "vegetarian", "leaf", "diet", "organic", "food"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "volcano",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["eruption", "lava", "mountain", "geology", "magma"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -14683,6 +14883,16 @@
         ]
     },
     {
+        "name": "newspaper",
+        "category": "notes",
+        "categoryTags": ["notes"],
+        "tags": ["news", "press", "article", "journal", "media"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "notebook",
         "category": "notes",
         "categoryTags": ["document", "paper", "write", "record", "clipboard", "text"],
@@ -14887,6 +15097,16 @@
         "priorityReason": "Canonical air-travel, flight booking and airplane-mode icon."
     },
     {
+        "name": "ambulance",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["emergency", "medical", "vehicle", "hospital", "rescue"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "anchor",
         "category": "parts",
         "categoryTags": ["automotive", "car", "vehicle", "engine", "mechanic", "transport"],
@@ -14976,6 +15196,16 @@
         "category": "parts",
         "categoryTags": ["parts", "service", "transport"],
         "tags": ["chopper", "aircraft", "rescue", "flight", "rotor"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "hot-air-balloon",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["flight", "travel", "aerostat", "adventure", "sky"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -15132,6 +15362,16 @@
         "category": "parts",
         "categoryTags": ["parts", "service", "transport"],
         "tags": ["roadwork", "warning", "construction", "safety", "barrier", "pylon"]
+    },
+    {
+        "name": "train-high-speed",
+        "category": "parts",
+        "categoryTags": ["parts", "service", "transport"],
+        "tags": ["railway", "bullet train", "rail", "travel", "fast"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "tram",
@@ -16334,6 +16574,16 @@
         "tags": ["key", "lock", "access", "unlock", "pass", "door", "security"]
     },
     {
+        "name": "life-buoy",
+        "category": "security",
+        "categoryTags": ["security"],
+        "tags": ["lifebuoy", "rescue", "support", "help", "ring"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "lock",
         "category": "security",
         "categoryTags": ["protection", "safe", "guard", "defend", "private", "lock"],
@@ -16675,6 +16925,16 @@
         "category": "security",
         "categoryTags": ["security", "warning", "alert", "emergency", "alarm"],
         "tags": ["warning", "alert", "alarm", "police", "emergency", "flashing"]
+    },
+    {
+        "name": "sword",
+        "category": "security",
+        "categoryTags": ["security"],
+        "tags": ["weapon", "blade", "fight", "game", "knight"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "columns-2",
@@ -17643,6 +17903,16 @@
         "useCases": ["boxing gym", "combat sports", "fight schedule"],
         "priority": "normal",
         "priorityReason": "Core combat-sport equipment icon for gyms and fight apps."
+    },
+    {
+        "name": "chess-pawn",
+        "category": "sports",
+        "categoryTags": ["sports"],
+        "tags": ["game", "strategy", "board game", "piece", "play"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "cricket",
@@ -20150,6 +20420,16 @@
         "state": "beta"
     },
     {
+        "name": "hammer",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["build", "repair", "carpenter", "construction", "hardware"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "intersect",
         "category": "tools",
         "categoryTags": ["tools", "design"],
@@ -20433,6 +20713,16 @@
         "category": "tools",
         "categoryTags": ["tools", "design"],
         "tags": ["edit", "write", "draw", "pencil", "line", "rename"]
+    },
+    {
+        "name": "pickaxe",
+        "category": "tools",
+        "categoryTags": ["tools", "design"],
+        "tags": ["mining", "mine", "miner", "dig", "crafting"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "pipette",
@@ -24744,6 +25034,16 @@
         "category": "weather",
         "categoryTags": ["forecast", "meteorology", "climate", "nature", "sky"],
         "tags": ["night", "starlight", "dark", "evening", "sleep", "lunar", "crescent"]
+    },
+    {
+        "name": "rainbow",
+        "category": "weather",
+        "categoryTags": ["weather"],
+        "tags": ["sky", "colors", "rain", "arc", "spectrum"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "snowflake",
