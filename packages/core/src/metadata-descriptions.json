@@ -3641,6 +3641,16 @@
         ]
     },
     {
+        "name": "satellite-dish",
+        "category": "astronomy",
+        "categoryTags": ["astronomy"],
+        "tags": ["antenna", "signal", "broadcast", "parabola", "telecommunications"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "star-2",
         "category": "astronomy",
         "categoryTags": [
@@ -4271,6 +4281,16 @@
             "roof",
             "chimney"
         ]
+    },
+    {
+        "name": "school",
+        "category": "building",
+        "categoryTags": ["building", "infrastructure"],
+        "tags": ["education", "building", "campus", "classroom", "flag"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "chart",
@@ -6427,6 +6447,16 @@
         ]
     },
     {
+        "name": "joystick",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["arcade", "game", "controller", "retro", "play"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "keyboard",
         "category": "devices",
         "categoryTags": ["electronics", "hardware", "gadgets", "technology", "equipment"],
@@ -6792,6 +6822,16 @@
             "hardware",
             "machine"
         ]
+    },
+    {
+        "name": "printer-3d",
+        "category": "devices",
+        "categoryTags": ["devices", "electronic"],
+        "tags": ["3d printing", "additive manufacturing", "maker", "nozzle", "prototype"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "printer-check",
@@ -8765,6 +8805,16 @@
         "state": "beta"
     },
     {
+        "name": "blender",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["mixer", "smoothie", "kitchen", "appliance", "juice"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bottle",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -8784,6 +8834,16 @@
         "category": "food",
         "categoryTags": ["food", "kitchen"],
         "tags": ["toast", "slice", "bakery", "gluten", "loaf"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "broccoli",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["vegetable", "healthy", "green", "plant", "grocery"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -8834,6 +8894,16 @@
         "useCases": ["birthday reminder", "bakery menu", "celebration event"],
         "priority": "normal",
         "priorityReason": "Common birthday, celebration and bakery menu icon."
+    },
+    {
+        "name": "cake-slice",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["dessert", "pastry", "birthday", "sweet", "bakery"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "carrot",
@@ -8901,6 +8971,16 @@
         "state": "beta"
     },
     {
+        "name": "citrus",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["lemon", "orange", "lime", "fruit", "vitamin c"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "cookie",
         "category": "food",
         "categoryTags": ["food", "kitchen", "cooking", "baking", "drink", "beverage", "meal"],
@@ -8922,6 +9002,16 @@
         "priority": "normal",
         "priorityReason": "Common web consent, privacy settings and confectionery icon.",
         "useCases": ["cookie banner", "privacy consent", "snack menu", "food delivery"]
+    },
+    {
+        "name": "cooking-pot",
+        "category": "food",
+        "categoryTags": ["food", "kitchen"],
+        "tags": ["saucepan", "kitchen", "cook", "stew", "recipe"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "corkscrew",
@@ -9458,6 +9548,16 @@
         ]
     },
     {
+        "name": "microwave",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["oven", "kitchen", "appliance", "heat", "reheat"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "mirror",
         "category": "home",
         "categoryTags": ["home", "furniture", "house", "interior", "living", "appliances"],
@@ -9497,6 +9597,16 @@
         "category": "home",
         "categoryTags": ["home", "furniture", "house", "interior", "living", "appliances"],
         "tags": ["remote", "controller", "tv", "clicker", "control", "device", "simple"]
+    },
+    {
+        "name": "shower-head",
+        "category": "home",
+        "categoryTags": ["home", "furniture"],
+        "tags": ["bathroom", "water", "wash", "hygiene", "shower"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "smart-vacuum-cleaner",
@@ -12215,6 +12325,16 @@
         "tags": ["pulse-line", "heartbeat", "ecg", "cardiology", "lifeline", "heart rate", "vital"]
     },
     {
+        "name": "iv-bag",
+        "category": "medicine",
+        "categoryTags": ["medicine"],
+        "tags": ["infusion", "drip", "hospital", "transfusion", "treatment"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "jar-of-pills",
         "category": "medicine",
         "categoryTags": ["health", "medical", "doctor", "hospital", "clinic", "pharmacy", "care"],
@@ -13812,6 +13932,16 @@
         "priorityReason": "JPY/CNY yen and yuan currency symbol completing multi-currency selectors alongside dollar and euro."
     },
     {
+        "name": "bee",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["insect", "honey", "pollination", "animal", "wildlife"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "bird",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -13848,6 +13978,36 @@
         "category": "nature",
         "categoryTags": ["nature", "travel"],
         "tags": ["desert", "succulent", "plant", "arid", "flora", "nature"]
+    },
+    {
+        "name": "cow",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["cattle", "farm", "dairy", "animal", "livestock"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "crab",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["seafood", "shellfish", "crustacean", "ocean", "animal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "deer",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["stag", "antlers", "forest", "wildlife", "animal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "dog",
@@ -13928,6 +14088,16 @@
         "priorityReason": "Common botanical, garden and seasonal theme icon."
     },
     {
+        "name": "fox",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["wildlife", "forest", "animal", "canine", "cunning"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "horse",
         "category": "nature",
         "categoryTags": ["nature", "travel"],
@@ -14006,6 +14176,16 @@
         "priorityReason": "Companion animal head icon matching the cat and dog family."
     },
     {
+        "name": "shark",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["fish", "ocean", "predator", "sea", "animal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "snail",
         "category": "nature",
         "categoryTags": ["environment", "outdoor", "plant", "ecology", "organic"],
@@ -14017,6 +14197,16 @@
         "useCases": ["slow mode toggles", "nature apps", "garden guides"],
         "priority": "normal",
         "priorityReason": "Generalist nature icon also used for slow-mode and pacing UI."
+    },
+    {
+        "name": "spider",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["arachnid", "insect", "web", "crawler", "animal"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "sprout",
@@ -14127,6 +14317,16 @@
         "category": "nature",
         "categoryTags": ["nature", "travel"],
         "tags": ["plant based", "vegetarian", "leaf", "diet", "organic", "food"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "whale",
+        "category": "nature",
+        "categoryTags": ["nature", "travel"],
+        "tags": ["ocean", "sea", "marine", "mammal", "animal"],
         "origin": "extended",
         "addedAt": "2026-12-31",
         "author": "Hakim Saoudi",
@@ -14521,6 +14721,16 @@
         "category": "notes",
         "categoryTags": ["document", "paper", "write", "record", "clipboard", "text"],
         "tags": ["minimalist", "diary"]
+    },
+    {
+        "name": "signature",
+        "category": "notes",
+        "categoryTags": ["notes"],
+        "tags": ["sign", "autograph", "contract", "agreement", "handwriting"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "bell",
@@ -15505,6 +15715,16 @@
         "useCases": ["verified search", "validated result", "search confirmation"]
     },
     {
+        "name": "magnifier-code",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["code", "inspect", "source", "developer", "find"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "magnifier-slash",
         "category": "search",
         "categoryTags": ["find", "query", "look", "explore", "discover", "magnifier"],
@@ -15525,6 +15745,16 @@
         "priority": "high",
         "priorityReason": "Communicates disabled, hidden, or unavailable search behavior.",
         "useCases": ["disable search", "private search", "unavailable query"]
+    },
+    {
+        "name": "magnifier-sparkles",
+        "category": "search",
+        "categoryTags": ["search"],
+        "tags": ["ai search", "smart search", "magic", "find", "discover"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "magnifier-x",
@@ -21115,6 +21345,16 @@
         "tags": ["database", "datastore"]
     },
     {
+        "name": "database-backup",
+        "category": "ui",
+        "categoryTags": ["ui"],
+        "tags": ["restore", "recovery", "snapshot", "storage", "rollback"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "database-check",
         "category": "ui",
         "categoryTags": ["interface", "web", "app", "system", "element", "essential"],
@@ -23134,6 +23374,16 @@
         ]
     },
     {
+        "name": "drum",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["percussion", "instrument", "music", "beat", "rhythm"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "full-screen",
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
@@ -23310,6 +23560,26 @@
         "tags": ["upload", "send", "images", "photos", "album", "collection", "pictures"]
     },
     {
+        "name": "gallery-sparkles",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["ai image", "enhance", "generate", "magic", "picture"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
+        "name": "gallery-upscale",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["enlarge", "resize", "resolution", "scale up", "picture"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
+    },
+    {
         "name": "gallery-wide",
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
@@ -23345,6 +23615,16 @@
                 "deprecatedSince": "2026-11-28"
             }
         ]
+    },
+    {
+        "name": "guitar",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["acoustic", "instrument", "music", "strings", "band"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "library",
@@ -23598,6 +23878,16 @@
         "category": "video",
         "categoryTags": ["media", "player", "movie", "film", "audio", "multimedia"],
         "tags": ["pause", "halt", "wait", "media"]
+    },
+    {
+        "name": "piano",
+        "category": "video",
+        "categoryTags": ["video", "audio", "sound"],
+        "tags": ["keyboard", "instrument", "music", "keys", "classical"],
+        "origin": "extended",
+        "addedAt": "2026-12-31",
+        "author": "Hakim Saoudi",
+        "state": "beta"
     },
     {
         "name": "pip",
