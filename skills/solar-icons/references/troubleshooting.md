@@ -6,7 +6,7 @@ Renamed in V2-13 to kebab-case. Use `@solar-icons/react/bold/home`. Then `pnpm b
 
 ## Transparent 24×24 PNG on download/copy
 
-Canvas can't resolve CSS vars on a `currentColor` SVG. Use SVG clean source from `@solar-icons/static` (or `https://cdn.jsdelivr.net/npm/@solar-icons/static@2.1.0/dist/svgs/bold/home.svg`) for sharing, and take a PNG snapshot only after inlining computed styles.
+Canvas can't resolve CSS vars on a `currentColor` SVG. Use the clean SVG source from `@solar-icons/static` (or `https://cdn.jsdelivr.net/npm/@solar-icons/static/dist/icons/bold/home.svg`) for sharing, and take a PNG snapshot only after inlining computed styles.
 
 ## `dist/` stale after `git pull`
 

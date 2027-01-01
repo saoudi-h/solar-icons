@@ -4,7 +4,7 @@ Vanilla JavaScript DOM injection library for Solar Icons. This package provides 
 
 ## Features
 
-- **12,162 SVGs:** 2,027 unique icons in 6 styles. Designed by 480 Design.
+- **12,162 SVGs:** 2,027 unique icons in 6 styles. Original artwork by 480 Design; new original additions are MIT.
 - **Tree-shakeable:** Import only the icons you use.
 - **Vanilla DOM injection:** Injects SVG markup into elements based on their `data-solar` attributes.
 - **Global configuration:** Override size, color, and stroke width globally via CSS variables (`--solar-color`, `--solar-size`).
@@ -46,4 +46,4 @@ For installation guides, API reference, and a searchable icon catalog, visit the
 
 ## License
 
-MIT License. Icons by 480 Design (CC BY 4.0).
+Package code and new original icons are MIT. Original 480 Design artwork and corrections are CC BY 4.0; preserve attribution and the included LICENSE-THIRD-PARTY notice.

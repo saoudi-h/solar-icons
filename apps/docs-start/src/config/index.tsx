@@ -142,13 +142,13 @@ export const config: Config = {
                     {
                         label: 'Figma library',
                         url: projectLinks.figmaLibrary,
-                        icon: <Icon icon="solar:figma-bold-duotone" />,
+                        icon: <Icon icon="solar:pen-tool-bold-duotone" />,
                         external: true,
                     },
                     {
                         label: 'Figma plugin',
                         url: projectLinks.figmaPlugin,
-                        icon: <Icon icon="solar:figma-bold-duotone" />,
+                        icon: <Icon icon="solar:pen-tool-bold-duotone" />,
                         external: true,
                     },
                     {
