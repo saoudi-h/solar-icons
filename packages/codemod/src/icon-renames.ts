@@ -50,7 +50,9 @@ const catalogIconRenames: Record<string, string> = {
     ChatUnread: 'ChatSquareUnread',
     CloudFile: 'FileCloud',
     CodeFile: 'FileCode',
-    FigmaFile: 'FileFigma',
+    FigmaFile: 'FilePenTool',
+    FileFigma: 'FilePenTool',
+    Figma: 'PenTool',
 }
 
 /**
