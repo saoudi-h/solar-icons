@@ -9,8 +9,10 @@ export default defineConfig({
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
     reporter: 'list',
-    // A cold Vite dev server compiles the icon modules on demand; on a CI
-    // runner the first hydration can take well over the 5s default.
+    // A cold Vite dev server compiles modules on demand; on a CI runner,
+    // hydration and the first interactions can take over 30s in one test.
+    timeout: development ? 90_000 : 30_000,
+    // The first hydration can also take well over the 5s default.
     expect: { timeout: development ? 20_000 : 5_000 },
     use: {
         baseURL,
