@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'カタログを検索し、Figmaを離れずにアイコンを挿入できます。',
                 action: 'プラグインを取得',
             },
+            framerPlugin: {
+                title: 'Framerプラグイン',
+                description: 'カタログを検索し、Framerを離れずにアイコンを挿入できます。',
+                action: 'プラグインを取得',
+            },
         },
         explorerPreview: {
             lightAlt: 'ライトモードのSolar Iconsエクスプローラー',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             'すべてのアイコンを6スタイルで順に表示します。矢印キーで切り替えられます。',
         figmaLibraryPreview: 'SolarアイコンでいっぱいのFigmaファイル',
         figmaLibraryFile: '/ ライブラリ',
-        figmaPluginPreview: 'Solar Iconsプラグイン：単語を入力するとアイコンが表示されます',
-        figmaPluginSearch: 'アイコンを検索',
+        pluginPreview: 'Solar Iconsプラグイン：単語を入力するとアイコンが表示されます',
+        pluginSearch: 'アイコンを検索',
         docsPreview: {
             copyMarkdown: 'Markdownをコピー',
             open: '開く',

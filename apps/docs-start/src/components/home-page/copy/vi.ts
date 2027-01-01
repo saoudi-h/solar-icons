@@ -57,6 +57,11 @@ const copy: HomeCopy = {
                 description: 'Tìm kiếm danh mục và chèn biểu tượng mà không cần rời khỏi Figma.',
                 action: 'Lấy plugin',
             },
+            framerPlugin: {
+                title: 'Plugin Framer',
+                description: 'Tìm kiếm danh mục và chèn biểu tượng mà không cần rời khỏi Framer.',
+                action: 'Lấy plugin',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer ở chế độ sáng',
@@ -66,8 +71,8 @@ const copy: HomeCopy = {
             'Mọi biểu tượng trong sáu phong cách của nó, lần lượt từng cái một. Dùng phím mũi tên để di chuyển.',
         figmaLibraryPreview: 'Một tệp Figma đầy biểu tượng Solar',
         figmaLibraryFile: '/ Thư viện',
-        figmaPluginPreview: 'Plugin Solar Icons: nhập một từ sẽ hiện các biểu tượng khớp',
-        figmaPluginSearch: 'Tìm kiếm biểu tượng',
+        pluginPreview: 'Plugin Solar Icons: nhập một từ sẽ hiện các biểu tượng khớp',
+        pluginSearch: 'Tìm kiếm biểu tượng',
         docsPreview: {
             copyMarkdown: 'Sao chép Markdown',
             open: 'Mở',

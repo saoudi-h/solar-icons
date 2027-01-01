@@ -56,6 +56,11 @@ const copy: HomeCopy = {
                 description: 'کاتالوگ را جستجو کنید و آیکون‌ها را بدون ترک Figma درج کنید.',
                 action: 'دریافت افزونه',
             },
+            framerPlugin: {
+                title: 'افزونه Framer',
+                description: 'کاتالوگ را جستجو کنید و آیکون‌ها را بدون ترک Framer درج کنید.',
+                action: 'دریافت افزونه',
+            },
         },
         explorerPreview: {
             lightAlt: 'کاوشگر Solar Icons در حالت روشن',
@@ -65,9 +70,8 @@ const copy: HomeCopy = {
             'هر آیکون در شش استایل خودش، یکی پس از دیگری. با کلیدهای جهت‌دار جابه‌جا شوید.',
         figmaLibraryPreview: 'فایل Figma پر از آیکون‌های Solar',
         figmaLibraryFile: '/ کتابخانه',
-        figmaPluginPreview:
-            'افزونه Solar Icons: با تایپ یک کلمه، آیکون‌های مطابق نمایش داده می‌شوند.',
-        figmaPluginSearch: 'جستجوی آیکون‌ها',
+        pluginPreview: 'افزونه Solar Icons: با تایپ یک کلمه، آیکون‌های مطابق نمایش داده می‌شوند.',
+        pluginSearch: 'جستجوی آیکون‌ها',
         docsPreview: {
             copyMarkdown: 'کپی Markdown',
             open: 'باز کردن',

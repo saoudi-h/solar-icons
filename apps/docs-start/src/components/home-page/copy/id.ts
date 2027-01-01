@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'Cari katalog dan sisipkan ikon tanpa meninggalkan Figma.',
                 action: 'Dapatkan plugin',
             },
+            framerPlugin: {
+                title: 'Plugin Framer',
+                description: 'Cari katalog dan sisipkan ikon tanpa meninggalkan Framer.',
+                action: 'Dapatkan plugin',
+            },
         },
         explorerPreview: {
             lightAlt: 'Penjelajah Solar Icons mode terang',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             'Setiap ikon dalam enam gayanya, satu per satu. Gunakan tombol panah untuk berpindah.',
         figmaLibraryPreview: 'File Figma penuh ikon Solar',
         figmaLibraryFile: '/ Pustaka',
-        figmaPluginPreview: 'Plugin Solar Icons: mengetik kata akan menampilkan ikon yang cocok',
-        figmaPluginSearch: 'Cari ikon',
+        pluginPreview: 'Plugin Solar Icons: mengetik kata akan menampilkan ikon yang cocok',
+        pluginSearch: 'Cari ikon',
         docsPreview: {
             copyMarkdown: 'Salin Markdown',
             open: 'Buka',

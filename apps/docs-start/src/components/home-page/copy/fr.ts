@@ -56,6 +56,12 @@ const copy: HomeCopy = {
                 description: 'Cherchez dans le catalogue et insérez des icônes sans quitter Figma.',
                 action: 'Obtenir le plugin',
             },
+            framerPlugin: {
+                title: 'Plugin Framer',
+                description:
+                    'Cherchez dans le catalogue et insérez des icônes sans quitter Framer.',
+                action: 'Obtenir le plugin',
+            },
         },
         explorerPreview: {
             lightAlt: 'L’explorateur Solar Icons en thème clair',
@@ -65,9 +71,8 @@ const copy: HomeCopy = {
             'Chaque icône dans ses six styles, l’une après l’autre. Utilisez les flèches pour avancer.',
         figmaLibraryPreview: 'Un fichier Figma rempli d’icônes Solar',
         figmaLibraryFile: '/ Bibliothèque',
-        figmaPluginPreview:
-            'Le plugin Solar Icons : taper un mot affiche les icônes correspondantes',
-        figmaPluginSearch: 'Rechercher une icône',
+        pluginPreview: 'Le plugin Solar Icons : taper un mot affiche les icônes correspondantes',
+        pluginSearch: 'Rechercher une icône',
         docsPreview: {
             copyMarkdown: 'Copier le Markdown',
             open: 'Ouvrir',

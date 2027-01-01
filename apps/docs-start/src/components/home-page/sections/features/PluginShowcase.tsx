@@ -28,7 +28,7 @@ const searches = [
 ] as const
 
 /** The plugin in one gesture: type a word, get the icons. Static when motion is reduced. */
-export function FigmaPluginShowcase() {
+export function PluginShowcase() {
     const ref = useRef<HTMLDivElement>(null)
     const inView = useInView(ref, { once: true, margin: '-80px' })
     const reduceMotion = useReducedMotion()
@@ -76,14 +76,12 @@ export function FigmaPluginShowcase() {
         <div
             ref={ref}
             role="img"
-            aria-label={copy.figmaPluginPreview}
+            aria-label={copy.pluginPreview}
             className="mt-auto flex h-60 w-full flex-col items-center justify-center gap-5">
             <div className="flex h-12 w-full max-w-sm items-center gap-3 rounded-xl border border-foreground/10 bg-background px-4 shadow-sm">
                 <MagnifierIcon aria-hidden size={18} className="text-muted-foreground" />
                 <span aria-hidden className="text-base text-foreground">
-                    {typed || (
-                        <span className="text-muted-foreground">{copy.figmaPluginSearch}</span>
-                    )}
+                    {typed || <span className="text-muted-foreground">{copy.pluginSearch}</span>}
                     {typed && (
                         <span className="ms-px inline-block h-4 w-px translate-y-0.5 bg-primary motion-safe:animate-pulse" />
                     )}

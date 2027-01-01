@@ -56,6 +56,11 @@ const copy: HomeCopy = {
                 description: 'Figma چھوڑے بغیر کیٹلاگ میں تلاش کریں اور آئیکونز داخل کریں۔',
                 action: 'پلگ ان حاصل کریں',
             },
+            framerPlugin: {
+                title: 'Framer پلگ ان',
+                description: 'Framer چھوڑے بغیر کیٹلاگ میں تلاش کریں اور آئیکونز داخل کریں۔',
+                action: 'پلگ ان حاصل کریں',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons ایکسپلورر لائٹ موڈ',
@@ -65,8 +70,8 @@ const copy: HomeCopy = {
             'ہر آئیکون اپنے چھ اسٹائلز میں، ایک کے بعد ایک۔ منتقل ہونے کے لیے تیر والی کیز استعمال کریں۔',
         figmaLibraryPreview: 'Solar آئیکونز سے بھری ہوئی Figma فائل',
         figmaLibraryFile: '/ لائبریری',
-        figmaPluginPreview: 'Solar Icons پلگ ان: کوئی لفظ ٹائپ کریں تو مماثل آئیکونز نظر آتے ہیں',
-        figmaPluginSearch: 'آئیکونز تلاش کریں',
+        pluginPreview: 'Solar Icons پلگ ان: کوئی لفظ ٹائپ کریں تو مماثل آئیکونز نظر آتے ہیں',
+        pluginSearch: 'آئیکونز تلاش کریں',
         docsPreview: {
             copyMarkdown: 'Markdown کاپی کریں',
             open: 'کھولیں',

@@ -57,6 +57,11 @@ const copy: HomeCopy = {
                 description: 'Ищите в каталоге и вставляйте иконки, не покидая Figma.',
                 action: 'Получить плагин',
             },
+            framerPlugin: {
+                title: 'Плагин Framer',
+                description: 'Ищите в каталоге и вставляйте иконки, не покидая Framer.',
+                action: 'Получить плагин',
+            },
         },
         explorerPreview: {
             lightAlt: 'Проводник Solar Icons в светлой теме',
@@ -66,8 +71,8 @@ const copy: HomeCopy = {
             'Каждая иконка во всех шести стилях, один за другим. Перемещение — стрелками на клавиатуре.',
         figmaLibraryPreview: 'Файл Figma, заполненный иконками Solar',
         figmaLibraryFile: '/ Библиотека',
-        figmaPluginPreview: 'Плагин Solar Icons: ввод слова показывает подходящие иконки',
-        figmaPluginSearch: 'Поиск иконок',
+        pluginPreview: 'Плагин Solar Icons: ввод слова показывает подходящие иконки',
+        pluginSearch: 'Поиск иконок',
         docsPreview: {
             copyMarkdown: 'Копировать Markdown',
             open: 'Открыть',

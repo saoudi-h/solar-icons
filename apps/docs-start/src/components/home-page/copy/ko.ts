@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'Figma를 떠나지 않고 카탈로그를 검색해 아이콘을 삽입할 수 있습니다.',
                 action: '플러그인 가져오기',
             },
+            framerPlugin: {
+                title: 'Framer 플러그인',
+                description: 'Framer를 떠나지 않고 카탈로그를 검색해 아이콘을 삽입할 수 있습니다.',
+                action: '플러그인 가져오기',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons 탐색기 라이트 모드',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             '6가지 스타일의 모든 아이콘을 순서대로 표시합니다. 방향키로 이동할 수 있습니다.',
         figmaLibraryPreview: 'Solar 아이콘으로 가득 찬 Figma 파일',
         figmaLibraryFile: '/ 라이브러리',
-        figmaPluginPreview: 'Solar Icons 플러그인: 단어를 입력하면 일치하는 아이콘이 표시됩니다',
-        figmaPluginSearch: '아이콘 검색',
+        pluginPreview: 'Solar Icons 플러그인: 단어를 입력하면 일치하는 아이콘이 표시됩니다',
+        pluginSearch: '아이콘 검색',
         docsPreview: {
             copyMarkdown: 'Markdown 복사',
             open: '열기',

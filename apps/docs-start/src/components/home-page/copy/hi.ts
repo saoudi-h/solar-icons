@@ -57,6 +57,11 @@ const copy: HomeCopy = {
                 description: 'Figma को छोड़े बिना कैटलॉग में खोजें और आइकन डालें।',
                 action: 'प्लगइन पाएँ',
             },
+            framerPlugin: {
+                title: 'Framer प्लगइन',
+                description: 'Framer को छोड़े बिना कैटलॉग में खोजें और आइकन डालें।',
+                action: 'प्लगइन पाएँ',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer लाइट मोड में',
@@ -66,8 +71,8 @@ const copy: HomeCopy = {
             'हर आइकन अपनी छह स्टाइल में, एक के बाद एक। आगे बढ़ने के लिए एरो कीज़ का इस्तेमाल करें।',
         figmaLibraryPreview: 'Solar आइकन से भरी Figma फ़ाइल',
         figmaLibraryFile: '/ लाइब्रेरी',
-        figmaPluginPreview: 'Solar Icons प्लगइन: कोई शब्द टाइप करें तो मेल खाने वाले आइकन दिखते हैं',
-        figmaPluginSearch: 'आइकन खोजें',
+        pluginPreview: 'Solar Icons प्लगइन: कोई शब्द टाइप करें तो मेल खाने वाले आइकन दिखते हैं',
+        pluginSearch: 'आइकन खोजें',
         docsPreview: {
             copyMarkdown: 'Markdown कॉपी करें',
             open: 'खोलें',

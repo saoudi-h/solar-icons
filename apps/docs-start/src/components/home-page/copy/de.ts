@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'Im Katalog suchen und Symbole einfügen, ohne Figma zu verlassen.',
                 action: 'Plugin holen',
             },
+            framerPlugin: {
+                title: 'Framer-Plugin',
+                description: 'Im Katalog suchen und Symbole einfügen, ohne Framer zu verlassen.',
+                action: 'Plugin holen',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer im hellen Modus',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             'Jedes Symbol in seinen sechs Stilen, eins nach dem anderen. Mit den Pfeiltasten wechseln.',
         figmaLibraryPreview: 'Eine Figma-Datei voller Solar-Symbole',
         figmaLibraryFile: '/ Bibliothek',
-        figmaPluginPreview: 'Das Solar-Icons-Plugin: Beim Tippen eines Wortes erscheinen die Symbole',
-        figmaPluginSearch: 'Symbole suchen',
+        pluginPreview: 'Das Solar-Icons-Plugin: Beim Tippen eines Wortes erscheinen die Symbole',
+        pluginSearch: 'Symbole suchen',
         docsPreview: {
             copyMarkdown: 'Markdown kopieren',
             open: 'Öffnen',

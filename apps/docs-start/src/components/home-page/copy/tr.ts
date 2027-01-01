@@ -57,6 +57,11 @@ const copy: HomeCopy = {
                 description: 'Figma’dan ayrılmadan kataloğda arama yapın ve ikonları ekleyin.',
                 action: 'Eklentiyi al',
             },
+            framerPlugin: {
+                title: 'Framer eklentisi',
+                description: 'Framer’dan ayrılmadan kataloğda arama yapın ve ikonları ekleyin.',
+                action: 'Eklentiyi al',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer açık modda',
@@ -65,9 +70,8 @@ const copy: HomeCopy = {
         stylesCarousel: 'Her ikonun altı stili, art arda. Gezinmek için ok tuşlarını kullanın.',
         figmaLibraryPreview: 'Solar ikonlarıyla dolu bir Figma dosyası',
         figmaLibraryFile: '/ Kitaplık',
-        figmaPluginPreview:
-            'Solar Icons eklentisi: bir sözcük yazdığınızda eşleşen ikonlar görünür',
-        figmaPluginSearch: 'İkon ara',
+        pluginPreview: 'Solar Icons eklentisi: bir sözcük yazdığınızda eşleşen ikonlar görünür',
+        pluginSearch: 'İkon ara',
         docsPreview: {
             copyMarkdown: 'Markdown’ı kopyala',
             open: 'Aç',

@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'Zoek in de catalogus en voeg iconen in zonder Figma te verlaten.',
                 action: 'Plugin ophalen',
             },
+            framerPlugin: {
+                title: 'Framer-plugin',
+                description: 'Zoek in de catalogus en voeg iconen in zonder Framer te verlaten.',
+                action: 'Plugin ophalen',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Verkenner in lichte modus',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             'Elk icoon in zes stijlen, achter elkaar. Gebruik de pijltjestoetsen om te bladeren.',
         figmaLibraryPreview: 'Een Figma-bestand vol Solar-iconen',
         figmaLibraryFile: '/ Bibliotheek',
-        figmaPluginPreview: 'De Solar Icons-plugin: typ een woord en de iconen verschijnen',
-        figmaPluginSearch: 'Iconen zoeken',
+        pluginPreview: 'De Solar Icons-plugin: typ een woord en de iconen verschijnen',
+        pluginSearch: 'Iconen zoeken',
         docsPreview: {
             copyMarkdown: 'Markdown kopiëren',
             open: 'Openen',

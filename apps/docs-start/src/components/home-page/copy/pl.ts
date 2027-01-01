@@ -55,6 +55,11 @@ const copy: HomeCopy = {
                 description: 'Przeszukuj katalog i wstawiaj ikony bez opuszczania Figmy.',
                 action: 'Pobierz wtyczkę',
             },
+            framerPlugin: {
+                title: 'Wtyczka Framer',
+                description: 'Przeszukuj katalog i wstawiaj ikony bez opuszczania Framer.',
+                action: 'Pobierz wtyczkę',
+            },
         },
         explorerPreview: {
             lightAlt: 'Eksplorator Solar Icons w trybie jasnym',
@@ -64,8 +69,8 @@ const copy: HomeCopy = {
             'Każda ikona w swoich sześciu stylach, jeden po drugim. Poruszaj się strzałkami klawiatury.',
         figmaLibraryPreview: 'Plik Figmy pełen ikon Solar',
         figmaLibraryFile: '/ Biblioteka',
-        figmaPluginPreview: 'Wtyczka Solar Icons: wpisanie słowa pokazuje ikony',
-        figmaPluginSearch: 'Szukaj ikon',
+        pluginPreview: 'Wtyczka Solar Icons: wpisanie słowa pokazuje ikony',
+        pluginSearch: 'Szukaj ikon',
         docsPreview: {
             copyMarkdown: 'Kopiuj Markdown',
             open: 'Otwórz',

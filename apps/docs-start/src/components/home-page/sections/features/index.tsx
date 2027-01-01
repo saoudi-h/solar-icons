@@ -18,8 +18,9 @@ import { DxShowcase } from './DxShowcase'
 import { ExplorerShowcase } from './ExplorerShowcase'
 import { FigmaLibraryShowcase } from './FigmaLibraryShowcase'
 import { FigmaMark } from './FigmaMark'
-import { FigmaPluginShowcase } from './FigmaPluginShowcase'
+import { FramerMark } from './FramerMark'
 import { FrameworksShowcase } from './FrameworksShowcase'
+import { PluginShowcase } from './PluginShowcase'
 import { StylesShowcase } from './StylesShowcase'
 
 export const FeaturesSection = () => {
@@ -134,8 +135,8 @@ export const FeaturesSection = () => {
                     </BentoCard>
                 </motion.div>
 
-                {/* Cards 6 and 7: Figma library and plugin (md:col-span-6 each) */}
-                <motion.div variants={itemVariants} className="flex md:col-span-6">
+                {/* Cards 6, 7 and 8: design libraries and plugins */}
+                <motion.div variants={itemVariants} className="flex md:col-span-6 xl:col-span-4">
                     <BentoCard>
                         <BentoHeader
                             mark={<FigmaMark className="h-5" />}
@@ -148,7 +149,7 @@ export const FeaturesSection = () => {
                     </BentoCard>
                 </motion.div>
 
-                <motion.div variants={itemVariants} className="flex md:col-span-6">
+                <motion.div variants={itemVariants} className="flex md:col-span-6 xl:col-span-4">
                     <BentoCard fade={false}>
                         <BentoHeader
                             mark={<FigmaMark className="h-5" />}
@@ -157,7 +158,20 @@ export const FeaturesSection = () => {
                             href={projectLinks.figmaPlugin}
                             buttonText={copy.cards.figmaPlugin.action}
                         />
-                        <FigmaPluginShowcase />
+                        <PluginShowcase />
+                    </BentoCard>
+                </motion.div>
+
+                <motion.div variants={itemVariants} className="flex md:col-span-12 xl:col-span-4">
+                    <BentoCard fade={false}>
+                        <BentoHeader
+                            mark={<FramerMark className="h-5" />}
+                            title={copy.cards.framerPlugin.title}
+                            description={copy.cards.framerPlugin.description}
+                            href={projectLinks.framerPlugin}
+                            buttonText={copy.cards.framerPlugin.action}
+                        />
+                        <PluginShowcase />
                     </BentoCard>
                 </motion.div>
             </div>
