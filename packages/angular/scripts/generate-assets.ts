@@ -116,6 +116,41 @@ export * from './dynamic/index.js';
     return files
 }
 
+function generateDeprecatedAliasFiles(
+    icons: ReadonlyArray<ParsedIcon>,
+    groups: ReadonlyArray<ParsedIconGroup>,
+    deprecatedAliases: ReadonlyMap<string, DeprecatedIconAlias[]>
+): FileDefinition[] {
+    const files: FileDefinition[] = []
+    for (const icon of icons) {
+        const globalName = toPascalCase(`${icon.name}-${icon.style}`)
+        const styleKebab = WEIGHT_MAP[icon.style]
+        for (const alias of deprecatedAliases.get(icon.name) ?? []) {
+            const aliasGlobalName = toPascalCase(`${alias.name}-${icon.style}`)
+            files.push({
+                path: path.join(ICONS_PATH, `${alias.name}-${styleKebab}.ts`),
+                content: `/* GENERATED FILE */
+/** @deprecated ${alias.reason}. Use Solar${globalName} instead. */
+export { Solar${globalName} as Solar${aliasGlobalName} } from './${icon.name}-${styleKebab}.js';
+`,
+            })
+        }
+    }
+    for (const group of groups) {
+        for (const alias of deprecatedAliases.get(group.name) ?? []) {
+            const aliasName = toPascalCase(alias.name)
+            files.push({
+                path: path.join(DYNAMIC_PATH, `${alias.name}.ts`),
+                content: `/* GENERATED FILE */
+/** @deprecated ${alias.reason}. Use Solar${group.pascalName} instead. */
+export { Solar${group.pascalName} as Solar${aliasName} } from './${group.name}.js';
+`,
+            })
+        }
+    }
+    return files
+}
+
 function clean() {
     for (const p of [ICONS_PATH, DYNAMIC_PATH, INDEX_PATH]) {
         if (fs.existsSync(p)) {
@@ -243,7 +278,12 @@ const main = async () => {
             generateDynamicFile(ctx.icon, deprecatedAliases.get(ctx.icon.name) ?? [])
         )
         const indexFiles = generateIndexes(result.icons, result.groups, deprecatedAliases)
-        writeFiles([...componentFiles, ...dynamicFiles, ...indexFiles])
+        const aliasFiles = generateDeprecatedAliasFiles(
+            result.icons,
+            result.groups,
+            deprecatedAliases
+        )
+        writeFiles([...componentFiles, ...dynamicFiles, ...aliasFiles, ...indexFiles])
     } catch (err) {
         console.error(pc.red('Build failed'))
         console.error(err)

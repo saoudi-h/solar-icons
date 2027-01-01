@@ -63,6 +63,7 @@ describe('Packed tarball consumer verification (dist/)', () => {
         const packOut = execFileSync(PNPM_BIN, ['pack', '--pack-destination', tmpDir], {
             cwd: PKG_ROOT,
             encoding: 'utf8',
+            maxBuffer: 1 << 28,
         })
         const tarball = packOut
             .trim()

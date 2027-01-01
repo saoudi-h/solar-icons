@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-drill-bold-duotone"><g style="color: var(--solar-secondary-color, currentColor); opacity: var(--solar-secondary-opacity, 0.5)">
+<path d="M9.5 18C11.1667 18 12 18.8333 12 20.25C12 21.1 11.4 21.5 10.5 21.5H4C3 21.5 2.5 21 2.5 20C2.5 18.6667 3.1667 18 4.5 18H9.5Z" fill="currentColor"/>
+<path d="M12 3C13.3 3 14 3.7 14 5V11C14 12.3 13.3 13 12 13H6C3 13 2 11.5 2 8C2 4 3 3 7 3H12Z" fill="currentColor"/>
+</g><path d="M9.5 18H4.5L6 13H11L9.5 18Z" fill="currentColor"/>
+<path d="M17 6.5C17.4424 6.58844 17.7369 6.83869 17.8857 7.25H22C22.4142 7.25 22.75 7.58579 22.75 8C22.75 8.41421 22.4142 8.75 22 8.75H17.8857C17.7369 9.16131 17.4424 9.41156 17 9.5L14 10V6L17 6.5Z" fill="currentColor"/>
+<path d="M9 6.25C9.41421 6.25 9.75 6.58579 9.75 7C9.75 7.41421 9.41421 7.75 9 7.75H5.5C5.08579 7.75 4.75 7.41421 4.75 7C4.75 6.58579 5.08579 6.25 5.5 6.25H9Z" fill="currentColor"/></svg>

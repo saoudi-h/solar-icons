@@ -100,7 +100,12 @@ function localizedTerms(icon: IconData, locale: Locale, glossary?: Glossary) {
 
 const fuseOptions = (localized: boolean) => ({
     keys: localized
-        ? [...baseKeys, 'localizedCategory', 'localizedName', 'localizedTags']
+        ? [
+              ...baseKeys,
+              { name: 'localizedCategory', weight: 1 },
+              { name: 'localizedName', weight: 3 },
+              { name: 'localizedTags', weight: 1 },
+          ]
         : [...baseKeys],
     threshold: 0.2,
     ignoreLocation: true,

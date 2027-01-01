@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-user-plus-rounded-broken"><circle cx="12" cy="6" r="4" stroke-linecap="round" stroke="currentColor"/>
-<path d="M20.4144 18.5H19.0001M19.0001 18.5H17.5859M19.0001 18.5L19.0001 17.0858M19.0001 18.5L19.0001 19.9142" stroke-linecap="round" stroke="currentColor"/>
-<path d="M15.5841 20.4366C14.5358 20.7944 13.3099 21 12 21C8.13401 21 5 19.2091 5 17C5 15.6407 6.18652 14.4398 8 13.717M12 13C14.6083 13 16.8834 13.8152 18.0877 15.024" stroke-linecap="round" stroke="currentColor"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-user-plus-rounded-broken"><path d="M10.6318 2.24102C12.7078 1.48602 15.0027 2.55603 15.7587 4.63203C16.5137 6.70802 15.4438 9.00303 13.3678 9.75903C11.2918 10.514 8.99675 9.44402 8.24075 7.36802C7.91975 6.48402 7.91975 5.51603 8.24075 4.63203" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12.289 20.997C12.212 20.998 12.135 21 12.058 21C8.153 21 5.031 19.227 5 17.033C5 14.802 8.103 13.018 11.942 13C13.102 13 14.144 13.145 15.071 13.405" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.5 18.6H20.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M17.5 15.6V21.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>

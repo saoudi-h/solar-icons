@@ -78,7 +78,9 @@ describe('compact explorer catalogue', () => {
 
         // Both vocabularies are searched together, never one instead of the other.
         expect(searchIcons({ keyword: 'home', locale: 'fr' }).length).toBeGreaterThan(0)
-        expect(searchIcons({ keyword: 'maison', locale: 'en' })).toEqual([])
+        // "maison" fuzzy-matches the English tag "masonry"; "accueil" checks
+        // that the French glossary itself is not indexed for English readers.
+        expect(searchIcons({ keyword: 'accueil', locale: 'en' })).toEqual([])
     })
 
     it('finds the same icons with or without the accent or ligature', () => {

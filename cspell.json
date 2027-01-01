@@ -151,7 +151,9 @@
         "autoloaded",
         "trimmable",
         "gantt",
-        "kettlebell"
+        "kettlebell",
+        "sankey",
+        "ungroup"
     ],
     "ignorePaths": [
         "node_modules",

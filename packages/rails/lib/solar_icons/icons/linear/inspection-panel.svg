@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-inspection-panel-linear"><path d="M12 2C16.7141 2 19.0711 2 20.5355 3.4645C22 4.9289 22 7.2859 22 12C22 16.7141 22 19.0711 20.5355 20.5355C19.0711 22 16.7141 22 12 22C7.2859 22 4.9289 22 3.4645 20.5355C2 19.0711 2 16.7141 2 12C2 7.2859 2 4.9289 3.4645 3.4645C4.9289 2 7.2859 2 12 2Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7 7H7.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M17 7H17.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7 17H7.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M17 17H17.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>

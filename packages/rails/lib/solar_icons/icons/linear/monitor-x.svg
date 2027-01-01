@@ -2,5 +2,4 @@
 <path d="M16 22H8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M12 17V22" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M21.9837 13H2.0166" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M10 5.5L14 9.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M14 5.5L10 9.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+<path d="M9.8999 5.3999L14.0999 9.5999M14.0999 5.3999L9.8999 9.5999" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>

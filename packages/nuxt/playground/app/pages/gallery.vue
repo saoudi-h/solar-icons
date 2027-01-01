@@ -7,7 +7,7 @@
         Icon Gallery
       </h1>
       <p class="text-slate-400 mt-1">
-        1692 icons × 6 styles = 10152 variants. Imports via <code class="text-amber-400">#solar-icons/{style}</code> aliases.
+        2027 icons × 6 styles = 12162 variants. Imports via <code class="text-amber-400">#solar-icons/{style}</code> aliases.
       </p>
     </div>
 

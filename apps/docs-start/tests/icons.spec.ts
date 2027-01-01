@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 
+import previewFiles from '../src/generated/icon-preview-files.json' with { type: 'json' }
+import initialPreviews from '../src/generated/icon-preview-initial.json' with { type: 'json' }
+
 test('shared icon URL preserves the old query names and accepted values', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
@@ -410,14 +413,28 @@ test('initial previews are rendered in HTML without waiting for icon modules', a
     const response = await request.get('/icons')
     expect(response.ok()).toBeTruthy()
     const html = await response.text()
-    expect(html).toContain('solar-chat-round-money-bold-duotone')
-    expect(html).toContain('solar-letter-unread-bold-duotone')
+    for (const name of Object.keys(initialPreviews)) {
+        expect(html).toContain(`solar-${name}-bold-duotone`)
+    }
     expect(html).not.toContain('size-16 rounded-lg bg-default-200/50')
 })
 
-test('failed preview data can be retried without losing the panel', async ({ page }) => {
+test('failed preview data can be retried without losing the panel', async ({ page, request }) => {
+    const response = await request.get('/data/icons.json')
+    expect(response.ok()).toBeTruthy()
+    const icons = (await response.json()) as {
+        name: string
+        category: string
+        chunk: number
+    }[]
+    const home = icons.find(icon => icon.name === 'home')
+    if (!home) throw new Error('Missing home icon')
+    const filename =
+        previewFiles[`broken/${home.category}:${home.chunk}` as keyof typeof previewFiles]
+    if (!filename) throw new Error('Missing Broken preview chunk for home')
+
     let attempts = 0
-    await page.route('**/data/icon-previews/broken-ui-0.*.json', route => {
+    await page.route(`**/data/icon-previews/${filename}`, route => {
         attempts += 1
         return attempts === 1
             ? route.fulfill({ status: 503, body: 'Unavailable' })
@@ -663,7 +680,7 @@ test('the Solid detail snippet defaults to Solid 2 and remembers switching to So
     await expect(panel).toContainText('@solar-icons/solid/linear/home')
 })
 
-test('drawing a plus fills the explorer grid and opens the add icon', async ({ page }) => {
+test('drawing a plus fills the explorer grid and opens the plus icon', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto('/icons')
@@ -713,11 +730,11 @@ test('drawing a plus fills the explorer grid and opens the add icon', async ({ p
     await expect(zone).toBeVisible()
     await expect(page.getByRole('searchbox')).toHaveValue('')
     expect(await grid.boundingBox()).toEqual(gridBoxBefore)
-    const add = page.getByRole('button', { name: 'add', exact: true })
-    await expect(add).toBeVisible()
-    await add.click()
+    const plus = page.getByRole('button', { name: 'plus', exact: true })
+    await expect(plus).toBeVisible()
+    await plus.click()
 
-    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'plus-bold-duotone' })).toBeVisible()
 
     // Closing the zone keeps the selection and the grid in place.
     await page.getByRole('button', { name: 'Draw to search' }).click()
@@ -726,15 +743,15 @@ test('drawing a plus fills the explorer grid and opens the add icon', async ({ p
     const gridBoxAfter = await grid.boundingBox()
     expect(gridBoxAfter?.y).toBe(gridBoxBefore?.y)
     expect(gridBoxAfter?.height).toBe(gridBoxBefore?.height)
-    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'plus-bold-duotone' })).toBeVisible()
 
     // The field offers its way out of the drawn results, selection kept.
     const clearSearch = page.getByRole('button', { name: 'Clear search' })
     await expect(clearSearch).toBeVisible()
     await clearSearch.click()
     await expect(clearSearch).toBeHidden()
-    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
-    expect(new URL(page.url()).searchParams.get('icon')).toBe('add')
+    await expect(page.getByRole('heading', { name: 'plus-bold-duotone' })).toBeVisible()
+    expect(new URL(page.url()).searchParams.get('icon')).toBe('plus')
     expect(errors).toEqual([])
 })
 
@@ -765,10 +782,10 @@ test('on mobile, selecting a result closes the drawing strip', async ({ page }) 
     const strip = page.locator('[data-slot="sketch-panel"]')
     await expect(strip).toBeVisible()
     await expect(page.getByRole('button', { name: 'Clear search' })).toBeVisible()
-    await page.getByRole('button', { name: 'add', exact: true }).click()
+    await page.getByRole('button', { name: 'plus', exact: true }).click()
 
     // The detail sheet takes the strip's place: one panel at a time on mobile.
-    await expect(page.getByRole('heading', { name: 'add-bold-duotone' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'plus-bold-duotone' })).toBeVisible()
     await expect(strip).toBeHidden()
     expect(errors).toEqual([])
 })
