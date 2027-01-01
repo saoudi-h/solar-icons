@@ -42,7 +42,8 @@
         "access": "public"
     },
     "scripts": {
-        "build": "pnpm copy:licenses && tsdown -l error",
+        "build": "pnpm copy:licenses && tsdown -l error && pnpm generate:overview",
+        "generate:overview": "node scripts/generate-overview.mjs",
         "copy:licenses": "cp ../../LICENSE ./LICENSE && cp ../../LICENSE-THIRD-PARTY ./LICENSE-THIRD-PARTY",
         "lint": "oxlint --deny-warnings .",
         "lint:fix": "oxlint --fix .",

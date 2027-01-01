@@ -329,7 +329,26 @@ function tryReadCliVersion(): string {
 
 export type PackageInfo = { name: string; version: string; description: string; directory: string }
 
+export function formatPackageVersion(version: string): string {
+    return version && version !== 'unknown' ? `v${version}` : 'n/a'
+}
+
+function tryReadPackagedPackages(): PackageInfo[] | null {
+    const candidates = [
+        new URL('./overview.json', import.meta.url),
+        new URL('../dist/overview.json', import.meta.url),
+    ]
+    for (const candidate of candidates) {
+        const data = tryReadJson(fileURLToPath(candidate)) as PackageInfo[] | null
+        if (Array.isArray(data) && data.length > 0) return data
+    }
+    return null
+}
+
 function tryReadPackages(): PackageInfo[] {
+    const packaged = tryReadPackagedPackages()
+    if (packaged) return packaged
+
     const candidates: string[] = []
     try {
         const here = dirname(fileURLToPath(import.meta.url))
