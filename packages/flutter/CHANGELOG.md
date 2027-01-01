@@ -1,3 +1,7 @@
+## 2.6.0
+
+* Expand catalogue to 2,027 icon families (12,162 SVGs)
+
 ## 2.5.0
 
 * Expand catalogue to 1,692 icon families (10,152 SVGs), normalize `*-off` icons, and standardize modifier suffixes
