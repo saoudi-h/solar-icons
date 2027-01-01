@@ -26,6 +26,7 @@ interface Measurement {
 
 interface SavedResults {
     packageSha256?: string
+    probeSha256?: string
     generatedHash?: string
     measurements?: Measurement[]
 }
@@ -82,12 +83,14 @@ const librarySha256 = sha256(
     path.join(packageRoot, 'src/SolarIcons.Blazor/bin/Release/net8.0/SolarIcons.Blazor.dll')
 )
 const catalogue = readJson<{ generatedHash: string }>('catalogue-manifest.json')
+const probeHash = sha256(path.join(packageRoot, 'probes/TrimProbe/TrimProbe.csproj'))
 
 const measurements: Measurement[] = []
 if ((resume || validateOnly) && fs.existsSync(resultPath)) {
     const previous = JSON.parse(fs.readFileSync(resultPath, 'utf8')) as SavedResults
     if (
         previous.packageSha256 !== packageHash ||
+        previous.probeSha256 !== probeHash ||
         previous.generatedHash !== catalogue.generatedHash
     )
         throw new Error('Saved measurements refer to different inputs; start a fresh run')
@@ -100,6 +103,7 @@ function saveResults(): void {
         sdk: dotnetVersion,
         packageVersion,
         packageSha256: packageHash,
+        probeSha256: probeHash,
         librarySha256,
         packageSnapshot: relative(snapshotPath),
         generatedHash: catalogue.generatedHash,
