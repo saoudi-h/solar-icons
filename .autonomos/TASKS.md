@@ -25,7 +25,9 @@
 
 - [/] **[DOCS-AI-TOOLS-SHOWCASE]** Replace homepage AI tools pseudo-stepper with interactive "Agent in Action" showcase across MCP, Skill, and CLI. `Priority: 🟠` `Complexity: M` *See worklogs/2026-11-12-DOCS-AI-TOOLS-SHOWCASE.md*
 
-- [ ] **[EXTENSION-COMMUNICATION]** Update current README/docs/plugin copy to describe the maintained original Solar catalogue plus curated extensions, refresh current icon counts, and publish a release announcement without claiming new icons are from 480 Design. `Priority: 🟠` `Complexity: M`
+- [/] **[EXTENSION-COMMUNICATION]** Update current README/docs/plugin copy to describe the maintained original Solar catalogue plus curated extensions, refresh current icon counts, and publish a release announcement without claiming new icons are from 480 Design. `Priority: 🟠` `Complexity: M`
+
+- [ ] **[POLYGLOT-ATTRIBUTION-2027]** Align Flutter and Blazor README licensing with original CC BY artwork and new MIT icons through the automated polyglot release lane; do not hand-bump versions. `Priority: 🟠` `Complexity: S`
 
 - [ ] **[ICON-REQUEST-INTAKE]** Add a GitHub icon-request template and triage labels capturing concept, use case, references, required styles, related Solar fallback, demand, and non-commitment language. **Issue:** `ISSUE-ICON-REQUESTS`. `Priority: 🔵` `Complexity: M`
 

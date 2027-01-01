@@ -242,3 +242,7 @@
 ## Closed 2026-12-14
 
 - [x] **[LANG-SWITCH-SMOOTH]** Switch language in place: root locale preload, docs layout route above pages, menu preload and scroll preservation. Issue: #811. `Priority: 🟠` `Complexity: M` `Completed: 2026-12-14`
+
+## Closed 2027-01-01
+
+- [x] **[DOCS-TOOLS-AUDIT-2027]** Refresh CLI, MCP, codemod, docs and skills after the 2,027 release; packed smoke tests and docs build pass. `Priority: 🟠` `Complexity: M` `Completed: 2027-01-01` *See worklogs/2027-01-01-DOCS-TOOLS-AUDIT-2027.md*
