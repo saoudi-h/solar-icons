@@ -60,6 +60,11 @@ const copy: HomeCopy = {
                 description: 'Search the catalogue and insert icons without leaving Framer.',
                 action: 'Get plugin',
             },
+            webflowPlugin: {
+                title: 'Webflow App',
+                comingSoon: 'Coming soon',
+                unavailable: 'Not available yet',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer Light Mode',

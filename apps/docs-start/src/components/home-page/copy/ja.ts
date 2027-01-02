@@ -27,12 +27,14 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'フレームワーク別パッケージ',
-                description: 'フレームワークごとに1つのパッケージ。ネイティブに構築され、余分なレイヤーはありません。',
+                description:
+                    'フレームワークごとに1つのパッケージ。ネイティブに構築され、余分なレイヤーはありません。',
                 action: 'パッケージ',
             },
             styles: {
                 title: '6つのビジュアルスタイル',
-                description: '細いラインからソリッドな形状まで、すべてのアイコンを6スタイルで提供します。',
+                description:
+                    '細いラインからソリッドな形状まで、すべてのアイコンを6スタイルで提供します。',
             },
             aiDocs: {
                 title: 'AI対応ドキュメント',
@@ -47,7 +49,8 @@ const copy: HomeCopy = {
             },
             figmaLibrary: {
                 title: 'Figmaライブラリ',
-                description: 'すべてのアイコンを6スタイルすべての編集可能なコンポーネントとして提供します。',
+                description:
+                    'すべてのアイコンを6スタイルすべての編集可能なコンポーネントとして提供します。',
                 action: 'ライブラリを開く',
             },
             figmaPlugin: {
@@ -60,13 +63,17 @@ const copy: HomeCopy = {
                 description: 'カタログを検索し、Framerを離れずにアイコンを挿入できます。',
                 action: 'プラグインを取得',
             },
+            webflowPlugin: {
+                title: 'Webflowアプリ',
+                comingSoon: '近日公開',
+                unavailable: 'まだ利用できません',
+            },
         },
         explorerPreview: {
             lightAlt: 'ライトモードのSolar Iconsエクスプローラー',
             darkAlt: 'ダークモードのSolar Iconsエクスプローラー',
         },
-        stylesCarousel:
-            'すべてのアイコンを6スタイルで順に表示します。矢印キーで切り替えられます。',
+        stylesCarousel: 'すべてのアイコンを6スタイルで順に表示します。矢印キーで切り替えられます。',
         figmaLibraryPreview: 'SolarアイコンでいっぱいのFigmaファイル',
         figmaLibraryFile: '/ ライブラリ',
         pluginPreview: 'Solar Iconsプラグイン：単語を入力するとアイコンが表示されます',

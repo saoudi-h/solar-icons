@@ -62,6 +62,11 @@ const copy: HomeCopy = {
                 description: 'Tìm kiếm danh mục và chèn biểu tượng mà không cần rời khỏi Framer.',
                 action: 'Lấy plugin',
             },
+            webflowPlugin: {
+                title: 'Ứng dụng Webflow',
+                comingSoon: 'Sắp ra mắt',
+                unavailable: 'Chưa khả dụng',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer ở chế độ sáng',

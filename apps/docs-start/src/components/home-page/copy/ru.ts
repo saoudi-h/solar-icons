@@ -62,6 +62,11 @@ const copy: HomeCopy = {
                 description: 'Ищите в каталоге и вставляйте иконки, не покидая Framer.',
                 action: 'Получить плагин',
             },
+            webflowPlugin: {
+                title: 'Приложение Webflow',
+                comingSoon: 'Скоро',
+                unavailable: 'Пока недоступно',
+            },
         },
         explorerPreview: {
             lightAlt: 'Проводник Solar Icons в светлой теме',

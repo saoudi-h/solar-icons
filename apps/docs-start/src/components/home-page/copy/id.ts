@@ -27,7 +27,8 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'Paket per framework',
-                description: 'Satu paket per framework, dibuat secara native. Tanpa lapisan tambahan.',
+                description:
+                    'Satu paket per framework, dibuat secara native. Tanpa lapisan tambahan.',
                 action: 'Paket',
             },
             styles: {
@@ -59,6 +60,11 @@ const copy: HomeCopy = {
                 title: 'Plugin Framer',
                 description: 'Cari katalog dan sisipkan ikon tanpa meninggalkan Framer.',
                 action: 'Dapatkan plugin',
+            },
+            webflowPlugin: {
+                title: 'Aplikasi Webflow',
+                comingSoon: 'Segera hadir',
+                unavailable: 'Belum tersedia',
             },
         },
         explorerPreview: {

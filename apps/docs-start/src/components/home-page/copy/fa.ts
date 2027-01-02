@@ -61,6 +61,11 @@ const copy: HomeCopy = {
                 description: 'کاتالوگ را جستجو کنید و آیکون‌ها را بدون ترک Framer درج کنید.',
                 action: 'دریافت افزونه',
             },
+            webflowPlugin: {
+                title: 'برنامه Webflow',
+                comingSoon: 'به‌زودی',
+                unavailable: 'هنوز در دسترس نیست',
+            },
         },
         explorerPreview: {
             lightAlt: 'کاوشگر Solar Icons در حالت روشن',

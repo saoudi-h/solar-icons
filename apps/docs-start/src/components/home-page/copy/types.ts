@@ -32,6 +32,7 @@ export interface HomeCopy {
             figmaLibrary: { title: string; description: string; action: string }
             figmaPlugin: { title: string; description: string; action: string }
             framerPlugin: { title: string; description: string; action: string }
+            webflowPlugin: { title: string; comingSoon: string; unavailable: string }
         }
         explorerPreview: {
             lightAlt: string

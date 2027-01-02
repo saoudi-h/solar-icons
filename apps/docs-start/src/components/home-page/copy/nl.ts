@@ -60,6 +60,11 @@ const copy: HomeCopy = {
                 description: 'Zoek in de catalogus en voeg iconen in zonder Framer te verlaten.',
                 action: 'Plugin ophalen',
             },
+            webflowPlugin: {
+                title: 'Webflow-app',
+                comingSoon: 'Binnenkort beschikbaar',
+                unavailable: 'Nog niet beschikbaar',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Verkenner in lichte modus',

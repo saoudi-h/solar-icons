@@ -60,6 +60,11 @@ const copy: HomeCopy = {
                 description: '直接在 Framer 搜尋並匯入圖示。',
                 action: '取得外掛程式',
             },
+            webflowPlugin: {
+                title: 'Webflow 應用程式',
+                comingSoon: '即將推出',
+                unavailable: '尚未開放',
+            },
         },
         explorerPreview: {
             lightAlt: '淺色模式下的 Solar Icons 瀏覽器',

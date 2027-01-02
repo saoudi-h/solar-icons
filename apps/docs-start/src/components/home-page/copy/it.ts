@@ -27,7 +27,8 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'Pacchetti per framework',
-                description: 'Un pacchetto per framework, creato in modo nativo. Nessun livello intermedio.',
+                description:
+                    'Un pacchetto per framework, creato in modo nativo. Nessun livello intermedio.',
                 action: 'Pacchetti',
             },
             styles: {
@@ -59,6 +60,11 @@ const copy: HomeCopy = {
                 title: 'Plugin Framer',
                 description: 'Cerca nel catalogo e inserisci icone senza lasciare Framer.',
                 action: 'Ottieni il plugin',
+            },
+            webflowPlugin: {
+                title: 'App Webflow',
+                comingSoon: 'Prossimamente',
+                unavailable: 'Non ancora disponibile',
             },
         },
         explorerPreview: {

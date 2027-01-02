@@ -60,6 +60,11 @@ const copy: HomeCopy = {
                 description: '在目录中搜索，无需离开 Framer 即可插入图标。',
                 action: '获取插件',
             },
+            webflowPlugin: {
+                title: 'Webflow 应用',
+                comingSoon: '即将上线',
+                unavailable: '尚未开放',
+            },
         },
         explorerPreview: {
             lightAlt: '浅色模式下的 Solar Icons 浏览器',

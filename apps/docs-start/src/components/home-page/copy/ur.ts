@@ -61,6 +61,11 @@ const copy: HomeCopy = {
                 description: 'Framer چھوڑے بغیر کیٹلاگ میں تلاش کریں اور آئیکونز داخل کریں۔',
                 action: 'پلگ ان حاصل کریں',
             },
+            webflowPlugin: {
+                title: 'Webflow ایپ',
+                comingSoon: 'جلد آ رہا ہے',
+                unavailable: 'ابھی دستیاب نہیں',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons ایکسپلورر لائٹ موڈ',

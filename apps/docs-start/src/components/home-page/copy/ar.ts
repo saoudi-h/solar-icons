@@ -60,13 +60,17 @@ const copy: HomeCopy = {
                 description: 'ابحث في الكتالوج وأدرج الأيقونات دون مغادرة Framer.',
                 action: 'الحصول على الإضافة',
             },
+            webflowPlugin: {
+                title: 'تطبيق Webflow',
+                comingSoon: 'قريبًا',
+                unavailable: 'غير متاح بعد',
+            },
         },
         explorerPreview: {
             lightAlt: 'مستكشف Solar Icons بالوضع الفاتح',
             darkAlt: 'مستكشف Solar Icons بالوضع الداكن',
         },
-        stylesCarousel:
-            'كل أيقونة بأنماطها الستة، واحدًا تلو الآخر. استخدم مفاتيح الأسهم للتنقل.',
+        stylesCarousel: 'كل أيقونة بأنماطها الستة، واحدًا تلو الآخر. استخدم مفاتيح الأسهم للتنقل.',
         figmaLibraryPreview: 'ملف Figma مليء بأيقونات Solar',
         figmaLibraryFile: '/ مكتبة',
         pluginPreview: 'إضافة Solar Icons: كتابة كلمة تُظهر الأيقونات المطابقة',

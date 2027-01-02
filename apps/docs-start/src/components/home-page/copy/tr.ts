@@ -62,6 +62,11 @@ const copy: HomeCopy = {
                 description: 'Framer’dan ayrılmadan kataloğda arama yapın ve ikonları ekleyin.',
                 action: 'Eklentiyi al',
             },
+            webflowPlugin: {
+                title: 'Webflow uygulaması',
+                comingSoon: 'Yakında',
+                unavailable: 'Henüz kullanılamıyor',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer açık modda',

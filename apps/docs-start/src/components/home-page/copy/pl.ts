@@ -27,7 +27,8 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'Natywne pakiety frameworków',
-                description: 'Jeden pakiet na framework, zbudowany natywnie. Bez dodatkowych warstw.',
+                description:
+                    'Jeden pakiet na framework, zbudowany natywnie. Bez dodatkowych warstw.',
                 action: 'Pakiety',
             },
             styles: {
@@ -47,7 +48,8 @@ const copy: HomeCopy = {
             },
             figmaLibrary: {
                 title: 'Biblioteka Figmy',
-                description: 'Każda ikona, we wszystkich sześciu stylach, jako edytowalne komponenty.',
+                description:
+                    'Każda ikona, we wszystkich sześciu stylach, jako edytowalne komponenty.',
                 action: 'Otwórz bibliotekę',
             },
             figmaPlugin: {
@@ -59,6 +61,11 @@ const copy: HomeCopy = {
                 title: 'Wtyczka Framer',
                 description: 'Przeszukuj katalog i wstawiaj ikony bez opuszczania Framer.',
                 action: 'Pobierz wtyczkę',
+            },
+            webflowPlugin: {
+                title: 'Aplikacja Webflow',
+                comingSoon: 'Wkrótce',
+                unavailable: 'Jeszcze niedostępne',
             },
         },
         explorerPreview: {
