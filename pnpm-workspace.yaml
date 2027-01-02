@@ -17,8 +17,22 @@ allowBuilds:
 enablePrePostScripts: true
 minimumReleaseAge: 0
 
+allowedDeprecatedVersions:
+  # Temporary: @angular/build 22.3.2 pins rolldown-plugin-dts 0.30.1.
+  # Remove when Angular build resolves 0.31.x, which uses oxc-resolver directly.
+  dts-resolver: '3.0.0'
+  # Temporary: @vue/test-utils resolves js-beautify 2.0.x, which depends on
+  # deprecated glob 13. Remove after 2027-01-06, when js-beautify 2.1.0 clears
+  # Renovate's seven-day release-age policy and resolves glob 15 instead.
+  glob: '13.0.7'
+
 overrides:
-  sharp: 0.35.5
+  sharp: 0.35.6
+  # Security: miniflare pins ws 8.23.1; 8.23.4 fixes four DoS advisories.
+  'miniflare>ws': 8.23.4
+  # Security: Angular and webpack-dev-server pin 4.2.1; 4.2.2 fixes
+  # GHSA-hvp5-3mrg-q5hg without changing the major version.
+  'http-proxy-middleware@4.2.1': 4.2.2
   'xcode@3.0.1>uuid': 14.0.3
   # @analogjs/vite-plugin-angular@2.7.5 imports the @angular/build internal
   # `src/utils/hash.js`, which only exists in build 22.2.0+. pnpm otherwise
@@ -41,7 +55,6 @@ packageExtensions:
             '@angular/compiler': ^22.2.3
 patchedDependencies:
   publint@0.3.25: patches/publint@0.3.25.patch
-  rolldown-plugin-dts@0.29.0: patches/rolldown-plugin-dts@0.29.0.patch
 permissions:
   '@tanstack/react-start':
     skills: true
