@@ -55,6 +55,16 @@ const copy: HomeCopy = {
                 description: 'Busque no catálogo e insira ícones sem sair do Figma.',
                 action: 'Obter o plugin',
             },
+            framerPlugin: {
+                title: 'Plugin do Framer',
+                description: 'Busque no catálogo e insira ícones sem sair do Framer.',
+                action: 'Obter o plugin',
+            },
+            webflowPlugin: {
+                title: 'Aplicativo Webflow',
+                comingSoon: 'Em breve',
+                unavailable: 'Ainda não disponível',
+            },
         },
         explorerPreview: {
             lightAlt: 'Explorador do Solar Icons no modo claro',
@@ -64,8 +74,8 @@ const copy: HomeCopy = {
             'Cada ícone nos seus seis estilos, um após o outro. Use as setas do teclado para navegar.',
         figmaLibraryPreview: 'Um arquivo do Figma cheio de ícones Solar',
         figmaLibraryFile: '/ Biblioteca',
-        figmaPluginPreview: 'O plugin do Solar Icons: ao digitar uma palavra, os ícones aparecem',
-        figmaPluginSearch: 'Buscar ícones',
+        pluginPreview: 'O plugin do Solar Icons: ao digitar uma palavra, os ícones aparecem',
+        pluginSearch: 'Buscar ícones',
         docsPreview: {
             copyMarkdown: 'Copiar Markdown',
             open: 'Abrir',

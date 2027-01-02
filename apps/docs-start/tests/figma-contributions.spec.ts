@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test'
 import { projectLinks } from '../src/lib/project-links'
 
 for (const width of [1440, 390]) {
-    test(`Figma resources and icon requests are reachable at ${width}px`, async ({ page }) => {
+    test(`Design tool resources and icon requests are reachable at ${width}px`, async ({
+        page,
+    }) => {
         await page.setViewportSize({ width, height: 900 })
         await page.goto('/')
 
@@ -11,10 +13,25 @@ for (const width of [1440, 390]) {
         await library.scrollIntoViewIfNeeded()
         await expect(library).toBeVisible()
         await expect(library).toHaveAttribute('href', projectLinks.figmaLibrary)
-        await expect(page.getByRole('link', { name: 'Get plugin', exact: true })).toHaveAttribute(
-            'href',
-            projectLinks.figmaPlugin
-        )
+
+        const figmaPlugin = page.getByRole('link', {
+            name: 'Get plugin: Figma Plugin',
+            exact: true,
+        })
+        await expect(figmaPlugin).toHaveAttribute('href', projectLinks.figmaPlugin)
+        const framerPlugin = page.getByRole('link', {
+            name: 'Get plugin: Framer Plugin',
+            exact: true,
+        })
+        await framerPlugin.scrollIntoViewIfNeeded()
+        await expect(framerPlugin).toHaveAttribute('href', projectLinks.framerPlugin)
+
+        const webflow = page.getByText('Webflow App', { exact: true })
+        await expect(webflow).toBeVisible()
+        await expect(
+            webflow.locator('xpath=..').getByText('Coming soon', { exact: true })
+        ).toBeVisible()
+        await expect(webflow.locator('xpath=ancestor::a')).toHaveCount(0)
 
         const community = page.locator('section').filter({
             has: page.getByRole('heading', { name: /Built for developers/ }),

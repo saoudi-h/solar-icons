@@ -27,12 +27,14 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: '네이티브 프레임워크 패키지',
-                description: '프레임워크당 하나의 패키지, 네이티브로 구축했습니다. 래퍼 레이어는 없습니다.',
+                description:
+                    '프레임워크당 하나의 패키지, 네이티브로 구축했습니다. 래퍼 레이어는 없습니다.',
                 action: '패키지',
             },
             styles: {
                 title: '6가지 비주얼 스타일',
-                description: '얇은 라인부터 솔리드 도형까지, 모든 아이콘이 6가지 스타일로 제공됩니다.',
+                description:
+                    '얇은 라인부터 솔리드 도형까지, 모든 아이콘이 6가지 스타일로 제공됩니다.',
             },
             aiDocs: {
                 title: 'AI 지원 문서',
@@ -47,13 +49,24 @@ const copy: HomeCopy = {
             },
             figmaLibrary: {
                 title: 'Figma 라이브러리',
-                description: '편집 가능한 컴포넌트로, 6가지 모든 스타일의 모든 아이콘을 제공합니다.',
+                description:
+                    '편집 가능한 컴포넌트로, 6가지 모든 스타일의 모든 아이콘을 제공합니다.',
                 action: '라이브러리 열기',
             },
             figmaPlugin: {
                 title: 'Figma 플러그인',
                 description: 'Figma를 떠나지 않고 카탈로그를 검색해 아이콘을 삽입할 수 있습니다.',
                 action: '플러그인 가져오기',
+            },
+            framerPlugin: {
+                title: 'Framer 플러그인',
+                description: 'Framer를 떠나지 않고 카탈로그를 검색해 아이콘을 삽입할 수 있습니다.',
+                action: '플러그인 가져오기',
+            },
+            webflowPlugin: {
+                title: 'Webflow 앱',
+                comingSoon: '곧 출시',
+                unavailable: '아직 사용할 수 없습니다',
             },
         },
         explorerPreview: {
@@ -64,8 +77,8 @@ const copy: HomeCopy = {
             '6가지 스타일의 모든 아이콘을 순서대로 표시합니다. 방향키로 이동할 수 있습니다.',
         figmaLibraryPreview: 'Solar 아이콘으로 가득 찬 Figma 파일',
         figmaLibraryFile: '/ 라이브러리',
-        figmaPluginPreview: 'Solar Icons 플러그인: 단어를 입력하면 일치하는 아이콘이 표시됩니다',
-        figmaPluginSearch: '아이콘 검색',
+        pluginPreview: 'Solar Icons 플러그인: 단어를 입력하면 일치하는 아이콘이 표시됩니다',
+        pluginSearch: '아이콘 검색',
         docsPreview: {
             copyMarkdown: 'Markdown 복사',
             open: '열기',

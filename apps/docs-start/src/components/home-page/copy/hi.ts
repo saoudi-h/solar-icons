@@ -27,14 +27,12 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'नेटिव फ्रेमवर्क पैकेज',
-                description:
-                    'हर फ्रेमवर्क के लिए एक पैकेज, नेटिव रूप से बनाया गया। कोई रैपर लेयर नहीं।',
+                description: 'हर फ्रेमवर्क के लिए एक पैकेज, नेटिव रूप से बनाया गया। कोई रैपर लेयर नहीं।',
                 action: 'पैकेज',
             },
             styles: {
                 title: 'छह विज़ुअल स्टाइल',
-                description:
-                    'हर आइकन छह स्टाइल में आता है, हल्की लाइनों से लेकर ठोस आकृतियों तक।',
+                description: 'हर आइकन छह स्टाइल में आता है, हल्की लाइनों से लेकर ठोस आकृतियों तक।',
             },
             aiDocs: {
                 title: 'AI-रेडी दस्तावेज़',
@@ -57,17 +55,26 @@ const copy: HomeCopy = {
                 description: 'Figma को छोड़े बिना कैटलॉग में खोजें और आइकन डालें।',
                 action: 'प्लगइन पाएँ',
             },
+            framerPlugin: {
+                title: 'Framer प्लगइन',
+                description: 'Framer को छोड़े बिना कैटलॉग में खोजें और आइकन डालें।',
+                action: 'प्लगइन पाएँ',
+            },
+            webflowPlugin: {
+                title: 'Webflow ऐप',
+                comingSoon: 'जल्द आ रहा है',
+                unavailable: 'अभी उपलब्ध नहीं है',
+            },
         },
         explorerPreview: {
             lightAlt: 'Solar Icons Explorer लाइट मोड में',
             darkAlt: 'Solar Icons Explorer डार्क मोड में',
         },
-        stylesCarousel:
-            'हर आइकन अपनी छह स्टाइल में, एक के बाद एक। आगे बढ़ने के लिए एरो कीज़ का इस्तेमाल करें।',
+        stylesCarousel: 'हर आइकन अपनी छह स्टाइल में, एक के बाद एक। आगे बढ़ने के लिए एरो कीज़ का इस्तेमाल करें।',
         figmaLibraryPreview: 'Solar आइकन से भरी Figma फ़ाइल',
         figmaLibraryFile: '/ लाइब्रेरी',
-        figmaPluginPreview: 'Solar Icons प्लगइन: कोई शब्द टाइप करें तो मेल खाने वाले आइकन दिखते हैं',
-        figmaPluginSearch: 'आइकन खोजें',
+        pluginPreview: 'Solar Icons प्लगइन: कोई शब्द टाइप करें तो मेल खाने वाले आइकन दिखते हैं',
+        pluginSearch: 'आइकन खोजें',
         docsPreview: {
             copyMarkdown: 'Markdown कॉपी करें',
             open: 'खोलें',

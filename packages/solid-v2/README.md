@@ -15,7 +15,7 @@ Solid 1 and Solid 2 changed their compiler output, their DOM and server runtimes
 
 ## Features
 
-- **12,162 SVGs:** 2,027 unique icons in 6 styles. Designed by 480 Design.
+- **12,162 SVGs:** 2,027 unique icons in 6 styles. Original artwork by 480 Design; new original additions are MIT.
 - **Tree-shakeable:** Import only the icons you use.
 - **Global configuration:** Set defaults for size, color, and stroke width using `<SolarProvider>`.
 - **Customizable:** Override size, color, and stroke width per icon via props or CSS variables.
@@ -102,4 +102,4 @@ For the API reference and a searchable icon catalog, visit the [Solid Documentat
 
 ## License
 
-MIT License. Icons by 480 Design (CC BY 4.0).
+Package code and new original icons are MIT. Original 480 Design artwork and corrections are CC BY 4.0; preserve attribution and the included LICENSE-THIRD-PARTY notice.

@@ -22,7 +22,9 @@ describe('renameIcon', () => {
     it('normalizes current deprecated file and chat names', () => {
         expect(renameIcon('CodeFile')).toBe('FileCode')
         expect(renameIcon('CloudFile')).toBe('FileCloud')
-        expect(renameIcon('FigmaFile')).toBe('FileFigma')
+        expect(renameIcon('FigmaFile')).toBe('FilePenTool')
+        expect(renameIcon('FileFigma')).toBe('FilePenTool')
+        expect(renameIcon('Figma')).toBe('PenTool')
         expect(renameIcon('ChatDots')).toBe('ChatSquareDots')
         expect(renameIcon('ChatLine')).toBe('ChatSquareLine')
         expect(renameIcon('ChatUnread')).toBe('ChatSquareUnread')
@@ -30,5 +32,7 @@ describe('renameIcon', () => {
 
     it('normalizes a deprecated name embedded in a compound icon name', () => {
         expect(renameIcon('MinimalisticCodeFile')).toBe('MinimalisticFileCode')
+        expect(renameIcon('MinimalisticFigmaFile')).toBe('MinimalisticFilePenTool')
+        expect(renameIcon('MinimalisticFileFigma')).toBe('MinimalisticFilePenTool')
     })
 })

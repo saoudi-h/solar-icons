@@ -877,6 +877,9 @@ importers:
       svelte:
         specifier: ^5.57.2
         version: 5.63.0
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
     devDependencies:
       '@tala-tools/tsconfig':
         specifier: 0.2.0
@@ -893,9 +896,6 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.16
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
       vitest:
         specifier: ^5.0.5
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@1.8.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))

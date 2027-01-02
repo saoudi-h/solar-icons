@@ -31,8 +31,8 @@ npx -y @solar-icons/mcp
 | `solar_list_icons`      | List icons (by category)                         |
 | `solar_info_icon`       | Show metadata + all import paths for one icon    |
 | `solar_overview`        | Global overview — catalog, packages, Figma, docs |
-| `solar_list_categories` | List 37 categories                               |
-| `solar_list_styles`     | List 6 styles + provider tokens                  |
+| `solar_list_categories` | List all catalog categories                      |
+| `solar_list_styles`     | List all styles + provider tokens                |
 
 All tools use `@solar-icons/static` as source of truth (offline, no network required beyond `npx` install). For programmatic use, prefer `--json` via the CLI (`npx @solar-icons/cli search --json`).
 

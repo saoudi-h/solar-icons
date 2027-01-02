@@ -4,7 +4,7 @@ Static SVG assets and ESM string modules for Solar Icons. This package provides 
 
 ## Features
 
-- **12,162 SVGs:** 2,027 unique icons in 6 styles. Designed by 480 Design.
+- **12,162 SVGs:** 2,027 unique icons in 6 styles. Original artwork by 480 Design; new original additions are MIT.
 - **Multiple formats:** `.svg` files, combined SVG sprite, JSON map, and tree-shakeable ESM string modules.
 - **Server-side ready:** Can be used in static site generators or Node.js.
 - **Global configuration:** Override size, color, and stroke width globally via CSS variables (`--solar-color`, `--solar-size`).
@@ -50,4 +50,4 @@ For installation guides, API reference, and a searchable icon catalog, visit the
 
 ## License
 
-MIT License. Icons by 480 Design (CC BY 4.0).
+Package code and new original icons are MIT. Original 480 Design artwork and corrections are CC BY 4.0; preserve attribution and the included LICENSE-THIRD-PARTY notice.

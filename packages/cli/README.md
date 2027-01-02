@@ -1,6 +1,6 @@
 # @solar-icons/cli
 
-CLI for Solar Icons — 2,027 icons × 6 styles. Search, get and list icons locally (offline) via `@solar-icons/static`. Designed as the single source of truth for `skills` and the future MCP server.
+CLI for Solar Icons — 2,027 icons × 6 styles. Search, get and list icons locally (offline) via `@solar-icons/static`. Designed as the single source of truth for agent skills and `@solar-icons/mcp`.
 
 ```bash
 pnpm add -D @solar-icons/cli
@@ -17,11 +17,12 @@ solar-icons list [--category ui] [--style linear] [--json] [--limit 50]
 solar-icons info <name> [--json]
 solar-icons categories [--json]
 solar-icons styles [--json]
+solar-icons overview [--json]
 ```
 
-All `--json` outputs are machine-readable (for agents / MCP).
+All `--json` outputs are machine-readable (for agents / MCP). External package versions that are not present in the monorepo, currently Blade, are reported as `unknown` in JSON and `n/a` in text output.
 
-Framework snippet examples: `react` → `import { HomeBoldIcon } from "@solar-icons/react/bold/home"`, `vue`, `svelte`, `solid`, `solid-v2`, `angular` (`SolarHomeBold`), `react-native`, `nuxt`, `static`, `js`, `blade` (`<x-solar-bold-home />`), `rails` (`<%= solar_icon("home", weight: "bold") %>`), `flutter` (`HomeBoldIcon()`).
+Framework snippet examples: `react` → `import { HomeIcon } from "@solar-icons/react/bold/home"`, `vue`, `svelte`, `solid`, `solid-v2`, `angular` (`SolarHomeBold`), `react-native`, `nuxt`, `static`, `js`, `blade` (`<x-solar-bold-home />`), `rails` (`<%= solar_icon("home", weight: "bold") %>`), `flutter` (`HomeBoldIcon()`), `blazor` (`<HomeBoldIcon Size="24" />`).
 
 ## Blazor
 

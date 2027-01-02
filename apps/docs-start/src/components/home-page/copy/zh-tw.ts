@@ -55,6 +55,16 @@ const copy: HomeCopy = {
                 description: '直接在 Figma 搜尋並匯入圖示。',
                 action: '取得外掛程式',
             },
+            framerPlugin: {
+                title: 'Framer 外掛程式',
+                description: '直接在 Framer 搜尋並匯入圖示。',
+                action: '取得外掛程式',
+            },
+            webflowPlugin: {
+                title: 'Webflow 應用程式',
+                comingSoon: '即將推出',
+                unavailable: '尚未開放',
+            },
         },
         explorerPreview: {
             lightAlt: '淺色模式下的 Solar Icons 瀏覽器',
@@ -63,8 +73,8 @@ const copy: HomeCopy = {
         stylesCarousel: '依序展示每款圖示的六種風格。可用方向鍵切換。',
         figmaLibraryPreview: '收錄 Solar 圖示的 Figma 檔案',
         figmaLibraryFile: '/ 元件庫',
-        figmaPluginPreview: 'Solar Icons 外掛程式：輸入詞語即可看到圖示',
-        figmaPluginSearch: '搜尋圖示',
+        pluginPreview: 'Solar Icons 外掛程式：輸入詞語即可看到圖示',
+        pluginSearch: '搜尋圖示',
         docsPreview: {
             copyMarkdown: '複製 Markdown',
             open: '開啟',

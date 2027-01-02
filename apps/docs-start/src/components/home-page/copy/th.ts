@@ -55,17 +55,26 @@ const copy: HomeCopy = {
                 description: 'ค้นหาแคตตาล็อกและแทรกไอคอนโดยไม่ต้องออกจาก Figma',
                 action: 'รับปลั๊กอิน',
             },
+            framerPlugin: {
+                title: 'ปลั๊กอิน Framer',
+                description: 'ค้นหาแคตตาล็อกและแทรกไอคอนโดยไม่ต้องออกจาก Framer',
+                action: 'รับปลั๊กอิน',
+            },
+            webflowPlugin: {
+                title: 'แอป Webflow',
+                comingSoon: 'เร็ว ๆ นี้',
+                unavailable: 'ยังไม่พร้อมใช้งาน',
+            },
         },
         explorerPreview: {
             lightAlt: 'ตัวสำรวจ Solar Icons ในโหมดสว่าง',
             darkAlt: 'ตัวสำรวจ Solar Icons ในโหมดมืด',
         },
-        stylesCarousel:
-            'ไอคอนทุกตัวในครบทั้ง 6 สไตล์ เรียงทีละสไตล์ ใช้ปุ่มลูกศรเพื่อเลื่อนดู',
+        stylesCarousel: 'ไอคอนทุกตัวในครบทั้ง 6 สไตล์ เรียงทีละสไตล์ ใช้ปุ่มลูกศรเพื่อเลื่อนดู',
         figmaLibraryPreview: 'ไฟล์ Figma ที่เต็มไปด้วยไอคอน Solar',
         figmaLibraryFile: '/ คลัง',
-        figmaPluginPreview: 'ปลั๊กอิน Solar Icons: พิมพ์คำใดคำหนึ่ง ไอคอนที่ตรงกันจะปรากฏ',
-        figmaPluginSearch: 'ค้นหาไอคอน',
+        pluginPreview: 'ปลั๊กอิน Solar Icons: พิมพ์คำใดคำหนึ่ง ไอคอนที่ตรงกันจะปรากฏ',
+        pluginSearch: 'ค้นหาไอคอน',
         docsPreview: {
             copyMarkdown: 'คัดลอก Markdown',
             open: 'เปิด',

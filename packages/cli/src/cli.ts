@@ -8,7 +8,14 @@ import { fileURLToPath } from 'node:url'
 import { Command } from 'commander'
 import pc from 'picocolors'
 
-import { catalogStats, FRAMEWORKS, getOverview, listCategories, STYLES } from './catalog.js'
+import {
+    catalogStats,
+    formatPackageVersion,
+    FRAMEWORKS,
+    getOverview,
+    listCategories,
+    STYLES,
+} from './catalog.js'
 import { runGet } from './commands/get.js'
 import { runInfo } from './commands/info.js'
 import { runList } from './commands/list.js'
@@ -194,7 +201,7 @@ program
             const nameW = Math.max(...o.packages.map(p => p.name.length))
             for (const p of o.packages) {
                 const name = pc.cyan(p.name.padEnd(nameW))
-                const ver = pc.dim(`v${p.version}`.padEnd(8))
+                const ver = pc.dim(formatPackageVersion(p.version).padEnd(8))
                 const desc = pc.dim(
                     p.description.length > 58 ? `${p.description.slice(0, 55)}…` : p.description
                 )

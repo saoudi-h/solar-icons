@@ -19,9 +19,9 @@ This package is consumed internally by other `@solar-icons` libraries or for cus
 import { loadIcon, transformDuotoneAccent } from '@solar-icons/core'
 import metadata from '@solar-icons/core/metadata.json'
 
-console.log(`Total icons: ${metadata.length}`)
+console.log(`Categories: ${Object.keys(metadata.categories).length}`)
 ```
 
 ## License
 
-MIT License. Icons by 480 Design (CC BY 4.0).
+Package code and new original icons are MIT. Original 480 Design artwork and corrections are CC BY 4.0; preserve attribution and the included LICENSE-THIRD-PARTY notice.

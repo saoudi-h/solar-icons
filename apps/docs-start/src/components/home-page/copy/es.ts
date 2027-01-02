@@ -27,7 +27,8 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'Paquetes por framework',
-                description: 'Un paquete por framework, creado de forma nativa. Sin capas envolventes.',
+                description:
+                    'Un paquete por framework, creado de forma nativa. Sin capas envolventes.',
                 action: 'Paquetes',
             },
             styles: {
@@ -55,6 +56,16 @@ const copy: HomeCopy = {
                 description: 'Busca en el catálogo e inserta iconos sin salir de Figma.',
                 action: 'Obtener el plugin',
             },
+            framerPlugin: {
+                title: 'Plugin de Framer',
+                description: 'Busca en el catálogo e inserta iconos sin salir de Framer.',
+                action: 'Obtener el plugin',
+            },
+            webflowPlugin: {
+                title: 'Aplicación de Webflow',
+                comingSoon: 'Próximamente',
+                unavailable: 'Aún no disponible',
+            },
         },
         explorerPreview: {
             lightAlt: 'Explorador de Solar Icons en modo claro',
@@ -64,8 +75,8 @@ const copy: HomeCopy = {
             'Cada icono en sus seis estilos, uno tras otro. Usa las flechas del teclado para moverte.',
         figmaLibraryPreview: 'Un archivo de Figma lleno de iconos Solar',
         figmaLibraryFile: '/ Biblioteca',
-        figmaPluginPreview: 'El plugin de Solar Icons: al escribir una palabra aparecen los iconos',
-        figmaPluginSearch: 'Buscar iconos',
+        pluginPreview: 'El plugin de Solar Icons: al escribir una palabra aparecen los iconos',
+        pluginSearch: 'Buscar iconos',
         docsPreview: {
             copyMarkdown: 'Copiar Markdown',
             open: 'Abrir',

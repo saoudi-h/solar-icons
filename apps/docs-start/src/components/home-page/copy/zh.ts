@@ -55,6 +55,16 @@ const copy: HomeCopy = {
                 description: '在目录中搜索，无需离开 Figma 即可插入图标。',
                 action: '获取插件',
             },
+            framerPlugin: {
+                title: 'Framer 插件',
+                description: '在目录中搜索，无需离开 Framer 即可插入图标。',
+                action: '获取插件',
+            },
+            webflowPlugin: {
+                title: 'Webflow 应用',
+                comingSoon: '即将上线',
+                unavailable: '尚未开放',
+            },
         },
         explorerPreview: {
             lightAlt: '浅色模式下的 Solar Icons 浏览器',
@@ -63,8 +73,8 @@ const copy: HomeCopy = {
         stylesCarousel: '每个图标的六种风格依次展示。用方向键切换。',
         figmaLibraryPreview: '装满 Solar 图标的 Figma 文件',
         figmaLibraryFile: '/ 库',
-        figmaPluginPreview: 'Solar Icons 插件：输入词语即可看到图标',
-        figmaPluginSearch: '搜索图标',
+        pluginPreview: 'Solar Icons 插件：输入词语即可看到图标',
+        pluginSearch: '搜索图标',
         docsPreview: {
             copyMarkdown: '复制 Markdown',
             open: '打开',

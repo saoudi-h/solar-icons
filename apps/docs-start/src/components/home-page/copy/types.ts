@@ -31,6 +31,8 @@ export interface HomeCopy {
             dx: { title: string; description: string }
             figmaLibrary: { title: string; description: string; action: string }
             figmaPlugin: { title: string; description: string; action: string }
+            framerPlugin: { title: string; description: string; action: string }
+            webflowPlugin: { title: string; comingSoon: string; unavailable: string }
         }
         explorerPreview: {
             lightAlt: string
@@ -40,8 +42,8 @@ export interface HomeCopy {
         figmaLibraryPreview: string
         /** Header of the Figma file preview, after the brand name. */
         figmaLibraryFile: string
-        figmaPluginPreview: string
-        figmaPluginSearch: string
+        pluginPreview: string
+        pluginSearch: string
         docsPreview: {
             copyMarkdown: string
             open: string

@@ -1,5 +1,6 @@
 'use client'
 import { ArrowRightIcon } from '@solar-icons/react/linear/arrow-right'
+import { ArrowRightUpIcon } from '@solar-icons/react/linear/arrow-right-up'
 import { motion } from 'motion/react'
 import React from 'react'
 
@@ -18,9 +19,11 @@ import { DxShowcase } from './DxShowcase'
 import { ExplorerShowcase } from './ExplorerShowcase'
 import { FigmaLibraryShowcase } from './FigmaLibraryShowcase'
 import { FigmaMark } from './FigmaMark'
-import { FigmaPluginShowcase } from './FigmaPluginShowcase'
+import { FramerMark } from './FramerMark'
 import { FrameworksShowcase } from './FrameworksShowcase'
+import { PluginShowcase } from './PluginShowcase'
 import { StylesShowcase } from './StylesShowcase'
+import { WebflowMark } from './WebflowMark'
 
 export const FeaturesSection = () => {
     const locale = useSiteLocale()
@@ -134,10 +137,11 @@ export const FeaturesSection = () => {
                     </BentoCard>
                 </motion.div>
 
-                {/* Cards 6 and 7: Figma library and plugin (md:col-span-6 each) */}
-                <motion.div variants={itemVariants} className="flex md:col-span-6">
+                {/* Cards 6 and 7: Figma library and plugins */}
+                <motion.div variants={itemVariants} className="flex md:col-span-4">
                     <BentoCard>
                         <BentoHeader
+                            stackAction
                             mark={<FigmaMark className="h-5" />}
                             title={copy.cards.figmaLibrary.title}
                             description={copy.cards.figmaLibrary.description}
@@ -148,21 +152,117 @@ export const FeaturesSection = () => {
                     </BentoCard>
                 </motion.div>
 
-                <motion.div variants={itemVariants} className="flex md:col-span-6">
+                <motion.div variants={itemVariants} className="flex md:col-span-8">
                     <BentoCard fade={false}>
-                        <BentoHeader
-                            mark={<FigmaMark className="h-5" />}
-                            title={copy.cards.figmaPlugin.title}
-                            description={copy.cards.figmaPlugin.description}
-                            href={projectLinks.figmaPlugin}
-                            buttonText={copy.cards.figmaPlugin.action}
-                        />
-                        <FigmaPluginShowcase />
+                        <div className="mb-6 grid grid-cols-1 gap-6 select-none sm:grid-cols-3 sm:gap-8">
+                            <PluginItem
+                                mark={<FigmaMark className="h-5" />}
+                                title={copy.cards.figmaPlugin.title}
+                                href={projectLinks.figmaPlugin}
+                                buttonText={copy.cards.figmaPlugin.action}
+                            />
+                            <PluginItem
+                                mark={<FramerMark className="h-5" />}
+                                title={copy.cards.framerPlugin.title}
+                                href={projectLinks.framerPlugin}
+                                buttonText={copy.cards.framerPlugin.action}
+                            />
+                            <PluginItem
+                                mark={<WebflowMark className="h-4" />}
+                                title={copy.cards.webflowPlugin.title}
+                                comingSoon={copy.cards.webflowPlugin.comingSoon}
+                            />
+                        </div>
+                        <PluginShowcase />
                     </BentoCard>
                 </motion.div>
             </div>
         </SectionMotion>
     )
+}
+
+/* One plugin column sitting directly on the BentoCard surface — no nested cards. */
+const PluginItem = ({
+    mark,
+    title,
+    href,
+    buttonText,
+    comingSoon,
+}: {
+    mark: React.ReactNode
+    title: string
+    href?: string
+    buttonText?: string
+    comingSoon?: string
+}) => {
+    const available = Boolean(href && buttonText)
+    const content = (
+        <>
+            <div
+                className={cn(
+                    `
+                      flex size-11 shrink-0 items-center justify-center rounded-2xl bg-background
+                      text-foreground shadow-sm transition-all duration-200
+                    `,
+                    available
+                        ? 'group-hover:-translate-y-0.5 group-hover:shadow-md'
+                        : 'bg-background/60 opacity-65 shadow-none'
+                )}>
+                {mark}
+            </div>
+            <div className="flex min-w-0 flex-col gap-1">
+                <h3
+                    className={cn(
+                        `
+                          font-heading text-lg font-light tracking-tight transition-colors
+                          duration-200
+                        `,
+                        available
+                            ? 'text-foreground group-hover:text-primary'
+                            : 'text-muted-foreground'
+                    )}>
+                    {title}
+                </h3>
+                {available ? (
+                    <span
+                        className="
+                          inline-flex items-center gap-1 text-xs font-light text-muted-foreground
+                          transition-colors duration-200
+                          group-hover:text-foreground
+                        ">
+                        {buttonText}
+                        <ArrowRightUpIcon
+                            aria-hidden
+                            className="
+                              size-3.5 transition-transform duration-200
+                              group-hover:translate-x-0.5 group-hover:-translate-y-0.5
+                            "
+                        />
+                    </span>
+                ) : (
+                    <span className="text-xs font-light text-muted-foreground/75">
+                        {comingSoon}
+                    </span>
+                )}
+            </div>
+        </>
+    )
+
+    if (href && buttonText) {
+        return (
+            <Link
+                href={href}
+                aria-label={`${buttonText}: ${title}`}
+                className="
+                  group flex min-w-0 flex-col items-start gap-3 rounded-xl text-start outline-none
+                  focus-visible:ring-2 focus-visible:ring-ring
+                ">
+                {content}
+            </Link>
+        )
+    }
+
+    return <div className="flex min-w-0 flex-col items-start gap-3 text-start">{content}</div>
 }
 
 /* Base Bento Card Wrapper */
@@ -207,15 +307,21 @@ const BentoHeader = ({
     description,
     href,
     buttonText,
+    stackAction = false,
 }: {
     mark?: React.ReactNode
     title: string
     description: string
     href?: string
     buttonText?: string
+    stackAction?: boolean
 }) => (
     <div className="relative mb-6 flex flex-col gap-1.5 text-start select-none">
-        <div className="flex items-start justify-between gap-4">
+        <div
+            className={cn(
+                'flex items-start justify-between gap-4',
+                stackAction && 'flex-col xl:flex-row'
+            )}>
             <h3
                 className={`
                   flex items-center gap-2.5 font-heading text-lg font-light tracking-tight

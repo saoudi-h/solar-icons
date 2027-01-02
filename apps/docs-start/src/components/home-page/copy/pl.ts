@@ -27,7 +27,8 @@ const copy: HomeCopy = {
             },
             packages: {
                 title: 'Natywne pakiety frameworków',
-                description: 'Jeden pakiet na framework, zbudowany natywnie. Bez dodatkowych warstw.',
+                description:
+                    'Jeden pakiet na framework, zbudowany natywnie. Bez dodatkowych warstw.',
                 action: 'Pakiety',
             },
             styles: {
@@ -47,13 +48,24 @@ const copy: HomeCopy = {
             },
             figmaLibrary: {
                 title: 'Biblioteka Figmy',
-                description: 'Każda ikona, we wszystkich sześciu stylach, jako edytowalne komponenty.',
+                description:
+                    'Każda ikona, we wszystkich sześciu stylach, jako edytowalne komponenty.',
                 action: 'Otwórz bibliotekę',
             },
             figmaPlugin: {
                 title: 'Wtyczka Figmy',
                 description: 'Przeszukuj katalog i wstawiaj ikony bez opuszczania Figmy.',
                 action: 'Pobierz wtyczkę',
+            },
+            framerPlugin: {
+                title: 'Wtyczka Framer',
+                description: 'Przeszukuj katalog i wstawiaj ikony bez opuszczania Framer.',
+                action: 'Pobierz wtyczkę',
+            },
+            webflowPlugin: {
+                title: 'Aplikacja Webflow',
+                comingSoon: 'Wkrótce',
+                unavailable: 'Jeszcze niedostępne',
             },
         },
         explorerPreview: {
@@ -64,8 +76,8 @@ const copy: HomeCopy = {
             'Każda ikona w swoich sześciu stylach, jeden po drugim. Poruszaj się strzałkami klawiatury.',
         figmaLibraryPreview: 'Plik Figmy pełen ikon Solar',
         figmaLibraryFile: '/ Biblioteka',
-        figmaPluginPreview: 'Wtyczka Solar Icons: wpisanie słowa pokazuje ikony',
-        figmaPluginSearch: 'Szukaj ikon',
+        pluginPreview: 'Wtyczka Solar Icons: wpisanie słowa pokazuje ikony',
+        pluginSearch: 'Szukaj ikon',
         docsPreview: {
             copyMarkdown: 'Kopiuj Markdown',
             open: 'Otwórz',

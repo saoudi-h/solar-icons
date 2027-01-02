@@ -11,6 +11,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import {
+    formatPackageVersion,
     getOverview,
     importSnippet,
     listCategories,
@@ -439,7 +440,9 @@ Returns: { catalog: { icons, categories, styles, variations }, packages, cliVers
                 `${o.catalog.icons} icons × ${o.catalog.styles} styles = ${o.catalog.variations} variations — ${o.catalog.categories} categories`,
                 '',
                 `Packages (${o.packages.length}):`,
-                ...o.packages.map(p => `- ${p.name} v${p.version} — ${p.description}`),
+                ...o.packages.map(
+                    p => `- ${p.name} ${formatPackageVersion(p.version)} — ${p.description}`
+                ),
                 '',
                 `Figma: ${o.figma}`,
                 `Docs: ${o.docs}`,
@@ -471,7 +474,8 @@ server.registerTool(
     'solar_list_categories',
     {
         title: 'List Categories',
-        description: `List all 37 categories. Use to discover category values for search/list filters.`,
+        description:
+            'List all catalog categories. Use to discover category values for search/list filters.',
         inputSchema: {},
         annotations: {
             readOnlyHint: true,
@@ -504,7 +508,8 @@ server.registerTool(
     'solar_list_styles',
     {
         title: 'List Styles',
-        description: `List 6 styles + provider tokens. Use to see available style values and CSS variables.`,
+        description:
+            'List all styles and provider tokens. Use to see available style values and CSS variables.',
         inputSchema: {},
         annotations: {
             readOnlyHint: true,

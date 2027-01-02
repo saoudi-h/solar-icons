@@ -8,7 +8,7 @@ status: 'active'
 
 ## 🧠 Context & Objectives
 
-Solar Icons is a public icon library: 2,027 unique icons × 6 styles (Bold, BoldDuotone, Broken, Linear, LineDuotone, Outline) = 12,162 SVG variations. Packaged for React, React Native, Vue, Nuxt, Svelte 5, SolidJS, Angular 17+, Flutter, Rails, and Blade. Icons originate from 480 Design's Figma file (CC BY 4.0); package code is MIT. Maintainer: Saoudi Hakim. Public site: https://solar-icons.dev.
+Solar Icons is a public icon library: 2,027 unique icons × 6 styles (Bold, BoldDuotone, Broken, Linear, LineDuotone, Outline) = 12,162 SVG variations. Packaged for React, React Native, Vue, Nuxt, Svelte 5, SolidJS, Angular 17+, Flutter, Rails, and Blade. Original 480 Design artwork and corrections are CC BY 4.0; new original icons and package code are MIT. Maintainer: Saoudi Hakim. Public site: https://solar-icons.dev.
 
 For authoritative inventory counts and update steps, follow `docs/ICON-INVENTORY-WORKFLOW.md` and run `pnpm exec tsx scripts/check-icon-inventory.ts`.
 
@@ -56,7 +56,7 @@ through MCP tools: the user types secrets in the Camoufox window.
 
 ## ⚠️ Known Constraints
 
-- **Maintained Figma source & plugin framing:** Corrected Figma workspace is the visual source of truth (the published Community listing is the plugin at https://www.figma.com/community/plugin/1664759238792120976); keep 480 Design Community link as attribution. Present Solar Icons as the maintained distribution with standardized SVGs, editable 1.5px strokes (Linear/Broken/LineDuotone), and package parity.
+- **Maintained Figma source & plugin framing:** Corrected Figma workspace is the visual source of truth. The public Community surfaces are the plugin at https://www.figma.com/community/plugin/1664759238792120976 and the library at https://www.figma.com/community/file/1700288903247372375/solar-icons-dev-icon-library; keep the 480 Design Community link as attribution. Present Solar Icons as the maintained distribution with standardized SVGs, editable 1.5px strokes (Linear/Broken/LineDuotone), and package parity.
 - **Naming:** Current version line is `"v2"` (never `"v3"`). Docs install snippets stay unpinned while stable.
 - **Codegen contract (Path A):** Framework `scripts/parser-hook.ts` and `generate-assets.ts` import helpers from `@solar-icons/core` (`dist/`), never relative `../../core/src/` paths. Style dirs are kebab-case (`bold/`); rebuild (`pnpm build`) after renames. `copy:licenses` copies root `LICENSE` files on build.
 - **Static CSS classes:** Web framework static icons emit `solar solar-{kebabName}-{kebabStyle}`; dynamic icons emit `solar solar-{kebabName}`.

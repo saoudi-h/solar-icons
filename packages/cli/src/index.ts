@@ -1,5 +1,5 @@
 /**
- * Programmatic API for @solar-icons/cli — also used by the future MCP server and skill generator.
+ * Programmatic API for @solar-icons/cli — shared by the MCP server and agent skills.
  */
 export * from './catalog.js'
 export * from './search.js'
