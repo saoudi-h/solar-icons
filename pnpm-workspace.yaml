@@ -28,6 +28,11 @@ allowedDeprecatedVersions:
 
 overrides:
   sharp: 0.35.6
+  # Security: miniflare pins ws 8.23.1; 8.23.4 fixes four DoS advisories.
+  'miniflare>ws': 8.23.4
+  # Security: Angular and webpack-dev-server pin 4.2.1; 4.2.2 fixes
+  # GHSA-hvp5-3mrg-q5hg without changing the major version.
+  'http-proxy-middleware@4.2.1': 4.2.2
   'xcode@3.0.1>uuid': 14.0.3
   # @analogjs/vite-plugin-angular@2.7.5 imports the @angular/build internal
   # `src/utils/hash.js`, which only exists in build 22.2.0+. pnpm otherwise
