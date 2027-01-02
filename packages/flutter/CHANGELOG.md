@@ -1,3 +1,7 @@
+## 2.6.1
+
+* Embed the public package registry in CLI and MCP overviews, correct Figma alias migrations and catalogue attribution, and fix the packed codemod by externalizing its runtime TypeScript dependency.
+
 ## 2.6.0
 
 * Expand catalogue to 2,027 icon families (12,162 SVGs)

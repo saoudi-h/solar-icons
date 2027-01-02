@@ -1,5 +1,11 @@
 # @solar-icons/angular
 
+## 2.9.1
+
+### Patch Changes
+
+- [#826](https://github.com/saoudi-h/solar-icons/pull/826) [`71a71b4`](https://github.com/saoudi-h/solar-icons/commit/71a71b462c03160f0dd4fa4b269f746e0ba5fc0e) Thanks [@saoudi-h](https://github.com/saoudi-h)! - Embed the public package registry in CLI and MCP overviews, correct Figma alias migrations and catalogue attribution, and fix the packed codemod by externalizing its runtime TypeScript dependency.
+
 ## 2.9.0
 
 ### Minor Changes
